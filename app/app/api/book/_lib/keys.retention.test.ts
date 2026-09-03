@@ -13,6 +13,7 @@ import {
   ttlEpochSeconds,
   retentionPolicyFor,
   RETENTION_DAYS_18_MONTHS,
+  RETENTION_DAYS_MODERATION_REPORT,
 } from "./keys";
 
 const NOW_MS = 1_700_000_000_000; // fixed epoch ms (2023-11-14T22:13:20Z)
@@ -55,6 +56,10 @@ const TTL_ENTITIES = [
   "BOOK_ANALYTICS_EVENT",
   "BOOK_OPS_FAILURE",
   "BOOK_USER_SHARE_EVENT",
+  // WP-BE-MODERATION-01: moderation evidence expires on an owner-delegated
+  // 365-day default (docs/DATA-RETENTION.md), and its locator must expire with it.
+  "BOOK_MODERATION_REPORT",
+  "BOOK_MODERATION_REPORT_LOOKUP",
 ] as const;
 
 // Entities that MUST NEVER get a TTL (durable / legal / fraud / compliance).
@@ -67,6 +72,9 @@ const DURABLE_ENTITIES = [
   // The webhook idempotency marker owns its own ttl lifecycle in #10; retention
   // (#16) must not stamp/alter it, so retentionPolicyFor reports ttl:false here.
   "BOOK_STRIPE_WEBHOOK_EVENT",
+  // WP-BE-MODERATION-01: a safety block must never silently lapse. It is removed
+  // only by an explicit unblock or by the blocker's account erasure.
+  "BOOK_USER_BLOCK",
 ] as const;
 
 for (const entity of TTL_ENTITIES) {
@@ -108,6 +116,39 @@ test("ephemeral operational classes are OUT of #16 scope (they set their own ttl
   // "durable forever". Pinned so this isn't re-filed as a mismatch.
   const policy = retentionPolicyFor("BOOK_EXPORT_COUNT");
   assert.equal(policy.ttl, false, "#16 does not stamp the rate-limit counter");
+  assert.equal(policy.retentionDays, undefined);
+  assert.match(policy.reason, /not managed by #16/);
+});
+
+// ─── WP-BE-MODERATION-01 — the safety classes, pinned precisely ───────────────
+
+test("moderation reports and their locator expire on the SAME 365-day schedule", () => {
+  const report = retentionPolicyFor("BOOK_MODERATION_REPORT");
+  const lookup = retentionPolicyFor("BOOK_MODERATION_REPORT_LOOKUP");
+  assert.equal(report.retentionDays, RETENTION_DAYS_MODERATION_REPORT);
+  assert.equal(RETENTION_DAYS_MODERATION_REPORT, 365);
+  assert.equal(
+    lookup.retentionDays,
+    report.retentionDays,
+    "a locator that outlives its report points at nothing; they must share a period",
+  );
+});
+
+test("a block is durable while a moderation report expires (the safety distinction)", () => {
+  // A block protects the person who placed it for as long as they keep it; the
+  // report is evidence with a retention period. Flipping either is a policy
+  // change, not an implementation detail.
+  assert.equal(retentionPolicyFor("BOOK_USER_BLOCK").ttl, false);
+  assert.equal(retentionPolicyFor("BOOK_USER_BLOCK").retentionDays, undefined);
+  assert.equal(retentionPolicyFor("BOOK_MODERATION_REPORT").ttl, true);
+});
+
+test("the daily report counter is an ephemeral operational key, out of #16 scope", () => {
+  // Same class as BOOK_EXPORT_COUNT: enforceDailyUserLimit sets its own 3-day
+  // ttl at the writer, so #16 reporting ttl:false is "not stamped here", not
+  // "durable forever".
+  const policy = retentionPolicyFor("BOOK_MODERATION_REPORT_COUNT");
+  assert.equal(policy.ttl, false);
   assert.equal(policy.retentionDays, undefined);
   assert.match(policy.reason, /not managed by #16/);
 });

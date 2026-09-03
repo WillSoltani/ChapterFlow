@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "549b04e66bbe7fa79b345f5491ec93121f8fd2c97118c5f8e99cf6d8856d0334",
+    "generatorTreeDigest": "f825a4f5981551fe3a0c0673745ddf520fe4666d12fb6b4ee520371bd37bdea3",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -320,7 +320,7 @@
     "gap": "Only the AWS-throttle 503 sets Retry-After today; per-operation native fixtures for it, and for a 429 rate_limited Retry-After, are not yet captured."
   },
   "authorityProofSummary": {
-    "structuralFixtureVerifiedOperationCount": 52,
+    "structuralFixtureVerifiedOperationCount": 56,
     "productionConsumerVerifiedOperationCount": 4,
     "blockedOrUnprovenOperationCount": 0
   },
@@ -777,7 +777,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "1477b7f19d434ca8b4e6deaef3e8f943551e9882bb256df2b7ccddb6c26765cc"
+            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
           }
         ],
         "serializerProof": {
@@ -1507,7 +1507,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "1477b7f19d434ca8b4e6deaef3e8f943551e9882bb256df2b7ccddb6c26765cc"
+            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -2168,7 +2168,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "1477b7f19d434ca8b4e6deaef3e8f943551e9882bb256df2b7ccddb6c26765cc"
+            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -2721,7 +2721,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "1477b7f19d434ca8b4e6deaef3e8f943551e9882bb256df2b7ccddb6c26765cc"
+            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -4400,12 +4400,12 @@
             "value": {
               "targetUserId": "user-synthetic",
               "contentId": "content-synthetic",
-              "contentType": "profile",
+              "contentType": "public_profile",
               "reason": "other",
               "details": "Synthetic report details"
             }
           },
-          "compatibility": "client_drift",
+          "compatibility": "canonical",
           "notes": "Synthetic request derived from the named native producer."
         }
       ],
@@ -4415,7 +4415,7 @@
       },
       "idempotency": {
         "class": "unknown",
-        "notes": "No handler exists to define dedupe/rate-limit semantics."
+        "notes": "The client's outbox row id arrives as Idempotency-Key; runIdempotent replays the stored 201 so a retry files no second report and consumes no second unit of the 20/day cap."
       },
       "responseContract": {
         "iosModels": [
@@ -4430,15 +4430,22 @@
         "assetSemantics": "No external asset semantics."
       },
       "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
+        "classification": "server_decision",
+        "expectedRequiredPointers": [
+          "/reportId",
+          "/status"
+        ],
+        "failureMode": "fail_closed",
         "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "moderation-report.post requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
           "productionConsumerTestIds": [],
           "productionConsumerEvidence": [],
-          "gaps": []
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /reportId, /status."
+          ]
         }
       },
       "ios": {
@@ -4453,27 +4460,170 @@
         "submitReport@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:61",
         "LiveSocialRepository.swift:198"
       ],
-      "coverage": "blocked",
+      "coverage": "partial",
       "gaps": [
         {
-          "kind": "missing_route",
-          "reason": "No backend /book/moderation/reports route exists."
+          "kind": "response_path_execution",
+          "reason": "The response path has no exported hermetic serializer seam."
+        },
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /reportId, /status.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
         }
       ],
-      "blocker": {
-        "kind": "missing_route",
-        "reason": "No backend /book/moderation/reports route exists.",
-        "evidence": [
-          "backend tree at behavior revision 968ff67 contains no moderation reports route"
-        ],
-        "resolution": {
-          "owner": "product_or_security_decision",
-          "rationale": "A moderation route requires approved report categories, abuse controls, retention, operator handling, and user feedback semantics.",
-          "dependency": "WP-SAFE-01",
-          "decisionRequired": true,
-          "unresolvedDecision": "Approve the report taxonomy, moderation workflow, retention, and reporter feedback contract."
+      "fixtures": {
+        "request": {
+          "operationVariantId": "moderation-report.post:submitreport",
+          "producerEvidence": [
+            "submitReport@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:61"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "json",
+            "value": {
+              "targetUserId": "user-synthetic",
+              "contentId": "content-synthetic",
+              "contentType": "public_profile",
+              "reason": "other",
+              "details": "Synthetic report details"
+            }
+          },
+          "compatibility": "canonical",
+          "notes": "Synthetic request derived from the named native producer."
         },
-        "expectedRouteSource": "app/app/api/book/moderation/reports/route.ts"
+        "requestVariants": [
+          {
+            "operationVariantId": "moderation-report.post:submitreport",
+            "producerEvidence": [
+              "submitReport@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:61"
+            ],
+            "pathParameters": {},
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "json",
+              "value": {
+                "targetUserId": "user-synthetic",
+                "contentId": "content-synthetic",
+                "contentType": "public_profile",
+                "reason": "other",
+                "details": "Synthetic report details"
+              }
+            },
+            "compatibility": "canonical",
+            "notes": "Synthetic request derived from the named native producer."
+          }
+        ],
+        "success": {
+          "status": 201,
+          "headers": [],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "reportId": "report-synthetic",
+              "status": "received"
+            }
+          },
+          "requiredAuthorityFields": [
+            "/reportId",
+            "/status"
+          ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_moderation_report_post"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_moderation_report_post"
+              }
+            }
+          },
+          {
+            "status": 429,
+            "code": "rate_limited",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "rate_limited",
+                "message": "Daily limit reached for moderation reports (20/day). Try again tomorrow.",
+                "requestId": "req_synthetic_moderation_report_post"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/moderation/reports/route.ts",
+        "exportedMethod": "POST",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/moderation/reports/route.ts",
+            "role": "route",
+            "sourceSha256": "a4bbb9f2cd3325e9436f1ac2766d35332c05cd303f8fb87e7907f015fb42cefe"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/safety-core.ts",
+            "role": "request_validator",
+            "sourceSha256": "9e3031bbf8e8b74fbe35edfdd0639e58cc91b2b7f24a1fab566d6b0adb0a14a4"
+          },
+          {
+            "path": "app/app/api/book/_lib/moderation-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "c5744aabab41c87f3e99c7da19c258edf22391e07076a30d08fad86abc314a07"
+          }
+        ],
+        "serializerProof": {
+          "kind": "source_fenced",
+          "reason": "The response path has no exported hermetic serializer seam."
+        }
       }
     },
     {
@@ -4499,17 +4649,17 @@
           "body": {
             "kind": "none"
           },
-          "compatibility": "client_drift",
+          "compatibility": "canonical",
           "notes": "Synthetic request derived from the named native producer."
         }
       ],
       "cache": {
         "class": "no_store",
-        "notes": "iOS source marks backend support as TODO."
+        "notes": "No server cache; the client re-fetches GET /book/me/blocks."
       },
       "idempotency": {
         "class": "unknown",
-        "notes": "Unblock should be idempotent if implemented."
+        "notes": "The delete is unconditional, so unblocking twice — or unblocking someone who was never blocked — is a success no-op returning the same body."
       },
       "responseContract": {
         "iosModels": [
@@ -4524,15 +4674,21 @@
         "assetSemantics": "No external asset semantics."
       },
       "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
+        "classification": "server_decision",
+        "expectedRequiredPointers": [
+          "/success"
+        ],
+        "failureMode": "fail_closed",
         "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "blocked-user.delete requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
           "productionConsumerTestIds": [],
           "productionConsumerEvidence": [],
-          "gaps": []
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /success."
+          ]
         }
       },
       "ios": {
@@ -4547,27 +4703,141 @@
         "unblockUser@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:32",
         "LiveSocialRepository.swift:177"
       ],
-      "coverage": "blocked",
+      "coverage": "partial",
       "gaps": [
         {
-          "kind": "missing_route",
-          "reason": "No backend /book/me/blocks/[userId] route exists."
+          "kind": "response_path_execution",
+          "reason": "The response path has no exported hermetic serializer seam."
+        },
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /success.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
         }
       ],
-      "blocker": {
-        "kind": "missing_route",
-        "reason": "No backend /book/me/blocks/[userId] route exists.",
-        "evidence": [
-          "backend tree at behavior revision 968ff67 contains no me/blocks route"
-        ],
-        "resolution": {
-          "owner": "backend",
-          "rationale": "Server-side unblock and cross-surface enforcement are mandatory safety invariants, while the explicit native route has no backend implementation.",
-          "dependency": "WP-SAFE-01",
-          "decisionRequired": false,
-          "unresolvedDecision": null
+      "fixtures": {
+        "request": {
+          "operationVariantId": "blocked-user.delete:unblockuser",
+          "producerEvidence": [
+            "unblockUser@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:32"
+          ],
+          "pathParameters": {
+            "userId": "userId-synthetic"
+          },
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "none"
+          },
+          "compatibility": "canonical",
+          "notes": "Synthetic request derived from the named native producer."
         },
-        "expectedRouteSource": "app/app/api/book/me/blocks/[userId]/route.ts"
+        "requestVariants": [
+          {
+            "operationVariantId": "blocked-user.delete:unblockuser",
+            "producerEvidence": [
+              "unblockUser@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:32"
+            ],
+            "pathParameters": {
+              "userId": "userId-synthetic"
+            },
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "none"
+            },
+            "compatibility": "canonical",
+            "notes": "Synthetic request derived from the named native producer."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "success": true
+            }
+          },
+          "requiredAuthorityFields": [
+            "/success"
+          ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_blocked_user_delete"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_blocked_user_delete"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/me/blocks/[userId]/route.ts",
+        "exportedMethod": "DELETE",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/me/blocks/[userId]/route.ts",
+            "role": "route",
+            "sourceSha256": "b57d57a0f3f0929bde1096641b5734f2e3f45534004c7ba1e292edf5af6c44ed"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/block-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "662c057c68cb5960a0daa739dc71a7742c37d0cf65999a72b4d6d5a51f1b2328"
+          }
+        ],
+        "serializerProof": {
+          "kind": "source_fenced",
+          "reason": "The response path has no exported hermetic serializer seam."
+        }
       }
     },
     {
@@ -4896,7 +5166,7 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9d24d84372336d3aa41b7400b8c9b58949678971049210ee21b26b269092f2c1"
+            "sourceSha256": "b5ded8e5d82cd1d2b59a2632d9fa1d1af4c3888ad00a067dea5925c6953ab2ad"
           }
         ],
         "serializerProof": {
@@ -5105,7 +5375,7 @@
           {
             "path": "app/app/api/book/me/gifts/[code]/claim/route.ts",
             "role": "route",
-            "sourceSha256": "8cb000bf75746c4bbc4dbad0c2eadf5e17c0da4be6defe405d2f7663d2b46f25"
+            "sourceSha256": "17ca4c04019c160464052c423bfd4330fd47d195b9cfc19bbd9f507cc5a66d77"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -5799,7 +6069,7 @@
           {
             "path": "app/app/api/book/_lib/notifications-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "1667ed56473bdd2812422fbb4dc9fd143dec22d89487f1a7c9d9176300d9fe01"
+            "sourceSha256": "e8e00495c84d3911556c9a29c77edfc1735509d748e6f00dad729ae9da61232a"
           }
         ],
         "serializerProof": {
@@ -6484,7 +6754,7 @@
           {
             "path": "app/app/api/book/me/pairs/accept/[code]/route.ts",
             "role": "route",
-            "sourceSha256": "dc6d1f35f399e21e5c76953fa0fa53cd53015ffcb912e47d571a9182c89c3315"
+            "sourceSha256": "6c2ddf14db3b48eadce9f98b71eaf89fd52991f229bb26d64daac645ddf7263e"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -6499,7 +6769,7 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9d24d84372336d3aa41b7400b8c9b58949678971049210ee21b26b269092f2c1"
+            "sourceSha256": "b5ded8e5d82cd1d2b59a2632d9fa1d1af4c3888ad00a067dea5925c6953ab2ad"
           },
           {
             "path": "app/app/api/book/_lib/pair-write-core.ts",
@@ -6719,7 +6989,7 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9d24d84372336d3aa41b7400b8c9b58949678971049210ee21b26b269092f2c1"
+            "sourceSha256": "b5ded8e5d82cd1d2b59a2632d9fa1d1af4c3888ad00a067dea5925c6953ab2ad"
           }
         ],
         "serializerProof": {
@@ -6921,7 +7191,7 @@
           {
             "path": "app/app/api/book/me/pairs/[partnerId]/nudge/route.ts",
             "role": "route",
-            "sourceSha256": "2c7dfe0c0f4ebe2466ea8ad9a01bc718afaf033db31da1e35459620deaf70988"
+            "sourceSha256": "8b0127d24ffdb6b85414bf4eba3f243e6a9c855c16252c83e1cbb11847844979"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -6936,12 +7206,12 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9d24d84372336d3aa41b7400b8c9b58949678971049210ee21b26b269092f2c1"
+            "sourceSha256": "b5ded8e5d82cd1d2b59a2632d9fa1d1af4c3888ad00a067dea5925c6953ab2ad"
           },
           {
             "path": "app/app/api/book/_lib/notifications-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "1667ed56473bdd2812422fbb4dc9fd143dec22d89487f1a7c9d9176300d9fe01"
+            "sourceSha256": "e8e00495c84d3911556c9a29c77edfc1735509d748e6f00dad729ae9da61232a"
           }
         ],
         "serializerProof": {
@@ -7203,17 +7473,17 @@
               "userId": "userId-synthetic"
             }
           },
-          "compatibility": "client_drift",
+          "compatibility": "canonical",
           "notes": "Synthetic request derived from the named native producer."
         }
       ],
       "cache": {
         "class": "no_store",
-        "notes": "iOS source marks the backend as TODO."
+        "notes": "No server cache; the client holds the block locally and re-fetches GET /book/me/blocks."
       },
       "idempotency": {
         "class": "unknown",
-        "notes": "Block should be idempotent if implemented."
+        "notes": "Idempotent twice over: the outbox row id arrives as Idempotency-Key and replays the stored 200, and placeBlock's conditional Put makes a keyless repeat a no-op that preserves the original blockedAt. Blocking an active partner also ends the pair server-side."
       },
       "responseContract": {
         "iosModels": [
@@ -7228,15 +7498,21 @@
         "assetSemantics": "No external asset semantics."
       },
       "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
+        "classification": "server_decision",
+        "expectedRequiredPointers": [
+          "/success"
+        ],
+        "failureMode": "fail_closed",
         "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "block-user.post requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
           "productionConsumerTestIds": [],
           "productionConsumerEvidence": [],
-          "gaps": []
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /success."
+          ]
         }
       },
       "ios": {
@@ -7251,27 +7527,148 @@
         "blockUser@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:23",
         "LiveSocialRepository.swift:172"
       ],
-      "coverage": "blocked",
+      "coverage": "partial",
       "gaps": [
         {
-          "kind": "missing_route",
-          "reason": "No backend /book/me/blocks route exists."
+          "kind": "response_path_execution",
+          "reason": "The response path has no exported hermetic serializer seam."
+        },
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /success.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
         }
       ],
-      "blocker": {
-        "kind": "missing_route",
-        "reason": "No backend /book/me/blocks route exists.",
-        "evidence": [
-          "backend tree at behavior revision 968ff67 contains no me/blocks route"
-        ],
-        "resolution": {
-          "owner": "backend",
-          "rationale": "Server-side block enforcement is mandatory across user-content surfaces, and the explicit native contract has no backend route.",
-          "dependency": "WP-SAFE-01",
-          "decisionRequired": false,
-          "unresolvedDecision": null
+      "fixtures": {
+        "request": {
+          "operationVariantId": "block-user.post:blockuser",
+          "producerEvidence": [
+            "blockUser@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:23"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "json",
+            "value": {
+              "userId": "userId-synthetic"
+            }
+          },
+          "compatibility": "canonical",
+          "notes": "Synthetic request derived from the named native producer."
         },
-        "expectedRouteSource": "app/app/api/book/me/blocks/route.ts"
+        "requestVariants": [
+          {
+            "operationVariantId": "block-user.post:blockuser",
+            "producerEvidence": [
+              "blockUser@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:23"
+            ],
+            "pathParameters": {},
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "json",
+              "value": {
+                "userId": "userId-synthetic"
+              }
+            },
+            "compatibility": "canonical",
+            "notes": "Synthetic request derived from the named native producer."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "success": true
+            }
+          },
+          "requiredAuthorityFields": [
+            "/success"
+          ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_block_user_post"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_block_user_post"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/me/blocks/route.ts",
+        "exportedMethod": "POST",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/me/blocks/route.ts",
+            "role": "route",
+            "sourceSha256": "a7220f9514c342255963bf5128dda9e75bcdf684da255693b131eab9fbe46e87"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/safety-core.ts",
+            "role": "request_validator",
+            "sourceSha256": "9e3031bbf8e8b74fbe35edfdd0639e58cc91b2b7f24a1fab566d6b0adb0a14a4"
+          },
+          {
+            "path": "app/app/api/book/_lib/block-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "662c057c68cb5960a0daa739dc71a7742c37d0cf65999a72b4d6d5a51f1b2328"
+          }
+        ],
+        "serializerProof": {
+          "kind": "source_fenced",
+          "reason": "The response path has no exported hermetic serializer seam."
+        }
       }
     },
     {
@@ -8510,7 +8907,7 @@
           {
             "path": "app/app/api/book/_lib/keys.ts",
             "role": "schema",
-            "sourceSha256": "15e8a75cafe7fc1b8ee9b0eb9c71df79970a76cb1ef068a731c9c0739c763209"
+            "sourceSha256": "3bf32afcb8607dda25daca9331bb67b757e868040a25dff574ecc77663b887a2"
           }
         ],
         "serializerProof": {
@@ -9574,7 +9971,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "1477b7f19d434ca8b4e6deaef3e8f943551e9882bb256df2b7ccddb6c26765cc"
+            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
           }
         ],
         "serializerProof": {
@@ -14630,7 +15027,7 @@
           {
             "path": "app/app/api/book/_lib/notifications-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "1667ed56473bdd2812422fbb4dc9fd143dec22d89487f1a7c9d9176300d9fe01"
+            "sourceSha256": "e8e00495c84d3911556c9a29c77edfc1735509d748e6f00dad729ae9da61232a"
           }
         ],
         "serializerProof": {
@@ -15050,7 +15447,7 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9d24d84372336d3aa41b7400b8c9b58949678971049210ee21b26b269092f2c1"
+            "sourceSha256": "b5ded8e5d82cd1d2b59a2632d9fa1d1af4c3888ad00a067dea5925c6953ab2ad"
           }
         ],
         "serializerProof": {
@@ -15735,17 +16132,17 @@
           "body": {
             "kind": "none"
           },
-          "compatibility": "client_drift",
+          "compatibility": "canonical",
           "notes": "Synthetic request derived from the named native producer."
         }
       ],
       "cache": {
         "class": "private",
-        "notes": "iOS keeps an in-memory set; its source marks the backend as TODO."
+        "notes": "iOS keeps an in-memory set and reconciles it against this server-owned list."
       },
       "idempotency": {
         "class": "safe_read",
-        "notes": "Safe read if implemented."
+        "notes": "Safe read."
       },
       "responseContract": {
         "iosModels": [
@@ -15754,21 +16151,27 @@
         "decoders": [
           "Decodable<BlockedUsersResponse>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "Each entry emits `userId` and `blockedAt` exactly. BlockedUser decodes several identity spellings because a mis-keyed list would decode to empty and render blocked users as UNBLOCKED; the documented spelling is what the route emits.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
       },
       "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
+        "classification": "private_data",
+        "expectedRequiredPointers": [
+          "/blockedUsers"
+        ],
+        "failureMode": "fail_closed",
         "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "blocked-users.get requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
           "productionConsumerTestIds": [],
           "productionConsumerEvidence": [],
-          "gaps": []
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /blockedUsers."
+          ]
         }
       },
       "ios": {
@@ -15783,28 +16186,142 @@
         "getBlockedUsers@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:39",
         "LiveSocialRepository.swift:186"
       ],
-      "coverage": "blocked",
+      "coverage": "partial",
       "gaps": [
         {
-          "kind": "missing_route",
-          "reason": "No backend route exists at app/app/api/book/me/blocks/route.ts."
+          "kind": "response_path_execution",
+          "reason": "The response path has no exported hermetic serializer seam."
+        },
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /blockedUsers.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
         }
       ],
-      "blocker": {
-        "kind": "missing_route",
-        "reason": "No backend route exists at app/app/api/book/me/blocks/route.ts.",
-        "evidence": [
-          "Packages/Networking/Sources/Networking/Endpoint+Safety.swift:39-41",
-          "backend tree at behavior revision 968ff67 contains no me/blocks route"
-        ],
-        "resolution": {
-          "owner": "backend",
-          "rationale": "A server-owned blocklist is required for cross-device and server enforcement, while the explicit native list route is absent.",
-          "dependency": "WP-SAFE-01 and WP-PRIV-01",
-          "decisionRequired": false,
-          "unresolvedDecision": null
+      "fixtures": {
+        "request": {
+          "operationVariantId": "blocked-users.get:getblockedusers",
+          "producerEvidence": [
+            "getBlockedUsers@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:39"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "none"
+          },
+          "compatibility": "canonical",
+          "notes": "Synthetic request derived from the named native producer."
         },
-        "expectedRouteSource": "app/app/api/book/me/blocks/route.ts"
+        "requestVariants": [
+          {
+            "operationVariantId": "blocked-users.get:getblockedusers",
+            "producerEvidence": [
+              "getBlockedUsers@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:39"
+            ],
+            "pathParameters": {},
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "none"
+            },
+            "compatibility": "canonical",
+            "notes": "Synthetic request derived from the named native producer."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "blockedUsers": [
+                {
+                  "userId": "userId-synthetic",
+                  "blockedAt": "2026-01-01T00:00:00.000Z"
+                }
+              ]
+            }
+          },
+          "requiredAuthorityFields": [
+            "/blockedUsers"
+          ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_blocked_users_get"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_blocked_users_get"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/me/blocks/route.ts",
+        "exportedMethod": "GET",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/me/blocks/route.ts",
+            "role": "route",
+            "sourceSha256": "a7220f9514c342255963bf5128dda9e75bcdf684da255693b131eab9fbe46e87"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/block-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "662c057c68cb5960a0daa739dc71a7742c37d0cf65999a72b4d6d5a51f1b2328"
+          }
+        ],
+        "serializerProof": {
+          "kind": "source_fenced",
+          "reason": "The response path has no exported hermetic serializer seam."
+        }
       }
     },
     {
@@ -16503,7 +17020,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "1477b7f19d434ca8b4e6deaef3e8f943551e9882bb256df2b7ccddb6c26765cc"
+            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
           }
         ],
         "serializerProof": {

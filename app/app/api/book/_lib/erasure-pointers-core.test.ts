@@ -11,6 +11,9 @@ import {
   isErasurePointerEntity,
 } from "./erasure-pointers-core";
 import {
+  blockedUserSk,
+  moderationReportQueuePk,
+  moderationReportQueueSk,
   bookUserPk,
   riskEventPk,
   riskEventSk,
@@ -218,4 +221,79 @@ test("the built pointers all report as pointer entities (keeps the harvest skip 
     ),
     true,
   );
+});
+
+// ─── WP-BE-MODERATION-01 — safety records vs. erasure (invariant 4) ───────────
+
+test("a blocker's OWN block rows are swept by the user-partition erasure, with no pointer", () => {
+  // Blocks live at bookUserPk(blocker) / BLOCK#<blocked>, so the wholesale
+  // partition sweep reaches them. This is the whole reason the row is keyed
+  // that way; if it ever moved outside the partition it would need a
+  // reverse-pointer, and this test is what would catch the move.
+  const blockRow = {
+    PK: bookUserPk("blocker-1"),
+    SK: blockedUserSk("blocked-1"),
+    entity: "BOOK_USER_BLOCK",
+    blockedUserId: "blocked-1",
+  };
+  const progress = { PK: bookUserPk("blocker-1"), SK: "PROGRESS#book-1" };
+
+  const swept = mainPartitionKeysAfterPointerCleanup([blockRow, progress], true);
+  assert.ok(
+    swept.some((key) => key.PK === blockRow.PK && key.SK === blockRow.SK),
+    "erasing an account must delete the blocks that account placed",
+  );
+
+  // …and it is NOT a pointer entity, so it must not be mistaken for one and
+  // have a phantom external target reconstructed from it.
+  assert.equal(isErasurePointerEntity(blockRow.entity), false);
+  assert.deepEqual(targetKeysFromUserItems([blockRow]), []);
+});
+
+test("a block row placed AGAINST an erased user survives — it holds only an opaque sub", () => {
+  // Invariant 7, made explicit: A blocks B, then B erases their account. The
+  // row lives in A's partition, so B's erasure cannot reach it and does not try
+  // to. What remains is an opaque Cognito sub in A's own block list, which is
+  // exactly what keeps A's block working. Disclosed in docs/MODERATION.md.
+  const rowInOtherUsersPartition = {
+    PK: bookUserPk("blocker-1"),
+    SK: blockedUserSk("erased-user"),
+    entity: "BOOK_USER_BLOCK",
+  };
+  const erasedUsersPartition = mainPartitionKeysAfterPointerCleanup(
+    [{ PK: bookUserPk("erased-user"), SK: "PROGRESS#book-1" }],
+    true,
+  );
+  assert.equal(
+    erasedUsersPartition.some((key) => key.SK === rowInOtherUsersPartition.SK),
+    false,
+    "the erased user's sweep cannot (and must not) reach another user's block list",
+  );
+});
+
+test("a moderation report is NOT reachable from the reporter's partition sweep", () => {
+  // Reports are keyed outside every user partition and carry no reverse-pointer,
+  // ON PURPOSE: a reporter must not be able to delete the evidence against
+  // someone by erasing their own account. Retention is the report's own 365-day
+  // TTL instead (docs/DATA-RETENTION.md).
+  const queueRow = {
+    PK: moderationReportQueuePk("received"),
+    SK: moderationReportQueueSk("2026-01-01T00:00:00.000Z", "report-1"),
+    entity: "BOOK_MODERATION_REPORT",
+    reporterUserId: "reporter-1",
+  };
+  const reporterPartition = [{ PK: bookUserPk("reporter-1"), SK: "PROFILE" }];
+
+  assert.deepEqual(
+    targetKeysFromUserItems(reporterPartition),
+    [],
+    "no pointer to a report may exist in the reporter's partition",
+  );
+  assert.equal(
+    mainPartitionKeysAfterPointerCleanup(reporterPartition, true).some(
+      (key) => key.PK === queueRow.PK,
+    ),
+    false,
+  );
+  assert.equal(isErasurePointerEntity(queueRow.entity), false);
 });

@@ -1,0 +1,222 @@
+/**
+ * `/book/admin/moderation/reports` seams — the human end of invariant 3.
+ *
+ * Red-team target (k): the admin guard on the list route. Reverting
+ * `requireAdminUser` (to `requireActiveBookUser`, or to nothing) must fail a
+ * named test here — a report names third parties, so a non-admin reading this
+ * queue is a data leak, not a permissions nit.
+ */
+import { after, before, beforeEach, test } from "node:test";
+import assert from "node:assert/strict";
+
+import { BookApiError } from "@/app/app/api/book/_lib/errors";
+import { guardStub, installRouteHarness, makeSpy } from "@/tests/_lib/route-harness";
+
+const guards = guardStub({ sub: "admin-1", email: "admin@test", groups: ["book-admins"] });
+
+const listModerationReports = makeSpy(
+  async (_table: string, status: string, opts: { limit: number; cursor?: string | null }) => ({
+    reports: [
+      {
+        reportId: "report-1",
+        reporterUserId: "reporter-1",
+        targetUserId: "target-1",
+        contentId: null,
+        contentType: "public_profile",
+        reason: "harassment",
+        details: "…",
+        status,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+        reviewedBy: null,
+        reviewedAt: null,
+        reviewNote: null,
+      },
+    ],
+    nextCursor: opts.cursor ? null : "cursor-2",
+  }),
+);
+
+let setStatusError: BookApiError | null = null;
+const setModerationReportStatus = makeSpy(
+  async (
+    _table: string,
+    reportId: string,
+    status: string,
+    reviewedBy: string,
+    reviewNote: string | null,
+  ) => {
+    if (setStatusError) throw setStatusError;
+    return { reportId, status, reviewedBy, reviewNote };
+  },
+);
+
+const harness = installRouteHarness({
+  "@/app/app/api/book/_lib/admin-auth": { requireAdminUser: guards.requireAdminUser },
+  "@/app/app/api/book/_lib/env": { getBookTableName: async () => "book-table-test" },
+  "./env": { getBookTableName: async () => "book-table-test" },
+  "@/app/app/api/book/_lib/moderation-repo": {
+    listModerationReports,
+    setModerationReportStatus,
+    MODERATION_REPORT_PAGE_SIZE_DEFAULT: 25,
+    MODERATION_REPORT_PAGE_SIZE_MAX: 100,
+  },
+});
+
+let GET: typeof import("./route").GET;
+let PATCH: typeof import("./[reportId]/route").PATCH;
+
+before(async () => {
+  ({ GET } = await import("./route"));
+  ({ PATCH } = await import("./[reportId]/route"));
+});
+
+after(() => harness.restore());
+
+beforeEach(() => {
+  guards.reset();
+  setStatusError = null;
+  listModerationReports.calls.length = 0;
+  setModerationReportStatus.calls.length = 0;
+});
+
+const FAKE_JWT = "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0.sig";
+
+function listRequest(query = ""): Request {
+  return new Request(`https://app.chapterflow.ca/app/api/book/admin/moderation/reports${query}`, {
+    headers: { authorization: `Bearer ${FAKE_JWT}` },
+  });
+}
+
+function patchRequest(reportId: string, body: unknown): Promise<Response> {
+  const req = new Request(
+    `https://app.chapterflow.ca/app/api/book/admin/moderation/reports/${reportId}`,
+    {
+      method: "PATCH",
+      headers: { authorization: `Bearer ${FAKE_JWT}`, "content-type": "application/json" },
+      body: JSON.stringify(body),
+    },
+  );
+  return PATCH(req, { params: Promise.resolve({ reportId }) }) as unknown as Promise<Response>;
+}
+
+async function errorCode(response: Response): Promise<string | undefined> {
+  const payload = (await response.json()) as { error?: { code?: string } };
+  return payload.error?.code;
+}
+
+// ─── GET (the queue) ─────────────────────────────────────────────────────────
+
+test("RED-TEAM (k): the list route invokes the ADMIN guard, not the plain user guard", async () => {
+  const response = await GET(listRequest());
+  assert.equal(response.status, 200);
+  assert.equal(guards.requireAdminUser.calls.length, 1, "requireAdminUser must gate this route");
+  assert.equal(
+    guards.requireActiveBookUser.calls.length,
+    0,
+    "the plain active-user guard is NOT sufficient for a queue naming third parties",
+  );
+});
+
+test("RED-TEAM (k): a non-admin's 403 is returned and no report is read", async () => {
+  guards.setError(new BookApiError(403, "forbidden", "Admin access is required."));
+  const response = await GET(listRequest());
+  assert.equal(response.status, 403);
+  assert.equal(await errorCode(response), "forbidden");
+  assert.equal(listModerationReports.calls.length, 0, "no queue read may happen for a non-admin");
+});
+
+test("the queue defaults to the `received` status", async () => {
+  const response = await GET(listRequest());
+  const payload = (await response.json()) as { status?: string; reports?: unknown[] };
+  assert.equal(payload.status, "received");
+  assert.equal(listModerationReports.calls[0]?.[1], "received");
+  assert.equal(payload.reports?.length, 1);
+});
+
+test("an explicit status filter is honoured and an unknown one is 400", async () => {
+  for (const status of ["received", "reviewed", "dismissed", "actioned"]) {
+    const response = await GET(listRequest(`?status=${status}`));
+    assert.equal(response.status, 200, status);
+    assert.equal(listModerationReports.calls.at(-1)?.[1], status);
+  }
+
+  const bad = await GET(listRequest("?status=deleted"));
+  assert.equal(bad.status, 400);
+  assert.equal(await errorCode(bad), "invalid_status");
+});
+
+test("limit is clamped into range and the cursor round-trips", async () => {
+  await GET(listRequest("?limit=1000"));
+  assert.equal((listModerationReports.calls.at(-1)?.[2] as { limit: number }).limit, 100);
+
+  await GET(listRequest("?limit=0"));
+  assert.equal((listModerationReports.calls.at(-1)?.[2] as { limit: number }).limit, 1);
+
+  await GET(listRequest("?limit=abc"));
+  assert.equal((listModerationReports.calls.at(-1)?.[2] as { limit: number }).limit, 25);
+
+  const paged = await GET(listRequest("?cursor=cursor-2"));
+  assert.equal(
+    (listModerationReports.calls.at(-1)?.[2] as { cursor?: string | null }).cursor,
+    "cursor-2",
+  );
+  assert.equal(((await paged.json()) as { nextCursor?: string | null }).nextCursor, null);
+});
+
+// ─── PATCH (closing a report) ────────────────────────────────────────────────
+
+test("PATCH is admin-gated too and records the acting admin as the reviewer", async () => {
+  const response = await patchRequest("report-1", { status: "actioned", note: "warned the user" });
+  assert.equal(response.status, 200);
+  assert.equal(guards.requireAdminUser.calls.length, 1);
+  assert.deepEqual(setModerationReportStatus.calls[0], [
+    "book-table-test",
+    "report-1",
+    "actioned",
+    "admin-1",
+    "warned the user",
+  ]);
+});
+
+test("PATCH accepts every closing status and refuses re-opening to `received`", async () => {
+  for (const status of ["reviewed", "dismissed", "actioned"]) {
+    const response = await patchRequest("report-1", { status });
+    assert.equal(response.status, 200, status);
+  }
+
+  const reopen = await patchRequest("report-1", { status: "received" });
+  assert.equal(reopen.status, 400, "closing is one-way; re-opening would erase who closed it");
+  assert.equal(await errorCode(reopen), "invalid_status");
+});
+
+test("PATCH rejects a non-admin before any write", async () => {
+  guards.setError(new BookApiError(403, "forbidden", "Admin access is required."));
+  const response = await patchRequest("report-1", { status: "dismissed" });
+  assert.equal(response.status, 403);
+  assert.equal(setModerationReportStatus.calls.length, 0);
+});
+
+test("a repo 404/409 surfaces with its own code and status", async () => {
+  for (const error of [
+    new BookApiError(404, "report_not_found", "No moderation report with that id."),
+    new BookApiError(409, "report_conflict", "This report was updated by someone else."),
+  ]) {
+    setStatusError = error;
+    const response = await patchRequest("report-1", { status: "dismissed" });
+    assert.equal(response.status, error.status);
+    assert.equal(await errorCode(response), error.code);
+  }
+});
+
+test("PATCH validates the body: a missing status and an over-long note are 400", async () => {
+  const missing = await patchRequest("report-1", {});
+  assert.equal(missing.status, 400);
+
+  const longNote = await patchRequest("report-1", {
+    status: "dismissed",
+    note: "n".repeat(1001),
+  });
+  assert.equal(longNote.status, 400);
+  assert.equal(setModerationReportStatus.calls.length, 0);
+});

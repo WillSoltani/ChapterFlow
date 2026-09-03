@@ -46,12 +46,54 @@ type CreateNotificationParams = {
   metadata?: Record<string, unknown> | undefined;
   userEmail?: string | undefined;
   userName?: string | undefined;
+  /**
+   * The HUMAN who caused this notification, when one exists (WP-BE-MODERATION-01).
+   *
+   * Omit it for system- and admin-originated notifications (badges, streaks,
+   * quiz results, seasonal events, moderation outcomes, admin segment sends):
+   * those have no actor a recipient could have blocked, and passing the
+   * recipient's own sub here would be a lie, not a safety measure.
+   *
+   * When present and different from `userId`, fan-out is refused in BOTH
+   * directions if either party blocked the other — see the gate below. Every
+   * call site in `app/` is enumerated and classified by
+   * `notification-actor-callsites.test.ts`, so this stays a checked claim
+   * rather than an asserted one.
+   */
+  actorUserId?: string | undefined;
+};
+
+/**
+ * Result of a fan-out attempt. `blockedByActorFilter` is true when the
+ * notification was suppressed because of a block — distinct from "delivered
+ * nothing because the user disabled every channel".
+ */
+export type CreateNotificationResult = {
+  created: boolean;
+  emailSent?: boolean;
+  pushSent?: boolean;
+  blockedByActorFilter?: boolean;
 };
 
 export async function createNotification(
   tableName: string,
   params: CreateNotificationParams
-): Promise<{ created: boolean; emailSent?: boolean; pushSent?: boolean }> {
+): Promise<CreateNotificationResult> {
+  // ── Block filter (WP-BE-MODERATION-01, invariant 2) ─────────────────────────
+  // This gate sits ABOVE all three channels — in-app row, email, and push — so
+  // there is exactly one place a blocked actor's notification can be stopped and
+  // no channel can be added that silently bypasses it. Push is the channel that
+  // matters most: the APNs payload carries no sender identity, so the device
+  // cannot filter on arrival, and by then the phone has already buzzed — which
+  // is the harm. Symmetric by design: a blocked person must not be able to reach
+  // the blocker, and the blocker should not receive from someone they blocked.
+  if (params.actorUserId && params.actorUserId !== params.userId) {
+    const { isBlockedEitherWay } = await import("./block-repo");
+    if (await isBlockedEitherWay(tableName, params.actorUserId, params.userId)) {
+      return { created: false, emailSent: false, pushSent: false, blockedByActorFilter: true };
+    }
+  }
+
   const settings = await getUserSettingsItem(tableName, params.userId);
   const notifPrefs = (settings?.settings?.notifications ?? {}) as Partial<NotificationPreferences>;
 

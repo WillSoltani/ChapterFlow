@@ -101,10 +101,27 @@ export async function createPairInvite(
   throw new Error("Failed to generate unique invite code after retries");
 }
 
+/**
+ * Options for {@link acceptPairInvite}.
+ *
+ * `assertNotBlocked` exists because the inviter's identity is not known to the
+ * caller until the invite row is read — an invite code names no target, so the
+ * block check cannot happen in the route BEFORE this function runs. Passing the
+ * guard in (rather than importing block-repo here) keeps pair-repo free of a
+ * dependency on the safety layer and lets the route own the HTTP mapping: it
+ * throws its own `BookApiError`, which propagates out of the accept untouched
+ * and is distinguishable from the `{ error }` results this function returns for
+ * ordinary invite problems.
+ */
+export type AcceptPairInviteOptions = {
+  assertNotBlocked?: (inviterUserId: string) => Promise<void>;
+};
+
 export async function acceptPairInvite(
   tableName: string,
   inviteCode: string,
   acceptingUserId: string,
+  opts: AcceptPairInviteOptions = {},
 ): Promise<{ pair: BookUserPairItem; error?: string }> {
   // Get invite
   const inviteResult = await ddbDoc.send(
@@ -119,6 +136,14 @@ export async function acceptPairInvite(
   if (invite.status !== "pending") return { pair: null as never, error: "Invite already used" };
   if (new Date(invite.expiresAt) < new Date()) return { pair: null as never, error: "Invite expired" };
   if (invite.inviterUserId === acceptingUserId) return { pair: null as never, error: "Cannot pair with yourself" };
+
+  // Block enforcement (WP-BE-MODERATION-01, invariant 1). Runs after the invite
+  // is validated — so a blocked pair cannot be distinguished from a plain
+  // expired/used invite by timing — and BEFORE any write, so a refused accept
+  // consumes nothing: the invite stays pending for someone else and neither
+  // user's single active-pair slot is touched. Throws (it is a 403, not one of
+  // the 400 `error` strings below).
+  if (opts.assertNotBlocked) await opts.assertNotBlocked(invite.inviterUserId);
 
   // Best-effort early-exit (friendlier error than a generic "Invite already
   // used"), but NOT the correctness gate: this read is separate from the write,
