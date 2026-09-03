@@ -291,7 +291,7 @@ function siteId(site: { file: string; occurrence: number }): string {
   return `${site.file}#${site.occurrence}`;
 }
 
-test("every createNotification call site in app/ is discovered and classified", () => {
+test("every createNotification call site in the repo is discovered and classified", () => {
   const discoveredIds = discovered.map(siteId).sort();
   const pinnedIds = PINNED_CALL_SITES.map(siteId).sort();
   assert.deepEqual(
@@ -299,6 +299,29 @@ test("every createNotification call site in app/ is discovered and classified", 
     pinnedIds,
     "a createNotification call site was added, moved or removed. Classify it in PINNED_CALL_SITES " +
       "(human_actor sites MUST pass actorUserId) before this claim of exhaustiveness can be trusted again.",
+  );
+});
+
+/**
+ * M5, made red-team-provable: today NO real `createNotification(` call site
+ * exists outside `app/` (`infra/lambda`'s cron jobs write
+ * `BOOK_USER_NOTIFICATION` directly instead — see the companion pinned set
+ * above), so the WIDENED scan and the OLD app/-only scan happen to discover
+ * the exact same set right now. That makes the test above pass whether the
+ * scan covers the whole repo or just `app/` — silently, it does NOT prove the
+ * widening. This test pins the scan's OWN configuration directly (reading
+ * this file's source for the exact `git grep` argument list), so narrowing
+ * the directories back to `["app/"]` fails a NAMED test even though it would
+ * not currently change `discovered`.
+ */
+test("M5: the createNotification scan is configured to cover the whole repo (app/, infra/, lib/), not just app/", () => {
+  const selfPath = path.join(REPO_ROOT, "app/app/api/book/_lib/notification-actor-callsites.test.ts");
+  const selfSource = readFileSync(selfPath, "utf8");
+  assert.match(
+    selfSource,
+    /\["grep", "-l", "--untracked", "--", "createNotification", "app\/", "infra\/", "lib\/"\]/,
+    "the git grep scan must list app/, infra/, and lib/ — narrowing it back to app/ only would make " +
+      "the exhaustiveness claim app/-scoped again, silently, since no test site currently lives outside app/",
   );
 });
 
