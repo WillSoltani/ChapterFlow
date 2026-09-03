@@ -144,11 +144,15 @@ const PINNED_CALL_SITES: PinnedCallSite[] = [
   },
 ];
 
-/** Files under app/ that mention createNotification at all (git-tracked only). */
+/** Files under app/ that mention createNotification at all. */
 function filesMentioningCreateNotification(): string[] {
+  // `--untracked` matters: without it a brand-new, not-yet-`git add`ed route
+  // carrying a createNotification call would be invisible to this scan and the
+  // exhaustiveness claim would silently stop being exhaustive for exactly the
+  // change most likely to introduce an unfiltered actor.
   const out = execFileSync(
     "git",
-    ["grep", "-l", "--", "createNotification", "app/"],
+    ["grep", "-l", "--untracked", "--", "createNotification", "app/"],
     { cwd: REPO_ROOT, encoding: "utf8" },
   );
   return out
