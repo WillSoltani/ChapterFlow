@@ -121,10 +121,10 @@ same account the cron pass is iterating) with no other human actor to filter,
 and a future direct-write site that targets a *different* user fails that
 pinned-set test until it is reviewed. The claim that the gate is actually
 *effective*, not just positioned before the channel markers, is proven by an
-executed test in `notifications-repo.test.ts`: it drives the real
-`createNotification` against a stubbed DynamoDB client and asserts that a
-blocked actor's call sends no in-app row, no email, and no push — in both
-directions (blocked → nothing; not blocked → the row IS written).
+executed test in the M6 section of `notification-actor-callsites.test.ts`: it
+drives the real `createNotification` against a stubbed DynamoDB client and
+asserts that a blocked actor's call sends no in-app row, no email, and no push
+— in both directions (blocked → nothing; not blocked → the row IS written).
 
 ### Blocking ends an active pair
 
