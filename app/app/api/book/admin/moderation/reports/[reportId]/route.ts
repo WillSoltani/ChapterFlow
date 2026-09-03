@@ -11,6 +11,7 @@ import {
 import { BookApiError } from "@/app/app/api/book/_lib/errors";
 import { type ModerationReportStatus } from "@/app/app/api/book/_lib/keys";
 import { setModerationReportStatus } from "@/app/app/api/book/_lib/moderation-repo";
+import { parseModerationReportId } from "@/app/app/api/book/_lib/safety-core";
 
 export const runtime = "nodejs";
 
@@ -39,7 +40,11 @@ export async function PATCH(req: Request, ctx: Params) {
   return withBookApiErrors(req, async () => {
     const admin = await requireAdminUser();
     const tableName = await getBookTableName();
-    const { reportId } = await ctx.params;
+    const { reportId: rawReportId } = await ctx.params;
+    // Bound length + charset BEFORE reportId reaches moderationReportLookupPk
+    // (moderation-repo.ts) — an unbounded path segment must not become an
+    // unbounded DynamoDB key.
+    const reportId = parseModerationReportId(rawReportId);
 
     const body = requireBodyObject(await req.json());
     const status = requireString(body.status, "status", { maxLength: 32 });

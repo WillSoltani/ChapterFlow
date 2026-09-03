@@ -51,10 +51,19 @@ surface added later must still reach a moderator. A newly shipped tag belongs in
 | More than **20 reports per user per UTC day** | 429 `rate_limited` |
 | Blocking yourself, or a `userId` longer than 200 chars | 400 `invalid_input` |
 | More than **500 blocks** on one account | 409 `block_limit_reached` |
+| Admin PATCH `reportId` over 128 chars or outside `[A-Za-z0-9-]` | 400 `invalid_report_id` |
+| Admin list `?cursor=` over 2000 chars or outside base64url charset | 400 `invalid_cursor` |
 
 `details` is rejected rather than clipped on purpose: a moderator reading a
 quietly truncated report would be reading evidence the reporter never agreed to
 send.
+
+The `reportId` and `cursor` bounds exist because both are used to build (or
+decode) a DynamoDB key before any repo call runs — `reportId` is concatenated
+straight into `moderationReportLookupPk`, and `cursor` is base64url-decoded and
+`JSON.parse`'d as a `LastEvaluatedKey`. `safety-core.ts`'s
+`parseModerationReportId` / `parseModerationCursor` reject an over-long or
+off-charset value before either of those happens.
 
 ## Enforcement points
 
@@ -92,22 +101,45 @@ channels** so no channel can be added that bypasses it.
 
 The claim "every actor-originated notification is filtered" is checked, not
 asserted: `notification-actor-callsites.test.ts` discovers every
-`createNotification(` call site in `app/` from source and compares it against a
-pinned classification. Adding a call site anywhere fails that test until it is
-classified. Today exactly one site is human-actor-originated (the partner
-nudge); the rest are system-originated (the recipient's own badge, streak, quiz,
-event or scenario outcome) or admin-originated (segment sends, moderation
-decisions), and those must **not** pass an actor — fabricating one would be
-worse than omitting it, and a peer block must never suppress an administrative
-message.
+`createNotification(` call site in the **whole repo** (`app/`, `infra/`, `lib/`
+— not just `app/`) from source and compares it against a pinned classification.
+Adding a call site anywhere fails that test until it is classified. Today
+exactly one site is human-actor-originated (the partner nudge); the rest are
+system-originated (the recipient's own badge, streak, quiz, event or scenario
+outcome) or admin-originated (segment sends, moderation decisions), and those
+must **not** pass an actor — fabricating one would be worse than omitting it,
+and a peer block must never suppress an administrative message.
+
+A second, separate scan in the same file covers a structurally different gap:
+`infra/lambda`'s cron jobs (reading-reminder, streak-at-risk, weekly-digest,
+welcome-back-nudge, commitment-followup) are standalone-bundled and cannot
+import `server-only` app code, so they never call `createNotification` at all —
+they write their `BOOK_USER_NOTIFICATION` row directly and are therefore
+invisible to the scan above. Every such file is discovered and pinned
+separately; today all five are self-notifications (the row's `userId` is the
+same account the cron pass is iterating) with no other human actor to filter,
+and a future direct-write site that targets a *different* user fails that
+pinned-set test until it is reviewed. The claim that the gate is actually
+*effective*, not just positioned before the channel markers, is proven by an
+executed test in `notifications-repo.test.ts`: it drives the real
+`createNotification` against a stubbed DynamoDB client and asserts that a
+blocked actor's call sends no in-app row, no email, and no push — in both
+directions (blocked → nothing; not blocked → the row IS written).
 
 ### Blocking ends an active pair
 
 `POST /book/me/blocks` ends an active pair with the blocked user, server-side,
 via `pair-repo.deletePair`. The acting client already hides the pair locally, but
 without this the **partner's** client would keep showing an active pair. The
-block is written first: if ending the pair fails, the block still stands and the
-enforcement points above still refuse every directed action.
+block is written first, so the row itself is never undone if ending the pair
+then fails — the enforcement points above still refuse every directed action
+either way. But the REQUEST is not allowed to report success on a failed pair
+end: doing so would let a same-key retry replay a stored "200" instead of
+re-attempting the pair end, leaving the partner's client showing an active pair
+forever. A failed pair end therefore fails the request with `502
+block_pair_end_failed` and stores no idempotency outcome, so a retry with the
+same `Idempotency-Key` re-attempts exactly the pair-end step; only a fully
+applied block (row placed AND pair ended) answers 200.
 
 ## Storage and retention
 

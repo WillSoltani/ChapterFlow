@@ -4,6 +4,7 @@ import {
   GetCommand,
   QueryCommand,
   TransactWriteCommand,
+  type TransactWriteCommandInput,
 } from "@aws-sdk/lib-dynamodb";
 
 import { ddbDoc } from "@/app/app/api/_lib/aws";
@@ -55,8 +56,20 @@ type LookupRow = {
   createdAt: string;
 };
 
-function reportTtl(): number {
-  return ttlEpochSeconds(RETENTION_DAYS_MODERATION_REPORT);
+/**
+ * The report's TTL, anchored to the ORIGINAL filing time (`createdAt`), never
+ * to "now". `queueRow`/`lookupRow` are re-run on every status transition
+ * (`setModerationReportStatus` rewrites both rows even for a same-status
+ * overwrite), so a `reportTtl()` that read `Date.now()` at call time would
+ * re-stamp a fresh 365-day window every time an admin touched the report — a
+ * report actioned on day 300 would then live to day 665, silently breaking the
+ * "365 days" docs/DATA-RETENTION.md promises. `report.createdAt` never changes
+ * across a transition (`setModerationReportStatus` copies it verbatim onto
+ * `updated`), so this is a pure function of a fixed input and always
+ * recomputes to the exact SAME epoch second a status move must preserve.
+ */
+function reportTtl(createdAt: string): number {
+  return ttlEpochSeconds(RETENTION_DAYS_MODERATION_REPORT, Date.parse(createdAt));
 }
 
 function toReportItem(item: Record<string, unknown>): BookModerationReportItem {
@@ -85,7 +98,7 @@ function queueRow(report: BookModerationReportItem): Record<string, unknown> {
     SK: moderationReportQueueSk(report.createdAt, report.reportId),
     entity: REPORT_ENTITY,
     ...report,
-    ttl: reportTtl(),
+    ttl: reportTtl(report.createdAt),
   };
 }
 
@@ -98,8 +111,9 @@ function lookupRow(report: BookModerationReportItem): Record<string, unknown> {
     status: report.status,
     createdAt: report.createdAt,
     // Same period as the queue row it points at, so the locator never outlives
-    // its target (pinned by keys.retention.test.ts).
-    ttl: reportTtl(),
+    // its target (pinned by keys.retention.test.ts), anchored to the SAME
+    // createdAt so it never outlives the filing date either.
+    ttl: reportTtl(report.createdAt),
   };
 }
 
@@ -246,13 +260,45 @@ export async function getModerationReport(
 }
 
 /**
+ * Send a report-status TransactWrite and map a cancelled/conditional-check
+ * failure to the same `409 report_conflict` regardless of which branch of
+ * {@link setModerationReportStatus} built it. Shared so the same-status
+ * overwrite (single conditional Put) and the cross-queue move (delete + two
+ * puts) can never drift into different error behavior — before this helper
+ * existed, the same-status Put ran OUTSIDE the try/catch entirely, so a race
+ * on it surfaced as an unmapped 500 instead of the documented 409.
+ */
+async function sendReportTransaction(
+  transactItems: NonNullable<TransactWriteCommandInput["TransactItems"]>,
+): Promise<void> {
+  try {
+    await ddbDoc.send(new TransactWriteCommand({ TransactItems: transactItems }));
+  } catch (error) {
+    const name =
+      error && typeof error === "object" && "name" in error
+        ? (error as { name: string }).name
+        : "";
+    if (name === "TransactionCanceledException" || name === "ConditionalCheckFailedException") {
+      throw new BookApiError(
+        409,
+        "report_conflict",
+        "This report was updated by someone else. Reload and try again.",
+      );
+    }
+    throw error;
+  }
+}
+
+/**
  * Move a report to a new status.
  *
  * Delete-old-queue-row + put-new-queue-row + rewrite-locator commit as ONE
  * TransactWrite, conditioned on the old row still being where the locator says
  * it is. Two admins racing on the same report therefore produce one winner and
  * one `report_conflict`, never a duplicated report in two queues or a locator
- * pointing at a deleted row. A no-op transition (same status) short-circuits.
+ * pointing at a deleted row. A no-op transition (same status) short-circuits
+ * to a single conditional Put, mapped through the SAME `report_conflict`
+ * handling as the move.
  */
 export async function setModerationReportStatus(
   tableName: string,
@@ -277,57 +323,37 @@ export async function setModerationReportStatus(
   };
 
   if (current.status === nextStatus) {
-    // Same partition: overwrite in place (no move, so no delete/put pair).
-    await ddbDoc.send(
-      new TransactWriteCommand({
-        TransactItems: [
-          {
-            Put: {
-              TableName: tableName,
-              Item: queueRow(updated),
-              ConditionExpression: "attribute_exists(SK)",
-            },
-          },
-        ],
-      }),
-    );
+    // Same partition: overwrite in place (no move, so no delete/put pair). Now
+    // routed through the SAME sendReportTransaction mapping as the move below,
+    // so a race on this Put also surfaces as 409 report_conflict, not a raw
+    // TransactionCanceledException / 500.
+    await sendReportTransaction([
+      {
+        Put: {
+          TableName: tableName,
+          Item: queueRow(updated),
+          ConditionExpression: "attribute_exists(SK)",
+        },
+      },
+    ]);
     return updated;
   }
 
-  try {
-    await ddbDoc.send(
-      new TransactWriteCommand({
-        TransactItems: [
-          {
-            Delete: {
-              TableName: tableName,
-              Key: {
-                PK: moderationReportQueuePk(current.status),
-                SK: moderationReportQueueSk(current.createdAt, current.reportId),
-              },
-              // Only the admin who saw the report in THIS queue may move it.
-              ConditionExpression: "attribute_exists(SK)",
-            },
-          },
-          { Put: { TableName: tableName, Item: queueRow(updated) } },
-          { Put: { TableName: tableName, Item: lookupRow(updated) } },
-        ],
-      }),
-    );
-  } catch (error) {
-    const name =
-      error && typeof error === "object" && "name" in error
-        ? (error as { name: string }).name
-        : "";
-    if (name === "TransactionCanceledException" || name === "ConditionalCheckFailedException") {
-      throw new BookApiError(
-        409,
-        "report_conflict",
-        "This report was updated by someone else. Reload and try again.",
-      );
-    }
-    throw error;
-  }
+  await sendReportTransaction([
+    {
+      Delete: {
+        TableName: tableName,
+        Key: {
+          PK: moderationReportQueuePk(current.status),
+          SK: moderationReportQueueSk(current.createdAt, current.reportId),
+        },
+        // Only the admin who saw the report in THIS queue may move it.
+        ConditionExpression: "attribute_exists(SK)",
+      },
+    },
+    { Put: { TableName: tableName, Item: queueRow(updated) } },
+    { Put: { TableName: tableName, Item: lookupRow(updated) } },
+  ]);
 
   return updated;
 }

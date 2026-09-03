@@ -185,3 +185,77 @@ export function parseModerationReportInput(
 
   return { targetUserId, contentId, contentType, reason, details };
 }
+
+// ─── Admin moderation-report id / cursor bounds ─────────────────────────────
+//
+// Both values below are used to BUILD a DynamoDB key or decode work before any
+// repo call runs (`moderationReportLookupPk(reportId)` in moderation-repo.ts;
+// `Buffer.from(cursor, "base64url")` + `JSON.parse` in listModerationReports).
+// Neither the admin route nor the repo bounded them before this: an
+// arbitrarily long reportId concatenated straight into a partition key, or an
+// arbitrarily long cursor decoded/parsed before any validation, is bounded
+// here FIRST so a malformed or hostile value never reaches a key builder.
+
+/**
+ * reportIds are always `crypto.randomUUID()` (36 chars, hex + hyphens). This
+ * is a generous bound around that shape — not a strict UUID-format check —
+ * so a legitimate id is nowhere near the limit and an attacker-controlled
+ * path segment can never grow a DynamoDB key unboundedly.
+ */
+export const MODERATION_REPORT_ID_MAX_LENGTH = 128;
+const MODERATION_REPORT_ID_PATTERN = /^[A-Za-z0-9-]+$/;
+
+/** Validate the `{reportId}` path segment of `PATCH /admin/moderation/reports/{reportId}`. */
+export function parseModerationReportId(value: unknown): string {
+  if (typeof value !== "string") {
+    throw new BookApiError(400, "invalid_report_id", "reportId must be a string.");
+  }
+  const trimmed = value.trim();
+  if (!trimmed) {
+    throw new BookApiError(400, "invalid_report_id", "reportId is required.");
+  }
+  if (trimmed.length > MODERATION_REPORT_ID_MAX_LENGTH) {
+    throw new BookApiError(
+      400,
+      "invalid_report_id",
+      `reportId must be at most ${MODERATION_REPORT_ID_MAX_LENGTH} characters.`,
+    );
+  }
+  if (!MODERATION_REPORT_ID_PATTERN.test(trimmed)) {
+    throw new BookApiError(
+      400,
+      "invalid_report_id",
+      "reportId contains characters outside the expected id charset.",
+    );
+  }
+  return trimmed;
+}
+
+/**
+ * The DynamoDB `LastEvaluatedKey` a legitimate cursor encodes is a couple of
+ * short key fields, base64url-encoded — nowhere near this bound. An
+ * over-long or off-charset cursor is rejected HERE, before
+ * `Buffer.from(..., "base64url")` + `JSON.parse` ever run on it.
+ */
+export const MODERATION_CURSOR_MAX_LENGTH = 2000;
+const MODERATION_CURSOR_PATTERN = /^[A-Za-z0-9_-]+$/;
+
+/** Validate the `?cursor=` query param of `GET /admin/moderation/reports`. `null` passes through untouched. */
+export function parseModerationCursor(value: string | null): string | null {
+  if (value === null || value === "") return null;
+  if (value.length > MODERATION_CURSOR_MAX_LENGTH) {
+    throw new BookApiError(
+      400,
+      "invalid_cursor",
+      `cursor must be at most ${MODERATION_CURSOR_MAX_LENGTH} characters.`,
+    );
+  }
+  if (!MODERATION_CURSOR_PATTERN.test(value)) {
+    throw new BookApiError(
+      400,
+      "invalid_cursor",
+      "cursor contains characters outside the expected base64url charset.",
+    );
+  }
+  return value;
+}

@@ -178,18 +178,49 @@ test("blocking a NON-partner leaves an unrelated active pair alone", async () =>
   assert.equal(activePartnerId, "someone-else");
 });
 
-test("a failure while ending the pair does NOT undo or fail the durable block", async () => {
-  // The block is the safety-critical half. If ending the pair throws, the user
-  // must still be blocked and still get a 200 — the pair's directed actions are
-  // refused by the enforcement points regardless of whether the row was ended.
+test("M2: a pair-end failure does NOT undo the durable block, but does FAIL the request", async () => {
+  // The block row placement is the safety-critical half and is never undone.
+  // But the request itself must not return 200: a swallowed pair-end failure
+  // used to store "200" as this key's idempotency outcome, so the PARTNER's
+  // client would keep showing an active pair forever on every replay. A
+  // non-200 here is what tells the client's outbox to retry.
   activePartnerId = "partner-1";
   deletePairError = new Error("dynamo unavailable");
 
-  const response = await POST(blockRequest({ userId: "partner-1" }));
-  assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { success: true });
+  const response = await POST(blockRequest({ userId: "partner-1" }, "mutation-pair-end"));
+  assert.equal(response.status, 502, "a failed pair end must fail the request, not return 200");
+  assert.equal(await errorCode(response), "block_pair_end_failed");
   assert.equal(deletePair.calls.length, 1, "the end-pair attempt really happened");
-  assert.equal(blocks.get("user-1")?.[0]?.blockedUserId, "partner-1");
+  assert.equal(
+    blocks.get("user-1")?.[0]?.blockedUserId,
+    "partner-1",
+    "the block row itself is durable regardless of the pair-end outcome",
+  );
+});
+
+test("M2 RED-TEAM: a pair-end failure stores NO idempotency outcome, so the same key retries and completes", async () => {
+  activePartnerId = "partner-1";
+  deletePairError = new Error("dynamo unavailable");
+
+  const first = await POST(blockRequest({ userId: "partner-1" }, "mutation-pair-end-2"));
+  assert.equal(first.status, 502);
+  assert.equal(deletePair.calls.length, 1);
+
+  // Fix the transient failure, then retry with the EXACT SAME key. If the
+  // first response had been stored as this key's outcome (the swallowed-error
+  // bug), this would replay the stale 502/200 without re-attempting anything —
+  // deletePair.calls would stay at 1 and the pair would never actually end.
+  deletePairError = null;
+  const second = await POST(blockRequest({ userId: "partner-1" }, "mutation-pair-end-2"));
+  assert.equal(second.status, 200, "the retry must complete once the pair end actually succeeds");
+  assert.deepEqual(await second.json(), { success: true });
+  assert.equal(deletePair.calls.length, 2, "the retry must re-attempt the pair end, not replay a stored outcome");
+  assert.equal(activePartnerId, null, "the pair is actually ended once the retry succeeds");
+  // The whole `execute` closure re-runs on retry — including placeBlock — but
+  // placeBlock's own conditional write makes a repeat a safe no-op (pinned by
+  // the "no key" test above), so the retry still leaves exactly one block row.
+  assert.equal(placeBlock.calls.length, 2, "placeBlock IS re-attempted on retry (defence in depth)");
+  assert.equal(blocks.get("user-1")?.length, 1, "…but it stays a single durable block row, not duplicated");
 });
 
 test("POST rejects a self-block, a missing userId and a non-string userId", async () => {

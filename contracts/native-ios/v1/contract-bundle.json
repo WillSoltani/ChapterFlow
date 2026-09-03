@@ -4612,12 +4612,12 @@
           {
             "path": "app/app/api/book/_lib/safety-core.ts",
             "role": "request_validator",
-            "sourceSha256": "9e3031bbf8e8b74fbe35edfdd0639e58cc91b2b7f24a1fab566d6b0adb0a14a4"
+            "sourceSha256": "9e1364d21fd55b3d69d6bd46a676d1fe8c237cb8e7fbf1f4b982c14b09cfe259"
           },
           {
             "path": "app/app/api/book/_lib/moderation-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c5744aabab41c87f3e99c7da19c258edf22391e07076a30d08fad86abc314a07"
+            "sourceSha256": "f66568514f4de178fecfa7251cd52de7712af9c3e2bf5cb0a84176294013dcee"
           }
         ],
         "serializerProof": {
@@ -7642,7 +7642,7 @@
           {
             "path": "app/app/api/book/me/blocks/route.ts",
             "role": "route",
-            "sourceSha256": "a7220f9514c342255963bf5128dda9e75bcdf684da255693b131eab9fbe46e87"
+            "sourceSha256": "82adba8f4aff23ee3b2b6b70e0eec3f5989539956a8f8aa93322fa641afe597f"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -7657,7 +7657,7 @@
           {
             "path": "app/app/api/book/_lib/safety-core.ts",
             "role": "request_validator",
-            "sourceSha256": "9e3031bbf8e8b74fbe35edfdd0639e58cc91b2b7f24a1fab566d6b0adb0a14a4"
+            "sourceSha256": "9e1364d21fd55b3d69d6bd46a676d1fe8c237cb8e7fbf1f4b982c14b09cfe259"
           },
           {
             "path": "app/app/api/book/_lib/block-repo.ts",
@@ -16300,7 +16300,7 @@
           {
             "path": "app/app/api/book/me/blocks/route.ts",
             "role": "route",
-            "sourceSha256": "a7220f9514c342255963bf5128dda9e75bcdf684da255693b131eab9fbe46e87"
+            "sourceSha256": "82adba8f4aff23ee3b2b6b70e0eec3f5989539956a8f8aa93322fa641afe597f"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { requireActiveBookUser } from "@/app/app/api/book/_lib/account-guard";
+import { BookApiError } from "@/app/app/api/book/_lib/errors";
 import { getBookTableName } from "@/app/app/api/book/_lib/env";
 import {
   bookErr,
@@ -37,6 +38,16 @@ export const runtime = "nodejs";
  *     would otherwise keep showing an active pair (and keep offering
  *     partner-directed controls) until it happened to refetch something that
  *     failed. Ending it on the server is what makes both sides agree.
+ *
+ *     The block row placement itself stays idempotent even when this step
+ *     fails (placeBlock's own conditional write already committed and is
+ *     never undone), but a failed pair-end THROWS rather than being swallowed
+ *     into a 200: `runIdempotent` then releases the reservation instead of
+ *     storing an outcome, so a same-key retry re-attempts EXACTLY the pair-end
+ *     step (placeBlock is a safe no-op on replay) instead of replaying a
+ *     stale "success" while the partner's client keeps showing a dead pair
+ *     forever. Only a fully applied block — block row AND pair end both
+ *     durable — answers 200.
  */
 export async function POST(req: Request) {
   return withBookApiErrors(req, async () => {
@@ -54,10 +65,19 @@ export async function POST(req: Request) {
         await placeBlock(tableName, user.sub, targetUserId);
 
         // End an active pair with the person just blocked. Deliberately AFTER
-        // the block is durable: if this step fails the block still stands (the
-        // safety-critical half), and the nudge / invite-accept / gift-claim
-        // enforcement points refuse the pair's directed actions regardless.
+        // the block is durable: the block row itself is never undone by a
+        // failure here (the safety-critical half already stands, and the
+        // nudge / invite-accept / gift-claim enforcement points refuse the
+        // pair's directed actions regardless of whether the row was ended).
         // deletePair is itself idempotent and ends BOTH sides.
+        //
+        // A failure here must NOT be swallowed into the 200 below: doing so
+        // would let runIdempotent store "200" as this key's outcome, so a
+        // same-key retry would replay that stale success without ever
+        // re-attempting the pair end — leaving the PARTNER's client showing an
+        // active pair forever. Throwing instead propagates out of `execute`,
+        // which makes runIdempotent release the reservation (no outcome
+        // stored), so a retry with the same key re-runs this exact step.
         try {
           const pair = await getUserActivePair(tableName, user.sub);
           if (pair && pair.partnerId === targetUserId) {
@@ -65,6 +85,16 @@ export async function POST(req: Request) {
           }
         } catch (err) {
           logger.error("block_end_pair_failed", { err });
+          // 502, not 500: this is a failed downstream DynamoDB write, the same
+          // class of failure search-index-builder.ts and ops-failures/route.ts
+          // already report as 502 — and unlike a generic 500 it is the signal
+          // this app's client outbox treats as "retry the same mutation",
+          // which is exactly what must happen with the SAME Idempotency-Key.
+          throw new BookApiError(
+            502,
+            "block_pair_end_failed",
+            "The block was placed, but ending the active pair failed. Retry this request.",
+          );
         }
 
         return { status: 200, body: { success: true } };

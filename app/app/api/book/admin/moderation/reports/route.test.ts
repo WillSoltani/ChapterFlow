@@ -164,6 +164,34 @@ test("limit is clamped into range and the cursor round-trips", async () => {
   assert.equal(((await paged.json()) as { nextCursor?: string | null }).nextCursor, null);
 });
 
+test("M4: an over-long cursor is rejected BEFORE any repo read, with a clear code", async () => {
+  const before = listModerationReports.calls.length;
+  const response = await GET(listRequest(`?cursor=${"a".repeat(2001)}`));
+  assert.equal(response.status, 400);
+  assert.equal(await errorCode(response), "invalid_cursor");
+  assert.equal(listModerationReports.calls.length, before, "no repo call may happen for a rejected cursor");
+});
+
+test("M4: a cursor with characters outside the base64url charset is rejected before any repo read", async () => {
+  const before = listModerationReports.calls.length;
+  for (const badCursor of ["not base64url!", "has/slash", "has+plus", "semi;colon"]) {
+    const response = await GET(listRequest(`?cursor=${encodeURIComponent(badCursor)}`));
+    assert.equal(response.status, 400, badCursor);
+    assert.equal(await errorCode(response), "invalid_cursor", badCursor);
+  }
+  assert.equal(listModerationReports.calls.length, before);
+});
+
+test("M4: a well-formed cursor at exactly the length bound still round-trips", async () => {
+  const cursor = "a".repeat(2000);
+  const response = await GET(listRequest(`?cursor=${cursor}`));
+  assert.equal(response.status, 200);
+  assert.equal(
+    (listModerationReports.calls.at(-1)?.[2] as { cursor?: string | null }).cursor,
+    cursor,
+  );
+});
+
 // ─── PATCH (closing a report) ────────────────────────────────────────────────
 
 test("PATCH is admin-gated too and records the acting admin as the reviewer", async () => {
@@ -207,6 +235,29 @@ test("a repo 404/409 surfaces with its own code and status", async () => {
     assert.equal(response.status, error.status);
     assert.equal(await errorCode(response), error.code);
   }
+});
+
+test("M4: an over-long or bad-charset reportId is rejected BEFORE any repo write, with a clear code", async () => {
+  const before = setModerationReportStatus.calls.length;
+
+  const tooLong = await patchRequest("r".repeat(129), { status: "dismissed" });
+  assert.equal(tooLong.status, 400);
+  assert.equal(await errorCode(tooLong), "invalid_report_id");
+
+  for (const badId of ["has/slash", "has space", "semi;colon", "has\nnewline"]) {
+    const response = await patchRequest(encodeURIComponent(badId), { status: "dismissed" });
+    assert.equal(response.status, 400, badId);
+    assert.equal(await errorCode(response), "invalid_report_id", badId);
+  }
+
+  assert.equal(setModerationReportStatus.calls.length, before, "no repo write may happen for a rejected reportId");
+});
+
+test("M4: a reportId at exactly the length bound still reaches the repo", async () => {
+  const id = "r".repeat(128);
+  const response = await patchRequest(id, { status: "dismissed" });
+  assert.equal(response.status, 200);
+  assert.equal(setModerationReportStatus.calls.at(-1)?.[1], id);
 });
 
 test("PATCH validates the body: a missing status and an over-long note are 400", async () => {

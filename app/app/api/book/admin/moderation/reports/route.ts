@@ -13,6 +13,7 @@ import {
   MODERATION_REPORT_PAGE_SIZE_MAX,
   listModerationReports,
 } from "@/app/app/api/book/_lib/moderation-repo";
+import { parseModerationCursor } from "@/app/app/api/book/_lib/safety-core";
 
 export const runtime = "nodejs";
 
@@ -48,9 +49,14 @@ export async function GET(req: Request) {
       ? Math.max(1, Math.min(MODERATION_REPORT_PAGE_SIZE_MAX, Math.floor(rawLimit)))
       : MODERATION_REPORT_PAGE_SIZE_DEFAULT;
 
+    // Bound length + charset BEFORE the cursor is base64url-decoded and
+    // JSON.parse'd (listModerationReports) — an unbounded query param must
+    // not reach that decode/parse work unvalidated.
+    const cursor = parseModerationCursor(url.searchParams.get("cursor"));
+
     const page = await listModerationReports(tableName, status, {
       limit,
-      cursor: url.searchParams.get("cursor"),
+      cursor,
     });
 
     return bookOk({
