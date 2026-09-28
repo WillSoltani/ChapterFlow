@@ -65,6 +65,13 @@ for account-deletion vs erasure mechanics see
 | Moderation reports | **365 days** | yes — see the policy note below |
 | User blocks | no expiry (account lifetime) | yes |
 
+In-app notification rows (`BOOK_USER_NOTIFICATION`) now hold the human actor's
+opaque Cognito sub (`actorUserId`) when one caused the notification, so a block
+can find and remove that actor's rows from the recipient's inbox
+(CR1-ungated-branch-review-12); rows written before this change carry no
+`actorUserId` and are therefore invisible to that cleanup — a disclosed limit,
+never guessed at.
+
 ## Policy note — moderation reports and account erasure (WP-BE-MODERATION-01)
 
 This is a **default, chosen under owner delegation, and it is reversible.** It is

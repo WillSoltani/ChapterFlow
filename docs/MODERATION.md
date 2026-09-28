@@ -169,9 +169,14 @@ channels** so no channel can be added that bypasses it.
 
 The claim "every actor-originated notification is filtered" is checked, not
 asserted: `notification-actor-callsites.test.ts` discovers every
-`createNotification(` call site in the **whole repo** (`app/`, `infra/`, `lib/`
-— not just `app/`) from source and compares it against a pinned classification.
-Adding a call site anywhere fails that test until it is classified. Today
+`createNotification(` call site in the **entire repository, with no path
+restriction** — earlier the scan covered only `app/`, `infra/`, `lib/`, which
+silently left `components/`, `hooks/`, `scripts/` and `tests/` unscanned even
+though this doc claimed "the whole repo", a claim the code did not back
+(r2-m2) — from source and compares it against a pinned classification. Adding
+a call site anywhere fails that test until it is classified; narrowing the
+scan's own pathspec back to any subset of the tree fails the `M5/S` test even
+on a tree where narrowing would not currently change what's discovered. Today
 exactly one site is human-actor-originated (the partner nudge); the rest are
 system-originated (the recipient's own badge, streak, quiz, event or scenario
 outcome) or admin-originated (segment sends, moderation decisions), and those
@@ -206,8 +211,28 @@ end: doing so would let a same-key retry replay a stored "200" instead of
 re-attempting the pair end, leaving the partner's client showing an active pair
 forever. A failed pair end therefore fails the request with `502
 block_pair_end_failed` and stores no idempotency outcome, so a retry with the
-same `Idempotency-Key` re-attempts exactly the pair-end step; only a fully
-applied block (row placed AND pair ended) answers 200.
+same `Idempotency-Key` re-attempts exactly the pair-end step.
+
+### Blocking clears the blocked user's rows from the inbox
+
+`POST /book/me/blocks` also removes every in-app notification row the blocked
+user caused (`notifications-repo.deleteActorNotifications`), so a pre-block
+nudge from someone you just blocked does not sit in your inbox or count toward
+your unread badge. This runs AFTER the block row and any pair end are durable
+and BEFORE the 200, under the same rule as the pair end above: a failed
+cleanup fails the request with `502 block_inbox_cleanup_failed` and stores no
+idempotency outcome, so a same-key retry re-attempts exactly the cleanup step.
+Only a fully applied block — row placed, pair ended, AND the inbox cleaned —
+answers 200.
+
+This is a query-and-delete over the blocker's own `NOTIF#` partition at block
+time, not a filter applied on every notification-bell poll: notifications have
+no TTL and that partition only grows for the life of the account, so a filter
+applied to `GET /book/me/notifications` (polled every 60 seconds) would put an
+unbounded cost on the common path for a rare action. Rows written before this
+change carry no `actorUserId` and are therefore invisible to this cleanup — a
+disclosed limit, not silently guessed at (see
+[DATA-RETENTION.md](DATA-RETENTION.md)).
 
 ## Storage and retention
 
