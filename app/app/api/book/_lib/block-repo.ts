@@ -178,7 +178,19 @@ export async function placeBlock(
   return { block: item, created: true };
 }
 
-/** Read one block row, or null. */
+/**
+ * Read one block row, or null. STRONGLY consistent
+ * (CR1-ungated-branch-review-06, invariant 24): every caller of `getBlock` —
+ * both point reads inside `isBlockedEitherWay`, `placeBlock`'s existence check,
+ * and `placeBlock`'s re-read after a lost conditional write — uses this
+ * function's result to decide whether a directed action is enforced or a block
+ * already exists. An eventually consistent read here can miss a block placed a
+ * moment earlier (letting a refused action through), or, on the lost-write
+ * re-read, miss the WINNING racer's row and report a fresh `blockedAt` instead
+ * of the original one (breaking invariant 6). `getBlock` has exactly these four
+ * call sites, all safety-deciding, so the consistency requirement belongs on
+ * this one function rather than repeated at each call site.
+ */
 export async function getBlock(
   tableName: string,
   userId: string,
@@ -188,6 +200,7 @@ export async function getBlock(
     new GetCommand({
       TableName: tableName,
       Key: { PK: bookUserPk(userId), SK: blockedUserSk(blockedUserId) },
+      ConsistentRead: true,
     }),
   );
   return res.Item ? toBlockItem(userId, res.Item) : null;
