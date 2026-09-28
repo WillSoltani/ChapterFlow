@@ -12,6 +12,7 @@ import {
   countOverdue,
   isReportOverdue,
   queueSummaryText,
+  reportAgeText,
   statusLabel,
   type ModerationReportStatus,
 } from "@/app/book/admin/_components/moderation-reports-core";
@@ -67,6 +68,10 @@ export function ModerationReportsClient() {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  // Which load the current `loadError` belongs to, so Retry re-issues the
+  // SAME failed request instead of a load-more call carrying a stale cursor
+  // for the wrong status (invariant 21).
+  const [loadErrorSource, setLoadErrorSource] = useState<"first" | "more" | null>(null);
   const [closingId, setClosingId] = useState<string | null>(null);
   const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
   const [closeStatusById, setCloseStatusById] = useState<Record<string, ModerationReportStatus>>({});
@@ -75,6 +80,14 @@ export function ModerationReportsClient() {
   const loadFirstPage = useCallback((forStatus: ModerationReportStatus) => {
     setLoading(true);
     setLoadError(null);
+    setLoadErrorSource(null);
+    // Clear the previously loaded status's rows and cursor IMMEDIATELY, not
+    // only on success. Otherwise a failed load for a NEW status (a tab switch,
+    // or the reload after a 409 conflict) would leave the OLD status's rows
+    // on screen — a stale total, a stale overdue count and stale detail for a
+    // status whose own load never actually answered (invariant 21).
+    setReports([]);
+    setNextCursor(null);
     adminGet<ReportsResponse>(listPath(forStatus, null))
       .then((payload) => {
         setReports(payload.reports);
@@ -83,9 +96,10 @@ export function ModerationReportsClient() {
       })
       .catch((err: unknown) => {
         // A failed load must show the error with Retry — never the empty-queue
-        // state. Leaving `reports` untouched here (it is already [] on a tab
-        // switch) keeps the render branch on "error", not "empty" (invariant 21).
+        // state. `reports` is already [] (cleared above), so the render branch
+        // stays on "error", not "empty" (invariant 21).
         setLoadError(errorMessage(err, "Unable to load moderation reports."));
+        setLoadErrorSource("first");
         setLoading(false);
       });
   }, []);
@@ -97,6 +111,8 @@ export function ModerationReportsClient() {
   const loadMore = () => {
     if (!nextCursor || loadingMore) return;
     setLoadingMore(true);
+    setLoadError(null);
+    setLoadErrorSource(null);
     adminGet<ReportsResponse>(listPath(status, nextCursor))
       .then((payload) => {
         setReports((prev) => [...prev, ...payload.reports]);
@@ -106,6 +122,7 @@ export function ModerationReportsClient() {
       .catch((err: unknown) => {
         // Keep the already-loaded rows; surface the failure without discarding them.
         setLoadError(errorMessage(err, "Unable to load more moderation reports."));
+        setLoadErrorSource("more");
         setLoadingMore(false);
       });
   };
@@ -180,13 +197,16 @@ export function ModerationReportsClient() {
       </div>
 
       <AdminCard>
-        {loadError && reports.length === 0 ? (
-          <ErrorAlert error={loadError} onRetry={() => loadFirstPage(status)} />
-        ) : null}
-
         {loading ? (
           <p className="text-cf-label text-(--cf-text-3)">Loading reports…</p>
-        ) : loadError && reports.length === 0 ? null : reports.length === 0 ? (
+        ) : loadError && loadErrorSource === "first" ? (
+          // The first-page load for THIS status failed: nothing about this
+          // status is known, so this is the only thing shown — never a stale
+          // total, a stale overdue count or the empty-queue state (invariant
+          // 21, "unknown is not empty"). Retry re-issues the SAME failed
+          // first-page load, never a load-more call with a stale cursor.
+          <ErrorAlert error={loadError} onRetry={() => loadFirstPage(status)} />
+        ) : reports.length === 0 && nextCursor === null ? (
           <EmptyState
             icon={Flag}
             title={`No ${statusLabel(status).toLowerCase()} reports`}
@@ -199,7 +219,9 @@ export function ModerationReportsClient() {
         ) : (
           <div className="space-y-3">
             <p className="text-cf-label-sm text-(--cf-text-3)">{summary}</p>
-            {loadError ? <ErrorAlert error={loadError} onRetry={loadMore} /> : null}
+            {loadError && loadErrorSource === "more" ? (
+              <ErrorAlert error={loadError} onRetry={loadMore} />
+            ) : null}
 
             {reports.map((report) => {
               const overdue = isReportOverdue(report);
@@ -222,7 +244,8 @@ export function ModerationReportsClient() {
                         ) : null}
                       </div>
                       <p className="mt-0.5 text-cf-caption text-(--cf-text-3)">
-                        {report.contentType ?? "unspecified surface"} · filed {formatDateTime(report.createdAt)}
+                        {report.contentType ?? "unspecified surface"} · filed {formatDateTime(report.createdAt)} ·{" "}
+                        {reportAgeText(report.createdAt)}
                       </p>
                     </div>
                   </div>

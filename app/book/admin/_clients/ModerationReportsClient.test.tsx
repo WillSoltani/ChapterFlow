@@ -232,3 +232,101 @@ test("with more pages the visible summary never claims a total or that nothing i
   assert.ok(screen.getByRole("button", { name: /load more/i }));
   assert.equal(screen.queryByText(/^1 reports/), null, "must not state a bare total while more remain");
 });
+
+// ─── invariant 21 (reviewer round-1 IMPORTANT findings) ────────────────────
+
+test("invariant 21: closing the last loaded row while nextCursor is non-null never shows the empty state", async () => {
+  let patched = false;
+  handler = async (_input, init) => {
+    if (init?.method === "PATCH") {
+      patched = true;
+      return envelope(200, { report: { ...REPORT_A, status: "reviewed" } });
+    }
+    // Even after the close, the server still reports more pages of RECEIVED
+    // reports exist beyond this one: nextCursor stays non-null.
+    return envelope(200, {
+      status: "received",
+      reports: patched ? [] : [REPORT_A],
+      nextCursor: "more-exist",
+    });
+  };
+  stubFetch();
+
+  render(<ModerationReportsClient />);
+  await waitFor(() => assert.ok(screen.getByText("report-a")));
+  assert.ok(screen.getByRole("button", { name: /load more/i }), "Load more must be visible before the close");
+
+  const article = screen.getByText("report-a").closest("article");
+  fireEvent.click(within(article as HTMLElement).getByRole("button", { name: /^close$/i }));
+  await waitFor(() => assert.equal(screen.queryByText("report-a"), null));
+
+  // The last VISIBLE row is gone, but the server said more pages exist
+  // (nextCursor is still non-null): the page must never claim the queue is
+  // empty (unknown is not empty), and the Load more control must stay usable.
+  assert.equal(
+    screen.queryByText(/No received reports/i),
+    null,
+    "must never render the empty state while nextCursor is non-null",
+  );
+  assert.match(
+    screen.getByText(/not loaded/i).textContent ?? "",
+    /not loaded/i,
+    "must disclose that more reports are not loaded rather than imply the queue is empty",
+  );
+  assert.ok(
+    screen.getByRole("button", { name: /load more/i }),
+    "Load more must remain available so the admin can actually fetch the reports the server said exist",
+  );
+});
+
+test("invariant 21: a failed tab-switch load never shows the previous tab's stale rows, and Retry reloads the failed status", async () => {
+  const urls: string[] = [];
+  let reviewedAttempts = 0;
+  handler = async (input) => {
+    const url = String(input);
+    urls.push(url);
+    if (url.includes("status=received")) {
+      return envelope(200, { status: "received", reports: [REPORT_A], nextCursor: null });
+    }
+    // status=reviewed: fails every time in this test, so Retry can be proven
+    // to re-issue the SAME failed load rather than a load-more call.
+    reviewedAttempts += 1;
+    return envelope(500, errorBody("internal_error", "Reviewed load broke"));
+  };
+  stubFetch();
+
+  render(<ModerationReportsClient />);
+  await waitFor(() => assert.ok(screen.getByText("report-a")));
+
+  fireEvent.click(screen.getByRole("tab", { name: /reviewed/i }));
+  await waitFor(() => {
+    assert.match(screen.getByRole("alert").textContent ?? "", /Reviewed load broke/);
+  });
+
+  assert.equal(screen.getByRole("tab", { selected: true }).textContent, "Reviewed");
+  assert.equal(
+    screen.queryByText("report-a"),
+    null,
+    "the previous (received) tab's row must not still render under the reviewed tab",
+  );
+  assert.equal(screen.queryByText(/No reviewed reports/i), null, "a failed load is not the empty state either");
+  assert.equal(
+    screen.queryByText(/\(.*overdue.*\)/i),
+    null,
+    "no total/overdue summary may render for a status whose load failed",
+  );
+
+  const attemptsBeforeRetry = reviewedAttempts;
+  const urlsBeforeRetry = urls.length;
+  fireEvent.click(screen.getByRole("button", { name: /try again/i }));
+  await waitFor(() => assert.ok(reviewedAttempts > attemptsBeforeRetry));
+
+  // Retry must re-issue the failed FIRST-PAGE load for the reviewed status —
+  // never a load-more call (which would carry a stale received-tab cursor).
+  const issued = urls.slice(urlsBeforeRetry);
+  assert.ok(issued.length >= 1);
+  for (const issuedUrl of issued) {
+    assert.match(issuedUrl, /status=reviewed/);
+    assert.doesNotMatch(issuedUrl, /cursor=/);
+  }
+});
