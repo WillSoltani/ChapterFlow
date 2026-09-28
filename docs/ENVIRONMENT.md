@@ -143,6 +143,7 @@ These are consumed by the app via `getServerEnv` but are **not** in
 | `APNS_BUNDLE_ID` | R (iOS push) | ssm | The iOS app bundle id → APNs `apns-topic` header. |
 | `APNS_HOST` | O | ssm | APNs host override. Default `api.push.apple.com` (production); set `api.sandbox.push.apple.com` for debug/TestFlight builds signed with a sandbox APS entitlement. |
 | `SES_SENDER_EMAIL` | R (email) | ssm | From-address for transactional/notification email — **honored only by the app server Lambda** (`notifications-repo.ts`, via SSM). ⚠ The backend **reminder-cron Lambda ignores this param** and sends from a hardcoded `info@chapterflow.ca` (`chapterflow-backend-stack.ts`); the SES IAM identity is scoped to the `chapterflow.ca` domain. The real launch action is to **verify the sender's domain identity in SES**, not just set this param. |
+| `MODERATION_ALERT_EMAIL` | O | ssm | Recipient for the "new moderation report filed" alert (`_lib/moderation-alert.ts`, WP-BE-MODERATION-01). Falls back to `EMAIL_SUPPORT_ADDRESS`, then to `support@chapterflow.ca`, when unset. A missing parameter never blocks a deploy or a report — a skipped alert only logs `moderation_report_alert_skipped`. See [MODERATION.md](MODERATION.md)'s runbook. |
 | `BOOK_ADMIN_GROUP` | O | ssm | Cognito group that grants admin (default `admin`). |
 | `BOOK_FREE_SLOTS_DEFAULT` | O | ssm | Free-tier book slots (default `2`). |
 | `BOOK_PAYWALL_PRICE` | O | ssm | Display price string; falls back to `lib/pricing` `MONTHLY_PRICE_PER_MONTH`. |

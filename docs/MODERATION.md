@@ -23,7 +23,7 @@ outbox row id — and dedupe through the shared primitive
 failure never places a second block or files a second report.
 
 The admin guard is `requireAdminUser` (the same guard the other 40+ admin routes
-use). There is no UI; these two routes are the moderator surface.
+use). `/book/admin/reports` (below) is the UI over the two admin routes.
 
 ### Report vocabulary
 
@@ -64,6 +64,74 @@ straight into `moderationReportLookupPk`, and `cursor` is base64url-decoded and
 `JSON.parse`'d as a `LastEvaluatedKey`. `safety-core.ts`'s
 `parseModerationReportId` / `parseModerationCursor` reject an over-long or
 off-charset value before either of those happens.
+
+## Runbook: who is alerted, and how to work the queue (WP-BE-MODERATION-01, OD-20)
+
+**Who is alerted, and how the inbox is configured.** Every newly filed report
+sends exactly one email, after the report is durable, to
+`MODERATION_ALERT_EMAIL` when that SSM parameter is set and non-empty,
+otherwise to the resolved support address (`EMAIL_SUPPORT_ADDRESS`, default
+`support@chapterflow.ca`; see [ENVIRONMENT.md](ENVIRONMENT.md)). The email
+carries the report id, the reason and surface labels, the filing time and the
+respond-by time (both UTC), and a link to `/book/admin/reports` when
+`CHAPTERFLOW_APP_BASE_URL` is configured — nothing else. It never carries
+`details`, a user id or an email address (the copy outlives the report's
+365-day TTL and the reporter's erasure, so it must hold nothing personal — see
+[DATA-RETENTION.md](DATA-RETENTION.md)). A replayed idempotent retry, a 400, a
+429, an auth failure and a 409 `idempotency_in_progress` each send no alert —
+only a genuinely NEW report does. Sending is best-effort and isolated from the
+report: a skipped or failed send never changes the 201 response, and is never
+silent — it logs `moderation_report_alert_skipped` (no sender configured) or
+`moderation_report_alert_failed` (the send itself failed or threw), each
+carrying the `reportId` and a reason code, never an email address or a user id
+(`_lib/moderation-alert.ts` / `_lib/moderation-alert-core.ts`).
+
+**Target response time: 24 hours from the filing time**, stated in the alert
+email and enforced visually, not automatically: `/book/admin/reports` flags a
+`received` report as overdue once it has been open more than 24 hours. Closed
+reports are never flagged overdue.
+
+**The admin queue page**, `/book/admin/reports` (inside the existing admin
+shell, gated the same as every other admin route —
+`app/book/admin/layout.tsx`'s admin-group check): lists reports one status at a
+time (`received` by default, then `reviewed`, `dismissed`, `actioned`), shows
+the overdue flag, and closes a report with a chosen status and an optional
+note. It reads and writes only the two admin routes documented above and never
+removes a row until the close PATCH has actually answered 200 — a `409
+report_conflict` (another admin closed it first) keeps the row, explains it,
+and reloads. While more pages remain unloaded it never states a total report
+count or claims nothing is overdue among rows it hasn't fetched yet — unknown
+is not empty.
+
+**What `reviewed`, `dismissed` and `actioned` mean.** These are the only
+statuses an admin may set (`received` is the filed state, not a destination —
+re-opening a closed report would erase the record of who closed it and when;
+a fresh concern gets a fresh report):
+- **`reviewed`** — a moderator looked at it and it did not need a further
+  action against the reported account.
+- **`dismissed`** — a moderator looked at it and judged the report itself
+  unfounded (mistaken, in bad faith, or a duplicate).
+- **`actioned`** — a moderator looked at it and DID take an action against the
+  reported account. "Actioned" does not itself suspend anyone: this page has
+  no suspension control by design (OD-20 asks for list-and-close only).
+
+**How to act on an account.** Closing a report as `actioned` records the
+decision; it does not perform it. Take the actual account action (suspend,
+warn, etc.) from the admin **Users** page
+(`app/app/api/book/admin/users/[userId]/account-status`), then close the
+report here to record that it was handled.
+
+**What to do when alerts fail.** The page is the backstop. Because a report's
+201 response and its alert are deliberately isolated (a broken mailbox or a
+misconfigured `SES_SENDER_EMAIL` must never fail the report itself — see the
+route's "Where the alert may sit" comment), a run of missed alerts is
+invisible from the outside. Check `/book/admin/reports`'s `received` tab
+periodically regardless of whether alerts are believed to be working, and
+watch CloudWatch for `moderation_report_alert_skipped` /
+`moderation_report_alert_failed` events. Real SES delivery to a staffed inbox
+is not provable from this repo alone (no local test can prove an external
+inbox received mail) — file one report after each deploy and confirm the
+email arrives.
 
 ## Enforcement points
 
