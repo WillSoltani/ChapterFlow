@@ -6,13 +6,16 @@
  *
  * That claim is only worth anything if the set of actor-originated call sites is
  * KNOWN. So the first part of this file does not assert the claim — it
- * discovers every `createNotification(` invocation in the WHOLE repo (`app/`,
- * `infra/`, `lib/` — round 2, M5) from source, and compares the discovered set
- * against the pinned classification below, PLUS a second, separate scan for
- * `infra/lambda`'s direct `BOOK_USER_NOTIFICATION` writes that bypass
- * `createNotification` entirely (round 2, M5). Adding a new call site ANYWHERE
- * fails this test until it is classified; classifying one as `human_actor`
- * fails it until the call actually passes `actorUserId`.
+ * discovers every `createNotification(` invocation in the ENTIRE repository, NO
+ * path restriction (round 3, target S — round 2's scan was narrowed to `app/`,
+ * `infra/`, `lib/`, which left `components/`, `hooks/`, `scripts/` and `tests/`
+ * unscanned even though `docs/MODERATION.md` claimed "the whole repo"; r2-m2)
+ * from source, and compares the discovered set against the pinned
+ * classification below, PLUS a second, separate scan for `infra/lambda`'s
+ * direct `BOOK_USER_NOTIFICATION` writes that bypass `createNotification`
+ * entirely (round 2, M5). Adding a new call site ANYWHERE fails this test until
+ * it is classified; classifying one as `human_actor` fails it until the call
+ * actually passes `actorUserId`.
  *
  * Why source scanning rather than a runtime spy for THIS part: the call sites
  * are spread over routes that import `server-only` and AWS clients, so no
@@ -159,28 +162,36 @@ const PINNED_CALL_SITES: PinnedCallSite[] = [
 ];
 
 /**
- * Files that mention createNotification at all, scanned across the WHOLE repo
- * (`app/`, `infra/`, `lib/`) — not just `app/`. `createNotification` is
- * defined and exported from `app/`, but nothing stops another tree from
- * importing it (or a future refactor moving a caller there), and the prior
- * app/-only scope meant such a call site would be invisible to this test.
- * `infra/lambda`'s cron jobs (reading-reminder-cron, streak-at-risk,
- * weekly-digest, welcome-back-nudge, commitment-followup) do NOT call this
- * function today — they are standalone-bundled and write their
- * `BOOK_USER_NOTIFICATION` rows directly (see
- * `infraFilesWritingNotificationDirectly` below, the companion check for
- * THAT bypass) — so widening this scan finds no new createNotification( call
- * site today. It is here so the claim is actually repo-wide, not just
- * app/-shaped by convention.
+ * Files that mention createNotification at all, scanned across the ENTIRE
+ * repository — no path restriction (round 3, target S). `createNotification`
+ * is defined and exported from `app/`, but nothing stops another tree
+ * (`components/`, `hooks/`, `infra/`, `lib/`, `scripts/`, ...) from importing
+ * it, or a future refactor moving a caller there, and a restricted scope means
+ * such a call site would be invisible to this test. Round 2 scanned only
+ * `app/`, `infra/`, `lib/`; r2-m2 found that `docs/MODERATION.md` claimed "the
+ * whole repo" while the scan's real pathspec excluded `components/`, `hooks/`,
+ * `scripts/` and `tests/` — a doc claim the code did not back. Dropping the
+ * pathspec entirely removes that gap by construction rather than by
+ * enumerating more directories one at a time. `infra/lambda`'s cron jobs
+ * (reading-reminder-cron, streak-at-risk, weekly-digest, welcome-back-nudge,
+ * commitment-followup) do NOT call this function today — they are
+ * standalone-bundled and write their `BOOK_USER_NOTIFICATION` rows directly
+ * (see `infraFilesWritingNotificationDirectly` below, the companion check for
+ * THAT bypass) — so this scan finds no new createNotification( call site
+ * today. It is here so the claim is actually repo-wide, not just
+ * convention-shaped.
  */
 function filesMentioningCreateNotification(): string[] {
   // `--untracked` matters: without it a brand-new, not-yet-`git add`ed route
   // carrying a createNotification call would be invisible to this scan and the
   // exhaustiveness claim would silently stop being exhaustive for exactly the
-  // change most likely to introduce an unfiltered actor.
+  // change most likely to introduce an unfiltered actor. No path arguments
+  // after `--`: that is the whole point (target S) — see the M5 test below,
+  // which pins this exact argument list so narrowing it again fails a NAMED
+  // test even on a tree where narrowing would not currently change the result.
   const out = execFileSync(
     "git",
-    ["grep", "-l", "--untracked", "--", "createNotification", "app/", "infra/", "lib/"],
+    ["grep", "-l", "--untracked", "--", "createNotification"],
     { cwd: REPO_ROOT, encoding: "utf8" },
   );
   return out
@@ -303,25 +314,26 @@ test("every createNotification call site in the repo is discovered and classifie
 });
 
 /**
- * M5, made red-team-provable: today NO real `createNotification(` call site
- * exists outside `app/` (`infra/lambda`'s cron jobs write
+ * M5 / S, made red-team-provable: today NO real `createNotification(` call
+ * site exists outside `app/` (`infra/lambda`'s cron jobs write
  * `BOOK_USER_NOTIFICATION` directly instead — see the companion pinned set
- * above), so the WIDENED scan and the OLD app/-only scan happen to discover
- * the exact same set right now. That makes the test above pass whether the
- * scan covers the whole repo or just `app/` — silently, it does NOT prove the
- * widening. This test pins the scan's OWN configuration directly (reading
- * this file's source for the exact `git grep` argument list), so narrowing
- * the directories back to `["app/"]` fails a NAMED test even though it would
- * not currently change `discovered`.
+ * above), so a NARROWER scan and this repo-wide scan happen to discover the
+ * exact same set right now. That makes the test above pass whether the scan
+ * covers the whole repository or only a few directories — silently, it does
+ * NOT prove the scope. This test pins the scan's OWN configuration directly
+ * (reading this file's source for the exact `git grep` argument list), so
+ * restricting it to any pathspec — `["app/"]`, or round 2's
+ * `["app/", "infra/", "lib/"]` — fails a NAMED test even though it would not
+ * currently change `discovered` (r2-m2, target S).
  */
-test("M5: the createNotification scan is configured to cover the whole repo (app/, infra/, lib/), not just app/", () => {
+test("M5/S: the createNotification scan is configured to cover the entire repository, with no path restriction", () => {
   const selfPath = path.join(REPO_ROOT, "app/app/api/book/_lib/notification-actor-callsites.test.ts");
   const selfSource = readFileSync(selfPath, "utf8");
   assert.match(
     selfSource,
-    /\["grep", "-l", "--untracked", "--", "createNotification", "app\/", "infra\/", "lib\/"\]/,
-    "the git grep scan must list app/, infra/, and lib/ — narrowing it back to app/ only would make " +
-      "the exhaustiveness claim app/-scoped again, silently, since no test site currently lives outside app/",
+    /\["grep", "-l", "--untracked", "--", "createNotification"\]/,
+    "the git grep scan must have NO trailing directory pathspec — restricting it to any subset of the " +
+      "tree would silently narrow the exhaustiveness claim back to that subset",
   );
 });
 
@@ -412,14 +424,56 @@ function makeSpy<TArgs extends unknown[], TResult>(impl: (...args: TArgs) => TRe
   return spy;
 }
 
-// Fake ddbDoc: records every command's constructor name — these tests only
-// care WHETHER a write/read was attempted, not its content.
+// Fake ddbDoc: records every command's constructor name (the M6 tests only
+// care WHETHER a write/read was attempted, not its content) AND, for the
+// O/P/R tests below, actually stores/queries/deletes rows in a tiny in-memory
+// table — the real `notifications-repo.ts` functions (createNotification,
+// deleteActorNotifications, listNotificationsPage, countUnreadNotifications)
+// are driven against this ONE fake, end to end, exactly as they would run
+// against DynamoDB's Query FilterExpression / Select:COUNT semantics for the
+// two FilterExpression strings this repo actually uses.
 type FakeCommand = { constructor: { name: string }; input: Record<string, unknown> };
+type FakeRow = Record<string, unknown> & { PK: string; SK: string };
 const sentCommands: Array<{ name: string; input: Record<string, unknown> }> = [];
+let table: FakeRow[] = [];
+
 const fakeDdb = {
   async send(cmd: FakeCommand) {
     sentCommands.push({ name: cmd.constructor.name, input: cmd.input });
-    if (cmd.constructor.name === "QueryCommand") return { Items: [] };
+    const name = cmd.constructor.name;
+
+    if (name === "PutCommand") {
+      const item = cmd.input.Item as FakeRow;
+      table = table.filter((row) => !(row.PK === item.PK && row.SK === item.SK));
+      table.push(item);
+      return {};
+    }
+
+    if (name === "DeleteCommand") {
+      const key = cmd.input.Key as { PK: string; SK: string };
+      table = table.filter((row) => !(row.PK === key.PK && row.SK === key.SK));
+      return {};
+    }
+
+    if (name === "QueryCommand") {
+      const vals = (cmd.input.ExpressionAttributeValues ?? {}) as Record<string, unknown>;
+      const pk = vals[":pk"];
+      const prefix = vals[":prefix"] as string | undefined;
+      let items = table.filter(
+        (row) => row.PK === pk && (prefix === undefined || String(row.SK).startsWith(prefix)),
+      );
+      const filterExpr = cmd.input.FilterExpression as string | undefined;
+      if (filterExpr === "actorUserId = :actor") {
+        items = items.filter((row) => row.actorUserId === vals[":actor"]);
+      } else if (filterExpr === "attribute_not_exists(readAt) OR readAt = :null") {
+        items = items.filter((row) => row.readAt === undefined || row.readAt === null);
+      }
+      if (cmd.input.ScanIndexForward === false) items = items.slice().reverse();
+      if (cmd.input.Select === "COUNT") return { Count: items.length };
+      const limit = cmd.input.Limit as number | undefined;
+      return { Items: limit !== undefined ? items.slice(0, limit) : items };
+    }
+
     return {};
   },
 };
@@ -500,9 +554,13 @@ stubDynamicImportTarget("block-repo.ts", { isBlockedEitherWay });
 stubDynamicImportTarget("push-service.ts", { sendPushNotification, sendApnsNotification });
 
 let createNotification: typeof import("./notifications-repo").createNotification;
+let deleteActorNotifications: typeof import("./notifications-repo").deleteActorNotifications;
+let listNotificationsPage: typeof import("./notifications-repo").listNotificationsPage;
+let countUnreadNotifications: typeof import("./notifications-repo").countUnreadNotifications;
 
 before(async () => {
-  ({ createNotification } = await import("./notifications-repo"));
+  ({ createNotification, deleteActorNotifications, listNotificationsPage, countUnreadNotifications } =
+    await import("./notifications-repo"));
 });
 
 after(() => {
@@ -511,6 +569,7 @@ after(() => {
 
 beforeEach(() => {
   sentCommands.length = 0;
+  table = [];
   isBlockedResult = false;
   userSettings = { channels: { inApp: true, email: true, push: true } };
   for (const spy of [
@@ -599,4 +658,56 @@ test("actorUserId === userId (the recipient acting on themselves) never consults
 
   assert.equal(isBlockedEitherWay.calls.length, 0, "a self-actor is not a peer relationship to check");
   assert.equal(result.created, true);
+});
+
+// ─── CR1-ungated-branch-review-12 (targets O, P, R) ────────────────────────────
+//
+// Repo-level, executed against the SAME fake ddbDoc as M6 above — the only
+// file allowed to drive the real notifications-repo.ts against a fake doc
+// client (Write roots).
+
+test("O: an actor-originated in-app row stores actorUserId, and a system row stores none", async () => {
+  await createNotification(NOTIF_TABLE, baseNotifParams({ userId: "blocker-1", actorUserId: "user-b" }));
+  const actorPut = sentCommands.find((c) => c.name === "PutCommand");
+  assert.equal(
+    (actorPut?.input.Item as Record<string, unknown> | undefined)?.actorUserId,
+    "user-b",
+    "a human-actor-originated row must store the actor's sub",
+  );
+
+  sentCommands.length = 0;
+  await createNotification(NOTIF_TABLE, baseNotifParams({ userId: "blocker-1" }));
+  const systemPut = sentCommands.find((c) => c.name === "PutCommand");
+  assert.equal(
+    Object.prototype.hasOwnProperty.call((systemPut?.input.Item as Record<string, unknown>) ?? {}, "actorUserId"),
+    false,
+    "a system-originated row (no actor) must store no actorUserId field at all",
+  );
+});
+
+test("P: after a block, the blocked actor's rows are gone from the blocker's inbox list and unread count", async () => {
+  await createNotification(NOTIF_TABLE, baseNotifParams({ userId: "blocker-2", actorUserId: "user-b" }));
+  await createNotification(NOTIF_TABLE, baseNotifParams({ userId: "blocker-2" })); // system row, no actor
+  await createNotification(NOTIF_TABLE, baseNotifParams({ userId: "blocker-2", actorUserId: "user-c" }));
+
+  let page = await listNotificationsPage(NOTIF_TABLE, "blocker-2", { limit: 50 });
+  assert.equal(page.items.length, 3, "all three rows are present before the block");
+  assert.equal(await countUnreadNotifications(NOTIF_TABLE, "blocker-2"), 3);
+
+  await deleteActorNotifications(NOTIF_TABLE, "blocker-2", "user-b");
+
+  page = await listNotificationsPage(NOTIF_TABLE, "blocker-2", { limit: 50 });
+  assert.equal(page.items.length, 2, "only user-b's row is gone; the system row and user-c's row remain");
+  assert.equal(await countUnreadNotifications(NOTIF_TABLE, "blocker-2"), 2);
+});
+
+test("R: notification list items never include actorUserId in the response shape", async () => {
+  await createNotification(NOTIF_TABLE, baseNotifParams({ userId: "blocker-3", actorUserId: "user-b" }));
+  const page = await listNotificationsPage(NOTIF_TABLE, "blocker-3", { limit: 10 });
+  assert.equal(page.items.length, 1);
+  assert.equal(
+    Object.prototype.hasOwnProperty.call(page.items[0] as unknown as Record<string, unknown>, "actorUserId"),
+    false,
+    "toNotificationItem must never copy actorUserId into the response shape",
+  );
 });

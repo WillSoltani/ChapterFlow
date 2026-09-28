@@ -1,7 +1,7 @@
 import "server-only";
 
 import { logger } from "@/lib/logging/logger";
-import { PutCommand, QueryCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
+import { DeleteCommand, PutCommand, QueryCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { ddbDoc } from "@/app/app/api/_lib/aws";
 import { MAX_PUSH_FANOUT } from "@/app/app/api/book/_lib/device-cap-core";
 import { bookUserPk, notificationSk, nowIso } from "@/app/app/api/book/_lib/keys";
@@ -56,9 +56,9 @@ type CreateNotificationParams = {
    *
    * When present and different from `userId`, fan-out is refused in BOTH
    * directions if either party blocked the other — see the gate below. Every
-   * call site in `app/` is enumerated and classified by
-   * `notification-actor-callsites.test.ts`, so this stays a checked claim
-   * rather than an asserted one.
+   * call site in the ENTIRE repository (no path restriction — r2-m1) is
+   * enumerated and classified by `notification-actor-callsites.test.ts`, so
+   * this stays a checked claim rather than an asserted one.
    */
   actorUserId?: string | undefined;
 };
@@ -105,6 +105,14 @@ export async function createNotification(
     const now = nowIso();
     const notificationId = crypto.randomUUID();
 
+    // Store the actor's opaque sub on the row (CR1-ungated-branch-review-12,
+    // invariant 28) ONLY when this is a genuine human-actor-originated
+    // notification — present and different from the recipient. A self-actor or
+    // an absent actor stores no `actorUserId` field at all, never a fabricated
+    // one; this is what lets `deleteActorNotifications` (below) later find and
+    // remove exactly the rows a specific blocked person caused.
+    const isHumanActor = Boolean(params.actorUserId && params.actorUserId !== params.userId);
+
     await ddbDoc.send(
       new PutCommand({
         TableName: tableName,
@@ -121,6 +129,7 @@ export async function createNotification(
           readAt: null,
           metadata: params.metadata ?? {},
           createdAt: now,
+          ...(isHumanActor ? { actorUserId: params.actorUserId } : {}),
         },
       })
     );
@@ -369,6 +378,57 @@ export async function countUnreadNotifications(
   );
 
   return res.Count ?? 0;
+}
+
+/**
+ * Remove every in-app notification row `userId` received FROM `actorUserId`
+ * (CR1-ungated-branch-review-12, invariant 29). Called once, synchronously,
+ * from `POST /book/me/blocks` after the block row and any pair-end are
+ * durable and BEFORE the 200 — so a blocked partner's pre-block nudges
+ * disappear from the blocker's inbox list and unread count by the time the
+ * request that placed the block answers.
+ *
+ * A full partition Query + per-row Delete, not a read-time filter on
+ * `listNotificationsPage` / `countUnreadNotifications`: this runs once, at
+ * block time — a rare, bounded action — rather than adding a filter cost to
+ * every 60-second notification-bell poll for the life of the account (the
+ * `NOTIF#` partition has no TTL and only grows). See docs/MODERATION.md.
+ *
+ * Rows written before this field existed carry no `actorUserId` and are
+ * therefore invisible to this scan — a disclosed limit (invariant 31), not
+ * silently guessed at.
+ */
+export async function deleteActorNotifications(
+  tableName: string,
+  userId: string,
+  actorUserId: string
+): Promise<void> {
+  let exclusiveStartKey: Record<string, unknown> | undefined;
+  do {
+    const res = await ddbDoc.send(
+      new QueryCommand({
+        TableName: tableName,
+        KeyConditionExpression: "PK = :pk AND begins_with(SK, :prefix)",
+        FilterExpression: "actorUserId = :actor",
+        ExpressionAttributeValues: {
+          ":pk": bookUserPk(userId),
+          ":prefix": "NOTIF#",
+          ":actor": actorUserId,
+        },
+        ExclusiveStartKey: exclusiveStartKey,
+      })
+    );
+    const rows = (res.Items ?? []) as Array<{ PK: string; SK: string }>;
+    for (const row of rows) {
+      await ddbDoc.send(
+        new DeleteCommand({
+          TableName: tableName,
+          Key: { PK: row.PK, SK: row.SK },
+        })
+      );
+    }
+    exclusiveStartKey = res.LastEvaluatedKey as Record<string, unknown> | undefined;
+  } while (exclusiveStartKey);
 }
 
 export async function markNotificationRead(
