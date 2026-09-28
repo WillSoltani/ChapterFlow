@@ -40,11 +40,29 @@ const enforceDailyUserLimit = makeSpy(
 const createModerationReport = makeSpy(
   async (_table: string, input: Record<string, unknown>) => {
     reportSeq += 1;
-    return { ...input, reportId: `report-${reportSeq}`, status: "received" as const };
+    return {
+      ...input,
+      reportId: `report-${reportSeq}`,
+      status: "received" as const,
+      createdAt: "2026-09-26T12:00:00.000Z",
+    };
   },
 );
 
 let idempotencyStore = new InMemoryIdempotencyStore();
+
+/**
+ * `sendModerationReportAlert` is stubbed as a spy so these tests assert the
+ * SEAM (targets A/B/C: called once, with what, and only when) without
+ * depending on real env/SES — that behaviour is pinned separately in
+ * `moderation-alert-core.test.ts`.
+ */
+let sendModerationReportAlertImpl: (
+  input: Record<string, unknown>,
+) => Promise<{ sent: boolean }> = async () => ({ sent: true });
+const sendModerationReportAlert = makeSpy((input: Record<string, unknown>) =>
+  sendModerationReportAlertImpl(input),
+);
 
 /**
  * http.ts is stubbed by REFERENCE and filled in below with the REAL module,
@@ -66,6 +84,7 @@ const harness = installRouteHarness({
     createDynamoIdempotencyStore: () => idempotencyStore,
   },
   "@/app/app/api/book/_lib/idempotency-core": { IDEMPOTENCY_HEADER, runIdempotent },
+  "@/app/app/api/book/_lib/moderation-alert": { sendModerationReportAlert },
   "@/app/app/api/book/_lib/http": httpStub,
 });
 
@@ -88,6 +107,8 @@ beforeEach(() => {
   idempotencyStore = new InMemoryIdempotencyStore();
   enforceDailyUserLimit.calls.length = 0;
   createModerationReport.calls.length = 0;
+  sendModerationReportAlertImpl = async () => ({ sent: true });
+  sendModerationReportAlert.calls.length = 0;
 });
 
 const FAKE_JWT = "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0.sig";
@@ -227,4 +248,111 @@ test("the auth guard error maps to the route envelope and files nothing", async 
   assert.equal(response.status, 403);
   assert.equal((await errorEnvelope(response)).code, "account_inactive");
   assert.equal(createModerationReport.calls.length, 0);
+});
+
+// ─── RED-TEAM (A): alert on create ──────────────────────────────────────────
+
+test("RED-TEAM (A): a newly filed report sends exactly one moderation alert after the report is stored", async () => {
+  const response = await POST(reportRequest(VALID_BODY, "mutation-alert-1"));
+  assert.equal(response.status, 201);
+  assert.equal(sendModerationReportAlert.calls.length, 1, "exactly one alert attempt");
+
+  // The alert call must happen AFTER the report is durable: the report the
+  // repo actually wrote is the one the alert call references.
+  const [reportCall] = createModerationReport.calls[0] as [string, Record<string, unknown>];
+  void reportCall;
+  const createdReportId = ((await response.clone().json()) as { reportId: string }).reportId;
+  const [alertInput] = sendModerationReportAlert.calls[0] as [Record<string, unknown>];
+  assert.equal(alertInput.reportId, createdReportId);
+  assert.equal(alertInput.reason, "harassment");
+  assert.equal(alertInput.contentType, "reading_pair");
+  assert.equal(alertInput.filedAt, "2026-09-26T12:00:00.000Z");
+});
+
+// ─── RED-TEAM (B): no alert without a NEW report ───────────────────────────
+
+test("RED-TEAM (B): a same-key replay sends no second moderation alert", async () => {
+  await POST(reportRequest(VALID_BODY, "mutation-replay-1"));
+  assert.equal(sendModerationReportAlert.calls.length, 1);
+
+  await POST(reportRequest(VALID_BODY, "mutation-replay-1"));
+  assert.equal(
+    sendModerationReportAlert.calls.length,
+    1,
+    "a replayed outcome must not trigger a second alert",
+  );
+});
+
+test("RED-TEAM (B): a 400 invalid_input sends no moderation alert", async () => {
+  const response = await POST(reportRequest({ targetUserId: null, contentId: null, reason: "spam" }));
+  assert.equal(response.status, 400);
+  assert.equal(sendModerationReportAlert.calls.length, 0);
+});
+
+test("RED-TEAM (B): a 429 rate_limited sends no moderation alert", async () => {
+  for (let i = 0; i < DAILY_REPORT_LIMIT; i += 1) {
+    await POST(reportRequest(VALID_BODY, `mutation-cap-${i}`));
+  }
+  sendModerationReportAlert.calls.length = 0;
+
+  const overflow = await POST(reportRequest(VALID_BODY, "mutation-cap-overflow"));
+  assert.equal(overflow.status, 429);
+  assert.equal(sendModerationReportAlert.calls.length, 0);
+});
+
+test("RED-TEAM (B): a 409 idempotency_in_progress sends no moderation alert", async () => {
+  const reserved = await idempotencyStore.reserve("reporter-1", "mutation-inprogress-1");
+  assert.equal(reserved.kind, "reserved");
+
+  const response = await POST(reportRequest(VALID_BODY, "mutation-inprogress-1"));
+  assert.equal(response.status, 409);
+  assert.equal((await errorEnvelope(response)).code, "idempotency_in_progress");
+  assert.equal(sendModerationReportAlert.calls.length, 0);
+  assert.equal(createModerationReport.calls.length, 0);
+});
+
+test("RED-TEAM (B): an auth failure sends no moderation alert", async () => {
+  guards.setError(new BookApiError(403, "account_inactive", "An active account is required."));
+  await POST(reportRequest(VALID_BODY));
+  assert.equal(sendModerationReportAlert.calls.length, 0);
+});
+
+// ─── RED-TEAM (C): alert isolation ──────────────────────────────────────────
+
+test("RED-TEAM (C): a throwing alert still answers 201 with one stored report", async () => {
+  sendModerationReportAlertImpl = async () => {
+    throw new Error("SES is down");
+  };
+  const response = await POST(reportRequest(VALID_BODY, "mutation-isolation-1"));
+  assert.equal(response.status, 201);
+  const payload = (await response.json()) as { reportId?: string; status?: string };
+  assert.equal(payload.status, "received");
+  assert.equal(createModerationReport.calls.length, 1);
+});
+
+test("RED-TEAM (C): a same-key retry after a throwing alert replays without a second report or alert", async () => {
+  sendModerationReportAlertImpl = async () => {
+    throw new Error("SES is down");
+  };
+  const first = await POST(reportRequest(VALID_BODY, "mutation-isolation-2"));
+  assert.equal(first.status, 201);
+  assert.equal(createModerationReport.calls.length, 1);
+  assert.equal(sendModerationReportAlert.calls.length, 1);
+
+  sendModerationReportAlertImpl = async () => ({ sent: true });
+  const second = await POST(reportRequest(VALID_BODY, "mutation-isolation-2"));
+  assert.equal(second.status, 201);
+  assert.deepEqual(await second.json(), await first.clone().json());
+  assert.equal(createModerationReport.calls.length, 1, "no second report may be filed");
+  assert.equal(
+    sendModerationReportAlert.calls.length,
+    1,
+    "a replayed retry must not trigger a second alert attempt",
+  );
+});
+
+test("RED-TEAM (C): a rejecting alert Promise still answers 201 (belt-and-suspenders around the route's own catch)", async () => {
+  sendModerationReportAlertImpl = () => Promise.reject(new Error("rejected"));
+  const response = await POST(reportRequest(VALID_BODY, "mutation-isolation-3"));
+  assert.equal(response.status, 201);
 });
