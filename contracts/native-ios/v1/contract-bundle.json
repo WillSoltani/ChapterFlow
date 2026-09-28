@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "f825a4f5981551fe3a0c0673745ddf520fe4666d12fb6b4ee520371bd37bdea3",
+    "generatorTreeDigest": "d250b60e0ea7df12d2378599d1574c38e0570cbe527f14e699daaa3ae553c118",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -7483,7 +7483,7 @@
       },
       "idempotency": {
         "class": "unknown",
-        "notes": "Idempotent twice over: the outbox row id arrives as Idempotency-Key and replays the stored 200, and placeBlock's conditional Put makes a keyless repeat a no-op that preserves the original blockedAt. Blocking an active partner also ends the pair server-side."
+        "notes": "Idempotent twice over: the outbox row id arrives as Idempotency-Key and replays the stored 200, and placeBlock's conditional Put makes a keyless repeat a no-op that preserves the original blockedAt. Blocking an active partner also ends the pair server-side, and a fresh block also clears the blocked user's pre-block rows from the blocker's inbox. If the pair-end or inbox-cleanup step fails after the block row is durable, the route answers 502 (block_pair_end_failed / block_inbox_cleanup_failed) and stores no idempotency outcome for that key, so a same-key retry re-attempts exactly the failed step (placeBlock itself is a no-op on replay) instead of replaying a stale response."
       },
       "responseContract": {
         "iosModels": [
@@ -7642,7 +7642,7 @@
           {
             "path": "app/app/api/book/me/blocks/route.ts",
             "role": "route",
-            "sourceSha256": "a3c656b6053fba56fa7ce2c2fca959e3af3d96b5130d699b15cf3958991b3ecc"
+            "sourceSha256": "76a8af2eafe820cd32bb1b88059b79df40192dfd90947801394ac65fa5a4b603"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -16300,7 +16300,7 @@
           {
             "path": "app/app/api/book/me/blocks/route.ts",
             "role": "route",
-            "sourceSha256": "a3c656b6053fba56fa7ce2c2fca959e3af3d96b5130d699b15cf3958991b3ecc"
+            "sourceSha256": "76a8af2eafe820cd32bb1b88059b79df40192dfd90947801394ac65fa5a4b603"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
