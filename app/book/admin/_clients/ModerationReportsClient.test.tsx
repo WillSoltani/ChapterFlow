@@ -153,9 +153,7 @@ test("RED-TEAM (J): a report leaves the list only after the PATCH answers 200", 
 
 test("RED-TEAM (J): 409 report_conflict keeps the row, explains it, and reloads", async () => {
   let getCalls = 0;
-  let patched = false;
-  handler = async (input, init) => {
-    const url = String(input);
+  handler = async (_input, init) => {
     if (init?.method === "PATCH") {
       return envelope(409, errorBody("report_conflict", "Another admin already changed this report."));
     }
@@ -165,7 +163,6 @@ test("RED-TEAM (J): 409 report_conflict keeps the row, explains it, and reloads"
     return envelope(200, { status: "received", reports: [REPORT_A], nextCursor: null });
   };
   stubFetch();
-  void patched;
 
   render(<ModerationReportsClient />);
   await waitFor(() => assert.ok(screen.getByText("report-a")));
