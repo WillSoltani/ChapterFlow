@@ -1,0 +1,332 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { Flag } from "lucide-react";
+import { adminGet, adminPatch } from "@/app/book/admin/_components/admin-api";
+import { AdminCard, PageHeader } from "@/app/book/admin/_components/AdminCard";
+import { ErrorAlert } from "@/app/book/admin/_components/ErrorAlert";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { BookClientError } from "@/lib/client/book-api";
+import {
+  MODERATION_REPORT_STATUS_TABS,
+  countOverdue,
+  isReportOverdue,
+  queueSummaryText,
+  statusLabel,
+  type ModerationReportStatus,
+} from "@/app/book/admin/_components/moderation-reports-core";
+
+type ModerationReportItem = {
+  reportId: string;
+  reporterUserId: string;
+  targetUserId: string | null;
+  contentId: string | null;
+  contentType: string | null;
+  reason: string;
+  details: string | null;
+  status: ModerationReportStatus;
+  createdAt: string;
+  updatedAt: string;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  reviewNote: string | null;
+};
+
+type ReportsResponse = {
+  status: ModerationReportStatus;
+  reports: ModerationReportItem[];
+  nextCursor: string | null;
+};
+
+/** Statuses an admin may CLOSE a report into. `received` is the filed state, not a target. */
+const CLOSING_STATUSES: readonly ModerationReportStatus[] = ["reviewed", "dismissed", "actioned"];
+const REVIEW_NOTE_MAX_LENGTH = 1000;
+
+function listPath(status: ModerationReportStatus, cursor: string | null): string {
+  const params = new URLSearchParams({ status, limit: "25" });
+  if (cursor) params.set("cursor", cursor);
+  return `/moderation/reports?${params.toString()}`;
+}
+
+function errorMessage(err: unknown, fallback: string): string {
+  if (err instanceof BookClientError) return err.message;
+  if (err instanceof Error) return err.message;
+  return fallback;
+}
+
+function formatDateTime(iso: string): string {
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return iso;
+  return new Date(ms).toLocaleString();
+}
+
+export function ModerationReportsClient() {
+  const [status, setStatus] = useState<ModerationReportStatus>("received");
+  const [reports, setReports] = useState<ModerationReportItem[]>([]);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [closingId, setClosingId] = useState<string | null>(null);
+  const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
+  const [closeStatusById, setCloseStatusById] = useState<Record<string, ModerationReportStatus>>({});
+  const [noteById, setNoteById] = useState<Record<string, string>>({});
+
+  const loadFirstPage = useCallback((forStatus: ModerationReportStatus) => {
+    setLoading(true);
+    setLoadError(null);
+    adminGet<ReportsResponse>(listPath(forStatus, null))
+      .then((payload) => {
+        setReports(payload.reports);
+        setNextCursor(payload.nextCursor);
+        setLoading(false);
+      })
+      .catch((err: unknown) => {
+        // A failed load must show the error with Retry — never the empty-queue
+        // state. Leaving `reports` untouched here (it is already [] on a tab
+        // switch) keeps the render branch on "error", not "empty" (invariant 21).
+        setLoadError(errorMessage(err, "Unable to load moderation reports."));
+        setLoading(false);
+      });
+  }, []);
+
+  useEffect(() => {
+    loadFirstPage(status);
+  }, [status, loadFirstPage]);
+
+  const loadMore = () => {
+    if (!nextCursor || loadingMore) return;
+    setLoadingMore(true);
+    adminGet<ReportsResponse>(listPath(status, nextCursor))
+      .then((payload) => {
+        setReports((prev) => [...prev, ...payload.reports]);
+        setNextCursor(payload.nextCursor);
+        setLoadingMore(false);
+      })
+      .catch((err: unknown) => {
+        // Keep the already-loaded rows; surface the failure without discarding them.
+        setLoadError(errorMessage(err, "Unable to load more moderation reports."));
+        setLoadingMore(false);
+      });
+  };
+
+  const closeReport = async (reportId: string) => {
+    const nextStatus = closeStatusById[reportId] ?? "reviewed";
+    const note = noteById[reportId]?.trim() || undefined;
+    setClosingId(reportId);
+    setRowErrors((prev) => {
+      const next = { ...prev };
+      delete next[reportId];
+      return next;
+    });
+    try {
+      await adminPatch<{ report: ModerationReportItem }>(`/moderation/reports/${reportId}`, {
+        status: nextStatus,
+        note,
+      });
+      // The row leaves the list ONLY after the PATCH answers 200 — never
+      // optimistically (invariant 22, target J).
+      setReports((prev) => prev.filter((report) => report.reportId !== reportId));
+    } catch (err) {
+      if (err instanceof BookClientError && err.code === "report_conflict") {
+        setRowErrors((prev) => ({
+          ...prev,
+          [reportId]: "Another admin changed this report. Reloading the list…",
+        }));
+        loadFirstPage(status);
+      } else {
+        setRowErrors((prev) => ({
+          ...prev,
+          [reportId]: errorMessage(err, "Unable to close this report."),
+        }));
+      }
+    } finally {
+      setClosingId(null);
+    }
+  };
+
+  const overdueCount = countOverdue(reports);
+  const summary = queueSummaryText({
+    visibleCount: reports.length,
+    overdueCount,
+    hasMore: nextCursor !== null,
+  });
+
+  return (
+    <div>
+      <PageHeader
+        title="Moderation reports"
+        description="Filed by users. Target response time: 24 hours from filing."
+      />
+
+      <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Report status">
+        {MODERATION_REPORT_STATUS_TABS.map((tab) => (
+          <button
+            key={tab}
+            type="button"
+            role="tab"
+            aria-selected={status === tab}
+            onClick={() => setStatus(tab)}
+            className={[
+              "rounded-xl px-3.5 py-1.5 text-sm font-semibold transition",
+              status === tab
+                ? "bg-(--cf-accent)/15 text-(--cf-accent)"
+                : "border border-(--cf-border) text-(--cf-text-2) hover:bg-(--cf-surface-muted)",
+            ].join(" ")}
+          >
+            {statusLabel(tab)}
+          </button>
+        ))}
+      </div>
+
+      <AdminCard>
+        {loadError && reports.length === 0 ? (
+          <ErrorAlert error={loadError} onRetry={() => loadFirstPage(status)} />
+        ) : null}
+
+        {loading ? (
+          <p className="text-cf-label text-(--cf-text-3)">Loading reports…</p>
+        ) : loadError && reports.length === 0 ? null : reports.length === 0 ? (
+          <EmptyState
+            icon={Flag}
+            title={`No ${statusLabel(status).toLowerCase()} reports`}
+            description={
+              status === "received"
+                ? "New reports will appear here as they're filed."
+                : `No reports currently have status "${statusLabel(status)}".`
+            }
+          />
+        ) : (
+          <div className="space-y-3">
+            <p className="text-cf-label-sm text-(--cf-text-3)">{summary}</p>
+            {loadError ? <ErrorAlert error={loadError} onRetry={loadMore} /> : null}
+
+            {reports.map((report) => {
+              const overdue = isReportOverdue(report);
+              const closed = report.status !== "received";
+              const closing = closingId === report.reportId;
+              const rowError = rowErrors[report.reportId];
+              return (
+                <article
+                  key={report.reportId}
+                  className="rounded-2xl border border-(--cf-border) bg-(--cf-surface) p-4"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-sm font-semibold text-(--cf-text-1)">{report.reason}</p>
+                        {overdue ? (
+                          <span className="rounded-full border border-(--cf-danger-border) bg-(--cf-danger-soft) px-2 py-0.5 text-cf-caption font-semibold uppercase tracking-wide text-(--cf-danger-text)">
+                            Overdue
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="mt-0.5 text-cf-caption text-(--cf-text-3)">
+                        {report.contentType ?? "unspecified surface"} · filed {formatDateTime(report.createdAt)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <dl className="mt-3 grid grid-cols-1 gap-x-4 gap-y-1.5 text-cf-label-sm sm:grid-cols-2">
+                    <div>
+                      <dt className="text-(--cf-text-3)">Report ID</dt>
+                      <dd className="break-all text-(--cf-text-1)">{report.reportId}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-(--cf-text-3)">Content ID</dt>
+                      <dd className="break-all text-(--cf-text-1)">{report.contentId ?? "—"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-(--cf-text-3)">Target user</dt>
+                      <dd className="break-all text-(--cf-text-1)">{report.targetUserId ?? "—"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-(--cf-text-3)">Reporter</dt>
+                      <dd className="break-all text-(--cf-text-1)">{report.reporterUserId}</dd>
+                    </div>
+                  </dl>
+
+                  {report.details ? (
+                    <p className="mt-2 whitespace-pre-wrap text-cf-label-sm text-(--cf-text-2)">
+                      {report.details}
+                    </p>
+                  ) : null}
+
+                  {closed ? (
+                    <div className="mt-3 rounded-xl border border-(--cf-border) bg-(--cf-surface-muted) px-3 py-2 text-cf-caption text-(--cf-text-3)">
+                      Reviewed by {report.reviewedBy ?? "—"}
+                      {report.reviewedAt ? ` on ${formatDateTime(report.reviewedAt)}` : ""}
+                      {report.reviewNote ? ` — "${report.reviewNote}"` : ""}
+                    </div>
+                  ) : (
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <select
+                        aria-label={`Close report ${report.reportId} as`}
+                        value={closeStatusById[report.reportId] ?? "reviewed"}
+                        onChange={(event) =>
+                          setCloseStatusById((prev) => ({
+                            ...prev,
+                            [report.reportId]: event.target.value as ModerationReportStatus,
+                          }))
+                        }
+                        className="cf-input rounded-lg px-2.5 py-1.5 text-sm"
+                      >
+                        {CLOSING_STATUSES.map((option) => (
+                          <option key={option} value={option}>
+                            {statusLabel(option)}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="text"
+                        placeholder="Optional note"
+                        maxLength={REVIEW_NOTE_MAX_LENGTH}
+                        value={noteById[report.reportId] ?? ""}
+                        onChange={(event) =>
+                          setNoteById((prev) => ({ ...prev, [report.reportId]: event.target.value }))
+                        }
+                        className="cf-input min-w-[10rem] flex-1 rounded-lg px-2.5 py-1.5 text-sm"
+                      />
+                      <button
+                        type="button"
+                        disabled={closing}
+                        onClick={() => void closeReport(report.reportId)}
+                        className={[
+                          "rounded-lg px-3 py-1.5 text-sm font-semibold transition",
+                          closing
+                            ? "cursor-not-allowed border border-(--cf-border) bg-(--cf-surface-muted) text-(--cf-text-soft)"
+                            : "border border-(--cf-accent) bg-(--cf-accent)/10 text-(--cf-accent) hover:opacity-90",
+                        ].join(" ")}
+                      >
+                        {closing ? "Closing…" : "Close"}
+                      </button>
+                    </div>
+                  )}
+
+                  {rowError ? (
+                    <p role="alert" className="mt-2 text-cf-caption text-(--cf-danger-text)">
+                      {rowError}
+                    </p>
+                  ) : null}
+                </article>
+              );
+            })}
+
+            {nextCursor ? (
+              <div className="pt-1">
+                <button
+                  type="button"
+                  disabled={loadingMore}
+                  onClick={loadMore}
+                  className="rounded-xl border border-(--cf-border) px-4 py-2 text-sm font-semibold text-(--cf-text-2) transition hover:bg-(--cf-surface-muted) disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {loadingMore ? "Loading…" : "Load more"}
+                </button>
+              </div>
+            ) : null}
+          </div>
+        )}
+      </AdminCard>
+    </div>
+  );
+}

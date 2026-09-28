@@ -1,0 +1,223 @@
+/**
+ * ModerationReportsClient.test.tsx — RTL tests for `/book/admin/reports`
+ * (CR1-ungated-branch-review-05). Pattern: `tests/_lib/dom.ts` + a `fetch`
+ * stub, as `components/website/BookRequestForm.test.tsx` uses.
+ */
+import "../../../../tests/_lib/dom";
+
+import assert from "node:assert/strict";
+import { after, afterEach, before, test } from "node:test";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+
+import { installRouteHarness } from "@/tests/_lib/route-harness";
+import { navLinksToReports } from "@/app/book/admin/_components/moderation-reports-core";
+
+const originalFetch = globalThis.fetch;
+const originalSelf = Object.getOwnPropertyDescriptor(globalThis, "self");
+
+Object.defineProperty(globalThis, "self", {
+  configurable: true,
+  writable: true,
+  value: window,
+});
+
+afterEach(() => {
+  cleanup();
+  document.body.innerHTML = "";
+  globalThis.fetch = originalFetch;
+});
+
+after(() => {
+  if (originalSelf) Object.defineProperty(globalThis, "self", originalSelf);
+  else Reflect.deleteProperty(globalThis, "self");
+});
+
+// ─── RED-TEAM (K): reachability ────────────────────────────────────────────
+// AdminShell.tsx renders with `next/navigation`'s `usePathname`, which this
+// test never calls (only the exported nav DATA is read), but the module import
+// still touches "next/navigation" / "next/link" at load time, so both are
+// stubbed the way `components/landing/recall/RecallNav.test.tsx` does.
+
+test("RED-TEAM (K): the admin navigation links /book/admin/reports", async () => {
+  const harness = installRouteHarness({
+    "next/navigation": { usePathname: () => "/book/admin" },
+    "next/link": { default: () => null },
+  });
+  try {
+    const { ADMIN_NAV_ITEMS } = await import("@/app/book/admin/_components/AdminShell");
+    assert.equal(navLinksToReports(ADMIN_NAV_ITEMS), true);
+  } finally {
+    harness.restore();
+  }
+});
+
+// ─── Fetch harness for the client component's own tests ───────────────────
+
+type Handler = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response> | Response;
+let handler: Handler = () => new Response("not stubbed", { status: 500 });
+
+function envelope(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json" },
+  });
+}
+
+function errorBody(code: string, message = "error") {
+  return { error: { code, message } };
+}
+
+const REPORT_A = {
+  reportId: "report-a",
+  reporterUserId: "reporter-1",
+  targetUserId: "target-1",
+  contentId: null,
+  contentType: "reading_pair",
+  reason: "harassment",
+  details: "repeated messages",
+  status: "received",
+  createdAt: "2026-09-26T00:00:00.000Z",
+  updatedAt: "2026-09-26T00:00:00.000Z",
+  reviewedBy: null,
+  reviewedAt: null,
+  reviewNote: null,
+};
+
+let ModerationReportsClient: typeof import("./ModerationReportsClient").ModerationReportsClient;
+
+before(async () => {
+  ({ ModerationReportsClient } = await import("./ModerationReportsClient"));
+});
+
+function stubFetch() {
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) =>
+    handler(input, init)) as typeof fetch;
+}
+
+// ─── RED-TEAM (I): unknown is not empty ────────────────────────────────────
+
+test("RED-TEAM (I): a failed queue load shows the error with Retry, never the empty queue", async () => {
+  const calls: Array<{ method?: string | undefined }> = [];
+  handler = async (_input, init) => {
+    calls.push({ method: init?.method });
+    return envelope(500, errorBody("internal_error", "Something broke"));
+  };
+  stubFetch();
+
+  render(<ModerationReportsClient />);
+
+  await waitFor(() => {
+    assert.match(screen.getByRole("alert").textContent ?? "", /Something broke/);
+  });
+  assert.equal(screen.queryByText(/No received reports/i), null, "must never show the empty state on a failed load");
+  assert.ok(screen.getByRole("button", { name: /try again/i }));
+
+  // Retry re-issues the load.
+  handler = async () => envelope(200, { status: "received", reports: [], nextCursor: null });
+  fireEvent.click(screen.getByRole("button", { name: /try again/i }));
+  await waitFor(() => {
+    assert.match(screen.getByText(/No received reports/i).textContent ?? "", /No received reports/i);
+  });
+  assert.ok(calls.length >= 1);
+});
+
+// ─── RED-TEAM (J): close flow ───────────────────────────────────────────────
+
+test("RED-TEAM (J): a report leaves the list only after the PATCH answers 200", async () => {
+  let patchCalls = 0;
+  handler = async (input, init) => {
+    const url = String(input);
+    if (init?.method === "PATCH") {
+      patchCalls += 1;
+      assert.match(url, /\/moderation\/reports\/report-a$/);
+      const body = JSON.parse(String(init.body)) as { status: string; note?: string };
+      assert.equal(body.status, "reviewed");
+      return envelope(200, { report: { ...REPORT_A, status: "reviewed", reviewedBy: "admin-1" } });
+    }
+    return envelope(200, { status: "received", reports: [REPORT_A], nextCursor: null });
+  };
+  stubFetch();
+
+  render(<ModerationReportsClient />);
+  await waitFor(() => assert.ok(screen.getByText("report-a")));
+
+  const article = screen.getByText("report-a").closest("article");
+  assert.ok(article);
+  fireEvent.click(within(article as HTMLElement).getByRole("button", { name: /^close$/i }));
+
+  await waitFor(() => {
+    assert.equal(screen.queryByText("report-a"), null, "the row must be gone only after the PATCH resolved 200");
+  });
+  assert.equal(patchCalls, 1);
+});
+
+test("RED-TEAM (J): 409 report_conflict keeps the row, explains it, and reloads", async () => {
+  let getCalls = 0;
+  let patched = false;
+  handler = async (input, init) => {
+    const url = String(input);
+    if (init?.method === "PATCH") {
+      return envelope(409, errorBody("report_conflict", "Another admin already changed this report."));
+    }
+    getCalls += 1;
+    // After the conflict, the reload should still find the row (it was NOT
+    // closed by this admin's failed PATCH).
+    return envelope(200, { status: "received", reports: [REPORT_A], nextCursor: null });
+  };
+  stubFetch();
+  void patched;
+
+  render(<ModerationReportsClient />);
+  await waitFor(() => assert.ok(screen.getByText("report-a")));
+
+  const article = screen.getByText("report-a").closest("article");
+  fireEvent.click(within(article as HTMLElement).getByRole("button", { name: /^close$/i }));
+
+  await waitFor(() => {
+    assert.match(
+      screen.getByRole("alert").textContent ?? "",
+      /another admin/i,
+    );
+  });
+  // Row is still present — never removed optimistically or on a conflict.
+  assert.ok(screen.getByText("report-a"));
+  assert.ok(getCalls >= 2, "a conflict must trigger a reload GET");
+});
+
+test("an error other than report_conflict keeps the row and shows the error, without reloading it away", async () => {
+  handler = async (input, init) => {
+    if (init?.method === "PATCH") {
+      return envelope(500, errorBody("internal_error", "Could not save."));
+    }
+    return envelope(200, { status: "received", reports: [REPORT_A], nextCursor: null });
+  };
+  stubFetch();
+
+  render(<ModerationReportsClient />);
+  await waitFor(() => assert.ok(screen.getByText("report-a")));
+
+  const article = screen.getByText("report-a").closest("article");
+  fireEvent.click(within(article as HTMLElement).getByRole("button", { name: /^close$/i }));
+
+  await waitFor(() => {
+    assert.match(screen.getByRole("alert").textContent ?? "", /Could not save/);
+  });
+  assert.ok(screen.getByText("report-a"), "the row is never removed on a non-2xx PATCH");
+});
+
+// ─── Honest paging (invariant 21) rendered through the component ──────────
+
+test("with more pages the visible summary never claims a total or that nothing is overdue", async () => {
+  handler = async () =>
+    envelope(200, {
+      status: "received",
+      reports: [REPORT_A],
+      nextCursor: "opaque-cursor-1",
+    });
+  stubFetch();
+
+  render(<ModerationReportsClient />);
+  await waitFor(() => assert.ok(screen.getByText("report-a")));
+  assert.ok(screen.getByRole("button", { name: /load more/i }));
+  assert.equal(screen.queryByText(/^1 reports/), null, "must not state a bare total while more remain");
+});
