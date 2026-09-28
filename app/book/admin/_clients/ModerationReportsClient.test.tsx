@@ -125,6 +125,13 @@ test("RED-TEAM (I): a failed queue load shows the error with Retry, never the em
 
 test("RED-TEAM (J): a report leaves the list only after the PATCH answers 200", async () => {
   let patchCalls = 0;
+  // Hold the PATCH open so the test can observe the DOM WHILE it is still
+  // in flight — an optimistic-removal implementation would already have
+  // dropped the row by then, before any 200 was ever seen.
+  let resolvePatch: ((value: Response) => void) | undefined;
+  const patchGate = new Promise<Response>((resolve) => {
+    resolvePatch = resolve;
+  });
   handler = async (input, init) => {
     const url = String(input);
     if (init?.method === "PATCH") {
@@ -132,7 +139,7 @@ test("RED-TEAM (J): a report leaves the list only after the PATCH answers 200", 
       assert.match(url, /\/moderation\/reports\/report-a$/);
       const body = JSON.parse(String(init.body)) as { status: string; note?: string };
       assert.equal(body.status, "reviewed");
-      return envelope(200, { report: { ...REPORT_A, status: "reviewed", reviewedBy: "admin-1" } });
+      return patchGate;
     }
     return envelope(200, { status: "received", reports: [REPORT_A], nextCursor: null });
   };
@@ -144,6 +151,13 @@ test("RED-TEAM (J): a report leaves the list only after the PATCH answers 200", 
   const article = screen.getByText("report-a").closest("article");
   assert.ok(article);
   fireEvent.click(within(article as HTMLElement).getByRole("button", { name: /^close$/i }));
+
+  await waitFor(() => assert.equal(patchCalls, 1));
+  // The PATCH has been SENT but has not yet resolved: the row must still be
+  // present. This is the assertion an optimistic-removal implementation fails.
+  assert.ok(screen.getByText("report-a"), "the row must still be present while the PATCH is in flight");
+
+  resolvePatch?.(envelope(200, { report: { ...REPORT_A, status: "reviewed", reviewedBy: "admin-1" } }));
 
   await waitFor(() => {
     assert.equal(screen.queryByText("report-a"), null, "the row must be gone only after the PATCH resolved 200");
