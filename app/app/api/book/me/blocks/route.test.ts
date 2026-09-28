@@ -55,6 +55,13 @@ const deletePair = makeSpy(async (_table: string, _userId: string, _partnerId: s
   activePartnerId = null;
 });
 
+let deleteActorNotificationsError: Error | null = null;
+const deleteActorNotifications = makeSpy(
+  async (_table: string, _userId: string, _actorUserId: string) => {
+    if (deleteActorNotificationsError) throw deleteActorNotificationsError;
+  },
+);
+
 /**
  * A REAL idempotency decision (`runIdempotent`) over an in-memory store, so the
  * dedupe assertions exercise the shipped primitive rather than a mock of it.
@@ -69,6 +76,7 @@ const harness = installRouteHarness({
   "./env": { getBookTableName: async () => "book-table-test" },
   "@/app/app/api/book/_lib/block-repo": { placeBlock, listBlockedUsers, removeBlock },
   "@/app/app/api/book/_lib/pair-repo": { getUserActivePair, deletePair },
+  "@/app/app/api/book/_lib/notifications-repo": { deleteActorNotifications },
   "@/app/app/api/book/_lib/idempotency-repo": {
     createDynamoIdempotencyStore: () => idempotencyStore,
   },
@@ -92,8 +100,16 @@ beforeEach(() => {
   activePartnerId = null;
   placeBlockError = null;
   deletePairError = null;
+  deleteActorNotificationsError = null;
   idempotencyStore = new InMemoryIdempotencyStore();
-  for (const spy of [placeBlock, listBlockedUsers, removeBlock, getUserActivePair, deletePair]) {
+  for (const spy of [
+    placeBlock,
+    listBlockedUsers,
+    removeBlock,
+    getUserActivePair,
+    deletePair,
+    deleteActorNotifications,
+  ]) {
     spy.calls.length = 0;
   }
 });
@@ -221,6 +237,43 @@ test("M2 RED-TEAM: a pair-end failure stores NO idempotency outcome, so the same
   // the "no key" test above), so the retry still leaves exactly one block row.
   assert.equal(placeBlock.calls.length, 2, "placeBlock IS re-attempted on retry (defence in depth)");
   assert.equal(blocks.get("user-1")?.length, 1, "…but it stays a single durable block row, not duplicated");
+});
+
+// ─── CR1-ungated-branch-review-12 (targets P, Q) ───────────────────────────────
+
+test("P: the inbox cleanup runs for the blocked user, AFTER the block row and pair end are durable, BEFORE the 200", async () => {
+  activePartnerId = "partner-1";
+  const response = await POST(blockRequest({ userId: "partner-1" }));
+  assert.equal(response.status, 200);
+  assert.deepEqual(deleteActorNotifications.calls, [["book-table-test", "user-1", "partner-1"]]);
+  assert.equal(deletePair.calls.length, 1, "the pair end already ran before cleanup");
+});
+
+test("Q: a failed inbox cleanup fails the block and stores no idempotency outcome", async () => {
+  deleteActorNotificationsError = new Error("dynamo unavailable");
+
+  const first = await POST(blockRequest({ userId: "partner-1" }, "mutation-cleanup"));
+  assert.equal(first.status, 502, "a failed cleanup must fail the request, not return 200");
+  assert.equal(await errorCode(first), "block_inbox_cleanup_failed");
+  assert.equal(deleteActorNotifications.calls.length, 1);
+  assert.equal(
+    blocks.get("user-1")?.[0]?.blockedUserId,
+    "partner-1",
+    "the block row itself is durable regardless of the cleanup outcome",
+  );
+
+  // Fix the transient failure and retry with the EXACT SAME key. If the first
+  // 502 had been stored as this key's outcome, this would replay it without
+  // ever re-attempting cleanup.
+  deleteActorNotificationsError = null;
+  const second = await POST(blockRequest({ userId: "partner-1" }, "mutation-cleanup"));
+  assert.equal(second.status, 200, "the retry must complete once cleanup actually succeeds");
+  assert.deepEqual(await second.json(), { success: true });
+  assert.equal(
+    deleteActorNotifications.calls.length,
+    2,
+    "the retry must re-attempt cleanup, not replay a stored outcome",
+  );
 });
 
 test("POST rejects a self-block, a missing userId and a non-string userId", async () => {

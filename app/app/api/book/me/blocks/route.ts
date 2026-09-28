@@ -13,6 +13,7 @@ import { IDEMPOTENCY_HEADER, runIdempotent } from "@/app/app/api/book/_lib/idemp
 import { createDynamoIdempotencyStore } from "@/app/app/api/book/_lib/idempotency-repo";
 import { listBlockedUsers, placeBlock } from "@/app/app/api/book/_lib/block-repo";
 import { deletePair, getUserActivePair } from "@/app/app/api/book/_lib/pair-repo";
+import { deleteActorNotifications } from "@/app/app/api/book/_lib/notifications-repo";
 import { parseBlockTargetUserId } from "@/app/app/api/book/_lib/safety-core";
 import { logger } from "@/lib/logging/logger";
 
@@ -46,7 +47,15 @@ export const runtime = "nodejs";
  *     storing an outcome, so a same-key retry re-attempts EXACTLY the pair-end
  *     step (placeBlock is a safe no-op on replay) instead of replaying a
  *     stale "success" while the partner's client keeps showing a dead pair
- *     forever. Only a fully applied block — block row AND pair end both
+ *     forever.
+ *
+ *  3. The blocked user's pre-block in-app notifications leave the blocker's
+ *     inbox (CR1-ungated-branch-review-12, invariant 29), AFTER the block row
+ *     and any pair-end are durable and BEFORE the 200. Same rule as the pair
+ *     end: a failed cleanup THROWS, storing no idempotency outcome, so a
+ *     same-key retry re-attempts exactly this step.
+ *
+ *     Only a fully applied block — block row, pair end, AND inbox cleanup all
  *     durable — answers 200.
  */
 export async function POST(req: Request) {
@@ -94,6 +103,24 @@ export async function POST(req: Request) {
             502,
             "block_pair_end_failed",
             "The block was placed, but ending the active pair failed. Retry this request.",
+          );
+        }
+
+        // Clear the blocked user's pre-block notifications from this account's
+        // inbox (CR1-ungated-branch-review-12, invariant 29). Deliberately AFTER
+        // the block row (and any pair-end) are durable, and BEFORE the 200 — the
+        // same "throw, don't swallow" rule as the pair-end step above: a failed
+        // cleanup must not report success, or a same-key retry would replay a
+        // stored 200 without ever re-attempting the cleanup, leaving the blocked
+        // user's rows sitting in the blocker's inbox forever.
+        try {
+          await deleteActorNotifications(tableName, user.sub, targetUserId);
+        } catch (err) {
+          logger.error("block_inbox_cleanup_failed", { err });
+          throw new BookApiError(
+            502,
+            "block_inbox_cleanup_failed",
+            "The block was placed, but clearing the blocked user's notifications failed. Retry this request.",
           );
         }
 
