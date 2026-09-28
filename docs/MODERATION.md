@@ -209,8 +209,9 @@ asserts that a blocked actor's call sends no in-app row, no email, and no push
 ### Blocking ends an active pair
 
 `POST /book/me/blocks` ends an active pair with the blocked user, server-side,
-via `pair-repo.deletePair`. The acting client already hides the pair locally, but
-without this the **partner's** client would keep showing an active pair. The
+via `pair-repo.deletePair`. Without this, the **partner's** client would keep
+showing an active pair. Ending the pair server-side, rather than relying on
+either client's local state, is what makes both clients agree. The
 block is written first, so the row itself is never undone if ending the pair
 then fails — the enforcement points above still refuse every directed action
 either way. But the REQUEST is not allowed to report success on a failed pair

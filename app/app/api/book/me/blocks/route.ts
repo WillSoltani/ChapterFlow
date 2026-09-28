@@ -34,11 +34,12 @@ export const runtime = "nodejs";
  *     idempotent too (conditional Put, existing row wins), so even a request
  *     that arrives with NO key — an older build, or a key expired from the
  *     24h dedupe ledger — cannot duplicate a block or reset its `blockedAt`.
- *  2. Blocking someone you are paired with ENDS the pair, server-side. The
- *     acting client already hides the pair locally, but the PARTNER's client
- *     would otherwise keep showing an active pair (and keep offering
- *     partner-directed controls) until it happened to refetch something that
- *     failed. Ending it on the server is what makes both sides agree.
+ *  2. Blocking someone you are paired with ENDS the pair, server-side.
+ *     Without this, the PARTNER's client would keep showing an active pair
+ *     (and keep offering partner-directed controls) until it happened to
+ *     refetch something that failed. Ending the pair server-side, rather than
+ *     relying on either client's local state, is what makes both clients
+ *     agree.
  *
  *     The block row placement itself stays idempotent even when this step
  *     fails (placeBlock's own conditional write already committed and is
@@ -146,10 +147,8 @@ export async function POST(req: Request) {
  * `GET /app/api/book/me/blocks` — the caller's block list.
  *
  * Response 200 `{ "blockedUsers": [ { "userId", "blockedAt" } ] }`. The key is
- * `userId` (not the house-style `id`): the iOS `BlockedUser` decoder tolerates
- * several spellings precisely because a mis-keyed list would decode to empty
- * and render blocked users as UNBLOCKED, so the documented spelling is emitted
- * first and exactly.
+ * `userId` (not the house-style `id`), emitted first and exactly as documented,
+ * with no alternate spelling.
  */
 export async function GET(req: Request) {
   return withBookApiErrors(req, async () => {
