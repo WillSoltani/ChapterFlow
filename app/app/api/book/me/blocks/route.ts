@@ -96,9 +96,11 @@ export async function POST(req: Request) {
           logger.error("block_end_pair_failed", { err });
           // 502, not 500: this is a failed downstream DynamoDB write, the same
           // class of failure search-index-builder.ts and ops-failures/route.ts
-          // already report as 502 — and unlike a generic 500 it is the signal
-          // this app's client outbox treats as "retry the same mutation",
-          // which is exactly what must happen with the SAME Idempotency-Key.
+          // already report as 502. Throwing here (instead of returning) is what
+          // matters for the retry: runIdempotent stores no outcome for a key
+          // whose execute() threw, so it releases the reservation and a
+          // same-key retry re-runs this exact step rather than replaying a
+          // stored response — see idempotency-core.ts:103-107.
           throw new BookApiError(
             502,
             "block_pair_end_failed",

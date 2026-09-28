@@ -9,6 +9,8 @@ import {
   KNOWN_REPORT_CONTENT_TYPES,
   KNOWN_REPORT_REASONS,
   MAX_BLOCKED_USERS,
+  MODERATION_CURSOR_MAX_LENGTH,
+  MODERATION_REPORT_ID_MAX_LENGTH,
   REPORT_CONTENT_ID_MAX_LENGTH,
   REPORT_CONTENT_TYPE_MAX_LENGTH,
   REPORT_DETAILS_MAX_LENGTH,
@@ -16,6 +18,8 @@ import {
   SAFETY_USER_ID_MAX_LENGTH,
   blockRefusalError,
   parseBlockTargetUserId,
+  parseModerationCursor,
+  parseModerationReportId,
   parseModerationReportInput,
 } from "./safety-core";
 
@@ -271,4 +275,66 @@ test("parseModerationReportInput rejects non-string fields instead of coercing t
 
 test("DAILY_REPORT_LIMIT is the documented 20/day cap", () => {
   assert.equal(DAILY_REPORT_LIMIT, 20);
+});
+
+// ─── target T: parseModerationReportId / parseModerationCursor boundary + charset ──
+
+test("parseModerationReportId accepts a well-formed id and trims surrounding whitespace", () => {
+  assert.equal(parseModerationReportId("  report-1  "), "report-1");
+  assert.equal(parseModerationReportId("f47ac10b-58cc-4372-a567-0e02b2c3d479"), "f47ac10b-58cc-4372-a567-0e02b2c3d479");
+});
+
+test("parseModerationReportId rejects a non-string / empty value", () => {
+  expectBookApiError(() => parseModerationReportId(undefined), 400, "invalid_report_id");
+  expectBookApiError(() => parseModerationReportId(42), 400, "invalid_report_id");
+  expectBookApiError(() => parseModerationReportId("   "), 400, "invalid_report_id");
+});
+
+test("parseModerationReportId is at the max length exactly and one over", () => {
+  const atCap = "a".repeat(MODERATION_REPORT_ID_MAX_LENGTH);
+  assert.equal(parseModerationReportId(atCap), atCap);
+  expectBookApiError(
+    () => parseModerationReportId("a".repeat(MODERATION_REPORT_ID_MAX_LENGTH + 1)),
+    400,
+    "invalid_report_id",
+  );
+});
+
+test("parseModerationReportId rejects a charset a UUID never contains", () => {
+  // Underscore, whitespace-in-the-middle, and path-traversal characters are
+  // all off the [A-Za-z0-9-] charset a crypto.randomUUID() id is drawn from.
+  expectBookApiError(() => parseModerationReportId("report_1"), 400, "invalid_report_id");
+  expectBookApiError(() => parseModerationReportId("report 1"), 400, "invalid_report_id");
+  expectBookApiError(() => parseModerationReportId("../../etc/passwd"), 400, "invalid_report_id");
+  expectBookApiError(() => parseModerationReportId("report#1"), 400, "invalid_report_id");
+});
+
+test("parseModerationCursor passes null and empty string through untouched", () => {
+  assert.equal(parseModerationCursor(null), null);
+  assert.equal(parseModerationCursor(""), null);
+});
+
+test("parseModerationCursor is at the max length exactly and one over", () => {
+  const atCap = "a".repeat(MODERATION_CURSOR_MAX_LENGTH);
+  assert.equal(parseModerationCursor(atCap), atCap);
+  expectBookApiError(
+    () => parseModerationCursor("a".repeat(MODERATION_CURSOR_MAX_LENGTH + 1)),
+    400,
+    "invalid_cursor",
+  );
+});
+
+test("parseModerationCursor accepts the base64url charset, including - and _", () => {
+  const cursor = "AaZz09-_" + "-".repeat(10) + "_".repeat(10);
+  assert.equal(parseModerationCursor(cursor), cursor);
+});
+
+test("parseModerationCursor rejects characters outside the base64url charset", () => {
+  // '+' and '/' are standard-base64, not base64url; '=' is padding; a space
+  // and a path-traversal sequence are both off-charset too.
+  expectBookApiError(() => parseModerationCursor("abc+def"), 400, "invalid_cursor");
+  expectBookApiError(() => parseModerationCursor("abc/def"), 400, "invalid_cursor");
+  expectBookApiError(() => parseModerationCursor("abc=="), 400, "invalid_cursor");
+  expectBookApiError(() => parseModerationCursor("abc def"), 400, "invalid_cursor");
+  expectBookApiError(() => parseModerationCursor("../../etc/passwd"), 400, "invalid_cursor");
 });

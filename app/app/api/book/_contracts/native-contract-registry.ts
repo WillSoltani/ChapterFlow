@@ -1799,7 +1799,7 @@ nativeContractOperationDefinitions.push(
     iosModels: ["BlockActionResponse"],
     cacheNotes: "No server cache; the client holds the block locally and re-fetches GET /book/me/blocks.",
     idempotencyNotes:
-      "Idempotent twice over: the outbox row id arrives as Idempotency-Key and replays the stored 200, and placeBlock's conditional Put makes a keyless repeat a no-op that preserves the original blockedAt. Blocking an active partner also ends the pair server-side.",
+      "Idempotent twice over: the outbox row id arrives as Idempotency-Key and replays the stored 200, and placeBlock's conditional Put makes a keyless repeat a no-op that preserves the original blockedAt. Blocking an active partner also ends the pair server-side, and a fresh block also clears the blocked user's pre-block rows from the blocker's inbox. If the pair-end or inbox-cleanup step fails after the block row is durable, the route answers 502 (block_pair_end_failed / block_inbox_cleanup_failed) and stores no idempotency outcome for that key, so a same-key retry re-attempts exactly the failed step (placeBlock itself is a no-op on replay) instead of replaying a stale response.",
     responseBody: json({ success: true }),
     responseSources: [
       { path: "app/app/api/book/_lib/safety-core.ts", role: "request_validator" },

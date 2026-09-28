@@ -20,7 +20,14 @@ receiving nudge pushes.
 The two user-facing POSTs accept an `Idempotency-Key` header — the client's
 outbox row id — and dedupe through the shared primitive
 (`idempotency-core.ts` / `idempotency-repo.ts`), so a retry after an ambiguous
-failure never places a second block or files a second report.
+failure never places a second block or files a second report. When a request
+fails, `runIdempotent` releases the reservation instead of storing an outcome
+(`_lib/idempotency-core.ts:103-107`), so a same-key retry re-runs the failed
+step rather than replaying a stale response. If releasing the reservation
+itself fails — the conditional delete in `_lib/idempotency-repo.ts:129` only
+swallows a concurrent-completion race, not a genuine store failure — the
+record is left `in_progress`, and same-key retries get `409
+idempotency_in_progress` until that record's 24h TTL expires.
 
 The admin guard is `requireAdminUser` (the same guard the other 40+ admin routes
 use). `/book/admin/reports` (below) is the UI over the two admin routes.
@@ -124,7 +131,7 @@ report here to record that it was handled.
 **What to do when alerts fail.** The page is the backstop. Because a report's
 201 response and its alert are deliberately isolated (a broken mailbox or a
 misconfigured `SES_SENDER_EMAIL` must never fail the report itself — see the
-route's "Where the alert may sit" comment), a run of missed alerts is
+"Moderation alert" comment on `POST /book/moderation/reports`), a run of missed alerts is
 invisible from the outside. Check `/book/admin/reports`'s `received` tab
 periodically regardless of whether alerts are believed to be working, and
 watch CloudWatch for `moderation_report_alert_skipped` /
