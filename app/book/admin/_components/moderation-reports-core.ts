@@ -83,6 +83,26 @@ export function queueSummaryText(params: {
   return `${countPart} (${overduePart}).${tail}`;
 }
 
+/**
+ * A short "how long ago" label for a report's `createdAt`, so a moderator can
+ * read the 24-hour target without doing timestamp math (invariant 20). Clamps
+ * a future `createdAt` (clock skew) to zero rather than reading negative, and
+ * never throws on an unparseable timestamp.
+ */
+export function reportAgeText(createdAt: string, now: Date | number = Date.now()): string {
+  const nowMs = typeof now === "number" ? now : now.getTime();
+  const createdAtMs = Date.parse(createdAt);
+  if (!Number.isFinite(createdAtMs)) return "unknown age";
+  const deltaMs = Math.max(0, nowMs - createdAtMs);
+  const minutes = Math.floor(deltaMs / 60_000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  return `${days}d ago`;
+}
+
 /** Admin nav entries the reachability check reads (see `AdminShell.tsx`'s exported list). */
 export type AdminNavEntry = { href: string; label: string };
 

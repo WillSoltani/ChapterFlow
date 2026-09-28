@@ -7,6 +7,7 @@ import {
   isReportOverdue,
   navLinksToReports,
   queueSummaryText,
+  reportAgeText,
   statusLabel,
 } from "./moderation-reports-core";
 
@@ -78,4 +79,21 @@ test("navLinksToReports finds an entry whose href is exactly /book/admin/reports
   assert.equal(navLinksToReports([{ href: "/book/admin/reports", label: "Reports" }]), true);
   assert.equal(navLinksToReports([{ href: "/book/admin/moderation", label: "Moderation" }]), false);
   assert.equal(navLinksToReports([]), false);
+});
+
+// ─── invariant 20: per-row age (reviewer round-1 IMPORTANT finding) ────────
+
+test("invariant 20: reportAgeText reads minutes, hours and days since filing", () => {
+  assert.equal(reportAgeText("2026-09-27T11:59:00.000Z", NOW), "1m ago");
+  assert.equal(reportAgeText("2026-09-27T11:30:00.000Z", NOW), "30m ago");
+  assert.equal(reportAgeText("2026-09-27T09:00:00.000Z", NOW), "3h ago");
+  assert.equal(reportAgeText("2026-09-24T12:00:00.000Z", NOW), "3d ago");
+  assert.equal(reportAgeText(new Date(NOW).toISOString(), NOW), "just now");
+});
+
+test("invariant 20: reportAgeText never goes negative on clock skew and never throws on a bad timestamp", () => {
+  // createdAt slightly in the FUTURE relative to `now` (clock skew) must clamp,
+  // never read as a negative age.
+  assert.equal(reportAgeText("2026-09-27T12:05:00.000Z", NOW), "just now");
+  assert.equal(reportAgeText("not-a-date", NOW), "unknown age");
 });
