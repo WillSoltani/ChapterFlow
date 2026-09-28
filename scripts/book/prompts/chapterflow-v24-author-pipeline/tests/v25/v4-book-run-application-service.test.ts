@@ -24,6 +24,8 @@ import { reconcileAttempt, RECONCILED_UNSETTLED_ON_RESUME } from "../../src/run-
 import { createFileStageCoordinator } from "../../src/run-state/stageCoordinator.js";
 import { fixtureChapter } from "../model-bakeoff-helpers.js";
 import { finishV25Tests, requiredTest, type TestContext } from "./harness.js";
+import { createCatalogRubricStore } from "../../src/review/catalogRubricStore.js";
+import { passingRubricPanel } from "./catalogRubricFakes.js";
 
 const BOOK = "book-run-service";
 const SOURCE_SHA = "a20d1cdab0fc33c4c1f840f4cf99089816e022d4";
@@ -206,6 +208,11 @@ requiredTest("book-run service joins exact review QC and local promotion with du
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -288,7 +295,9 @@ requiredTest("book-run service joins exact review QC and local promotion with du
   assert.ok(pointer.ok && pointer.value);
   assert.equal(pointer.value.candidateId, compiled.manifest.candidateId);
   assert.deepEqual(events.filter((event) => event.status === "COMPLETED").map((event) => event.phase), [
-    "intake", "research", "seed", "compile", "review", "fresh-qc", "promotion",
+    // R-080: the whole-book rubric gate sits between the fresh QC PASS and the
+    // promotion it authorizes.
+    "intake", "research", "seed", "compile", "review", "fresh-qc", "rubric", "promotion",
   ]);
   assert.ok(events.some((event) => event.phase === "repair" && event.status === "SKIPPED"));
   assert.equal(readFileSync(sentinel, "utf8"), "unchanged\n");
@@ -388,11 +397,16 @@ requiredTest("explicit parent resume reuses completed research seed and permits 
 
   let researchPortCalls = 0;
   let researchModelCalls = 0;
+  // Recorded, not asserted inline: this fixture's resume never re-enters the
+  // research port at all (the durable seed rehydrates in-service first), so an
+  // inline assertion on the resume branch would be unreachable and would pin
+  // nothing. What the port is ACTUALLY asked, and how often, is asserted below.
+  const researchRequests: Array<{ resumeRunId?: string; newRunId?: string; forceRefresh?: boolean }> = [];
   const research = {
     async run(request: { resumeRunId?: string; newRunId?: string; forceRefresh?: boolean }) {
       researchPortCalls += 1;
+      researchRequests.push(request);
       if (request.resumeRunId === undefined) researchModelCalls += 13;
-      else assert.equal(request.forceRefresh, true, "completed research resume must preserve original regen intent");
       return {
         schemaVersion: "1" as const,
         bookId: BOOK,
@@ -411,12 +425,16 @@ requiredTest("explicit parent resume reuses completed research seed and permits 
 
   const compilerRunIds: string[] = [];
   const compilerAttemptRoots: string[] = [];
+  // R-285 — the compiler run whose rejected drafts the NEXT round's attempt 1 may
+  // open on. Undefined for the base compile (there is no predecessor).
+  const compilerCarryOvers: Array<string | undefined> = [];
   let compiled: CandidateSnapshot | undefined;
   const compiler = {
-    async run(request: { resumeRunId?: string; attemptRoot: string }) {
+    async run(request: { resumeRunId?: string; attemptRoot: string; carryOverFromRunId?: string }) {
       assert.ok(request.resumeRunId);
       compilerRunIds.push(request.resumeRunId);
       compilerAttemptRoots.push(request.attemptRoot);
+      compilerCarryOvers.push(request.carryOverFromRunId);
       if (compilerRunIds.length === 1) {
         assert.equal(request.resumeRunId, COMPILER_RUN_ID);
         const created = await runStore.createRun({
@@ -490,6 +508,11 @@ requiredTest("explicit parent resume reuses completed research seed and permits 
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -544,8 +567,17 @@ requiredTest("explicit parent resume reuses completed research seed and permits 
   });
   assert.deepEqual(compilerRunIds, [COMPILER_RUN_ID, retryRunId]);
   assert.equal(compilerAttemptRoots[1], resolve(context.roots.attemptsRoot, "book-run-retry", "compiler-retry-1"));
+  // R-285 — the base compile has no predecessor to carry from; the deterministic
+  // retry is handed the base compiler run, whose `rejected/` directory holds the
+  // drafts its sections died on.
+  assert.deepEqual(compilerCarryOvers, [undefined, COMPILER_RUN_ID]);
   assert.equal(researchPortCalls, 1, "resume rehydrates the durable seed in-service and must NOT re-invoke the research port (task 11g)");
   assert.equal(researchModelCalls, 13, "resume must not repeat research model work");
+  assert.deepEqual(
+    researchRequests.map((call) => ({ resumeRunId: call.resumeRunId, forceRefresh: call.forceRefresh })),
+    [{ resumeRunId: undefined, forceRefresh: true }],
+    "the only research the port was asked for is the FIRST round's --regen research",
+  );
   assert.equal(reviewCalls, 1);
   assert.equal(events.filter((event) => event.phase === "research" && event.status === "STARTED").length, 1);
   assert.equal(events.filter((event) => event.phase === "research" && event.status === "COMPLETED").length, 1);
@@ -780,11 +812,15 @@ requiredTest("reconcile resume grants one operator-authorized compile attempt pa
   } as unknown as ResearchCandidateApplicationPort;
 
   const compilerRunIds: string[] = [];
+  // R-285 — operator attempt n opens on the drafts operator attempt n-1 left behind
+  // (and operator attempt 1 on the deterministic retry's).
+  const compilerCarryOvers: Array<string | undefined> = [];
   let staged: CandidateSnapshot | undefined;
   const compiler = {
-    async run(request: { resumeRunId?: string }) {
+    async run(request: { resumeRunId?: string; carryOverFromRunId?: string }) {
       assert.ok(request.resumeRunId);
       compilerRunIds.push(request.resumeRunId);
+      compilerCarryOvers.push(request.carryOverFromRunId);
       // The FIRST operator-authorized attempt (op-retry-1) also fails, recording a
       // durable FAILED run — the run returns to the exhausted state.
       if (request.resumeRunId === opRetry1RunId) {
@@ -861,6 +897,11 @@ requiredTest("reconcile resume grants one operator-authorized compile attempt pa
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -928,6 +969,7 @@ requiredTest("reconcile resume grants one operator-authorized compile attempt pa
   if (firstGrant.ok) throw new Error("operator attempt one is wired to fail in this fixture");
   assert.equal(firstGrant.error.code, "BOOK_RUN_COMPILER_FAILED");
   assert.deepEqual(compilerRunIds, [opRetry1RunId], "the operator grant starts a NEW compile control run");
+  assert.deepEqual(compilerCarryOvers, [retry1RunId], "operator attempt 1 opens on the deterministic retry's rejected drafts");
   assert.equal(operatorEvents().length, 1, "the operator authorization is durably recorded");
   assert.equal(operatorEvents()[0].status, "STARTED");
   assert.equal(operatorEvents()[0].detail, "action=OPERATOR_COMPILE_RETRY;priorExhaustedAttempts=2;operatorAttempt=1");
@@ -952,6 +994,7 @@ requiredTest("reconcile resume grants one operator-authorized compile attempt pa
   assert.ok(staged);
   assert.equal(secondGrant.value.candidate.candidateId, `${opRetry2RunId}-candidate`);
   assert.deepEqual(compilerRunIds, [opRetry1RunId, opRetry2RunId], "the second grant is a DISTINCT new compile control run");
+  assert.deepEqual(compilerCarryOvers, [retry1RunId, opRetry1RunId], "operator attempt n opens on operator attempt n-1's rejected drafts");
   assert.equal(operatorEvents().length, 2, "each grant is one logged attempt");
   assert.equal(operatorEvents()[1].detail, "action=OPERATOR_COMPILE_RETRY;priorExhaustedAttempts=3;operatorAttempt=2");
 });
@@ -1183,6 +1226,11 @@ requiredTest("reconcile resume un-wedges a RUNNING operator-retry compile run th
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -1453,6 +1501,11 @@ requiredTest("a transient QC round-commit failure leaves the judge run RUNNING s
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -1669,6 +1722,11 @@ requiredTest("resume after a crash inside fresh-qc abandons the dead judge run a
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -1912,6 +1970,11 @@ async function successorRecoveryHarness(
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -2336,6 +2399,11 @@ requiredTest("resume rehydrates a durable COMPLETED compile from an operator slo
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -2529,6 +2597,11 @@ requiredTest("resume with a durable COMPLETED compile event but a missing or mis
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -2759,6 +2832,11 @@ async function buildReviewSuccessorHarness(
   const service = new BookRunApplicationService({
     research, compiler, contentReader: reader, candidateQc, reviews, qc, promotion, currentPointer, runStore, stageCoordinator,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     clock: { now },
     ids: {
       nextRunId: () => bookRunId,
@@ -2956,6 +3034,11 @@ async function researchPinHarness(
     reviews,
     qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion,
     currentPointer,
     runStore,
@@ -3071,6 +3154,75 @@ requiredTest("a research-run pin cannot fabricate the control-run bind or reach 
   assert.equal(crossBook.ok, false);
   if (crossBook.ok) throw new Error("a cross-book intake must be rejected under a pin");
   assert.equal(crossBook.error.code, "BOOK_RUN_RESEARCH_MISMATCH");
+});
+
+// ── The 2026-09-04 live Franklin resume defect, at the wiring seam ───────────
+//
+// bookRunApplicationService passed `forceRefresh: input.researchRunId === undefined
+// && input.regen` — so ATTEMPT 2's second round (`--regen --resume-run-id <id>
+// --reconcile-unsettled`, run book-run-37fa7f92-bd58-4d5e-b589-c648722f56b5)
+// told the research port to DISCARD every bundle, minting a second research run
+// and re-researching the book from chapter 1 over the 16 durable sidecars round
+// 1 had already produced. --regen's only meaning on a RESUMED round is the
+// BOOK_RUN_ALREADY_PROMOTED pointer bypass.
+requiredTest("a resumed round never force-refreshes research, whether or not --regen is passed", async (context: TestContext) => {
+  const harness = await researchPinHarness(context, "resume-regen");
+  // Round 1: a FRESH --regen round that fails AT research — the live shape.
+  harness.control.intake = () => {
+    throw new Error("RESEARCH_FIXTURE_FAILED:chapter research invalid");
+  };
+  const first = await harness.service.run({ ...harness.request, regen: true });
+  assert.equal(first.ok, false);
+  if (first.ok) throw new Error("the fixture research port must fail the first round");
+  assert.equal(first.error.code, "BOOK_RUN_RESEARCH_FAILED");
+  assert.equal(harness.captured.length, 1);
+  assert.equal(harness.captured[0]?.newRunId, BOOK_RUN_ID, "a first round is a fresh control run");
+  assert.equal(harness.captured[0]?.forceRefresh, true, "a FIRST --regen round still refreshes research verbatim");
+
+  // Round 2: the operator repeats the same command with --resume-run-id.
+  harness.control.intake = (runId) => ({ intakeRunId: runId });
+  await harness.service.run({
+    ...harness.request,
+    regen: true,
+    resumeRunId: BOOK_RUN_ID,
+    reconcileUnsettled: true,
+  });
+  assert.equal(harness.captured.length, 2);
+  assert.deepEqual(
+    {
+      resumeRunId: harness.captured[1]?.resumeRunId,
+      newRunId: harness.captured[1]?.newRunId,
+      forceRefresh: harness.captured[1]?.forceRefresh,
+      reconcileUnsettled: harness.captured[1]?.reconcileUnsettled,
+    },
+    { resumeRunId: BOOK_RUN_ID, newRunId: undefined, forceRefresh: false, reconcileUnsettled: true },
+    "--regen on a resumed round keeps ONLY its promotion-pointer meaning",
+  );
+
+  // The same resume WITHOUT --regen sends a byte-identical research intent, so
+  // the operator's two spellings of the retry cannot diverge.
+  const plain = await researchPinHarness(context, "resume-noregen");
+  plain.control.intake = () => {
+    throw new Error("RESEARCH_FIXTURE_FAILED:chapter research invalid");
+  };
+  await plain.service.run({ ...plain.request, regen: true });
+  plain.control.intake = (runId) => ({ intakeRunId: runId });
+  await plain.service.run({ ...plain.request, resumeRunId: BOOK_RUN_ID, reconcileUnsettled: true });
+  assert.equal(plain.captured.length, 2);
+  assert.deepEqual(
+    {
+      resumeRunId: plain.captured[1]?.resumeRunId,
+      newRunId: plain.captured[1]?.newRunId,
+      forceRefresh: plain.captured[1]?.forceRefresh,
+      reconcileUnsettled: plain.captured[1]?.reconcileUnsettled,
+    },
+    {
+      resumeRunId: harness.captured[1]?.resumeRunId,
+      newRunId: harness.captured[1]?.newRunId,
+      forceRefresh: harness.captured[1]?.forceRefresh,
+      reconcileUnsettled: harness.captured[1]?.reconcileUnsettled,
+    },
+  );
 });
 
 requiredTest("R-001 a provider-blocked compile failure is NOT operator-retryable", () => {

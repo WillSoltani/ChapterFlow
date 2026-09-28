@@ -13,6 +13,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import {
@@ -22,6 +23,7 @@ import {
 } from "../../src/app/bookRunApplicationService.js";
 import {
   CandidateRepairApplicationPort,
+  REVIEW_REPAIR_STAGE_ID,
   type ReviewRepairApplicationRequest,
 } from "../../src/app/candidateRepairApplicationPort.js";
 import type { ModelTaskRunner } from "../../src/app/modelTaskRunner.js";
@@ -33,9 +35,10 @@ import type {
 import type { CandidateIdentity } from "../../src/contracts/v4Core.js";
 import { BOOK_PATTERN_AUDIT_LOGICAL_PATH, runBookPatternAudit } from "../../src/critics/bookPatternAudit.js";
 import type { DiagnosisLookup, RepairService } from "../../src/qc/repairCoordinator.js";
-import type { RepairHistoryStore } from "../../src/qc/repairHistoryStore.js";
+import { FileRepairHistoryStore, isQcLaneRecord, type RepairHistoryRecord, type RepairHistoryStore } from "../../src/qc/repairHistoryStore.js";
 import type { QcService } from "../../src/qc/qcTypes.js";
 import type { CanonicalReviewResult, ReviewIssue, ReviewService } from "../../src/review/reviewTypes.js";
+import { createBookWriteLock } from "../../src/books/bookLease.js";
 import { createFileRunStore } from "../../src/run-state/fileRunStore.js";
 import { createFileStageCoordinator } from "../../src/run-state/stageCoordinator.js";
 import type { ChapterV21 } from "../../src/types.js";
@@ -61,15 +64,36 @@ type ReviewRig = Readonly<{
   port: CandidateRepairApplicationPort;
   request: ReviewRepairApplicationRequest;
   predecessor: CandidateSnapshot;
+  /** The lane's real run store, so a case can seed the durable shape a killed
+   *  book-run leaves behind and read back what recovery wrote. */
+  runStore: ReturnType<typeof createFileRunStore>;
+  /** Where that store keeps its journals, for attempt-journal assertions. */
+  runRoot: string;
   counts: { model: number };
   prompts: Parameters<ModelTaskRunner["run"]>[0][];
+  /** Every repair-history record this lane appended, in order (R-170). */
+  appended: () => readonly RepairHistoryRecord[];
 }>;
 
 function reviewRig(
   context: TestContext,
-  options: Readonly<{ issues: readonly ReviewIssue[]; outcome?: CanonicalReviewResult["outcome"]; slug: string }>,
+  options: Readonly<{
+    issues: readonly ReviewIssue[];
+    outcome?: CanonicalReviewResult["outcome"];
+    slug: string;
+    /** Per-chapter writer output. Given the chapter number under repair and the
+     *  chapter as staged, returns what the writer hands back — so a case can make
+     *  ONE chapter of a multi-chapter ordinal come back byte-identical. Default:
+     *  the single-chapter repaired ch01, exactly as before. */
+    output?: (chapterNumber: number, chapter: ChapterV21) => ChapterV21;
+  }>,
 ): ReviewRig {
   const predecessor = portCandidate(context);
+  const chapterOf = (chapterNumber: number): ChapterV21 => JSON.parse(Buffer.from(
+    predecessor.files.find((file) => file.logicalPath.endsWith(
+      `ch${String(chapterNumber).padStart(2, "0")}.v21-native.chapter.json`,
+    ))!.bytes,
+  ).toString("utf8")) as ChapterV21;
   const chapterOne = JSON.parse(Buffer.from(predecessor.files[0].bytes).toString("utf8")) as ChapterV21;
   const replacement: ChapterV21 = {
     ...chapterOne,
@@ -130,9 +154,13 @@ function reviewRig(
     async diagnose() { return { ok: false, error: inert }; },
     async repairLedger() { return { ok: false, error: inert }; },
   };
+  // R-170: the review lane DOES append now — its own lane-discriminated record.
+  // A real (in-memory) store, so the record has to satisfy the same append the
+  // production store performs.
+  const appended: RepairHistoryRecord[] = [];
   const history: RepairHistoryStore = {
-    async list() { return { ok: true, value: [] }; },
-    async append() { throw new Error("unused: the review lane appends no QC repair-history record"); },
+    async list() { return { ok: true, value: [...appended] }; },
+    async append(record) { appended.push(record); return { ok: true, value: record }; },
   };
   const diagnoses: DiagnosisLookup = { async getDiagnosis() { return { ok: false, error: inert }; } };
   const repairs: RepairService = { async createSuccessor() { throw new Error("unused: review lane stages its own successor"); } };
@@ -159,7 +187,11 @@ function reviewRig(
         finishedAt: context.clock.now(),
       });
       assert.equal(finished.ok, true, JSON.stringify(finished));
-      return { attemptId: request.context.attemptId, outcome: "SUCCEEDED", output: replacement };
+      const chapterNumber = Number(/repair-ch(\d+)$/.exec(request.context.operationId)?.[1] ?? "0");
+      const output = options.output
+        ? options.output(chapterNumber, chapterOf(chapterNumber))
+        : replacement;
+      return { attemptId: request.context.attemptId, outcome: "SUCCEEDED", output };
     },
   };
   const port = new CandidateRepairApplicationPort({
@@ -179,12 +211,17 @@ function reviewRig(
   return {
     port,
     predecessor,
+    runStore,
+    runRoot,
     counts,
     prompts,
+    appended: (): readonly RepairHistoryRecord[] => appended,
     request: {
       bookId: PORT_BOOK,
       failedCandidate: FAILED,
       failedReviewId: failedReview.reviewId,
+      repairId: "review-repair-1",
+      ordinal: 1,
       successorCandidateId: "candidate-review-successor",
       repairRunId: `review-repair-run-${options.slug}`,
       sourceGitSha: "1".repeat(40),
@@ -337,6 +374,88 @@ requiredTest("R-224 PIN: an ERROR canonical review — the outcome a reader-lane
   assert.equal(repaired.error.code, "REVIEW_REPAIR_VERDICT_STALE");
   assert.ok(repaired.error.message.includes("outcome=ERROR"), repaired.error.message);
   assert.equal(rig.counts.model, 0);
+});
+
+requiredTest("R-170: repair-history ordinals are LANE-SCOPED, and each lane must carry its own shape", async (context: TestContext) => {
+  // Both lanes walk their own ordinal space, so review-repair ordinal 1 and
+  // qc-repair ordinal 1 are different transitions. A global uniqueness check
+  // would have made the FIRST review-lane record collide with the first QC one.
+  const booksRoot = resolve(context.roots.tempRoot, "history-lanes-books");
+  mkdirSync(booksRoot, { recursive: true });
+  const store = new FileRepairHistoryStore({ booksRoot, writeLock: createBookWriteLock({ booksRoot }) });
+  const book = "history-lanes";
+  const pair = { candidateId: "a", manifestDigest: "0".repeat(64) };
+  const qcRecord: RepairHistoryRecord = {
+    schemaVersion: "1",
+    repairId: "qc-repair-1",
+    bookId: book,
+    ordinal: 1,
+    predecessor: pair,
+    successor: { candidateId: "b", manifestDigest: "1".repeat(64) },
+    failedRoundId: "round-failed",
+    reviewId: "review-successor",
+    freshRoundId: "round-fresh",
+    qcOutcome: "PASS",
+    completedAt: context.clock.now(),
+  };
+  const reviewRecord: RepairHistoryRecord = {
+    schemaVersion: "1",
+    lane: "REVIEW",
+    repairId: "review-repair-1",
+    bookId: book,
+    ordinal: 1,
+    predecessor: pair,
+    successor: { candidateId: "c", manifestDigest: "2".repeat(64) },
+    failedReviewId: "panel-fail",
+    completedAt: context.clock.now(),
+  };
+  assert.equal((await store.append(qcRecord)).ok, true);
+  const both = await store.append(reviewRecord);
+  assert.equal(both.ok, true, JSON.stringify(both));
+  const listed = await store.list(book);
+  assert.ok(listed.ok, JSON.stringify(listed));
+  assert.equal(listed.value.length, 2, "both lanes' ordinal 1 persist and read back");
+  assert.deepEqual(listed.value.filter(isQcLaneRecord).map((r) => r.repairId), ["qc-repair-1"]);
+
+  // Within ONE lane the ordinal is still unique.
+  const clash = await store.append({ ...reviewRecord, repairId: "review-repair-1-again" });
+  assert.equal(clash.ok, false, JSON.stringify(clash));
+  if (!clash.ok) assert.equal(clash.error.code, "REPAIR_HISTORY_CONFLICT");
+
+  // A record wearing both lanes' fields is corruption, not a legacy shape.
+  const hybrid = await store.append({ ...reviewRecord, repairId: "hybrid", ordinal: 2, freshRoundId: "round-fresh" } as unknown as RepairHistoryRecord);
+  assert.equal(hybrid.ok, false, JSON.stringify(hybrid));
+  if (!hybrid.ok) assert.equal(hybrid.error.code, "REPAIR_HISTORY_INVALID");
+});
+
+requiredTest("R-170: a review-repair records its own lane-discriminated transition in repair-history", async (context: TestContext) => {
+  // Before this the lane wrote NOTHING: a live book carried a 4-line
+  // repair-history against 11 review-repair ordinals and 33 review-repair model
+  // admissions, so most of its repair transitions had no durable record at all.
+  const rig = reviewRig(context, { issues: [PANEL_BLOCKER], slug: "history" });
+  const result = await rig.port.runFromReviewFail(rig.request);
+  assert.equal(result.ok, true, result.ok ? "" : JSON.stringify(result.error));
+  if (!result.ok) throw new Error("unreachable");
+
+  assert.equal(rig.appended().length, 1, JSON.stringify(rig.appended()));
+  const record = rig.appended()[0];
+  assert.equal(isQcLaneRecord(record), false, "a review-lane transition must never read as a QC-lane one");
+  assert.equal(record.lane, "REVIEW");
+  assert.equal(record.repairId, rig.request.repairId);
+  assert.equal(record.ordinal, rig.request.ordinal);
+  assert.deepEqual(record.predecessor, rig.request.failedCandidate);
+  assert.equal(record.successor.candidateId, rig.request.successorCandidateId);
+  assert.equal(record.successor.manifestDigest, result.value.successor.manifest.manifestDigest);
+  if (record.lane === "REVIEW") assert.equal(record.failedReviewId, rig.request.failedReviewId);
+  // It records NO fresh round and NO qc outcome: this lane owns neither, and
+  // inventing them is what would have let it reach the QC lane's diagnosis gate.
+  assert.equal("freshRoundId" in record, false, JSON.stringify(record));
+  assert.equal("qcOutcome" in record, false, JSON.stringify(record));
+
+  // A REPLAY re-reads the COMPLETED run and appends nothing further.
+  const replay = await rig.port.runFromReviewFail(rig.request);
+  assert.equal(replay.ok, true, replay.ok ? "" : JSON.stringify(replay.error));
+  assert.equal(rig.appended().length, 1, "a replay must not stack a second record");
 });
 
 requiredTest("a review-repair replays idempotently: a second call re-reads its successor with zero new model calls", async (context: TestContext) => {
@@ -631,6 +750,291 @@ requiredTest("replayed COMPLETED ordinals do not consume the spend cap: a resume
     if (saved === undefined) delete process.env.CHAPTERFLOW_REVIEW_REPAIR_ROUNDS;
     else process.env.CHAPTERFLOW_REVIEW_REPAIR_ROUNDS = saved;
   }
+});
+
+// ────────────────────────────────────────────────────────────────────────────
+// The killed-process wedge: a RUNNING review-repair run whose admitted attempt
+// never settled. Live on the Franklin canary 2026-09-08 — book-run
+// book-run-4dc2a413…, run review-repair-5-run-90beea…, attempt repair-ch02
+// admitted 12:39:09Z, staleAt 13:09:12Z — where EVERY resume, with or without
+// --reconcile-unsettled, answered REVIEW_REPAIR_ATTEMPT_UNCERTAIN and the book
+// could never advance again.
+// ────────────────────────────────────────────────────────────────────────────
+
+const WEDGED_ATTEMPT = "revrep-wedged-ch02";
+
+/** Stage a RUNNING review-repair run carrying one admitted attempt, exactly as
+ *  a killed process leaves it. `staleAfterMs` is the attempt's lease; advancing
+ *  the clock past it is what turns the projected attempt status from ACTIVE
+ *  into STALE (runProjection.attemptSnapshot). */
+async function seedWedgedReviewRepairRun(
+  context: TestContext,
+  rig: ReviewRig,
+  options: Readonly<{ leaseMs: number; advanceMs: number; sourceGitSha?: string; settleUnknown?: boolean }>,
+): Promise<void> {
+  const created = await rig.runStore.createRun({
+    schemaVersion: "1",
+    bookId: PORT_BOOK,
+    runId: rig.request.repairRunId,
+    commandId: "review-repair",
+    sourceGitSha: options.sourceGitSha ?? rig.request.sourceGitSha,
+    requiredStages: [REVIEW_REPAIR_STAGE_ID],
+    requiredInventory: rig.predecessor.files.map(({ kind, logicalPath, mediaType }) => ({ kind, logicalPath, mediaType })),
+    inputCandidate: FAILED,
+    attemptLimits: { run: 1, byStage: { [REVIEW_REPAIR_STAGE_ID]: 1 } },
+    createdAt: context.clock.now(),
+  });
+  assert.equal(created.ok, true, JSON.stringify(created));
+  const admittedAt = context.clock.now();
+  const admitted = await rig.runStore.admitAttempt({
+    bookId: PORT_BOOK,
+    runId: rig.request.repairRunId,
+    attemptId: WEDGED_ATTEMPT,
+    stageId: REVIEW_REPAIR_STAGE_ID,
+    operationId: "repair-ch02",
+    admittedAt,
+    staleAt: new Date(Date.parse(admittedAt) + options.leaseMs).toISOString(),
+  });
+  assert.equal(admitted.ok, true, JSON.stringify(admitted));
+  if (options.settleUnknown === true) {
+    const settled = await rig.runStore.finishAttempt({
+      bookId: PORT_BOOK,
+      runId: rig.request.repairRunId,
+      attemptId: WEDGED_ATTEMPT,
+      outcome: "UNKNOWN",
+      finishedAt: context.clock.now(),
+    });
+    assert.equal(settled.ok, true, JSON.stringify(settled));
+  }
+  if (options.advanceMs > 0) context.clock.advance(options.advanceMs);
+}
+
+/** Every ATTEMPT_FINISHED record the run's durable journal carries. */
+function attemptJournal(rig: ReviewRig): readonly Record<string, unknown>[] {
+  const path = resolve(rig.runRoot, "books", PORT_BOOK, "runs", rig.request.repairRunId, "attempts.jsonl");
+  return readFileSync(path, "utf8")
+    .split("\n")
+    .filter((line) => line.trim().length > 0)
+    .map((line) => JSON.parse(line) as Record<string, unknown>);
+}
+
+const WEDGE_ISSUES: readonly ReviewIssue[] = [PANEL_BLOCKER];
+
+requiredTest("a STALE admitted review-repair attempt is reconciled under operator consent and the run is driven terminal FAILED", async (context: TestContext) => {
+  const rig = reviewRig(context, { slug: "review-repair-wedge-stale", issues: WEDGE_ISSUES });
+  await seedWedgedReviewRepairRun(context, rig, { leaseMs: 60_000, advanceMs: 120_000 });
+
+  const repaired = await rig.port.runFromReviewFail({ ...rig.request, reconcileUnsettled: true });
+
+  // The lane answers with its ORDINARY terminal failure — the same answer an
+  // already-FAILED ordinal gives — which is what the caller's ordinal walk
+  // knows how to step past (SKIP_FAILED_REPAIR_RUN).
+  assert.equal(repaired.ok, false, JSON.stringify(repaired));
+  if (repaired.ok) throw new Error("a reconciled wedge must not repair under the dead run id");
+  assert.equal(repaired.error.code, "REVIEW_REPAIR_RUN_TERMINAL");
+  assert.match(repaired.error.message, /review-repair run is FAILED/);
+  assert.equal(rig.counts.model, 0, "recovery must burn zero model calls");
+
+  const recovered = await rig.runStore.readRun(PORT_BOOK, rig.request.repairRunId, context.clock.now());
+  assert.equal(recovered.ok, true, JSON.stringify(recovered));
+  if (!recovered.ok) return;
+  assert.equal(recovered.value.status, "FAILED");
+  assert.equal(recovered.value.attempts.length, 1);
+  assert.equal(recovered.value.attempts[0].status, "ABANDONED");
+  assert.ok(recovered.value.terminalReason?.includes("RECONCILED_UNSETTLED_ON_RESUME"), recovered.value.terminalReason);
+
+  // Durably marked as RECOVERY, not as a real model outcome.
+  const reconciled = attemptJournal(rig).filter(
+    (record) => record.type === "ATTEMPT_FINISHED" && record.outcome === "ABANDONED" && record.detail === "RECONCILED_UNSETTLED_ON_RESUME",
+  );
+  assert.equal(reconciled.length, 1);
+  assert.equal(reconciled[0].attemptId, WEDGED_ATTEMPT);
+
+  // FAILED is exactly the durable shape `#chooseLaneOrdinal` walks past — pinned
+  // end to end by "a FAILED review-repair ordinal no longer wedges the book",
+  // which seeds this same status and reaches review-repair-2. The walk chose
+  // THIS ordinal before the port was called, so the next ordinal is minted on
+  // the NEXT resume, never inside the same invocation.
+});
+
+requiredTest("an ACTIVE review-repair attempt is never abandoned, even with operator consent", async (context: TestContext) => {
+  const rig = reviewRig(context, { slug: "review-repair-wedge-active", issues: WEDGE_ISSUES });
+  // Lease still live: the attempt may be a real process still working.
+  await seedWedgedReviewRepairRun(context, rig, { leaseMs: 3_600_000, advanceMs: 0 });
+
+  const repaired = await rig.port.runFromReviewFail({ ...rig.request, reconcileUnsettled: true });
+  assert.equal(repaired.ok, false, JSON.stringify(repaired));
+  if (repaired.ok) throw new Error("a live attempt must never be replayed");
+  assert.equal(repaired.error.code, "REVIEW_REPAIR_ATTEMPT_UNCERTAIN");
+
+  const untouched = await rig.runStore.readRun(PORT_BOOK, rig.request.repairRunId, context.clock.now());
+  assert.equal(untouched.ok, true);
+  if (!untouched.ok) return;
+  assert.equal(untouched.value.status, "RUNNING", "an active attempt's run must stay open");
+  assert.equal(untouched.value.attempts[0].status, "ACTIVE");
+  assert.equal(attemptJournal(rig).filter((record) => record.type === "ATTEMPT_FINISHED").length, 0, "nothing was written");
+});
+
+requiredTest("without --reconcile-unsettled a stale admitted review-repair attempt still refuses replay and writes nothing", async (context: TestContext) => {
+  const rig = reviewRig(context, { slug: "review-repair-wedge-noconsent", issues: WEDGE_ISSUES });
+  await seedWedgedReviewRepairRun(context, rig, { leaseMs: 60_000, advanceMs: 120_000 });
+
+  const repaired = await rig.port.runFromReviewFail(rig.request);
+  assert.equal(repaired.ok, false, JSON.stringify(repaired));
+  if (repaired.ok) throw new Error("no-consent behaviour must be byte-identical to today");
+  assert.equal(repaired.error.code, "REVIEW_REPAIR_ATTEMPT_UNCERTAIN");
+  assert.match(repaired.error.message, /admitted review-repair work is unsettled; replay refused/);
+
+  const untouched = await rig.runStore.readRun(PORT_BOOK, rig.request.repairRunId, context.clock.now());
+  assert.equal(untouched.ok, true);
+  if (!untouched.ok) return;
+  assert.equal(untouched.value.status, "RUNNING");
+  assert.equal(untouched.value.attempts[0].status, "STALE");
+  assert.equal(attemptJournal(rig).filter((record) => record.type === "ATTEMPT_FINISHED").length, 0, "nothing was written");
+});
+
+requiredTest("an UNKNOWN review-repair attempt is reconciled exactly like a STALE one", async (context: TestContext) => {
+  const rig = reviewRig(context, { slug: "review-repair-wedge-unknown", issues: WEDGE_ISSUES });
+  // A recorded UNKNOWN outcome is already settled, so reconcileAttempt answers
+  // CONFLICT for it — tolerated, exactly as the compiler lane tolerates it — and
+  // the run still has to reach a terminal state.
+  await seedWedgedReviewRepairRun(context, rig, { leaseMs: 60_000, advanceMs: 0, settleUnknown: true });
+
+  const repaired = await rig.port.runFromReviewFail({ ...rig.request, reconcileUnsettled: true });
+  assert.equal(repaired.ok, false, JSON.stringify(repaired));
+  if (repaired.ok) throw new Error("an UNKNOWN attempt must not be replayed");
+  assert.equal(repaired.error.code, "REVIEW_REPAIR_RUN_TERMINAL");
+
+  const recovered = await rig.runStore.readRun(PORT_BOOK, rig.request.repairRunId, context.clock.now());
+  assert.equal(recovered.ok, true);
+  if (!recovered.ok) return;
+  assert.equal(recovered.value.status, "FAILED");
+  assert.equal(rig.counts.model, 0);
+});
+
+requiredTest("the wedge is reconciled by READING the stored run: a different sourceGitSha never re-creates its definition", async (context: TestContext) => {
+  const rig = reviewRig(context, { slug: "review-repair-wedge-sha", issues: WEDGE_ISSUES });
+  // The killed run was recorded under a different checkout. fileRunStore.createRun
+  // deep-compares definitions and answers CONFLICT, so recovery that went through
+  // createRun could never un-wedge this book.
+  await seedWedgedReviewRepairRun(context, rig, { leaseMs: 60_000, advanceMs: 120_000, sourceGitSha: "9".repeat(40) });
+
+  const repaired = await rig.port.runFromReviewFail({ ...rig.request, reconcileUnsettled: true });
+  assert.equal(repaired.ok, false, JSON.stringify(repaired));
+  if (repaired.ok) throw new Error("the wedged run must not be repaired under a fresh definition");
+  assert.equal(repaired.error.code, "REVIEW_REPAIR_RUN_TERMINAL", `no CONFLICT path: ${JSON.stringify(repaired)}`);
+  assert.doesNotMatch(repaired.error.message, /CONFLICT/);
+
+  const recovered = await rig.runStore.readRun(PORT_BOOK, rig.request.repairRunId, context.clock.now());
+  assert.equal(recovered.ok, true);
+  if (!recovered.ok) return;
+  assert.equal(recovered.value.status, "FAILED");
+  assert.equal(recovered.value.definition.sourceGitSha, "9".repeat(40), "the stored definition is never rewritten");
+});
+
+// ────────────────────────────────────────────────────────────────────────────
+// A DECLINED chapter (the live Franklin ch06 wedge).
+//
+// The panel filed READER.BLOCKING.schema_or_app_breaking against ch06 for a
+// defect that lived in the reader-doc RENDERER (ten literal spaces before every
+// "Back:" line), not in the chapter JSON. The writer was handed a clean chapter,
+// had nothing to fix, and returned it unchanged — and the ordinal answered
+// REPAIR_OUTPUT_NO_CHANGE and threw away chapters 1 and 4, which had already
+// been repaired in that same ordinal. Every later ordinal replayed the same
+// stored FAIL review and died at ch06 again: 9 of 20 ordinals burned on a
+// deterministic wall.
+//
+// One unchanged chapter is now DECLINED and carried into the successor as-is
+// while the rest of the ordinal completes — the panel re-judges it on the
+// successor. All-unchanged stays fail-closed, because a byte-identical candidate
+// must never be re-reviewed as new work.
+// ────────────────────────────────────────────────────────────────────────────
+
+const CH02_RENDERER_BLOCKER: ReviewIssue = {
+  code: "READER.BLOCKING.schema_or_app_breaking",
+  severity: "BLOCKER",
+  message: "every 'Back:' line in all review cards is preceded by roughly ten literal space characters",
+  location: "ch02/seat-skeptic/Review cards (all 7 cards)",
+};
+
+/** Capture stderr for the duration of one call — the declined record is a stderr
+ *  line, so the test has to read what an operator would read. */
+async function withCapturedStderr<T>(run: () => Promise<T>): Promise<{ value: T; lines: readonly string[] }> {
+  const lines: string[] = [];
+  const original = console.error;
+  console.error = (...args: unknown[]): void => { lines.push(args.map((arg) => String(arg)).join(" ")); };
+  try {
+    return { value: await run(), lines };
+  } finally {
+    console.error = original;
+  }
+}
+
+requiredTest("a chapter the writer returns UNCHANGED is DECLINED and carried as-is; the ordinal still completes for the chapter that changed", async (context: TestContext) => {
+  const rig = reviewRig(context, {
+    slug: "review-repair-declined-mixed",
+    issues: [PANEL_BLOCKER, CH02_RENDERER_BLOCKER],
+    // ch01 is genuinely repaired; ch02 comes back byte-identical.
+    output: (chapterNumber, chapter) => chapterNumber === 1
+      ? { ...chapter, hook: "A repaired opening names the ruling the panel said the chapter never issued." }
+      : chapter,
+  });
+
+  const captured = await withCapturedStderr(() => rig.port.runFromReviewFail(rig.request));
+  const repaired = captured.value;
+  if (!repaired.ok) throw new Error(`a mixed ordinal must complete: ${JSON.stringify(repaired.error)}`);
+
+  assert.deepEqual([...repaired.value.targetChapterNumbers], [1, 2]);
+  assert.equal(rig.counts.model, 2, "both named chapters are still put in front of the writer");
+
+  // The declined chapter reaches the successor BYTE-IDENTICAL — treated exactly
+  // like a chapter the ordinal never targeted.
+  const beforeTwo = rig.predecessor.files.find((file) => file.logicalPath.endsWith("ch02.v21-native.chapter.json"))!;
+  const afterTwo = repaired.value.successor.files.find((file) => file.logicalPath === beforeTwo.logicalPath)!;
+  assert.ok(
+    Buffer.from(afterTwo.bytes).equals(Buffer.from(beforeTwo.bytes)),
+    "a declined chapter must be carried through byte-identical",
+  );
+  // ...and the chapter that DID change is not thrown away with it.
+  const beforeOne = rig.predecessor.files.find((file) => file.logicalPath.endsWith("ch01.v21-native.chapter.json"))!;
+  const afterOne = repaired.value.successor.files.find((file) => file.logicalPath === beforeOne.logicalPath)!;
+  assert.ok(!Buffer.from(afterOne.bytes).equals(Buffer.from(beforeOne.bytes)), "the repaired chapter must be applied");
+
+  // The successor is a real, distinct candidate the panel can re-review.
+  assert.equal(repaired.value.successor.manifest.parentCandidateId, FAILED.candidateId);
+  assert.notEqual(repaired.value.successor.manifest.manifestDigest, FAILED.manifestDigest);
+  const run = await rig.runStore.readRun(PORT_BOOK, rig.request.repairRunId, context.clock.now());
+  assert.equal(run.ok && run.value.status, "COMPLETED");
+
+  // The decline is RECORDED, naming the chapter and the reason.
+  const declined = captured.lines.filter((line) => line.includes("REPAIR_CHAPTER_DECLINED"));
+  assert.equal(declined.length, 1, JSON.stringify(captured.lines));
+  assert.ok(declined[0].includes("chapter=2"), declined[0]);
+  assert.ok(declined[0].includes("action=REPAIR_CHAPTER_DECLINED"), declined[0]);
+  assert.ok(declined[0].includes("reason=unchanged-with-blockers"), declined[0]);
+
+  // Provenance: a declined chapter adds nothing of its own to the ledger — the
+  // ordinal records ONE transition, exactly as it does when every chapter changed.
+  assert.equal(rig.appended().length, 1, JSON.stringify(rig.appended()));
+});
+
+requiredTest("an ordinal whose EVERY targeted chapter comes back unchanged still fails closed with REPAIR_OUTPUT_NO_CHANGE", async (context: TestContext) => {
+  const rig = reviewRig(context, {
+    slug: "review-repair-declined-all",
+    issues: [PANEL_BLOCKER, CH02_RENDERER_BLOCKER],
+    output: (_chapterNumber, chapter) => chapter,
+  });
+
+  const repaired = await rig.port.runFromReviewFail(rig.request);
+  assert.equal(repaired.ok, false, JSON.stringify(repaired));
+  if (repaired.ok) throw new Error("a byte-identical candidate must never be staged for re-review");
+  assert.equal(repaired.error.code, "REPAIR_OUTPUT_NO_CHANGE");
+  assert.equal(repaired.error.message, "replacement did not change chapter 1");
+
+  const run = await rig.runStore.readRun(PORT_BOOK, rig.request.repairRunId, context.clock.now());
+  assert.equal(run.ok && run.value.status, "FAILED");
+  assert.equal(run.ok && run.value.terminalReason, "replacement did not change chapter 1");
+  assert.equal(rig.appended().length, 0, "nothing is promoted, so nothing is recorded");
 });
 
 finishV25Tests().catch((error: unknown) => {

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,10 +10,17 @@ import { bookDesignPath, writeJsonFile } from "../../src/artifacts/artifactStore
 import { deriveBookDesign } from "../../src/compiler/bookDesign.js";
 import { compileChapterBlueprint } from "../../src/compiler/chapterBlueprint.js";
 import { compileSourcePacketFromSidecar } from "../../src/compiler/sourcePacket.js";
+import { MAX_READER_SEAT_ATTEMPTS, READER_PANEL_SEATS } from "../../src/review/laneOrchestrator.js";
 import type { ProcessResult, ProcessSpec, ProcessSupervisor } from "../../src/runtime/processTypes.js";
 import type { SourceSidecarV2 } from "../../src/source/sidecarSchema.js";
 import { REVIEW_FACTORS } from "../../src/artifacts/artifactTypes.js";
 import { compileCreditFixture, creditChapterSpec } from "../fixtures/creditBookFixture.js";
+import {
+  CHAPTER_EDIT_PROVENANCE_LOGICAL_PATH,
+  CHAPTER_EDIT_PROVENANCE_SCHEMA_VERSION,
+  summarizeChapterEditProvenance,
+  type ChapterEditProvenanceFile,
+} from "../../src/app/chapterEditProvenance.js";
 import { finishV25Tests, requiredTest } from "./harness.js";
 
 const PIPELINE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -241,11 +248,35 @@ function creditBreakdown() {
     "Small checks work best when they fit a real pay plan.",
     "Each saved note gives the next choice a firm base.",
     "Facts come first, then action, then one more clear check.",
+    // Package 1B (SEC128): the six examples of this fixture cite the FICO and CFPB
+    // cases, so the chapter's reader-visible prose has to TEACH them. Placed in the
+    // full read, which SEC120's standalone haystack excludes, and kept to the same
+    // short declarative shape as the rest of this breakdown so the ease band holds.
+    "Credit reports hold the account record.",
+    "Lenders use account information from those reports.",
+    "A score sits on a 300 to 850 scale.",
+    "Credit utilization is one input behind it.",
+    "The Federal Reserve explains the same split.",
+    "A file can hold account balances and payment history.",
   ].join(" ");
   assert.ok(fastRead.length >= 350);
   assert.ok(deepRead.length >= 1_000);
   assert.ok(fullRead.length >= 2_400);
   return { fastRead, deepRead, fullRead };
+}
+
+/** The editor's output document for the composition fixture's one chapter. */
+function chapterEditOf(fixture: ReturnType<typeof compilerOutputs>) {
+  return {
+    schemaVersion: "chapter-edit-v1",
+    chapterId: `${BOOK}-ch01`,
+    sections: {
+      "summary-pack": fixture.summary,
+      "example-pack": fixture.examples,
+      "learning-pack": fixture.learning,
+      "action-pack": fixture.action,
+    },
+  };
 }
 
 function compilerOutputs(fixtureRoot: string) {
@@ -306,16 +337,23 @@ function compilerOutputs(fixtureRoot: string) {
         ?? blueprint.reservedVariety.allowedNames[index % blueprint.reservedVariety.allowedNames.length]
         ?? "Maya";
       const caseId = slot.requiredCaseIds[0] ?? packet.namedCases[0].id;
-      const caseAnchor = packet.allowedAnchors.find((anchor) => anchor.id === caseId);
-      const hardSpecifics = caseAnchor?.hardSpecifics?.slice(0, 2).join(" and ")
-        ?? "credit reports and account balances";
+      const factId = slot.requiredFactIds[0] ?? packet.facts[0].id;
+      // Package 1B: SEC39 now draws its overlap terms from the cited fact's MECHANISM
+      // and WHY-WRONG only (never its entities, numbers or headline claim), so a
+      // whyItMatters that restates the case's proper nouns no longer counts as
+      // explaining the fact. This fixture's line was the generic tie-back the check is
+      // aimed at; it now carries the fact's own reasoning, which is what a compliant
+      // example does. Q06 PR 2 (owner decision D16): the closing "This example stays
+      // tied to <case specifics>" sentence went with SEC33's floor, because SEC137 now
+      // refuses a whyItMatters that names the source case.
+      const fact = packet.facts.find((entry) => entry.id === factId);
       return {
         ...template,
         slotId: slot.slotId,
         scenario: oldName ? template.scenario.replaceAll(oldName, protagonist) : template.scenario,
-        whyItMatters: `The action changes report-facing account information, so a smaller visible balance gives a lender different evidence to interpret. This example stays tied to ${hardSpecifics}.`,
+        whyItMatters: `${fact?.mechanism ?? ""} The action changes report-facing account information, so a smaller visible balance gives a lender different evidence to interpret.`.trim(),
         sourceAnchorIds: [caseId],
-        sourceFactIds: [slot.requiredFactIds[0] ?? packet.facts[0].id],
+        sourceFactIds: [factId],
         namedCaseIds: [caseId],
       };
     }),
@@ -396,12 +434,27 @@ function compilerOutputs(fixtureRoot: string) {
 /** A schema-valid reader-experience content object (the runtime stamps the
  *  schema/reviewerRole/rubricVersion + hash bindings on top). Empty findings +
  *  SHIP keep the panel PASS so the fixture book still promotes. */
-function readerReview(): Record<string, unknown> {
+function readerReview(questions: ReadonlyArray<{ correctIndex: number }>): Record<string, unknown> {
   const scores: Record<string, number> = {};
   for (const factor of REVIEW_FACTORS) scores[factor] = 82;
+  const questionCount = questions.length;
   return {
     scores,
-    quizDerivation: { answers: [], mechanisms: [], confidence: [], ambiguities: [], tells: [] },
+    // One derivation per question (R-133): the strict reader assembly rejects a
+    // seat whose positional derivation does not cover the chapter's quiz.
+    //
+    // R-131: the derivation is adjudicated against the stored key now. This
+    // fixture is a CLEAN panel read whose whole job is to let the book promote,
+    // so its seats derive the fixture's own key — answering "a" everywhere would
+    // assert that every non-"a"-keyed question is mis-keyed, block the review,
+    // and route the run into repair.
+    quizDerivation: {
+      answers: questions.map((question) => "abc"[question.correctIndex]),
+      mechanisms: Array.from({ length: questionCount }, (_value, index) => `the prose settles q${index + 1}`),
+      confidence: Array.from({ length: questionCount }, () => "high"),
+      ambiguities: Array.from({ length: questionCount }, () => ""),
+      tells: [],
+    },
     recommendation: "SHIP",
     blockingFindings: [],
     escalationSignals: [],
@@ -409,6 +462,31 @@ function readerReview(): Record<string, unknown> {
     strongestEvidence: [],
     weakestEvidence: [],
     oneParagraphVerdict: "The chapter is usable and clear.",
+  };
+}
+
+/** A schema-valid catalog-rubric reader block, in the book-score skill's own
+ *  JSON shape. 84 across the board clears the default promotion bar of 80 with
+ *  every factor above the 70 floor, so the fixture book still promotes. */
+function catalogRubricReader(number: number): Record<string, unknown> {
+  const scores: Record<string, number> = {};
+  for (const factor of REVIEW_FACTORS) scores[factor] = 84;
+  return {
+    reader: number,
+    gate_verdict: "PASS",
+    gate_failures: "none",
+    ...scores,
+    book3_churn: "LOW",
+    // The v2 template's texture axes, apparatus quotes and texture note. The
+    // strict assembly requires every declared field, so a fixture that answers
+    // only the older shape is refused — which is the point of requiring them.
+    scene_skeleton: "LOW",
+    repeated_unit: "LOW",
+    prop_stamp: "LOW",
+    proxy_cast: "LOW",
+    apparatus_quotes: "none",
+    texture_note: "fixture rubric reader: no dominant repeated shape",
+    note: "fixture rubric reader: strongest retention; weakest limits",
   };
 }
 
@@ -425,10 +503,17 @@ class FixtureProcessSupervisor implements ProcessSupervisor {
     // judge call with a low-confidence verdict — never a confident wrong-key flag —
     // so the fixture book still promotes, without consuming the ordered pipeline
     // outputs. The judge system prompt is the reliable, count-independent marker.
-    const isQuizKeyJudge = new TextDecoder().decode(spec.stdin).includes("answer-key auditor");
+    const stdin = new TextDecoder().decode(spec.stdin);
+    const isQuizKeyJudge = stdin.includes("answer-key auditor");
+    // Fresh-qc also runs the source-fidelity judge, once per chapter source
+    // chunk. Answer it with an empty finding set - never a source blocker - so
+    // the fixture book still promotes without consuming ordered outputs.
+    const isSourceFidelityJudge = stdin.includes("source-fidelity auditor");
     const output = isQuizKeyJudge
       ? { index: 0, confidence: "low", correctText: "scripted judge choice", reason: "fixture judge verdict" }
-      : this.#outputs.shift();
+      : isSourceFidelityJudge
+        ? { findings: [] }
+        : this.#outputs.shift();
     if (output === undefined) throw new Error("fixture process received an unexpected model call");
     this.specs.push(spec);
     return {
@@ -456,12 +541,25 @@ requiredTest("production composition reaches isolated local promotion and exact 
     compilerFixture.examples,
     compilerFixture.learning,
     compilerFixture.action,
+    // Package 2B — the whole-chapter EDITOR call, which production composition now
+    // makes once per chapter between the last section pack and the canonical
+    // review. The fixture returns the four packs UNCHANGED: this test is about the
+    // pass being composed, reaching the process boundary and recording what it did
+    // end to end, and an identity edit passes the same gates and the same
+    // preservation guard a real one has to, without re-tuning prose that the ship
+    // gate downstream also judges.
+    chapterEditOf(compilerFixture),
     // Canonical review = semantic panel: baseline model review first, then the
     // IMP-20 blind reader panel — three reader-experience seats per chapter.
     { outcome: "PASS", issues: [] },
-    readerReview(),
-    readerReview(),
-    readerReview(),
+    readerReview(compilerFixture.learning.quiz.questions),
+    readerReview(compilerFixture.learning.quiz.questions),
+    readerReview(compilerFixture.learning.quiz.questions),
+    // R-080 — the whole-book catalog-rubric panel, after the fresh-qc PASS and
+    // before promotion: three readers over the one-chapter fixture book.
+    catalogRubricReader(1),
+    catalogRubricReader(2),
+    catalogRubricReader(3),
   ]);
   const v25Root = resolve(roots.tempRoot, "composition-v25");
   const attemptRoot = resolve(roots.attemptsRoot, "composition-run");
@@ -507,15 +605,65 @@ requiredTest("production composition reaches isolated local promotion and exact 
   assert.equal(current.value.currentRevision, 1);
   assert.equal(current.value.manifest.manifestDigest, result.value.candidate.manifestDigest);
   assert.equal(current.value.files.filter((file) => file.kind === "CHAPTER").length, 1);
+  // Package 2B — the promoted candidate carries what the editor did, end to end.
+  const editRecordFile = current.value.files.find((file) => file.logicalPath === CHAPTER_EDIT_PROVENANCE_LOGICAL_PATH);
+  assert.ok(editRecordFile, "the promoted candidate must carry the chapter-edit provenance sidecar");
+  const editRecord = JSON.parse(Buffer.from(editRecordFile.bytes).toString("utf8")) as ChapterEditProvenanceFile;
+  assert.equal(editRecord.schemaVersion, CHAPTER_EDIT_PROVENANCE_SCHEMA_VERSION);
+  assert.deepEqual(editRecord.chapters.map((entry) => entry.status), ["EDITED"]);
+  assert.equal(editRecord.attempts, 1);
+  // …and the release sidecar summarizes it from that same candidate evidence.
+  assert.deepEqual(summarizeChapterEditProvenance(editRecordFile.bytes), {
+    runId: editRecord.runId,
+    attempts: 1,
+    edited: 1,
+    skipped: 0,
+    reverted: 0,
+    error: 0,
+    disabled: 0,
+    advisoryApplied: false,
+  });
 
-  const judgeSpecCount = (specs: readonly ProcessSpec[]): number =>
-    specs.filter((spec) => new TextDecoder().decode(spec.stdin).includes("answer-key auditor")).length;
-  const judgeInitial = judgeSpecCount(supervisor.specs);
+  const specCount = (specs: readonly ProcessSpec[], marker: string): number =>
+    specs.filter((spec) => new TextDecoder().decode(spec.stdin).includes(marker)).length;
+  const rubricSpecCount = (specs: readonly ProcessSpec[]): number =>
+    specCount(specs, "on a content-quality panel scoring");
+  const judgeInitial = specCount(supervisor.specs, "answer-key auditor");
   assert.ok(judgeInitial >= 1, "at least one quiz-key judge task must cross the process boundary during live fresh-qc");
+  // Fresh-qc runs a SECOND judge: one source-fidelity call per chapter source
+  // chunk. This fixture book has one chapter and no source text, so its
+  // fidelity judgment is a single model-memory call.
+  const fidelityInitial = specCount(supervisor.specs, "source-fidelity auditor");
+  assert.equal(fidelityInitial, 1, "the source-fidelity judge crosses the process boundary too");
   assert.equal(
     supervisor.specs.length,
-    10 + judgeInitial,
-    "research, compiler, baseline review, three-seat reader panel, plus one fresh-qc quiz-key judge call per quiz question",
+    14 + judgeInitial + fidelityInitial,
+    // MEASURED on THIS merge (this branch + main@d69f3f686, #543's whole-chapter
+    // editor), by re-running the case — not carried over from either side. The
+    // fixed part is 14, both PRs' additions counted, neither replacing the other:
+    //   0  bibliography researcher          | the 10 main already had before
+    //   1  chapter-source researcher        | #542/#543/this PR: 2 research
+    //   2  SummaryPack writer               | + 4 pack writers + 1 baseline
+    //   3  ExamplePack writer               | review + 3 reader-panel seats
+    //   4  LearningPack writer              |
+    //   5  ActionPack writer                |
+    //   7  baseline canonical review        |
+    //   8-10 three reader-panel seats       |
+    //   6  Chapter Editor  ......... +1, #543 (one call per chapter)
+    //   11-13 catalog-rubric readers  +3, #542 (three whole-book readers)
+    // and the two variable parts are named rather than numbered: judgeInitial,
+    // one answer-key call per quiz question, and fidelityInitial, one
+    // source-fidelity call per chapter source chunk (1 here — one chapter, no
+    // source text, so a single model-memory call).
+    "research, compiler, the whole-chapter editor, baseline review, three-seat reader panel,"
+    + " one fresh-qc quiz-key judge call per quiz question,"
+    + " one source-fidelity judge call per chapter source chunk,"
+    + " plus the three whole-book catalog-rubric readers",
+  );
+  assert.equal(
+    supervisor.specs.filter((spec) => new TextDecoder().decode(spec.stdin).includes("You are the Chapter Editor")).length,
+    1,
+    "production composition must run the whole-chapter editor exactly once for this one-chapter book",
   );
   assert.equal(supervisor.remaining(), 0);
   assert.ok(
@@ -525,6 +673,11 @@ requiredTest("production composition reaches isolated local promotion and exact 
   assert.ok(
     supervisor.specs.some((spec) => new TextDecoder().decode(spec.stdin).includes("answer-key auditor")),
     "a quiz-key-judge task must cross the process boundary during live fresh-qc",
+  );
+  assert.equal(
+    rubricSpecCount(supervisor.specs),
+    3,
+    "the whole-book catalog rubric must cross the process boundary once per reader",
   );
   for (const spec of supervisor.specs) {
     // Task 7 Step 6 flip: the D1 default route is now claude-cli (Sonnet 5).
@@ -538,10 +691,42 @@ requiredTest("production composition reaches isolated local promotion and exact 
     .split("\n")
     .map((line) => JSON.parse(line) as { phase: string; status: string });
   assert.deepEqual(events.filter((event) => event.status === "COMPLETED").map((event) => event.phase), [
-    "intake", "research", "seed", "compile", "review", "fresh-qc", "promotion",
+    "intake", "research", "seed", "compile", "review", "fresh-qc", "rubric", "promotion",
   ]);
   assert.ok(events.some((event) => event.phase === "repair" && event.status === "SKIPPED"));
   assert.equal(existsSync(externalPackage), false, "local promotion must not write production package root");
+
+  // R-172 / R-188 — the reader lane's own run, the only model lane run-state had
+  // no real bound on. It carried a flat 4096-attempt budget for both run and
+  // stage and was deliberately left RUNNING forever (live: 182 RUNNING reader-lane
+  // run directories for one book, each advertising 4096 attempts, which
+  // cancel/doctor/capacity readers all treat as live work).
+  const runsDir = resolve(v25Root, "run-state", "books", BOOK, "runs");
+  const readerLaneRuns = readdirSync(runsDir)
+    .map((runId) => JSON.parse(readFileSync(resolve(runsDir, runId, "run.json"), "utf8")) as {
+      definition: { commandId: string; attemptLimits: { run: number; byStage: Record<string, number> } };
+      status: string;
+    })
+    .filter((run) => run.definition.commandId === "reader-experience-review");
+  assert.equal(readerLaneRuns.length, 1, "one reader-lane run per parent canonical-review run");
+  // Sized to the panel it admits: seats x chapters x per-seat retry budget. This
+  // fixture is one chapter, so the ceiling is the whole panel's worst case.
+  const readerLaneCap = READER_PANEL_SEATS.length * 1 * MAX_READER_SEAT_ATTEMPTS;
+  assert.equal(readerLaneRuns[0].definition.attemptLimits.run, readerLaneCap);
+  assert.equal(readerLaneRuns[0].definition.attemptLimits.byStage["reader-experience-review"], readerLaneCap);
+  assert.equal(readerLaneRuns[0].status, "COMPLETED", "the reader-lane run is settled when the panel finishes");
+
+  // R-215 — the reader lane provisions its own run so the canonical-review run
+  // keeps its single-attempt invariant. That run used to be left RUNNING for
+  // ever ("never promoted from" is not a reason to leak a live run): one live
+  // run per review, none of which any resume or cancel path can ever settle.
+  const readerRuns = readdirSync(runsDir).filter((name) => name.startsWith("reader-lane-run-"));
+  assert.ok(readerRuns.length >= 1, `the reader lane must have provisioned its own run: ${readdirSync(runsDir).join(", ")}`);
+  for (const runId of readerRuns) {
+    const record = JSON.parse(readFileSync(resolve(runsDir, runId, "run.json"), "utf8")) as { status: string; terminal?: { status: string } };
+    assert.notEqual(record.status, "RUNNING", `reader-lane run ${runId} was left RUNNING`);
+    assert.ok(record.terminal, `reader-lane run ${runId} has no terminal outcome`);
+  }
 
   const resumed = await composition.app.bookRun.run({
     bookId: BOOK,
@@ -562,12 +747,34 @@ requiredTest("production composition reaches isolated local promotion and exact 
   assert.deepEqual(resumed.value.candidate, result.value.candidate);
   assert.equal(resumed.value.bookRevision, result.value.bookRevision);
   assert.equal(resumed.value.readback, "VERIFIED");
+  // REPLAY WITHOUT SPEND. Both fresh-qc judges are behind the committed round,
+  // so a resume re-reads the round and issues no model call at all — the spec
+  // count is byte-for-byte what it was before the resume, for the fidelity judge
+  // exactly as for the answer-key judge.
+  assert.equal(specCount(supervisor.specs, "source-fidelity auditor"), fidelityInitial, "the source-fidelity judge must not re-run on resume");
   assert.equal(
     supervisor.specs.length,
-    10 + judgeInitial,
-    "resume reuses all settled attempts including the durable fresh-qc round — the non-deterministic quiz-key judge never re-runs",
+    14 + judgeInitial + fidelityInitial,
+    // MEASURED: identical to the fresh count above — a resume adds no new specs.
+    "resume reuses all settled attempts including the durable chapter-edit cache, the durable fresh-qc round"
+    + " and the durable rubric record — neither the whole-chapter editor, the non-deterministic quiz-key judge,"
+    + " the source-fidelity judge nor the whole-book rubric panel re-runs",
   );
-  assert.equal(judgeSpecCount(supervisor.specs), judgeInitial, "the fresh-qc quiz-key judge runs once and is reused from the durable round on resume");
+  assert.equal(specCount(supervisor.specs, "answer-key auditor"), judgeInitial, "the fresh-qc quiz-key judge runs once and is reused from the durable round on resume");
+  assert.equal(rubricSpecCount(supervisor.specs), 3, "R-080: a resume REPLAYS the durable rubric record and spends nothing");
+  assert.equal(resumed.value.rubric?.replayed, true);
+  assert.equal(resumed.value.rubric?.composite, 84);
+  assert.equal(resumed.value.rubric?.bar, 80);
+  // The panel is durable, under the candidate it judged, and binds those bytes.
+  const rubricRecordPath = resolve(v25Root, "books", BOOK, "rubric", `${result.value.candidate.candidateId}.json`);
+  const rubricRecord = JSON.parse(readFileSync(rubricRecordPath, "utf8")) as {
+    candidate: { manifestDigest: string };
+    readers: readonly unknown[];
+    sampledChapterNumbers: readonly number[];
+  };
+  assert.equal(rubricRecord.candidate.manifestDigest, result.value.candidate.manifestDigest);
+  assert.equal(rubricRecord.readers.length, 3);
+  assert.deepEqual([...rubricRecord.sampledChapterNumbers], [1], "a one-chapter book is read WHOLE");
   const resumedEvents = readFileSync(logPath, "utf8")
     .trim()
     .split("\n")

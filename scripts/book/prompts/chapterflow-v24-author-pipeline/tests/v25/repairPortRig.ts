@@ -65,7 +65,13 @@ function chapterFixture(context: TestContext): { chapter: ChapterV21; blueprint:
 /** The frozen section-task sidecar's two writer inputs. `undefined` scars means
  *  NO sidecar at all (the pre-wiring candidate shape); a voice card requires the
  *  sidecar, so passing one implies it. */
-export type SidecarOptions = Readonly<{ scars?: Record<string, unknown> | null; voiceCard?: string | null }>;
+export type SidecarOptions = Readonly<{
+  scars?: Record<string, unknown> | null;
+  voiceCard?: string | null;
+  /** Q05: extra fields merged into chapter one's source packet (the book's own
+   *  words). Absent = today's packet exactly. */
+  packetOneFields?: Record<string, unknown>;
+}>;
 
 export function candidate(context: TestContext, sidecar: SidecarOptions = {}): CandidateSnapshot {
   const scars = sidecar.scars;
@@ -78,7 +84,7 @@ export function candidate(context: TestContext, sidecar: SidecarOptions = {}): C
     title: "Keep The Signal Clean",
     hook: "Noisy account data can hide careful behavior before a lender sees the fuller pattern.",
   };
-  const packetOne = { ...(fixture.packet as Record<string, unknown>), sourceSidecarPath: "research/ch01.source.json" };
+  const packetOne = { ...(fixture.packet as Record<string, unknown>), sourceSidecarPath: "research/ch01.source.json", ...(sidecar.packetOneFields ?? {}) };
   const packetOneHash = sourcePacketHash(packetOne as unknown as SourcePacketV1);
   const blueprintOne = {
     ...(fixture.blueprint as Record<string, unknown>),
@@ -86,6 +92,34 @@ export function candidate(context: TestContext, sidecar: SidecarOptions = {}): C
     sourcePacketHash: packetOneHash,
   };
   const sourcePlanOne = { ...(fixture.sourcePlan as Record<string, unknown>), sourcePacketSha256: packetOneHash };
+  // Chapter 2's compiler context, bound as strictly as chapter 1's. It used to be
+  // a shallow id-patched copy of ch01's, which `sourceContextFiles` rejects
+  // (BPV2.plan_identity blocker, plus a source-packet path/hash bound to ch01) —
+  // invisible while every case targeted ch01 alone, and a wall the moment a case
+  // needs a TWO-chapter ordinal (a declined chapter beside a repaired one).
+  const packetTwo = {
+    ...(fixture.packet as Record<string, unknown>),
+    chapterId: `${BOOK}-ch02`,
+    chapterNumber: 2,
+    chapterTitle: second.title,
+    sourceSidecarPath: "research/ch02.source.json",
+  };
+  const packetTwoHash = sourcePacketHash(packetTwo as unknown as SourcePacketV1);
+  const blueprintTwoBase = fixture.blueprint as Record<string, unknown>;
+  const blueprintTwo = {
+    ...blueprintTwoBase,
+    chapterId: `${BOOK}-ch02`,
+    chapterNumber: 2,
+    title: second.title,
+    plan: { ...(blueprintTwoBase.plan as Record<string, unknown>), chapterId: `${BOOK}-ch02`, number: 2, title: second.title },
+    sourcePacketPath: "compiler/ch02/source-packet.json",
+    sourcePacketHash: packetTwoHash,
+  };
+  const sourcePlanTwo = {
+    ...(fixture.sourcePlan as Record<string, unknown>),
+    chapterNumber: 2,
+    sourcePacketSha256: packetTwoHash,
+  };
   const sourceV2 = (number: number, title: string) => ({ schemaVersion: "source-v2", chapterNumber: number, chapterTitle: title });
   const files = [
     { kind: "CHAPTER" as const, logicalPath: `content/chapters/${BOOK}-ch01.v21-native.chapter.json`, mediaType: "application/json" as const, bytes: bytes(fixture.chapter) },
@@ -93,9 +127,9 @@ export function candidate(context: TestContext, sidecar: SidecarOptions = {}): C
     { kind: "SIDECAR" as const, logicalPath: "compiler/ch01/blueprint.json", mediaType: "application/json" as const, bytes: bytes(blueprintOne) },
     { kind: "SIDECAR" as const, logicalPath: "compiler/ch01/source-packet.json", mediaType: "application/json" as const, bytes: bytes(packetOne) },
     { kind: "SIDECAR" as const, logicalPath: "compiler/ch01/source-use-plan.json", mediaType: "application/json" as const, bytes: bytes(sourcePlanOne) },
-    { kind: "SIDECAR" as const, logicalPath: "compiler/ch02/blueprint.json", mediaType: "application/json" as const, bytes: bytes({ ...(fixture.blueprint as object), chapterId: `${BOOK}-ch02`, chapterNumber: 2, title: second.title }) },
-    { kind: "SIDECAR" as const, logicalPath: "compiler/ch02/source-packet.json", mediaType: "application/json" as const, bytes: bytes({ ...(fixture.packet as object), chapterId: `${BOOK}-ch02`, chapterNumber: 2, chapterTitle: second.title }) },
-    { kind: "SIDECAR" as const, logicalPath: "compiler/ch02/source-use-plan.json", mediaType: "application/json" as const, bytes: bytes({ ...(fixture.sourcePlan as object), chapterNumber: 2 }) },
+    { kind: "SIDECAR" as const, logicalPath: "compiler/ch02/blueprint.json", mediaType: "application/json" as const, bytes: bytes(blueprintTwo) },
+    { kind: "SIDECAR" as const, logicalPath: "compiler/ch02/source-packet.json", mediaType: "application/json" as const, bytes: bytes(packetTwo) },
+    { kind: "SIDECAR" as const, logicalPath: "compiler/ch02/source-use-plan.json", mediaType: "application/json" as const, bytes: bytes(sourcePlanTwo) },
     { kind: "SIDECAR" as const, logicalPath: "research/ch01.source.json", mediaType: "application/json" as const, bytes: bytes(sourceV2(1, fixture.chapter.title)) },
     { kind: "SIDECAR" as const, logicalPath: "research/ch02.source.json", mediaType: "application/json" as const, bytes: bytes(sourceV2(2, second.title)) },
     { kind: "PROVENANCE" as const, logicalPath: "research/ch01.source.txt", mediaType: "text/plain" as const, bytes: Buffer.from("chapter one source") },
@@ -128,7 +162,14 @@ export function candidate(context: TestContext, sidecar: SidecarOptions = {}): C
 }
 
 export type RigOptions = Readonly<{
-  location?: string;
+  /** The failed round's BLOCKER location. undefined = the chapter-one file (the
+   *  default every existing case relies on); null = NO location at all — the
+   *  shape a book-level finding emitted without `chapters` reaches the port in. */
+  location?: string | null;
+  /** Extra chapter numbers staged as CHAPTER files cloned from chapter one (no
+   *  compiler sidecars) so a PREFLIGHT case can name chapters beyond ch01/ch02.
+   *  Preflight-only: a full `run` over these chapters is not supported. */
+  extraChapterNumbers?: readonly number[];
   history?: readonly RepairHistoryRecord[];
   modelOutcome?: "SUCCEEDED" | "UNKNOWN";
   modelNoChange?: boolean;
@@ -147,15 +188,40 @@ export type RigOptions = Readonly<{
   /** The frozen sidecar's voice card. Supplying one stages the sidecar even when
    *  the book has no scars — the two fields ride in the same file. */
   voiceCard?: string | null;
+  /** Rewrite the chapter the repair model returns (R-076 memorable-line lane). */
+  replacementChapter?: (chapter: ChapterV21) => ChapterV21;
+  /** Extra files staged with the failed candidate (Q04: the frozen source text
+   *  and its chapter map). Absent = today's candidate exactly. */
+  extraFiles?: readonly Readonly<{ kind: "SIDECAR"; logicalPath: string; mediaType: "application/json" | "text/plain"; bytes: Uint8Array }>[];
+  /** Q05: extra fields merged into chapter one's staged source packet. */
+  packetOneFields?: Record<string, unknown>;
 }>;
 
 export function rig(context: TestContext, options: RigOptions = {}) {
-  const predecessor = candidate(context, {
+  const staged = candidate(context, {
     ...(options.scars === undefined ? {} : { scars: options.scars }),
     ...(options.voiceCard === undefined ? {} : { voiceCard: options.voiceCard }),
+    ...(options.packetOneFields === undefined ? {} : { packetOneFields: options.packetOneFields }),
   });
-  const chapterOne = JSON.parse(Buffer.from(predecessor.files[0].bytes).toString("utf8")) as ChapterV21;
-  const replacement: ChapterV21 = { ...chapterOne, hook: "A repaired opening names the visible credit signal before the reader can miss it." };
+  const chapterOne = JSON.parse(Buffer.from(staged.files[0].bytes).toString("utf8")) as ChapterV21;
+  const withExtraFiles: CandidateSnapshot = (options.extraFiles ?? []).length === 0 ? staged : (() => {
+    const files = [...staged.files, ...(options.extraFiles ?? []).map((file) => ({ ...file, byteLength: file.bytes.byteLength }))];
+    return { manifest: { ...staged.manifest, entries: files.map(({ bytes: _bytes, ...file }) => file) }, files };
+  })();
+  const predecessor: CandidateSnapshot = (options.extraChapterNumbers ?? []).length === 0 ? withExtraFiles : (() => {
+    const extra = (options.extraChapterNumbers ?? []).map((number) => {
+      const nn = String(number).padStart(2, "0");
+      const fileBytes = bytes({ ...chapterOne, chapterId: `${BOOK}-ch${nn}`, number, title: `Chapter ${nn}` });
+      return { kind: "CHAPTER" as const, logicalPath: `content/chapters/${BOOK}-ch${nn}.v21-native.chapter.json`, mediaType: "application/json" as const, bytes: fileBytes, byteLength: fileBytes.byteLength };
+    });
+    const files = [...withExtraFiles.files, ...extra];
+    return { manifest: { ...withExtraFiles.manifest, entries: files.map(({ bytes: _bytes, ...file }) => file) }, files };
+  })();
+  const baseReplacement: ChapterV21 = { ...chapterOne, hook: "A repaired opening names the visible credit signal before the reader can miss it." };
+  // R-076: the repair lane replaces whole chapters, so a test needs to be able to hand
+  // the port a chapter whose prose was rewritten and whose memorableLines were left
+  // behind — the exact shape the live repair-r7 candidate shipped.
+  const replacement: ChapterV21 = options.replacementChapter ? options.replacementChapter(baseReplacement) : baseReplacement;
   const failedRound: QcRoundResult = {
     schemaVersion: "1",
     roundId: "qc-failed",
@@ -163,7 +229,9 @@ export function rig(context: TestContext, options: RigOptions = {}) {
     reviewId: "review-failed",
     outcome: "FAIL",
     issues: [
-      { code: options.issueCode ?? "CHAPTER_FIX", severity: "BLOCKER", message: "repair chapter opening", location: options.location ?? predecessor.files[0].logicalPath },
+      options.location === null
+        ? { code: options.issueCode ?? "CHAPTER_FIX", severity: "BLOCKER", message: "repair chapter opening" }
+        : { code: options.issueCode ?? "CHAPTER_FIX", severity: "BLOCKER", message: "repair chapter opening", location: options.location ?? predecessor.files[0].logicalPath },
       ...(options.extraIssues ?? []),
     ],
     completedAt: context.clock.now(),

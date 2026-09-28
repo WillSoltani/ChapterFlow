@@ -27,8 +27,10 @@ import {
   REPAIR_BRIEF_BLOCKER_MAX_CHARS,
   REPAIR_BRIEF_ITEM_MAX_CHARS,
   REPAIR_BRIEF_MAX_CHARS,
+  REPAIR_BRIEF_SOURCE_ITEM_MAX_CHARS,
   buildRepairBrief,
 } from "../../src/app/candidateRepairBrief.js";
+import { SOURCE_FIDELITY_CONTRADICTED_CODE } from "../../src/critics/semantic/sourceFidelityJudge.js";
 import type { QcIssue } from "../../src/qc/qcTypes.js";
 import {
   READER_PANEL_BELOW_FLOOR_CODE,
@@ -273,6 +275,99 @@ requiredTest("a floor-only failure with no advisory at all admits the silence in
   assert.match(brief, /SCORE FLOOR ONLY/, brief);
   assert.match(brief, /none recorded/i, brief);
   assert.ok(brief.length <= REPAIR_BRIEF_MAX_CHARS, brief);
+});
+
+/**
+ * R-153 — the advisory tail was a plain top-N: it filled the budget in
+ * provenance order and then said only how many it dropped. Measured on round
+ * qc-9722fb9…, per-chapter advisory text ran 11.4k-14.5k characters against an
+ * 8000-character brief, so roughly half of each chapter's advisories were
+ * dropped — and unlike the blocker list, which guarantees one line per distinct
+ * code and names the remainder by class, the writer was never told which CLASSES
+ * of advisory existed beyond the ones printed.
+ */
+requiredTest("R-153: the advisory tail is coverage-first and names the classes it omitted", () => {
+  // One noisy class that would eat the whole budget in provenance order, plus
+  // four rarer classes that a plain top-N never reaches.
+  const advisories: QcIssue[] = [
+    ...Array.from({ length: 200 }, (_value, index) => advisory(index, "repetition")),
+    { code: "REVIEW.READER.ADVISORY.quiz_cue", severity: "WARN", message: "the longest choice is the key in q4", location: "ch01/seat-1/quiz" },
+    { code: "REVIEW.READER.ADVISORY.pacing", severity: "WARN", message: "the deep read stalls before the decision", location: "ch01/seat-2/deep read" },
+    { code: "REVIEW.READER.ADVISORY.density", severity: "WARN", message: "three paragraphs restate one idea", location: "ch01/seat-0/full read" },
+    { code: "E7.long_sentence", severity: "WARN", message: "12 occurrences in this chapter (advisory)", location: "ch01" },
+  ];
+  const brief = buildRepairBrief({ chapterNumber: 1, blockers: [floorBlocker()], advisories });
+
+  assert.ok(brief.length <= REPAIR_BRIEF_MAX_CHARS, `brief must respect its budget; got ${brief.length}`);
+  // Coverage first: every distinct advisory CODE reaches the writer.
+  for (const code of [
+    "REVIEW.READER.ADVISORY.repetition",
+    "REVIEW.READER.ADVISORY.quiz_cue",
+    "REVIEW.READER.ADVISORY.pacing",
+    "REVIEW.READER.ADVISORY.density",
+    "E7.long_sentence",
+  ]) {
+    assert.ok(brief.includes(`[${code}]`), `every distinct advisory class must survive the bound; missing ${code}\n${brief}`);
+  }
+  // …and the omitted remainder is named by class with counts, not just counted.
+  assert.match(brief, /further advisories/, brief);
+  assert.match(brief, /\d+ REVIEW\.READER\.ADVISORY\.repetition/, brief);
+});
+
+requiredTest("R-153: a small advisory set is still listed in full, with no omission notice", () => {
+  const brief = buildRepairBrief({
+    chapterNumber: 1,
+    blockers: [floorBlocker()],
+    advisories: [factorScores(), advisory(1), advisory(2, "quiz_cue")],
+  });
+  assert.match(brief, /advisory 1:/, brief);
+  assert.match(brief, /advisory 2:/, brief);
+  assert.doesNotMatch(brief, /further advisories/, brief);
+});
+
+/**
+ * A SOURCE-FIDELITY blocker is the one finding class whose message IS the fix.
+ * The general item clamp is 400 characters, which cuts a chapter quote plus a
+ * source quote in half — and a half-quoted source line is worse than none,
+ * because the writer cannot see what the book says and will guess.
+ */
+requiredTest("a source-fidelity blocker leads the brief with its source quote intact", () => {
+  const sourceLine = "it was concluded that I should give them the heads of our complaints in writing";
+  const chapterLine = "The brothers will not meet him.";
+  const padding = "context ".repeat(40);
+  const sourceBlocker: QcIssue = {
+    code: SOURCE_FIDELITY_CONTRADICTED_CODE,
+    severity: "BLOCKER",
+    message: `the chapter says "${chapterLine}"; the source says "${sourceLine}"; claim: the Penn brothers refused to meet Franklin; judge: ${padding}`,
+    location: "ch04/example[0]/whyItMatters",
+  };
+  const other: QcIssue = { code: "B5.em_dash", severity: "BLOCKER", message: "em dash in the deep read", location: "ch04/breakdown" };
+
+  const brief = buildRepairBrief({ chapterNumber: 4, blockers: [sourceBlocker, other], advisories: [factorScores()] });
+
+  // It LEADS: the writer meets the false fact before the style mandate.
+  assert.ok(brief.indexOf("SOURCE CONTRADICTIONS") < brief.indexOf("MANDATORY FIXES"), brief);
+  assert.ok(brief.includes(sourceLine), "the source line survives verbatim");
+  assert.ok(brief.includes(chapterLine), "the chapter's own words survive verbatim");
+  assert.match(brief, /FIX THE FACT/);
+  // The generic mandate list still carries every blocker CODE, this one included.
+  assert.ok(brief.includes("B5.em_dash"), brief);
+  assert.ok(brief.split(SOURCE_FIDELITY_CONTRADICTED_CODE).length - 1 >= 2, "the source finding is also a mandatory fix");
+  // Still inside the one recorded budget for the whole brief.
+  assert.ok(brief.length <= REPAIR_BRIEF_MAX_CHARS, `brief is ${brief.length} characters`);
+  // And the wider clamp is bounded too: this message is longer than the general
+  // item clamp but shorter than the source clamp, so it is printed whole.
+  assert.ok(sourceBlocker.message.length > REPAIR_BRIEF_ITEM_MAX_CHARS);
+  assert.ok(sourceBlocker.message.length < REPAIR_BRIEF_SOURCE_ITEM_MAX_CHARS);
+});
+
+requiredTest("a brief with no source finding carries no source section", () => {
+  const brief = buildRepairBrief({
+    chapterNumber: 4,
+    blockers: [{ code: "B5.em_dash", severity: "BLOCKER", message: "em dash", location: "ch04" }],
+    advisories: [],
+  });
+  assert.equal(brief.includes("SOURCE CONTRADICTIONS"), false, brief);
 });
 
 finishV25Tests().catch((error: unknown) => {

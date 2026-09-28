@@ -45,7 +45,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 
 import {
@@ -53,10 +53,11 @@ import {
   type BookRunEvent,
 } from "../../src/app/bookRunApplicationService.js";
 import type { CandidateQcEvaluator } from "../../src/app/candidateQcEvaluator.js";
-import type {
-  CandidateRepairApplicationPort,
-  CandidateRepairApplicationRequest,
-  ReviewRepairApplicationRequest,
+import {
+  allDeclinedTerminalReason,
+  type CandidateRepairApplicationPort,
+  type CandidateRepairApplicationRequest,
+  type ReviewRepairApplicationRequest,
 } from "../../src/app/candidateRepairApplicationPort.js";
 import type { CompilerApplicationPort } from "../../src/app/compilerApplicationPort.js";
 import { ModelGatewayReviewEvaluator } from "../../src/app/modelGatewayReviewEvaluator.js";
@@ -73,8 +74,11 @@ import type { QcDiagnosis, QcRoundResult } from "../../src/qc/qcTypes.js";
 import { createQcService } from "../../src/qc/qcService.js";
 import { createQcStore } from "../../src/qc/qcStore.js";
 import { createPromotionService } from "../../src/release/promotionService.js";
+import { createCatalogRubricStore } from "../../src/review/catalogRubricStore.js";
+import type { CatalogRubricPanel } from "../../src/app/catalogRubricPanelEvaluator.js";
+import { passingRubricPanel, type ScriptedRubricPanel } from "./catalogRubricFakes.js";
 import { createReviewServiceFactory } from "../../src/review/reviewService.js";
-import type { CanonicalReviewResult } from "../../src/review/reviewTypes.js";
+import type { CanonicalReviewEvaluator, CanonicalReviewResult, ReviewIssue } from "../../src/review/reviewTypes.js";
 import { createFileRunStore } from "../../src/run-state/fileRunStore.js";
 import { createFileStageCoordinator } from "../../src/run-state/stageCoordinator.js";
 import type { RunStore } from "../../src/run-state/runStore.js";
@@ -89,6 +93,10 @@ const REPAIR_STAGE = "candidate-repair";
 /** The review-FAIL lane's OWN stage — deliberately not the QC lane's, exactly as
  *  `REVIEW_REPAIR_STAGE_ID` in the real port. */
 const REVIEW_REPAIR_STAGE = "review-repair";
+/** The single chapter every review-lane repair in this rig targets, so a
+ *  scripted all-declined ordinal records the real port's durable terminal reason
+ *  for exactly that chapter. */
+const REPAIRED_CHAPTER = 1;
 
 export function derivedIdOf(prefix: string, runId: string): string {
   return `${prefix}-${createHash("sha256").update(runId).digest("hex").slice(0, 32)}`;
@@ -108,6 +116,28 @@ export type BookRunHarness = Readonly<{
   bookRunId: string;
   events: BookRunEvent[];
   runStore: RunStore;
+  qcStore: ReturnType<typeof createQcStore>;
+  /** The durable catalog-rubric store the run wrote its panel record into. */
+  rubricStore: ReturnType<typeof createCatalogRubricStore>;
+  /** How many times the rubric panel was actually asked to score. A resume must
+   *  not move this. Undefined when the caller injected its own panel. */
+  rubricCalls: () => number | undefined;
+  /** Every attempt at a durable phase-event append, including retried ones. */
+  eventAppendAttempts: () => number;
+  /** Drive the canonical-review run for `parentRunId` to terminal FAILED before
+   *  the book run reaches it — the infra-loss shape R-186 has to recover from. */
+  seedCanonicalReviewRunTerminal: (parentRunId: string) => Promise<void>;
+  /** The durable shape a machine reboot leaves on a panel mid-flight: the
+   *  canonical-review run for `parentRunId` left RUNNING, carrying its one
+   *  attempt in `attemptStatus`, with NO stored review. */
+  seedCanonicalReviewRunInterrupted: (
+    parentRunId: string,
+    attemptStatus: "SUCCEEDED" | "STALE" | "ACTIVE",
+    /** The candidate that run binds (default: the compiled one). A re-review's
+     *  panel run binds the REPAIRED successor, so its interrupted shape can only
+     *  be seeded once that successor exists. */
+    candidate?: CandidateSnapshot,
+  ) => Promise<void>;
   reviewCalls: () => number;
   repairCalls: () => readonly ReviewRepairApplicationRequest[];
   /** Every `repair.run` (fresh-QC lane) request, in call order. */
@@ -119,6 +149,14 @@ export type BookRunHarness = Readonly<{
   qcRepairRunId: (label: string) => string;
   /** The run id the review-FAIL lane would use for a given identity label. */
   reviewRepairRunId: (label: string) => string;
+  /** Remove a stored review from disk.
+   *
+   *  The ONE state a REPLAYED supersession has to fail closed on and cannot be
+   *  scripted into existence: this run's phase log records that it superseded a
+   *  review, and the successor verdict that replay would re-read is gone (R-290).
+   *  Deleting the file is the honest way to reach it — the store has no API for
+   *  un-writing a review, because production never does. */
+  deleteStoredReview: (reviewId: string) => void;
   /** Drive a QC-lane repair run to a terminal state BEFORE the book run reaches
    *  it — the durable shape a crashed/failed earlier operator round leaves.
    *  `reason` overrides the seeded terminal reason: what a FAILED ordinal DIED
@@ -168,16 +206,80 @@ export type BookRunHarness = Readonly<{
 export type BookRunHarnessOptions = Readonly<{
   /** Fail every review-lane repair with this code. */
   repairFails?: string;
+  /** Fail the Nth review-lane repair CALL with this code, in call order; an
+   *  `undefined` entry (or a call past the end of the list) falls back to
+   *  `repairFails` and then to succeeding. A case where the repair lane must
+   *  DECLINE once and then work — a disputed review whose successor FAILs with
+   *  real blockers (R-288) — needs exactly that. */
+  repairFailsPerCall?: readonly (string | undefined)[];
   /** Fail every QC-lane repair with this code, driving its run FAILED first —
    *  exactly what the real port does on a model/workflow failure. */
   qcRepairFails?: string;
-  /** Fresh-QC outcomes, scripted per `candidateQc.run` call (default: PASS). */
-  qcOutcomes?: readonly ("PASS" | "FAIL")[];
+  /** Fresh-QC outcomes, scripted per `candidateQc.run` call (default: PASS).
+   *  ERROR is the answer-key judge's own uncertainty outcome — the fresh-qc
+   *  analogue of a panel ERROR (R-184). */
+  qcOutcomes?: readonly ("PASS" | "FAIL" | "ERROR")[];
+  /** Fail the FIRST n durable phase-event appends with a transient store error,
+   *  then succeed. Exercises the #event write retry (R-187). */
+  eventAppendFailures?: number;
   /** Promote at the end of the run (default true). QC-lane cases turn this off:
    *  the fake repair port returns a synthesized review/QC pair that the real
    *  promotion service has no stored record for. */
   promoteLocal?: boolean;
+  /** Called with the successor candidate the review-FAIL lane has just staged,
+   *  before its re-review panel runs — the only moment a test can plant durable
+   *  state that BINDS that successor (its re-review run definition does). */
+  afterReviewRepair?: (successor: CandidateSnapshot) => Promise<void>;
+  /** R-080 — the whole-book catalog-rubric panel. Defaults to a fake that
+   *  scores every candidate 84 across the board, which clears the default bar
+   *  of 80: the repair-lane cases are about repair, and the gate must be
+   *  passed through rather than switched off. A case that is ABOUT the rubric
+   *  injects its own. */
+  rubricPanel?: CatalogRubricPanel;
+  /** The issues every scripted FAIL review carries (default: one
+   *  reader-decidable contradiction). A case about WHICH blocker a FAIL carries
+   *  — R-287's metadata-only PATTERN_AUDIT_DEFECT — scripts its own. */
+  reviewFailIssues?: readonly ReviewIssue[];
+  /** The issues the Nth scripted FAIL carries, in FAIL order — for a case where
+   *  the BASE review and a repair-loop RE-review must carry DIFFERENT blockers.
+   *  R-287's repair-lane successor needs exactly that: the live wedge's base
+   *  review FAILed on READER.BLOCKING.* (ineligible, correctly) and it was the
+   *  RE-review that came back metadata-only. A FAIL past the end of this list
+   *  falls back to `reviewFailIssues` and then to the default. */
+  reviewFailIssuesPerFail?: readonly (readonly ReviewIssue[])[];
+  /** The shape of the Nth scripted ERROR, in ERROR order (defect #20). `panel`
+   *  stores exactly these issues on the ERROR review — the semantic panel's own
+   *  record (SEMANTIC_PANEL_READER_FAILED blockers beside real READER.BLOCKING
+   *  ones); `modelFailure` fails the reviewer's model call with this message,
+   *  which reviewService stores as a REVIEW_EVALUATOR_ERROR blocker. An
+   *  `undefined` entry, or an ERROR past the end, keeps the default shape. */
+  reviewErrorsPerError?: readonly (ScriptedReviewError | undefined)[];
+  /** Make the COMPILED candidate's deterministic pattern audit itself FAIL
+   *  (one blocker finding, `passed: false`). The default audit passes, which is
+   *  the live shape R-287 is about: the reviewer contradicting a PASSING audit. */
+  patternAuditFails?: boolean;
 }>;
+
+/** Wrap the model-backed evaluator so a scripted `panel` ERROR stores its issue
+ *  codes VERBATIM — the baseline evaluator maps any code outside its own
+ *  vocabulary to OTHER, which the semantic panel's infrastructure codes are. */
+function scriptedPanelEvaluator(
+  inner: CanonicalReviewEvaluator,
+  takeScripted: () => readonly ReviewIssue[] | undefined,
+): CanonicalReviewEvaluator {
+  return {
+    async evaluate(input) {
+      const evaluated = await inner.evaluate(input);
+      const issues = takeScripted();
+      if (issues === undefined || !evaluated.ok) return evaluated;
+      return { ok: true, value: { outcome: "ERROR", issues: issues.map((issue) => ({ ...issue })) } };
+    },
+  };
+}
+
+export type ScriptedReviewError =
+  | Readonly<{ kind: "panel"; issues: readonly ReviewIssue[] }>
+  | Readonly<{ kind: "modelFailure"; message: string }>;
 
 /**
  * A book run whose canonical review outcomes and fresh-QC outcomes are scripted
@@ -233,9 +335,23 @@ export async function buildBookRunHarness(
     runId: "seed-run",
     files: [jsonFile("inputs/chapter-index.json", [{ chapterId: chapter.chapterId, chapterNumber: 1, chapterTitle: chapter.title }])],
   });
+  const compiledAudit = runBookPatternAudit({ bookId: book, chapters: [chapter], requirePlanArtifacts: false, checkSourceAlignment: false });
+  // `passed` must match the blocker findings (parseBookPatternAuditReport), so a
+  // seeded FAILING audit carries a real blocker finding rather than a flipped flag.
   const compiledFiles = [
     jsonFile(chapterLogicalPath, chapter, "CHAPTER"),
-    jsonFile(BOOK_PATTERN_AUDIT_LOGICAL_PATH, runBookPatternAudit({ bookId: book, chapters: [chapter], requirePlanArtifacts: false, checkSourceAlignment: false })),
+    jsonFile(BOOK_PATTERN_AUDIT_LOGICAL_PATH, options.patternAuditFails === true
+      ? {
+        ...compiledAudit,
+        passed: false,
+        findings: [...compiledAudit.findings, {
+          code: "SEEDED_REPEATED_EXAMPLE_FRAMES",
+          severity: "blocker" as const,
+          message: "seeded: the deterministic audit itself found repeated example frames",
+          chapters: [1],
+        }],
+      }
+      : compiledAudit),
   ];
   const compiled = await stageLocal({
     candidateId: compiledCandidateId,
@@ -245,7 +361,15 @@ export async function buildBookRunHarness(
   });
 
   let reviewCalls = 0;
+  let reviewFails = 0;
+  let reviewErrors = 0;
+  /** Set by the runner for a scripted `panel` ERROR; the evaluator wrapper below
+   *  stores exactly these issues in place of the model's parsed output. */
+  let scriptedPanelIssues: readonly ReviewIssue[] | undefined;
   const outcomes = [...reviewOutcomes];
+  const defaultFailIssues: readonly ReviewIssue[] = [
+    { code: "READER.BLOCKING.contradiction", severity: "BLOCKER", message: "card 5 contradicts the deep read", location: "ch01/reader-b/deep" },
+  ];
   const runner: ModelTaskRunner = {
     async run(request) {
       reviewCalls += 1;
@@ -269,17 +393,39 @@ export async function buildBookRunHarness(
       });
       assert.equal(finished.ok, true, JSON.stringify(finished));
       const outcome = outcomes.shift() ?? "PASS";
+      if (outcome === "FAIL") reviewFails += 1;
+      if (outcome === "ERROR") {
+        reviewErrors += 1;
+        const scripted = options.reviewErrorsPerError?.[reviewErrors - 1];
+        if (scripted?.kind === "modelFailure") {
+          return {
+            attemptId: request.context.attemptId,
+            outcome: "FAILED",
+            error: { code: "MODEL_PROCESS_FAILED", message: scripted.message },
+          };
+        }
+        if (scripted?.kind === "panel") scriptedPanelIssues = scripted.issues;
+      }
       return {
         attemptId: request.context.attemptId,
         outcome: "SUCCEEDED",
         output: outcome === "PASS"
           ? { outcome, issues: [] }
-          : { outcome, issues: [{ code: "READER.BLOCKING.contradiction", severity: "BLOCKER", message: "card 5 contradicts the deep read", location: "ch01/reader-b/deep" }] },
+          : {
+            outcome,
+            issues: outcome === "FAIL"
+              ? options.reviewFailIssuesPerFail?.[reviewFails - 1] ?? options.reviewFailIssues ?? defaultFailIssues
+              : defaultFailIssues,
+          },
       };
     },
   };
   const reviews = createReviewServiceFactory({ booksRoot, contentReader: reader, now })
-    .create(new ModelGatewayReviewEvaluator(runner));
+    .create(scriptedPanelEvaluator(new ModelGatewayReviewEvaluator(runner), () => {
+      const issues = scriptedPanelIssues;
+      scriptedPanelIssues = undefined;
+      return issues;
+    }));
   const qc = createQcService({ booksRoot, contentReader: reader, reviewService: reviews, writeLock, now });
   // The same durable QC store the service above reads through. The QC-lane fake
   // commits its fresh round here and derives its own status from it, exactly as
@@ -330,6 +476,11 @@ export async function buildBookRunHarness(
     },
   } as unknown as CompilerApplicationPort;
   const qcOutcomes = [...(options.qcOutcomes ?? [])];
+  // R-184: an ERROR round carries no blockers — it is "the judge could not
+  // decide", which is exactly why it must not be treated as a verdict.
+  const qcIssuesFor = (outcome: "PASS" | "FAIL" | "ERROR") => (outcome === "FAIL"
+    ? [{ code: "CHAPTER_FIX", severity: "BLOCKER" as const, message: "chapter opening buries the ruling", location: chapterLogicalPath }]
+    : []);
   const candidateQc = {
     async run(req: { roundId: string; candidate: CandidateSnapshot; canonicalReview: { reviewId: string } }) {
       const outcome = qcOutcomes.shift() ?? "PASS";
@@ -340,9 +491,7 @@ export async function buildBookRunHarness(
           candidate: { candidateId: req.candidate.manifest.candidateId, manifestDigest: req.candidate.manifest.manifestDigest },
           reviewId: req.canonicalReview.reviewId,
           outcome,
-          issues: outcome === "PASS"
-            ? []
-            : [{ code: "CHAPTER_FIX", severity: "BLOCKER" as const, message: "chapter opening buries the ruling", location: chapterLogicalPath }],
+          issues: qcIssuesFor(outcome),
         },
       };
     },
@@ -359,6 +508,21 @@ export async function buildBookRunHarness(
   // state, so the fixed-id wedge it actually has could not be reproduced here.
   const repairCalls: ReviewRepairApplicationRequest[] = [];
   const successors = new Map<string, CandidateSnapshot>();
+  /** Which review each COMPLETED review-repair run actually executed against.
+   *
+   *  The real port derives the TARGETED CHAPTER SET from `request.failedReviewId`
+   *  and, on a COMPLETED replay, refuses when the run's recorded per-chapter
+   *  attempts do not match that set exactly
+   *  (`#readCompletedReviewRepair` -> REVIEW_REPAIR_COMPLETED_MISMATCH). A fake
+   *  that replays a completed ordinal for ANY failedReviewId is blind to the live
+   *  wedge that check produces, so this map stands in for the attempt set: the
+   *  ordinal replays only for the review it was executed against.
+   *
+   *  HONEST COVERAGE NOTE: this mirrors the real check's EFFECT (a different
+   *  review means a different targeted set), not its mechanics (attempt ids on
+   *  the run record); the mechanics are pinned on the real port by
+   *  `v4-candidate-repair-application-port.test.ts`. */
+  const completedAgainstReview = new Map<string, string>();
   const runFromReviewFail = async (request: ReviewRepairApplicationRequest) => {
     repairCalls.push(request);
     const observedAt = context.clock.now();
@@ -376,7 +540,17 @@ export async function buildBookRunHarness(
     if (created.value.status === "COMPLETED") {
       const durable = await candidates.open({ bookId: book, selector: { kind: "CANDIDATE", candidateId: request.successorCandidateId } });
       if (!durable.ok) return { ok: false as const, error: { code: "REVIEW_REPAIR_COMPLETED_MISMATCH", message: "successor missing" } };
-      return { ok: true as const, value: { successor: durable.value, failedReviewId: request.failedReviewId, targetChapterNumbers: [1], replayed: true } };
+      const executedAgainst = completedAgainstReview.get(request.repairRunId);
+      if (executedAgainst !== undefined && executedAgainst !== request.failedReviewId) {
+        return {
+          ok: false as const,
+          error: {
+            code: "REVIEW_REPAIR_COMPLETED_MISMATCH",
+            message: "completed review-repair run attempts do not match exact targeted chapter set",
+          },
+        };
+      }
+      return { ok: true as const, value: { successor: durable.value, failedReviewId: request.failedReviewId, targetChapterNumbers: [REPAIRED_CHAPTER], replayed: true } };
     }
     if (created.value.status === "CANCEL_REQUESTED" || created.value.status === "CANCELLED") {
       return { ok: false as const, error: { code: "REVIEW_REPAIR_CANCELLED", message: "review-repair run is cancelled" } };
@@ -384,19 +558,32 @@ export async function buildBookRunHarness(
     if (created.value.status !== "RUNNING") {
       return { ok: false as const, error: { code: "REVIEW_REPAIR_RUN_TERMINAL", message: `review-repair run is ${created.value.status}` } };
     }
-    if (options.repairFails !== undefined) {
+    // Call-indexed first (repairCalls was pushed at entry, so this call is the
+    // last element), then the blanket option. A REPLAYED ordinal returned above
+    // without reaching here, exactly as it does in the real port.
+    const scriptedFailure = options.repairFailsPerCall?.[repairCalls.length - 1] ?? options.repairFails;
+    if (scriptedFailure !== undefined) {
       const failedRun = await runStore.finishRun({
         bookId: book,
         runId: request.repairRunId,
         status: "FAILED",
         finishedAt: context.clock.now(),
-        reason: options.repairFails,
+        // The real port records `reason: MESSAGE` — the CODE never reaches run
+        // state (`#failRun`) — and a later resume recovers what an ordinal DIED
+        // OF from that reason alone. So the all-declined case must record the
+        // real message shape (`replacement did not change chapter <n>`, minted by
+        // `allDeclinedTerminalReason`), not the rig's scripted code: a fake that
+        // writes the code makes the durable record MORE legible than production's
+        // and hides whether the fix reads something that actually exists.
+        reason: scriptedFailure === "REPAIR_OUTPUT_NO_CHANGE"
+          ? allDeclinedTerminalReason(REPAIRED_CHAPTER)
+          : scriptedFailure,
       });
       assert.equal(failedRun.ok, true, JSON.stringify(failedRun));
-      return { ok: false as const, error: { code: options.repairFails, message: "scripted repair failure" } };
+      return { ok: false as const, error: { code: scriptedFailure, message: "scripted repair failure" } };
     }
     const existing = successors.get(request.successorCandidateId);
-    if (existing) return { ok: true as const, value: { successor: existing, failedReviewId: request.failedReviewId, targetChapterNumbers: [1], replayed: true } };
+    if (existing) return { ok: true as const, value: { successor: existing, failedReviewId: request.failedReviewId, targetChapterNumbers: [REPAIRED_CHAPTER], replayed: true } };
     const repairedChapter: ChapterV21 = {
       ...chapter,
       hook: `${chapter.hook} (repaired for ${request.successorCandidateId})`,
@@ -414,7 +601,9 @@ export async function buildBookRunHarness(
     successors.set(request.successorCandidateId, staged);
     const finished = await runStore.finishRun({ bookId: book, runId: request.repairRunId, status: "COMPLETED", finishedAt: context.clock.now() });
     assert.equal(finished.ok, true, JSON.stringify(finished));
-    return { ok: true as const, value: { successor: staged, failedReviewId: request.failedReviewId, targetChapterNumbers: [1], replayed: false } };
+    await options.afterReviewRepair?.(staged);
+    completedAgainstReview.set(request.repairRunId, request.failedReviewId);
+    return { ok: true as const, value: { successor: staged, failedReviewId: request.failedReviewId, targetChapterNumbers: [REPAIRED_CHAPTER], replayed: false } };
   };
 
   // ── fresh-QC FAIL lane fake ──────────────────────────────────────────────
@@ -574,8 +763,14 @@ export async function buildBookRunHarness(
   const repair = { runFromReviewFail, run: runQcLaneRepair } as unknown as CandidateRepairApplicationPort;
 
   const events: BookRunEvent[] = [];
+  let eventAppendAttempts = 0;
+  let eventAppendFailuresLeft = options.eventAppendFailures ?? 0;
+  const rubricPanel = options.rubricPanel ?? passingRubricPanel();
+  const rubricStore = createCatalogRubricStore({ booksRoot });
   const service = new BookRunApplicationService({
-    research, compiler, repair, contentReader: reader, candidateQc, reviews, qc, diagnoses: qcStore, promotion, currentPointer, runStore, stageCoordinator,
+    research, compiler, repair, contentReader: reader, candidateQc, reviews, qc, diagnoses: qcStore,
+    rubric: rubricPanel, rubricStore,
+    promotion, currentPointer, runStore, stageCoordinator,
     clock: { now },
     ids: {
       nextRunId: () => bookRunId,
@@ -586,7 +781,14 @@ export async function buildBookRunHarness(
       qcRoundId: (runId) => `${runId}-qc`,
     },
     events: {
-      async append(event) { events.push(event); },
+      async append(event) {
+        eventAppendAttempts += 1;
+        if (eventAppendFailuresLeft > 0) {
+          eventAppendFailuresLeft -= 1;
+          throw new Error("ENOSPC: no space left on device");
+        }
+        events.push(event);
+      },
       async read(bookId, runId) { return events.filter((event) => event.bookId === bookId && event.runId === runId); },
     },
     pipelineRoot: resolve(context.roots.base, "pipeline"),
@@ -596,6 +798,84 @@ export async function buildBookRunHarness(
     bookRunId,
     events,
     runStore,
+    qcStore,
+    rubricStore,
+    rubricCalls: () => (options.rubricPanel === undefined ? (rubricPanel as ScriptedRubricPanel).calls() : undefined),
+    eventAppendAttempts: () => eventAppendAttempts,
+    async seedCanonicalReviewRunInterrupted(parentRunId: string, attemptStatus: "SUCCEEDED" | "STALE" | "ACTIVE", candidate: CandidateSnapshot = compiled) {
+      // The live reboot shape (book-run-4dc2a413, 2026-09-16): the panel run is
+      // RUNNING, its one canonical attempt is settled (or stale-leased), and no
+      // review was ever stored — the panel died between the attempt and the
+      // durable record. The definition must match what exactReview derives or
+      // createRun answers CONFLICT instead of returning this snapshot.
+      const runId = derivedIdOf("review-run", parentRunId);
+      const createdAt = context.clock.now();
+      const created = await runStore.createRun({
+        schemaVersion: "1",
+        bookId: book,
+        runId,
+        commandId: "canonical-review",
+        sourceGitSha: SOURCE_SHA,
+        requiredStages: ["canonical-review"],
+        requiredInventory: candidate.manifest.entries.map(({ kind, logicalPath, mediaType }) => ({ kind, logicalPath, mediaType })),
+        inputCandidate: identityOf(candidate),
+        attemptLimits: { run: 1, byStage: { "canonical-review": 1 } },
+        createdAt,
+      });
+      assert.equal(created.ok, true, JSON.stringify(created));
+      const admittedAt = context.clock.now();
+      const admitted = await runStore.admitAttempt({
+        bookId: book,
+        runId,
+        attemptId: derivedIdOf("review-attempt", parentRunId),
+        stageId: "canonical-review",
+        operationId: "canonical-review",
+        admittedAt,
+        // An ACTIVE lease is one a live process may still own; anything else has
+        // outlived its lease by the time the resume reads the run.
+        staleAt: new Date(Date.parse(admittedAt) + (attemptStatus === "ACTIVE" ? 3_600_000 : 1)).toISOString(),
+      });
+      assert.equal(admitted.ok, true, JSON.stringify(admitted));
+      if (attemptStatus === "SUCCEEDED") {
+        const finished = await runStore.finishAttempt({
+          bookId: book,
+          runId,
+          attemptId: derivedIdOf("review-attempt", parentRunId),
+          outcome: "SUCCEEDED",
+          finishedAt: context.clock.now(),
+        });
+        assert.equal(finished.ok, true, JSON.stringify(finished));
+      }
+    },
+    async seedCanonicalReviewRunTerminal(parentRunId: string) {
+      // The durable shape an infra loss leaves on the panel run: the exact run id
+      // exactReview derives, its exact definition, driven terminal FAILED. The
+      // definition must match byte-for-byte or createRun answers CONFLICT instead
+      // of returning the FAILED snapshot the service has to route around.
+      const runId = derivedIdOf("review-run", parentRunId);
+      const createdAt = context.clock.now();
+      const created = await runStore.createRun({
+        schemaVersion: "1",
+        bookId: book,
+        runId,
+        commandId: "canonical-review",
+        sourceGitSha: SOURCE_SHA,
+        requiredStages: ["canonical-review"],
+        requiredInventory: compiled.manifest.entries.map(({ kind, logicalPath, mediaType }) => ({ kind, logicalPath, mediaType })),
+        inputCandidate: identityOf(compiled),
+        attemptLimits: { run: 1, byStage: { "canonical-review": 1 } },
+        createdAt,
+      });
+      assert.equal(created.ok, true, JSON.stringify(created));
+      const finished = await runStore.finishRun({
+        bookId: book,
+        runId,
+        status: "FAILED",
+        finishedAt: context.clock.now(),
+        reason: "seeded: the panel run was lost to infrastructure",
+      });
+      assert.equal(finished.ok, true, JSON.stringify(finished));
+    },
     reviewCalls: () => reviewCalls,
     repairCalls: () => repairCalls,
     qcRepairCalls: () => qcRepairCalls,
@@ -620,6 +900,9 @@ export async function buildBookRunHarness(
       assert.equal(finished.ok, true, JSON.stringify(finished));
     },
     reviewRepairRunId,
+    deleteStoredReview(reviewId) {
+      rmSync(resolve(booksRoot, book, "reviews", `${reviewId}.json`), { force: true });
+    },
     async seedReviewRepairRun(label, status) {
       const runId = reviewRepairRunId(label);
       const createdAt = context.clock.now();

@@ -18,6 +18,9 @@ import { makeGateCleanChapter } from "../helpers.js";
 import { finishV25Tests, requiredTest, type TestContext } from "./harness.js";
 
 const BOOK = "candidate-qc-book";
+/** The gate-clean fixture chapter's quiz size — the reader panel's derivation
+ *  must cover exactly this many questions (R-133). */
+const QUESTION_COUNT = makeGateCleanChapter("question-count-probe", 1).quiz.questions.length;
 const CANDIDATE = "candidate-qc-1";
 const DIGEST = "candidate-qc-digest";
 const CREATED = "2026-07-21T12:00:00.000Z";
@@ -167,6 +170,34 @@ requiredTest("candidate QC maps malformed blueprint source-v2 and source-plan in
   }
 });
 
+requiredTest("S05: the book-level soft-ban budget blocker (F4) reaches QC as a BLOCKER with a chNN location", async (context) => {
+  // Live wedge: F4 had no location, and the QC-repair preflight refuses every
+  // location-less BLOCKER (REPAIR_FINDING_UNSCOPED) before any model call.
+  const chapterPath = "content/chapters/candidate-qc-book-ch01.v21-native.chapter.json";
+  const candidate = buildCandidate(context, (files) => files.map((file) => {
+    if (file.logicalPath !== chapterPath) return file;
+    // Neutralize the fixture's own uses so the count is exactly the injected one.
+    const chapter = JSON.parse(Buffer.from(file.bytes).toString("utf8").replace(/rather than/gi, "instead of")) as ReturnType<typeof makeGateCleanChapter>;
+    // 16 occurrences (budget 15) spread over fields the F4 counter reads.
+    for (let index = 0; index < 4; index += 1) {
+      chapter.hook = `${chapter.hook} Pick the note rather than the guess.`;
+      chapter.keyTakeaway = `${chapter.keyTakeaway} Act rather than wait.`;
+      chapter.examples[index % chapter.examples.length].whatToDo = `${chapter.examples[index % chapter.examples.length].whatToDo} Check rather than assume.`;
+      chapter.reviewCards[index % chapter.reviewCards.length].back = `${chapter.reviewCards[index % chapter.reviewCards.length].back} Measure rather than guess.`;
+    }
+    return jsonFile(chapterPath, chapter, "CHAPTER");
+  }));
+  const evaluator = new CandidateQcEvaluator({ async open() { return { ok: true, value: candidate }; } });
+  const evaluated = await evaluator.run({ candidate, canonicalReview: review(), roundId: "round-f4-scope" });
+  assert.ok(evaluated.ok);
+  const f4 = evaluated.value.issues.filter((entry) => entry.code === "F4" && entry.message.includes('"rather than"'));
+  assert.equal(f4.length, 1, JSON.stringify(evaluated.value.issues.filter((entry) => entry.code === "F4"), null, 2));
+  assert.equal(f4[0].severity, "BLOCKER");
+  assert.equal(f4[0].location, "ch01", `F4 must carry a chNN location: ${JSON.stringify(f4[0])}`);
+  assert.match(f4[0].message, /appears 16 times \(budget 15\)\..*Scoped to ch01 \(16\): remove every occurrence in these chapters\.$/);
+  assert.equal(evaluated.value.outcome, "FAIL");
+});
+
 requiredTest("candidate QC refuses caller authority without exact canonical PASS", async (context) => {
   const candidate = buildCandidate(context);
   let opens = 0;
@@ -212,6 +243,13 @@ function judgeRunner(verdict: { index: number; confidence: "high" | "medium" | "
       seen.add(key);
       if (verdict === "FAIL") {
         return { attemptId: request.context.attemptId, outcome: "FAILED", error: { code: "JUDGE_MODEL_DOWN", message: "injected judge failure" } };
+      }
+      // Fresh QC now hosts TWO judges on the same run. The source-fidelity judge
+      // is answered with an empty finding set so these answer-key cases keep
+      // asserting exactly what they asserted before; its own behaviour is proved
+      // in v4-source-fidelity-judge.test.ts.
+      if (request.context.operationId.startsWith("source-fidelity-judge-")) {
+        return { attemptId: request.context.attemptId, outcome: "SUCCEEDED", output: { findings: [] } };
       }
       return {
         attemptId: request.context.attemptId,
@@ -341,7 +379,22 @@ requiredTest("the reader panel's per-factor diagnosis survives a PASSING review 
   seatScores.transfer = 71;
   const readerOutput = {
     scores: seatScores,
-    quizDerivation: { answers: [], mechanisms: [], confidence: [], ambiguities: [], tells: [] },
+    // One derivation per question (R-133): the reader lane rejects a seat whose
+    // positional derivation does not cover the chapter's quiz.
+    //
+    // R-131: the derivation is no longer inert. It used to be `a` for every
+    // question because nothing read it; it is now adjudicated against the stored
+    // key, and this fixture is a CLEAN panel read — so the seats derive the
+    // chapter's own key. A fixture that answered `a` everywhere would be
+    // asserting the key is wrong on two thirds of the quiz, which is precisely
+    // the blocker the adjudicator now raises and which this case is not about.
+    quizDerivation: {
+      answers: makeGateCleanChapter(BOOK, 1).quiz.questions.map((question) => "abc"[question.correctIndex]),
+      mechanisms: Array.from({ length: QUESTION_COUNT }, (_value, index) => `the prose settles q${index + 1}`),
+      confidence: Array.from({ length: QUESTION_COUNT }, () => "high"),
+      ambiguities: Array.from({ length: QUESTION_COUNT }, () => ""),
+      tells: [],
+    },
     recommendation: "SHIP",
     blockingFindings: [],
     escalationSignals: [],
@@ -384,6 +437,65 @@ requiredTest("the reader panel's per-factor diagnosis survives a PASSING review 
     evaluated.value.issues.some((entry) => entry.code === "REVIEW.READER.ADVISORY.thin_example" && entry.severity === "WARN"),
     JSON.stringify(evaluated.value.issues),
   );
+});
+
+/**
+ * R-162 — a canonical review below BLOCKER was flattened to WARN entering the QC
+ * round, so the review lane had no way to emit a non-actionable note: an INFO
+ * pass attestation ("CONTENT_REVIEWED_NO_INJECTION") arrived at the same
+ * severity as a real pacing defect and was handed to repair as a task.
+ */
+requiredTest("R-162: review severity is preserved into the QC round; an INFO note is not promoted to WARN", async (context) => {
+  const candidate = buildCandidate(context);
+  const evaluator = new CandidateQcEvaluator({ async open() { return { ok: true, value: candidate }; } });
+  const evaluated = await evaluator.run({
+    candidate,
+    canonicalReview: {
+      ...review(),
+      issues: [
+        { code: "CONTENT_REVIEWED_NO_INJECTION", severity: "INFO", message: "no injection found", location: "ch01" },
+        { code: "PACING", severity: "WARN", message: "the deep read stalls before the decision", location: "ch01" },
+      ],
+    },
+    roundId: "round-review-severity",
+  });
+  assert.ok(evaluated.ok, JSON.stringify(evaluated));
+  const codes = evaluated.value.issues.map((entry) => entry.code);
+  assert.equal(
+    codes.includes("REVIEW.CONTENT_REVIEWED_NO_INJECTION"),
+    false,
+    `an INFO review note must not enter the QC round as a WARN: ${JSON.stringify(evaluated.value.issues, null, 2)}`,
+  );
+  const warn = evaluated.value.issues.find((entry) => entry.code === "REVIEW.PACING");
+  assert.ok(warn, "a WARN review issue must still reach the round");
+  assert.equal(warn.severity, "WARN");
+});
+
+/**
+ * R-163 — a chapter whose compiler inputs fail was silently excluded from the
+ * chapter-gate composite: the round spent an ordinal and returned a finding set
+ * that described only the chapters that happened to compile, with nothing saying
+ * the others were never gated.
+ */
+requiredTest("R-163: a chapter whose compiler inputs fail is reported as ungated, not silently skipped", async (context) => {
+  const candidate = buildCandidate(context, (files) => files.map((file) => file.logicalPath === "compiler/ch01/blueprint.json"
+    ? jsonFile(file.logicalPath, { schemaVersion: "chapter-blueprint-v1" })
+    : file));
+  const evaluator = new CandidateQcEvaluator({ async open() { return { ok: true, value: candidate }; } });
+  const evaluated = await evaluator.run({ candidate, canonicalReview: review(), roundId: "round-ungated-chapter" });
+  assert.ok(evaluated.ok);
+  assert.equal(evaluated.value.outcome, "FAIL");
+  const ungated = evaluated.value.issues.filter((entry) => entry.code === "CANDIDATE_QC_CHAPTER_NOT_GATED");
+  assert.equal(ungated.length, 1, `the excluded chapter must be named: ${JSON.stringify(evaluated.value.issues, null, 2)}`);
+  assert.equal(ungated[0].severity, "BLOCKER");
+  assert.match(ungated[0].message, /ch01/);
+
+  // A candidate whose inputs are all valid says nothing of the kind.
+  const clean = buildCandidate(context);
+  const cleanEvaluator = new CandidateQcEvaluator({ async open() { return { ok: true, value: clean }; } });
+  const cleanRound = await cleanEvaluator.run({ candidate: clean, canonicalReview: review(), roundId: "round-all-gated" });
+  assert.ok(cleanRound.ok);
+  assert.equal(cleanRound.value.issues.some((entry) => entry.code === "CANDIDATE_QC_CHAPTER_NOT_GATED"), false);
 });
 
 finishV25Tests().catch((error: unknown) => {

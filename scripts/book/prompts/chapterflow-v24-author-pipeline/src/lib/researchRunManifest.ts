@@ -35,6 +35,30 @@ export type ResearchInputIdentity = {
   hash: string;
 };
 
+/**
+ * R-046 — how this run's claims were obtained, recorded durably beside the run
+ * it describes.
+ *
+ * `model-memory` is a FIRST-CLASS state, not a missing value: it is the honest
+ * label for every run researched without the book, and it flows to the seed
+ * candidate so the release sidecar can print it. A manifest written before this
+ * field existed has no `sourceProvenance`; readers treat that as `model-memory`
+ * and MUST NOT treat it as source-grounded.
+ */
+export type ResearchSourceProvenance = "source-text" | "model-memory";
+
+export type ResearchSourceText = {
+  /** sha256 of the FROZEN, normalized text. */
+  sha256: string;
+  /** UTF-8 byte length of the frozen text. */
+  byteLength: number;
+  /** Absolute path the operator supplied, for provenance only. */
+  originPath: string;
+  /** Path of the frozen copy, relative to the run directory. Every later stage
+   *  reads THIS, never `originPath`. */
+  frozenPath: string;
+};
+
 export type ResearchLease = {
   ownerId: string;
   pid: number;
@@ -85,6 +109,10 @@ export type ResearchRunManifest = {
   expectedChapters: ResearchExpectedChapter[];
   expectedChaptersHash: string;
   compatibility: ResearchCompatibility;
+  /** R-046 — see {@link ResearchSourceProvenance}. */
+  sourceProvenance: ResearchSourceProvenance;
+  /** Present only when sourceProvenance is "source-text". */
+  sourceText?: ResearchSourceText;
   chapters: Record<string, ResearchChapterManifestEntry>;
   coherence: {
     status: ResearchCoherenceStatus;
@@ -179,12 +207,69 @@ export function hashJson(value: unknown): string {
   return hashString(stableJson(value));
 }
 
-export function researchInputHash(input: { title: string; author: string; bookIdHint?: string }): string {
-  return hashJson({
+/**
+ * The run's INPUT identity.
+ *
+ * R-046: the source text is part of it. A different text is a different book —
+ * every sidecar quote, every span and every fact is checked against those bytes —
+ * so a resume with a different text must be refused, and it is: the hash changes,
+ * `compatibilityRejectionReasons` reports "input hash changed", and the run is
+ * not reused.
+ *
+ * The key is added ONLY when a text is present, so a model-memory run hashes to
+ * exactly the same value it did before ingestion existed and every already-durable
+ * research run stays resumable and pinnable.
+ */
+export function researchInputHash(input: {
+  title: string;
+  author: string;
+  bookIdHint?: string;
+  sourceTextSha256?: string | null;
+}): string {
+  const basis: Record<string, unknown> = {
     title: input.title,
     author: input.author,
     bookIdHint: input.bookIdHint ?? null,
-  });
+  };
+  if (typeof input.sourceTextSha256 === "string" && input.sourceTextSha256.length > 0) {
+    basis.sourceTextSha256 = input.sourceTextSha256;
+  }
+  return hashJson(basis);
+}
+
+/**
+ * The version of the research CONFIG that a run's `configHash` names.
+ *
+ * Lives here, beside the hash that consumes it, so the constant and the hash
+ * cannot drift into two files. Unchanged since 2026-06-23: R-277 adds an INPUT to
+ * the hash, not a new version of the config.
+ */
+export const RESEARCH_RUN_CONFIG_VERSION = "research-config-2026-06-23.1" as const;
+
+/**
+ * The run's CONFIG identity, including the book's FACT PINS (R-277).
+ *
+ * A fact pin is the operator's correction of a claim this book's research got
+ * wrong ("the Junto was never called the Leather Apron Club"). Since wave 1 the
+ * pins reach the chapter researcher, so the sidecar is corrected AT BIRTH — but
+ * that only happens if the researcher is called. Without this, editing a pin left
+ * every durable research run compatible: the run was resumed or pinned, its
+ * chapters reused unchanged, the researcher never invoked, and the corrected
+ * sidecar never minted. Binding the pins here makes a pin edit report
+ * "configHash changed" through compatibilityRejectionReasons, which is exactly
+ * "re-run research when a fact pin changes".
+ *
+ * TWO DELIBERATE PROPERTIES:
+ *   - a book with NO pins hashes to the pre-R-277 value ({version} alone), so no
+ *     already-durable run of a pinless book is re-keyed;
+ *   - the pins are SORTED, so reordering a scar file is not a new run. Reordering
+ *     changes no instruction the researcher receives, and throwing away a whole
+ *     book's research over a moved line would teach operators not to tidy the file.
+ */
+export function researchConfigHash(factPins?: readonly string[]): string {
+  const pins = [...(factPins ?? [])].map((pin) => String(pin)).filter((pin) => pin.length > 0).sort();
+  if (pins.length === 0) return hashJson({ version: RESEARCH_RUN_CONFIG_VERSION });
+  return hashJson({ version: RESEARCH_RUN_CONFIG_VERSION, factPins: pins });
 }
 
 export function expectedChaptersHash(chapters: ResearchExpectedChapter[]): string {
@@ -262,6 +347,35 @@ export function parseResearchRunManifest(raw: unknown): ManifestParseResult {
       }
     : { codeVersion: "", promptHash: "", configHash: "", provider: "", model: "" };
 
+  // R-046: absent on every manifest written before ingestion existed, and that
+  // absence MEANS model-memory — never "unknown, assume grounded".
+  let sourceProvenance: ResearchSourceProvenance = "model-memory";
+  if (raw.sourceProvenance !== undefined) {
+    if (raw.sourceProvenance === "source-text" || raw.sourceProvenance === "model-memory") {
+      sourceProvenance = raw.sourceProvenance;
+    } else {
+      errors.push("sourceProvenance must be \"source-text\" or \"model-memory\"");
+    }
+  }
+  let sourceText: ResearchSourceText | undefined;
+  if (raw.sourceText !== undefined) {
+    const record = recordField(raw, "sourceText", errors);
+    if (record) {
+      sourceText = {
+        sha256: stringField(record, "sha256", errors),
+        byteLength: nonnegativeIntField(record, "byteLength", errors),
+        originPath: stringField(record, "originPath", errors),
+        frozenPath: stringField(record, "frozenPath", errors),
+      };
+    }
+  }
+  if (sourceProvenance === "source-text" && sourceText === undefined) {
+    errors.push("sourceProvenance is \"source-text\" but sourceText is missing");
+  }
+  if (sourceProvenance === "model-memory" && sourceText !== undefined) {
+    errors.push("sourceText is present but sourceProvenance is \"model-memory\"");
+  }
+
   const chaptersRaw = recordField(raw, "chapters", errors);
   const chapters: Record<string, ResearchChapterManifestEntry> = {};
   if (chaptersRaw) {
@@ -336,6 +450,8 @@ export function parseResearchRunManifest(raw: unknown): ManifestParseResult {
       expectedChapters,
       expectedChaptersHash: manifestExpectedHash,
       compatibility,
+      sourceProvenance,
+      ...(sourceText === undefined ? {} : { sourceText }),
       chapters,
       coherence,
       events,
@@ -352,6 +468,7 @@ export function buildInitialResearchRunManifest(args: {
   bibliographyPath: string;
   expectedChapters: ResearchExpectedChapter[];
   compatibility: ResearchCompatibility;
+  sourceText?: ResearchSourceText;
 }): ResearchRunManifest {
   const chapters: Record<string, ResearchChapterManifestEntry> = {};
   for (const ch of args.expectedChapters) {
@@ -379,6 +496,10 @@ export function buildInitialResearchRunManifest(args: {
     expectedChapters: args.expectedChapters,
     expectedChaptersHash: expectedChaptersHash(args.expectedChapters),
     compatibility: args.compatibility,
+    // Always stamped, in both directions: a run researched without the book says
+    // so, durably, rather than leaving the reader to infer it from an absence.
+    sourceProvenance: args.sourceText === undefined ? "model-memory" : "source-text",
+    ...(args.sourceText === undefined ? {} : { sourceText: args.sourceText }),
     chapters,
     coherence: { status: "pending" },
     events: [{
@@ -423,6 +544,78 @@ export function findCompatibleResearchRun(args: {
     rejected.push({ runDir: candidate.runDir, reason: reasons.join("; ") });
   }
   return { ok: false, rejected };
+}
+
+/** Either the bundle a control run owns, or the named reason it cannot be
+ *  continued. There is no third answer: "some other bundle" is not one. */
+export type OwnedResearchRunResult =
+  | { ok: true; runDir: string; manifest: ResearchRunManifest }
+  | { ok: false; code: "NOT_ON_DISK" | "UNREADABLE" | "INCOMPATIBLE"; reasons: string[] };
+
+/**
+ * The research run a CONTROL run already owns, located by MANIFEST run id.
+ *
+ * `findCompatibleResearchRun` answers "which bundle for this book is newest and
+ * still compatible" — a question whose answer changes whenever any other round
+ * mints a bundle. That is the wrong question for a resume: a resumed control run
+ * must continue the ONE bundle it already paid model calls into, however many
+ * newer compatible bundles have appeared beside it since. This resolves exactly
+ * that one, by the id the caller durably recorded when the bundle was created,
+ * and reports WHY it cannot be continued instead of quietly selecting another.
+ *
+ * Identity comes from the manifest, never from the directory name — the same
+ * rule the pin path applies, for the same reason (createResearchRun mkdirs under
+ * the raw `bibliography.bookId` while discovery matches on `normSlug`, so a
+ * directory name can disagree with the run it holds).
+ *
+ * Compatibility is checked here, not by the caller: a bundle that IS this run's
+ * own but no longer matches the fingerprint must be reported as INCOMPATIBLE —
+ * naming the field — rather than silently missed and replaced.
+ */
+export function findOwnedResearchRun(args: {
+  runsRoot: string;
+  bookIdHint?: string;
+  runId: string;
+  inputHash: string;
+  compatibility: ResearchCompatibility;
+}): OwnedResearchRunResult {
+  const candidates = listManifestRunDirs(args.runsRoot, args.bookIdHint);
+  // A manifest that will not parse cannot be resolved, but it also cannot always
+  // be ruled out as the run we are looking for — and NOT_ON_DISK ("there is no
+  // such run") is a different instruction to the operator than UNREADABLE ("the
+  // run may be right there, and its manifest is corrupt"). Both fail closed, so
+  // only the reason code is at stake, and the reason code is the whole point.
+  //
+  // Identity here is never the directory name (createResearchRun mkdirs under
+  // the raw bookId while discovery matches on normSlug, so the two disagree
+  // legitimately), so attribution goes by the id recovered from the raw JSON,
+  // with the directory name as a secondary signal. A manifest too broken to
+  // yield any id is unattributable: it still counts as UNREADABLE, because
+  // nothing rules it out. Only a corrupt manifest that provably names ANOTHER
+  // run is discarded — that one cannot be ours.
+  const ownUnreadable: string[] = [];
+  const unattributable: string[] = [];
+  for (const candidate of candidates) {
+    if (!candidate.parsed.ok) {
+      const detail = `${candidate.runDir}: ${candidate.parsed.errors.join("; ")}`;
+      if (candidate.recoveredRunId === args.runId || candidate.runDir.endsWith(`/${args.runId}`)) ownUnreadable.push(detail);
+      else if (candidate.recoveredRunId === null) unattributable.push(detail);
+      continue;
+    }
+    if (candidate.parsed.manifest.runId !== args.runId) continue;
+    const reasons = compatibilityRejectionReasons(candidate.parsed.manifest, args);
+    if (reasons.length > 0) return { ok: false, code: "INCOMPATIBLE", reasons };
+    return { ok: true, runDir: candidate.runDir, manifest: candidate.parsed.manifest };
+  }
+  if (ownUnreadable.length > 0) return { ok: false, code: "UNREADABLE", reasons: ownUnreadable };
+  if (unattributable.length > 0) {
+    return {
+      ok: false,
+      code: "UNREADABLE",
+      reasons: unattributable.map((detail) => `${detail} (manifest names no recoverable run id, so research run ${args.runId} cannot be ruled out)`),
+    };
+  }
+  return { ok: false, code: "NOT_ON_DISK", reasons: [`no research run ${args.runId} under ${args.runsRoot}`] };
 }
 
 export function compatibilityRejectionReasons(
@@ -604,8 +797,28 @@ export function fileHash(path: string): string {
   return hashString(readFileSync(path, "utf8"));
 }
 
-function listManifestRunDirs(runsRoot: string, bookIdHint?: string): Array<{ runDir: string; parsed: ManifestParseResult; createdAtMs: number | null }> {
-  const out: Array<{ runDir: string; parsed: ManifestParseResult; createdAtMs: number | null }> = [];
+/**
+ * The `runId` still legible in a manifest the parser REJECTED.
+ *
+ * A schema-invalid manifest is not necessarily an illegible one: the common
+ * corruptions (a missing field, a stale schemaVersion, a half-written nested
+ * record) leave the top-level id intact. Recovering it lets an unreadable run be
+ * attributed to — or ruled out as — the run a caller is looking for, instead of
+ * falling back to the directory name, which is not identity here. Returns null
+ * when nothing can be recovered, and never throws.
+ */
+function recoverManifestRunId(runDir: string): string | null {
+  try {
+    const raw: unknown = JSON.parse(readFileSync(researchRunManifestPath(runDir), "utf8"));
+    if (!isRecord(raw)) return null;
+    return typeof raw.runId === "string" && raw.runId.length > 0 ? raw.runId : null;
+  } catch {
+    return null;
+  }
+}
+
+function listManifestRunDirs(runsRoot: string, bookIdHint?: string): Array<{ runDir: string; parsed: ManifestParseResult; createdAtMs: number | null; recoveredRunId: string | null }> {
+  const out: Array<{ runDir: string; parsed: ManifestParseResult; createdAtMs: number | null; recoveredRunId: string | null }> = [];
   let bookDirs: string[] = [];
   try {
     bookDirs = readdirSync(runsRoot)
@@ -630,12 +843,17 @@ function listManifestRunDirs(runsRoot: string, bookIdHint?: string): Array<{ run
       if (!safeIsDir(runDir)) continue;
       const manifestPath = researchRunManifestPath(runDir);
       if (!existsSync(manifestPath)) {
-        out.push({ runDir, parsed: { ok: false, errors: ["manifest missing"] }, createdAtMs: null });
+        out.push({ runDir, parsed: { ok: false, errors: ["manifest missing"] }, createdAtMs: null, recoveredRunId: null });
         continue;
       }
       const parsed = readResearchRunManifest(runDir);
       const createdAtMs = parsed.ok ? Date.parse(parsed.manifest.createdAt) : null;
-      out.push({ runDir, parsed, createdAtMs: Number.isFinite(createdAtMs) ? createdAtMs : null });
+      out.push({
+        runDir,
+        parsed,
+        createdAtMs: Number.isFinite(createdAtMs) ? createdAtMs : null,
+        recoveredRunId: parsed.ok ? parsed.manifest.runId : recoverManifestRunId(runDir),
+      });
     }
   }
   return out;

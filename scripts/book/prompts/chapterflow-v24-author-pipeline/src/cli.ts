@@ -78,12 +78,16 @@ const LEGACY_DISABLED_COMMANDS = new Set<string>([
   "ping", "pipeline", "flow", "generate-book", "generate",
 ]);
 
+// --force-refresh is a FIRST-round axis: with --resume-run-id the run continues
+// the research run recorded against it (durable chapters replay with zero model
+// calls) and the flag is ignored, so the same resume command works with or
+// without it.
 const V4_RESEARCH_USAGE = 'research "<title>" "<author>" [--book-id <slug>] --v25-root <absolute> --attempt-root <absolute> --source-git-sha <sha> [--resume-run-id <id>] [--concurrency N] [--force-refresh]';
 const V4_QC_AUTO_USAGE = "qc-auto <bookId> --pass --v25-root <absolute> --attempt-root <absolute> --candidate-id <id> --manifest-digest <digest> --source-git-sha <sha> [--round <id>]";
 const V4_QC_DIAGNOSE_USAGE = "qc-diagnose <bookId> --round <roundId> --v25-root <absolute> --attempt-root <absolute> --candidate-id <id> --manifest-digest <digest> --source-git-sha <sha>";
 
 function v4BookProductionUsage(command: "book-run" | "book-autopilot"): string {
-  return `${command} <bookId> --title <title> --author <author> --v25-root <absolute> --attempt-root <absolute> --source-git-sha <sha> [--resume-run-id <id>] [--research-run-id <id>] [--reconcile-unsettled] [--regen] [--max-repair 1] [--promote-local] [--no-publish]${command === "book-run" ? " [--log <absolute>]" : ""}`;
+  return `${command} <bookId> --title <title> --author <author> --v25-root <absolute> --attempt-root <absolute> --source-git-sha <sha> [--source-text <absolute>] [--resume-run-id <id>] [--research-run-id <id>] [--reconcile-unsettled] [--regen] [--max-repair 1] [--rubric-bar <60-95>] [--reader-concurrency N] [--compile-concurrency N] [--promote-local] [--no-publish]${command === "book-run" ? " [--log <absolute>]" : ""}`;
 }
 
 function firstUnsupportedFlag(
@@ -136,6 +140,7 @@ import {
   type LibraryAuditFinding,
   type LibraryAuditReport,
 } from "./librarian/libraryState.js";
+import { discoverSourceTextPath } from "./source/sourceText.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, "..");
@@ -162,6 +167,9 @@ type CliV25Composition = Readonly<{
   runner: import("./app/modelTaskRunner.js").ModelTaskRunner;
   ids: import("./app/pipeline.js").ChapterFlowIdFactory;
   sourceGitSha: string;
+  /** `<v25Root>/books` — where every per-book durable artifact lives (candidate
+   *  store, QC rounds, and the catalog-rubric records the release reads). */
+  booksRoot: string;
 }>;
 
 type CliCandidateReaderProjection = Readonly<{
@@ -310,7 +318,7 @@ async function createCliV25Composition(
     qcDiagnoses: qcStore,
     promotionService, clock, ids, pipelineRoot: REPO_ROOT, modelTaskRunner: runner,
   });
-  return { ok: true, value: { app, candidate, candidateStore, contentReader, reviewService, qcService, qcStore, promotionService, patternAudit, candidateGate, writeLock, runStore, runner, ids, sourceGitSha } };
+  return { ok: true, value: { app, candidate, candidateStore, contentReader, reviewService, qcService, qcStore, promotionService, patternAudit, candidateGate, writeLock, runStore, runner, ids, sourceGitSha, booksRoot } };
 }
 
 /** Sentinel returned by requireAbsoluteV25Root for a MALFORMED --v25-root. It is
@@ -424,8 +432,8 @@ async function runV4BookProduction(
     }
   }
   const unsupported = firstUnsupportedFlag(flags, [
-    "title", "author", "v25-root", "attempt-root", "source-git-sha", "resume-run-id", "research-run-id", "regen",
-    "max-repair", "promote-local", "no-publish", "reconcile-unsettled", ...(command === "book-run" ? ["log"] : []),
+    "title", "author", "v25-root", "attempt-root", "source-git-sha", "source-text", "resume-run-id", "research-run-id", "regen",
+    "max-repair", "rubric-bar", "reader-concurrency", "compile-concurrency", "promote-local", "no-publish", "reconcile-unsettled", ...(command === "book-run" ? ["log"] : []),
   ]);
   if (unsupported !== undefined) {
     console.error(`UNSUPPORTED_OPTION:${command}:--${unsupported}`);
@@ -446,8 +454,37 @@ async function runV4BookProduction(
   const attemptRoot = flags["attempt-root"];
   const sourceGitSha = flags["source-git-sha"];
   const logPath = command === "book-run" && typeof flags["log"] === "string" ? flags["log"] : undefined;
+  // R-046 — the explicit flag wins; the discovery fallback only fires when it is
+  // absent. A book with neither is researched from model memory, and the run
+  // records that as its provenance rather than pretending it read anything.
+  const sourceTextFlag = flags["source-text"];
+  const sourceTextPath = typeof sourceTextFlag === "string" && sourceTextFlag.length > 0
+    ? sourceTextFlag
+    : (sourceTextFlag === undefined ? discoverSourceTextPath(REPO_ROOT, bookId) ?? undefined : undefined);
   const maxRepair = flags["max-repair"] === undefined ? 1
     : typeof flags["max-repair"] === "string" ? Number(flags["max-repair"]) : Number.NaN;
+  // R-080 — the whole-book catalog-rubric promotion bar. The flag MIRRORS
+  // CHAPTERFLOW_RUBRIC_BAR and wins over it; absent, the service resolves the
+  // env and then the compiled default. Range is enforced in the service with
+  // every other budget (a malformed value must cost nothing), so this only
+  // shapes the value.
+  const rubricBarFlag = flags["rubric-bar"];
+  const rubricBar = typeof rubricBarFlag === "string" ? Number(rubricBarFlag) : undefined;
+  // The reader panel's single concurrency dial, exposed for the SAME reason and
+  // in the SAME shape as research's --concurrency: the panel is the run's largest
+  // wall-clock term, and the only mitigation for a subscription route that starts
+  // rate-limiting mid-run is to lower it. Behind a source edit that mitigation is
+  // an edit-and-restart, which is the cost this package exists to remove. Chapters
+  // are the dial; seat fan-out is fixed at READER_PANEL_SEATS.length, so live
+  // concurrent `claude -p` processes = this value x 3 (9 at the default of 3).
+  // Validated here exactly as research validates its own (a positive safe
+  // integer); the evaluator refuses anything else again at construction.
+  const readerConcurrencyFlag = flags["reader-concurrency"];
+  const readerConcurrency = typeof readerConcurrencyFlag === "string" ? Number(readerConcurrencyFlag) : undefined;
+  // How many chapters the COMPILE keeps in flight, mirroring `research
+  // --concurrency` in name, shape and validation. Absent = the compiler's own
+  // default; the compiler port re-validates and fails closed either way.
+  const compileConcurrency = typeof flags["compile-concurrency"] === "string" ? Number(flags["compile-concurrency"]) : undefined;
   if (args.length !== 1 || !bookId || !title || !author
     || typeof v25Root !== "string" || !isAbsolute(v25Root)
     || typeof attemptRoot !== "string" || !isAbsolute(attemptRoot)
@@ -459,6 +496,11 @@ async function runV4BookProduction(
     || (flags["promote-local"] !== undefined && flags["promote-local"] !== true)
     || (flags["no-publish"] !== undefined && flags["no-publish"] !== true)
     || (flags["reconcile-unsettled"] !== undefined && flags["reconcile-unsettled"] !== true)
+    || (flags["source-text"] !== undefined && (typeof flags["source-text"] !== "string" || !isAbsolute(flags["source-text"])))
+    || (flags["rubric-bar"] !== undefined && (typeof rubricBarFlag !== "string" || !Number.isInteger(rubricBar)))
+    || (flags["reader-concurrency"] !== undefined
+      && (readerConcurrency === undefined || !Number.isSafeInteger(readerConcurrency) || readerConcurrency < 1))
+    || (flags["compile-concurrency"] !== undefined && (compileConcurrency === undefined || !Number.isSafeInteger(compileConcurrency) || compileConcurrency < 1))
     || (command === "book-run" && flags["log"] !== undefined && (logPath === undefined || !isAbsolute(logPath)))) {
     console.error(`Usage: ${v4BookProductionUsage(command)}`);
     return 2;
@@ -471,6 +513,7 @@ async function runV4BookProduction(
       v25Root,
       attemptRoot,
       ...(logPath === undefined ? {} : { logPath }),
+      ...(readerConcurrency === undefined ? {} : { readerPanelChapterConcurrency: readerConcurrency }),
     });
     if (!composition.app.bookRun) throw new Error("V4 book-run application route is unavailable");
     const result = await composition.app.bookRun.run({
@@ -492,6 +535,9 @@ async function runV4BookProduction(
       // attempts so a resume can proceed instead of fail-closing forever. No-op
       // on a clean run; only meaningful with --resume-run-id.
       reconcileUnsettled: flags["reconcile-unsettled"] === true,
+      ...(sourceTextPath === undefined ? {} : { sourceTextPath }),
+      ...(rubricBar === undefined ? {} : { rubricBar }),
+      ...(compileConcurrency === undefined ? {} : { compileChapterConcurrency: compileConcurrency }),
       // Compatibility confirmation only: V4 never publishes externally, while
       // --promote-local may still atomically advance the local V25 pointer.
       signal,
@@ -557,10 +603,12 @@ async function runV4SelectedCandidateQc(
   }
   const { CandidateQcEvaluator } = await import("./app/candidateQcEvaluator.js");
   const { countQuizQuestions, freshQcRunDefinition } = await import("./app/bookRunApplicationService.js");
-  // qc-auto's fresh-qc runs the LLM answer-key judge through the composition's
-  // runner (role "qc"). The judge is per-question model work the gateway admits
-  // against run-state, so open a dedicated fresh-qc run sized to the quiz-question
-  // count; the judge's READ_ONLY profile pins its workDir to the pipeline root.
+  // qc-auto's fresh-qc runs the LLM answer-key judge (role "qc") AND the
+  // source-fidelity judge (role "fidelity", D20) through the composition's
+  // runner. Both are model work the gateway admits against run-state, so open
+  // a dedicated fresh-qc run; freshQcRunDefinition sizes it to the
+  // quiz-question count plus the candidate's source-chunk count. The judges'
+  // READ_ONLY profile pins their workDir to the pipeline root.
   const qcJudgeRunId = v25.value.ids.nextRunId();
   const qcJudgeRun = await v25.value.runStore.createRun(freshQcRunDefinition({
     bookId,
@@ -916,10 +964,40 @@ Commands:
                                      the book is promoted in the V25 store and absent from the shipped set. The run
                                      reports readerPackage=NOT_PRODUCED and prints the promote-book candidate-release
                                      command that writes both artifacts (that release advances the pointer once more).
+                                     --reader-concurrency N bounds how many CHAPTERS the reader panel reads at once
+                                     (default 3). Seat fan-out inside a chapter is fixed at three and is always
+                                     parallel, so live concurrent "claude -p" processes = N x 3 (9 at the default).
+                                     This is the ONE dial to lower first if the route starts rate-limiting mid-run;
+                                     N=1 is the old strictly sequential panel. A non-positive, fractional or
+                                     non-numeric N is refused at the usage gate, never coerced.
                                      --research-run-id pins an existing research run so a content repair reuses its
                                      sidecars and section-pack cache instead of re-minting the bibliography; it fails
                                      closed if the pinned run is missing, foreign, incompatible, or not fully reusable,
                                      and cannot be combined with --resume-run-id.
+                                     --resume-run-id continues an existing run. The research run a round creates is
+                                     recorded durably against its control run before the first chapter is researched,
+                                     so a resume continues THAT research run — not whichever compatible bundle for the
+                                     book is newest: the bibliography and chapter map are reused from the frozen
+                                     source, every chapter whose succeeded sidecar still passes reuse validation is
+                                     loaded from disk with zero model calls; a sidecar that no longer validates (e.g.
+                                     it predates the current source-v2 route rules) is re-researched and logged
+                                     "durable sidecar failed reuse validation — re-researching", as are the chapters
+                                     with no sidecar at all (same attempt budget). Two exceptions, both loud: a run
+                                     started before this binding existed (or whose record was lost) has no research
+                                     run of its own, so it falls back to the newest compatible bundle and prints
+                                     action=NO_RECORDED_RESEARCH_RUN; and a resume whose own research run is gone,
+                                     unreadable, or no longer matches the current fingerprint (codeVersion,
+                                     promptHash, configHash, provider, model — e.g. the prompts changed since the run
+                                     started) FAILS CLOSED with RESEARCH_RESUME_CONFLICT naming the field, rather than
+                                     silently re-researching or adopting another run's bundle; start a fresh run to
+                                     research it again. Passing --regen alongside --resume-run-id changes nothing
+                                     about research — on a resumed round --regen means ONLY "bypass the
+                                     already-promoted pointer", so --resume-run-id X and --regen --resume-run-id X do
+                                     the same work and neither is a definition conflict. Research refresh is a
+                                     FIRST-round axis: --regen on a fresh run still discards any cached bundle and
+                                     researches into a new research run. A resume still fails closed when the intent
+                                     that matters changed (different book, title, author, --v25-root, --source-text
+                                     bytes or --source-git-sha).
   migration-bakeoff <plan|seal|qualify|run|analyze|decide|status> --experiment <spec.json|id> [--corpus <corpus.json>] [--state-root <dir>] [--max-parallel N] [--allow-synthetic-qualification] [--json]
                                      IMP-11 NO-PUBLISH migration harness: Stage Q judge qualification →
                                      Stage D prompt-stack diagnostic → Stage C confirmatory four-way
@@ -2237,11 +2315,19 @@ async function runResearch(args: string[], flags: Record<string, string | boolea
   const concurrency = typeof flags["concurrency"] === "string" ? parseInt(flags["concurrency"] as string, 10) : 3;
   const forceRefresh = flags["force-refresh"] === true;
 
+  // R-277 (review round 2): the book's fact pins are an INPUT to research — they
+  // reach the chapter researcher's prompt and they key the run's configHash, so
+  // editing a pin re-researches instead of resuming the wrong sidecar. They can
+  // only be loaded once a bookId is known; on this verb that means --book-id was
+  // given. Without it the slug is minted by the bibliography model AFTER research
+  // has run, so there is nothing to load pins by and none are passed.
+  const { loadBookScars } = await import("./lib/bookScars.js");
   const result = await researchBook(title, author, {
     bookId: bookIdFlag,
     chapterConcurrency: concurrency,
     forceRefresh,
     failOnCoherenceBlockers: true,
+    ...(bookIdFlag === undefined ? {} : { factPins: loadBookScars(bookIdFlag)?.prohibitions ?? [] }),
   });
   console.log(`\nResearch complete:`);
   console.log(`  bookId:   ${result.bookId}`);
@@ -2282,10 +2368,13 @@ async function runGenerate(args: string[], flags: Record<string, string | boolea
       return 2;
     }
     console.log(`No chapter index for "${resolvedBookId}" — running researcher first…`);
+    // R-277: as above — here the bookId is already resolved, so the pins always load.
+    const { loadBookScars } = await import("./lib/bookScars.js");
     researchedResult = await researchBook(title, author, {
       bookId: bookIdFlag,
       chapterConcurrency: 3,
       failOnCoherenceBlockers: true,
+      factPins: loadBookScars(resolvedBookId)?.prohibitions ?? [],
     });
     resolvedBookId = researchedResult.bookId;
   }
@@ -2393,6 +2482,62 @@ async function runPromoteBook(args: string[], flags: Record<string, string | boo
       console.error(gateVerdict.refusal);
       return 1;
     }
+    // R-254 / R-229 — THE RELEASED PAIR STATES ITS OWN VERDICT.
+    //
+    // Read the three artifacts this release is standing on and fold them into
+    // the sidecar: the QC round it names (outcome + issue counts), the review it
+    // names (counts + the per-chapter panel composites that were free text
+    // nothing parsed), and the candidate's whole-book catalog-rubric record when
+    // it has one. Read-only, before the pointer CAS, and every read that fails
+    // simply contributes nothing — this block is EVIDENCE, so an absent input
+    // must produce an absent field and never an assumed one. The promotion
+    // service independently re-verifies the round and review it is handed, so
+    // nothing here can license a release that would not otherwise happen.
+    const { buildCandidateReleaseVerdict, buildReleaseRubricEvidence } = await import("./release/candidateReleaseVerdict.js");
+    const { createCatalogRubricStore } = await import("./review/catalogRubricStore.js");
+    const releaseRound = await v25.value.qcStore.getRound(bookId, qcRoundId);
+    const releaseReview = await v25.value.reviewService.get(bookId, reviewId);
+    let releaseVerdict: import("./release/candidateReleaseVerdict.js").CandidateReleaseVerdict | undefined;
+    if (releaseRound.ok && releaseReview.ok) {
+      const rubricRecord = await createCatalogRubricStore({ booksRoot: v25.value.booksRoot })
+        .getRecord(bookId, v25.value.candidate.manifest.candidateId);
+      let rubricEvidence;
+      if (
+        rubricRecord.ok
+        && rubricRecord.value.candidate.manifestDigest === v25.value.candidate.manifest.manifestDigest
+      ) {
+        // THE BAR IS READ FROM THE RECORD, never from this process's own
+        // environment. The gate ran in the book run, against the bar in force
+        // THERE; re-resolving CHAPTERFLOW_RUBRIC_BAR here (or falling back to
+        // the compiled default) recorded `bar: 80` in the durable sidecar for a
+        // book gated at `--rubric-bar 90`. A record that predates the field
+        // records no bar and the block says so (`bar: null`) — this is evidence,
+        // and an unknown number is stated, not invented.
+        rubricEvidence = buildReleaseRubricEvidence(rubricRecord.value);
+      }
+      releaseVerdict = buildCandidateReleaseVerdict({
+        review: releaseReview.value,
+        qcRound: releaseRound.value,
+        ...(rubricEvidence === undefined ? {} : { rubric: rubricEvidence }),
+      });
+      console.log(
+        `V25 RELEASE VERDICT qc=${releaseVerdict.qcOutcome}`
+        + ` (BLOCKER ${releaseVerdict.qcIssueCounts.BLOCKER}, WARN ${releaseVerdict.qcIssueCounts.WARN})`
+        + ` review=${releaseVerdict.reviewOutcome}`
+        + ` (BLOCKER ${releaseVerdict.reviewIssueCounts.BLOCKER}, WARN ${releaseVerdict.reviewIssueCounts.WARN})`
+        + ` panel=${releaseVerdict.panelChapterComposites.map((entry) => `ch${entry.chapterNumber}:${entry.composite}`).join(" ") || "none-recorded"}`
+        + ` rubric=${rubricEvidence === undefined
+          ? "none-recorded"
+          : `${rubricEvidence.composite.toFixed(1)} (bar ${rubricEvidence.bar ?? "unknown"}, gate ${rubricEvidence.gate}, churn ${rubricEvidence.churn})`}`,
+      );
+    } else {
+      console.log(
+        "V25 RELEASE VERDICT not recorded: "
+        + (releaseRound.ok ? "" : `round ${qcRoundId} unreadable (${releaseRound.error.code}); `)
+        + (releaseReview.ok ? "" : `review ${reviewId} unreadable (${releaseReview.error.code}); `)
+        + "the sidecar will record the round identity without its verdict",
+      );
+    }
     const promotedAt = new Date().toISOString();
     const { CanonicalPackageAdapter } = await import("./release/canonicalPackageAdapter.js");
     const { createFileReleaseJournal } = await import("./release/releaseJournal.js");
@@ -2457,6 +2602,7 @@ async function runPromoteBook(args: string[], flags: Record<string, string | boo
       // and then this route dropped it, so the released pair recorded no source
       // revision at all. Carry it into the sidecar's provenance block.
       sourceGitSha: v25.value.sourceGitSha,
+      ...(releaseVerdict === undefined ? {} : { verdict: releaseVerdict }),
       // Opt-in recovery for a release that committed the pointer and died before
       // publishing. Off by default: the fail-closed refusal stands unless an
       // operator has read the journal record the refusal names.

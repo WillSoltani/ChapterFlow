@@ -10,13 +10,14 @@ import { validateSourcePacket } from "../src/compiler/sourcePacketGate.js";
 import { canonicalJsonSha256 } from "../src/lib/canonicalJson.js";
 import { assertFactIdsSubset, compileChapterBlueprint } from "../src/compiler/chapterBlueprint.js";
 import { validateBlueprint } from "../src/compiler/blueprintGate.js";
-import { checkSectionGate, contentBlockers, validateActionPack, validateExamplePack, validateLearningPack, validateSectionPack, validateSummaryPack } from "../src/sections/sectionGate.js";
+import { reservedFigureNamesForGenre } from "../src/compiler/bookDesign.js";
+import { checkSectionGate, contentBlockers, usedExampleCast, validateActionPack, validateExamplePack, validateLearningPack, validateSectionPack, validateSummaryPack } from "../src/sections/sectionGate.js";
 import { buildEvidenceMap } from "../src/evidence/evidenceMap.js";
 import { validateEvidenceMap } from "../src/evidence/evidenceGate.js";
 import { scoreChapterRisk } from "../src/risk/chapterRisk.js";
 import { assembleChapterV21OrThrow } from "../src/assembler.js";
 import { buildSectionTaskMarkdown } from "../src/sections/sectionTasks.js";
-import { CHAPTER_PROSE_CARD_CAPS, clampProsePassage } from "../src/sections/chapterProse.js";
+import { CHAPTER_PROSE_CARD_CAPS, clampProsePassage, normalizeDerivabilityText, packetProseDerivability } from "../src/sections/chapterProse.js";
 import { memorableLineScore, selectMemorableLinesDeterministic } from "../src/optimizers/memorableLines.js";
 import { countSyllables } from "../src/critics/readingLevel.js";
 import { C7_BANNED_NAMES } from "../src/critics/finalGate.js";
@@ -25,6 +26,28 @@ import type { ChapterSpec } from "../src/generateChapter.js";
 import type { SourceSidecarV2 } from "../src/source/sidecarSchema.js";
 import { blueprintPath, sectionPath, sourcePacketPath, writeJsonFile } from "../src/artifacts/artifactStore.js";
 import type { ActionPackV1, ExamplePackV1, LearningPackV1, SourcePacketV1, SummaryPackV1 } from "../src/artifacts/artifactTypes.js";
+
+/** Seven distinct card fronts/backs for the compliant credit fixture: distinct first
+ *  three words per family (SEC132), and no back opening on the "The <shape> is"
+ *  announcement scaffold. */
+const creditCardFronts = [
+  "Which visible number does a lender read before your payment posts?",
+  "What happens to utilization when a balance is reported early?",
+  "How does a reporting snapshot differ from a payment due date?",
+  "Why can an on-time payment still leave a noisy signal?",
+  "When should a small payment land to change the report?",
+  "Where does the account information a lender reads come from?",
+  "Who benefits when the visible balance matches the real behaviour?",
+];
+const creditCardBacks = [
+  "A lender reads the balance the card reported, not the payment you are planning to make tomorrow.",
+  "Utilization falls as soon as the reported balance falls, which is why the timing beats the intention here.",
+  "Snapshots happen on the reporting date, which can sit weeks away from the due date printed on the bill.",
+  "On-time payment builds a history, and the balance captured in that month still travels alongside it.",
+  "Small payments land best before the reporting date, because only what is recorded can be read later.",
+  "Account information comes from the issuer's own report, so the issuer's snapshot is the view that counts.",
+  "Borrowers benefit when the recorded number matches behaviour, since nothing else about intent is visible.",
+];
 
 function long(words: string, times: number): string {
   return Array.from({ length: times }, () => words).join(" ");
@@ -77,27 +100,37 @@ function compileFixture() {
     "The chapter logic points to the reported balance, so the correct choice changes that signal directly.",
     "The keyed action is useful because it changes the system input; the distractors change comfort, not evidence.",
   ];
+  // Package 1B: the keyed answer (row[0]) is the SHORTEST of its three choices in
+  // every row, so this compliant fixture carries a 0% distractor-tell rate against
+  // SEC116's rubric budget of 20%. Before, three of the nine keys were the uniquely
+  // longest choice (33%), which the old advisory-only check never reported as a
+  // failure of the fixture.
   const quizChoiceRows = [
-    ["Lower the visible balance before the snapshot", "Leave the balance until the snapshot passes", "Open another card before checking utilization"],
-    ["Pay before the reportable balance is read", "Trust repayment intent after the report", "Move the reminder after the due date"],
-    ["Inspect utilization while it can change", "Track reward points while payment waits", "Ask the lender to infer careful habits"],
-    ["Make the account signal cleaner now", "Add another account for more variety", "Trust payment history before checking"],
-    ["Reduce the balance the system sees", "Keep extra cash idle for comfort", "Delay review until the bill arrives"],
-    ["Set an alert before balance reporting", "Wait for the statement before acting", "Focus on card color and rewards"],
-    ["Change the number lenders may read", "Assume intent will look obvious", "Describe a higher credit limit story"],
-    ["Check the report-facing account data", "Treat the due date as sufficient", "Compare unrelated card perks first"],
-    ["Act on utilization before it travels", "Hope later context repairs the signal", "Open a new budget spreadsheet tab"],
+    ["Lower the visible balance before the snapshot", "Leave the balance untouched until the snapshot has already passed", "Open another card first and check utilization afterwards"],
+    ["Pay before the reportable balance is read", "Trust that repayment intent will be understood after the report", "Move the payment reminder to a date after the bill is due"],
+    ["Inspect utilization while it can change", "Track reward points and let the payment question wait", "Ask the lender to infer careful habits from history"],
+    ["Make the account signal cleaner now", "Add another account so the mix shows more variety", "Trust the payment history before checking anything else"],
+    ["Reduce the balance the system sees", "Keep the extra cash idle so the month feels comfortable", "Delay the whole review until the paper bill arrives"],
+    ["Set an alert before balance reporting", "Wait for the printed statement before taking any action", "Focus on the card colour and the rewards programme"],
+    ["Change the number lenders may read", "Assume the careful intent will look obvious enough", "Describe a higher credit limit when the story comes up"],
+    ["Check the report-facing account data", "Treat the due date as sufficient on its own", "Compare the unrelated card perks before anything else"],
+    ["Act on utilization before it travels", "Hope that later context repairs the damaged signal", "Open a new budget spreadsheet tab and start over"],
   ];
+  // Package 1B: every stem now poses the scenario itself. SEC117 counts transfer on
+  // the STEM'S OWN CUE WORDS rather than on the bloomsLevel string, and this
+  // fixture's nine questions carried an "apply" label with no cue anywhere — 0/9
+  // real transfer behind a 9/9 label. The first three words of each stem are also
+  // distinct, which is what SEC132 measures.
   const quizPrompts = [
-    "Maya wants the next credit snapshot to look less risky. Which action changes the visible signal?",
-    "A borrower pays on time but carries a high reportable balance. What move fits the mechanism?",
-    "The account page shows utilization before payday. Which response acts while the signal can still change?",
-    "A reader wants the system to see cleaner account information. Which option does that directly?",
-    "The balance may be reported before the due date. What should the reader inspect first?",
-    "A careful cardholder keeps missing the reporting moment. Which small setup best supports the habit?",
-    "The lender will later read account data, not intent. Which choice changes the evidence?",
-    "A card user is comparing payment timing and perks. Which detail belongs at the center?",
-    "The reader has one minute before closing the app. Which action follows the credit-signal idea?",
+    "Suppose you want the next credit snapshot to look less risky. Which action changes the visible signal?",
+    "Imagine a borrower who pays on time but still carries a high reportable balance. What move fits the mechanism?",
+    "You are looking at the account page before payday and utilization is high. Which response acts while the signal can still change?",
+    "Your team wants the system to see cleaner account information. Which option does that directly?",
+    "A colleague warns that the balance may be reported before the due date. What should be inspected first?",
+    "Consider a careful cardholder who keeps missing the reporting moment. Which small setup best supports the habit?",
+    "Picture this scenario: the lender will later read account data, not intent. Which choice changes the evidence?",
+    "Suppose a card user is comparing payment timing against card perks. Which detail belongs at the center?",
+    "You are one minute from closing the app. Which action follows the credit-signal idea?",
   ];
   const summary: SummaryPackV1 = {
     schemaVersion: "section-artifact-v1",
@@ -111,7 +144,12 @@ function compileFixture() {
       // are seeded across tiers for the ≥3 memorable-line requirement.
       fastRead: long("Pay before the snapshot. A lower balance can make a careful borrower look careful. Make the signal match the care you already show.", 25),
       deepRead: long("A card keeps a record of what you owe. It does not read your plan. The system reads what you owe, not what you mean to do. So lower what the card shows before it goes to a lender.", 45),
-      fullRead: long("The move here is simple to start. Look at your own balance first. Bring down what you owe when you can. Small early payments change the story your card tells. Set a nudge before the day the balance is read. What a lender sees matters more than what you plan. This keeps the main idea true without a promise of an exact jump in your score.", 70),
+      // Package 1B: the two named cases the examples cite are TAUGHT here, once,
+      // outside the repeated block (SEC128 blocks a chapter that builds units on a
+      // case its reader-visible prose never states; the repeated block is left alone
+      // so the soft-banned-phrase budget and the SEC120 standalone haystack, which
+      // excludes fullRead, both stay exactly as they were).
+      fullRead: `${long("The move here is simple to start. Look at your own balance first. Bring down what you owe when you can. Small early payments change the story your card tells. Set a nudge before the day the balance is read. What a lender sees matters more than what you plan. This keeps the main idea true without a promise of an exact jump in your score.", 70)} Credit reports collect the account record, and lenders use account information from those reports. A score commonly sits on a 300 to 850 scale, and credit utilization is one of the inputs behind it.`,
       sourceAnchorIds: { fastRead: [aid], deepRead: [aid], fullRead: [aid] },
     },
     keyTakeaway: "Treat credit behavior as a visible signal: the useful move is to change what the system can see, not to hope your intention will be understood.",
@@ -177,7 +215,10 @@ function compileFixture() {
       })),
     },
     cards: {
-      cards: blueprint.sections.cards.map((c) => ({ cardId: c.cardId, sourceAnchorIds: [aid], front: `What credit-card signal should you inspect before a snapshot ${c.cardId}?`, back: "Inspect the balance or utilization that would be visible to the reporting system, because that is the account information lenders can later read.", difficulty: c.difficulty })),
+      // Package 1B: seven distinct fronts and seven distinct backs. Every card used to
+      // carry the SAME front stem and a byte-identical back, which SEC132 now blocks
+      // as three-or-more identical openers inside one chapter.
+      cards: blueprint.sections.cards.map((c, i) => ({ cardId: c.cardId, sourceAnchorIds: [aid], front: creditCardFronts[i % creditCardFronts.length], back: creditCardBacks[i % creditCardBacks.length], difficulty: c.difficulty })),
     },
   };
   const action: ActionPackV1 = {
@@ -372,12 +413,357 @@ test("learning-pack task card carries THIS chapter's drafted prose and the deriv
   assert.match(renderLearningTask(fx, fx.summary, "DIRECT_JSON"), /CHAPTER PROSE/);
 });
 
+// ── Task 11ao — the card must NAME the specifics the prose cannot support ──────
+// The live Franklin canary (2026-09-04, compiler-run-c9b06f9baf63aea…) failed ch01's
+// learning pack three attempts running on the same three strings — "Peter Folger",
+// "Sherburne town", "1555". The card already carried the prose and the rule; what it
+// never said was WHICH packet specifics the prose fails to support. The quiz-specifics
+// preflight block meanwhile listed «"Peter Folger" | "1675" | "Sherburne town"» as the
+// strings q2 must weave in VERBATIM, so the same card compelled two of the three
+// strings SEC120 then rejected. These tests pin the computed split, its agreement with
+// the gate, and the retry card that now states the rule and the ALLOWED strings.
+
+/** An anchor whose specific is spelled differently from the prose that supports it —
+ *  the normalisation case (SEC120 folds "Dr. Thomas Bond" onto "Dr Thomas Bond"). */
+const BOND_ANCHOR = {
+  id: "ch01.case.bond",
+  kind: "named_example" as const,
+  label: "Dr. Thomas Bond and the subscription hospital",
+  supportsClaimTypes: ["quiz_prompt", "quiz_explanation", "quiz_key_evidence", "review_card"] as const,
+  hardSpecifics: ["Dr. Thomas Bond", "Sherburne town"],
+};
+
+function packetWithBondAnchor(packet: SourcePacketV1): SourcePacketV1 {
+  return { ...packet, allowedAnchors: [...packet.allowedAnchors, BOND_ANCHOR as unknown as SourcePacketV1["allowedAnchors"][number]] };
+}
+
+/** Prose that names one of the Bond anchor's specifics (differently spelled) and a
+ *  year, and never names the other specific or the packet's other year. */
+function bondProse(fx: ReturnType<typeof compileFixture>): SummaryPackV1 {
+  const prose = cloneSummary(fx.summary);
+  prose.breakdown.deepRead = `${prose.breakdown.deepRead} Dr Thomas Bond asked the assembly for the match in 1751, and the subscribers paid the rest.`;
+  return prose;
+}
+
+test("the learning card lists the packet specifics the prose cannot support, and the ones it can (Task 11ao)", () => {
+  const fx = compileFixture();
+  const packet = packetWithBondAnchor(fx.packet);
+  const prose = bondProse(fx);
+  const card = buildSectionTaskMarkdown({
+    bookId: "money-book",
+    kind: "learning-pack",
+    blueprint: fx.blueprint,
+    sourcePacket: packet,
+    outputPath: "/tmp/learning-pack.json",
+    context: { voiceCard: null, bookScars: null },
+    chapterProse: prose,
+  });
+
+  assert.match(card, /NOT DERIVABLE FROM THE PROSE — DO NOT USE/, "the card must enumerate what the prose cannot support");
+  assert.match(card, /SPECIFICS THE PROSE SUPPORTS/, "and the strings it may build from");
+  // The absent half of the Bond anchor is named as forbidden, with its source.
+  assert.match(card, /"Sherburne town" \(ch01\.case\.bond\)/, "an off-page specific is listed with the case it belongs to");
+  // The normalisation is SEC120's: "Dr Thomas Bond" on the page answers the packet's
+  // "Dr. Thomas Bond", so it is ALLOWED, never forbidden.
+  // Each computed block ends at the next blank line (the lists themselves are
+  // single-newline bullets), so slice to that — not to the end of the card, which
+  // still carries the SOURCE PACKET the strings came from.
+  const block = (header: string): string => {
+    const start = card.indexOf(header);
+    assert.ok(start >= 0, `${header} must be rendered`);
+    const end = card.indexOf("\n\n", start);
+    return card.slice(start, end < 0 ? undefined : end);
+  };
+  const forbidden = block("NOT DERIVABLE FROM THE PROSE");
+  assert.doesNotMatch(forbidden, /Dr\. Thomas Bond/, "a punctuation variant on the page must not be called underivable");
+  const supported = block("SPECIFICS THE PROSE SUPPORTS");
+  assert.match(supported, /"Dr\. Thomas Bond"/, "the packet spelling is offered back as usable because the prose shows it");
+
+  // No prose supplied → no computed lists at all (every pre-existing card is
+  // byte-identical, which the 11ai test above already pins for the prose block).
+  const bare = buildSectionTaskMarkdown({
+    bookId: "money-book", kind: "learning-pack", blueprint: fx.blueprint, sourcePacket: packet,
+    outputPath: "/tmp/learning-pack.json", context: { voiceCard: null, bookScars: null },
+  });
+  assert.doesNotMatch(bare, /NOT DERIVABLE FROM THE PROSE/);
+});
+
+test("the computed NOT DERIVABLE list agrees with SEC120 itself, string for string (Task 11ao)", () => {
+  const fx = compileFixture();
+  const packet = packetWithBondAnchor(fx.packet);
+  const prose = bondProse(fx);
+  const split = packetProseDerivability(packet, prose);
+  assert.equal(split.available, true, "drafted read tiers → the split is computed");
+  assert.ok(split.notDerivable.length > 0, "this fixture must actually carry an underivable specific");
+
+  // Every string the split calls underivable really is rejected by the gate when a
+  // unit that cites the anchor uses it; every string it calls derivable really is not.
+  const runGate = (value: string): number => {
+    const bad = cloneLearning(fx.learning);
+    const q = bad.quiz.questions[0];
+    q.sourceAnchorIds = [BOND_ANCHOR.id];
+    q.keyEvidenceAnchorIds = [BOND_ANCHOR.id];
+    q.prompt = `A reader recalls ${value} while deciding which move changes the visible signal. Which action does it?`;
+    q.explanation = `The keyed move changes the visible balance; ${value} is the detail the chapter used to make the point.`;
+    return validateLearningPack(bad, fx.blueprint, packet, prose)
+      .filter((f) => f.checkId === "SEC120.learning_prose_derivable" && f.path === "/quiz/questions/0").length;
+  };
+  for (const entry of split.notDerivable.filter((e) => e.source === BOND_ANCHOR.id)) {
+    assert.ok(runGate(entry.value) > 0, `the list calls "${entry.value}" underivable, so SEC120 must reject a unit that uses it`);
+  }
+  for (const entry of split.derivable.filter((e) => e.source === BOND_ANCHOR.id)) {
+    assert.equal(runGate(entry.value), 0, `the list calls "${entry.value}" derivable, so SEC120 must accept a unit that uses it`);
+  }
+
+  // The Task 11an stand-down carve is mirrored: an anchor with NOTHING on the page is
+  // exempt from SEC120, so none of its specifics may be listed as forbidden.
+  const orphan = { ...BOND_ANCHOR, id: "ch01.case.orphan", hardSpecifics: ["Sherburne town", "a joint-stool lid"] };
+  const withOrphan = { ...packet, allowedAnchors: [...packet.allowedAnchors, orphan as unknown as SourcePacketV1["allowedAnchors"][number]] };
+  const orphanSplit = packetProseDerivability(withOrphan, prose);
+  assert.ok(orphanSplit.standDownIds.has("ch01.case.orphan"), "an anchor with no specific on the page stands down");
+  assert.equal(
+    orphanSplit.notDerivable.some((e) => e.source === "ch01.case.orphan"),
+    false,
+    "a stood-down anchor's specifics must never be forbidden — SEC58 compels one of them",
+  );
+});
+
+test("an unprinted case NAME is advisory and is never filed under SEC120's authority (Task 11ao)", () => {
+  const fx = compileFixture();
+  const bondCase = {
+    id: BOND_ANCHOR.id,
+    label: "Pennsylvania Hospital subscription",
+    summary: "Dr. Thomas Bond raised the subscription with the Assembly of Pennsylvania.",
+    realWorld: true,
+    hardSpecifics: BOND_ANCHOR.hardSpecifics,
+    allowedUses: [],
+    forbiddenUses: [],
+    doNotRestamp: [],
+  } as unknown as SourcePacketV1["namedCases"][number];
+  const packet: SourcePacketV1 = {
+    ...packetWithBondAnchor(fx.packet),
+    namedCases: [...fx.packet.namedCases, bondCase],
+    // "There" is the substring trap: it must not be swept in off "gathered"/"the".
+    allowedEntities: [...fx.packet.allowedEntities, "Assembly of Pennsylvania", "There"],
+  };
+  const prose = bondProse(fx);
+  const split = packetProseDerivability(packet, prose);
+
+  assert.ok(split.unprintedNames.some((e) => e.value === "Assembly of Pennsylvania"), "a name the case carries and the prose never prints is recorded");
+  assert.equal(
+    split.notDerivable.some((e) => e.value === "Assembly of Pennsylvania"),
+    false,
+    "…and never as a SEC120 rejection: the gate does not sweep proper nouns, so the card must not claim it does",
+  );
+  assert.equal(split.unprintedNames.some((e) => e.value === "There"), false, "entity matching is whole-token, never substring");
+  assert.equal(
+    split.unprintedNames.some((e) => e.value === "Pennsylvania Hospital subscription"),
+    false,
+    "a case's own catalogue LABEL is not a name the chapter could print",
+  );
+
+  const card = buildSectionTaskMarkdown({
+    bookId: "money-book", kind: "learning-pack", blueprint: fx.blueprint, sourcePacket: packet,
+    outputPath: "/tmp/learning-pack.json", context: { voiceCard: null, bookScars: null }, chapterProse: prose,
+  });
+  const start = card.indexOf("NAMES THE PROSE NEVER PRINTS");
+  assert.ok(start > 0, "the advisory block must render");
+  const names = card.slice(start, card.indexOf("\n\n", start));
+  assert.match(names, /no validator checks these/, "the advisory block states its own weaker authority");
+  assert.match(names, /"Assembly of Pennsylvania"/);
+  // The SEC120 claim stays on the block that can back it.
+  const gated = card.slice(card.indexOf("NOT DERIVABLE FROM THE PROSE"), card.indexOf("\n\n", card.indexOf("NOT DERIVABLE FROM THE PROSE")));
+  // Round 2: the gate-backed block claims only what SEC120 actually checks — a unit
+  // that CITES the anchor, under a matching claim class — never "the draft".
+  assert.match(gated, /SEC120 rejects any unit that cites the listed anchor and uses the string/);
+  assert.doesNotMatch(gated, /rejects the draft that uses any of them/, "the old, wider claim must not come back");
+  assert.doesNotMatch(gated, /Assembly of Pennsylvania/);
+});
+
+test("a year the prose never states is listed through the specific that carries it, and the ALLOWED list never promises a figure it cannot check (Task 11ao)", () => {
+  const fx = compileFixture();
+  // Round 2: SEC120's year rule (rule 2) is implemented ONCE, in sectionGate
+  // (PROSE_YEAR_RE), and that gate file is frozen — the split deliberately does not
+  // carry a second copy of the band, so it classifies a year the way it classifies any
+  // other string: through the specific that carries it.
+  // "the match in 1751" is on the page LITERALLY; "asked match 1751" is on it only
+  // through the clipped-phrase folding (the words in order, the figure last).
+  const yearAnchor = { ...BOND_ANCHOR, id: "ch01.case.years", hardSpecifics: ["Dr. Thomas Bond", "the 1555 register", "the match in 1751", "asked match 1751"] };
+  const packet = {
+    ...fx.packet,
+    allowedAnchors: [...fx.packet.allowedAnchors, yearAnchor as unknown as SourcePacketV1["allowedAnchors"][number]],
+  };
+  const prose = bondProse(fx);
+  const split = packetProseDerivability(packet, prose);
+  const values = (list: readonly { value: string }[]) => list.map((e) => e.value);
+  assert.ok(values(split.notDerivable).includes("the 1555 register"), "1555 is in the packet and never in the prose");
+  assert.equal(values(split.derivable).includes("the 1555 register"), false, "and it is never offered back as usable");
+
+  // THE OFFER INVARIANT. This module cannot evaluate the year rule, so it never puts a
+  // figure it has not seen literally on the page into the list a writer reads as "safe,
+  // use verbatim": every digit-bearing ALLOWED entry appears literally in the prose.
+  assert.ok(values(split.derivable).includes("the match in 1751"), "a figure the prose literally shows IS offered — or this invariant is vacuous");
+  assert.equal(values(split.derivable).includes("asked match 1751"), false, "a figure reached only through the clipped-phrase folding is not offered as safe");
+  assert.equal(values(split.notDerivable).includes("asked match 1751"), false, "…and it is not forbidden either: SEC120 accepts it under rule 1");
+  for (const entry of split.derivable) {
+    if (!/\d/.test(entry.value)) continue;
+    assert.ok(
+      split.normalizedProse.includes(normalizeDerivabilityText(entry.value)),
+      `the ALLOWED list offers "${entry.value}", which carries a figure the prose does not literally show`,
+    );
+  }
+
+  // The card says so, rather than leaving the writer to infer it from an absence.
+  const card = buildSectionTaskMarkdown({
+    bookId: "money-book", kind: "learning-pack", blueprint: fx.blueprint, sourcePacket: packet,
+    outputPath: "/tmp/learning-pack.json", context: { voiceCard: null, bookScars: null }, chapterProse: prose,
+  });
+  assert.match(card, /SEC120 also checks year figures, unconditionally/, "the card states the rule it does not enumerate");
+});
+
+test("the SEC120 retry card states the rule and the ALLOWED specifics, not only the offending ones (Task 11ao)", () => {
+  const fx = compileFixture();
+  const packet = packetWithBondAnchor(fx.packet);
+  const prose = bondProse(fx);
+  const card = buildSectionTaskMarkdown({
+    bookId: "money-book",
+    kind: "learning-pack",
+    blueprint: fx.blueprint,
+    sourcePacket: packet,
+    outputPath: "/tmp/learning-pack.json",
+    context: { voiceCard: null, bookScars: null },
+    chapterProse: prose,
+    retryFeedback: {
+      blockerLines: ['SEC120.learning_prose_derivable@/quiz/questions/1:q2 names "Sherburne town", which appears nowhere in this chapter\'s drafted prose (hook, counterintuition, fastRead, deepRead, keyTakeaway); a reader of this chapter cannot derive it from the page'],
+      priorDraft: { quiz: { questions: [] } },
+    },
+  });
+  const retry = card.slice(card.indexOf("PREVIOUS DRAFT REJECTED BY SECTION GATES"));
+  assert.match(retry, /DERIVABILITY RULE \(SEC120\)/, "the retry states the RULE, not just the offending strings");
+  assert.match(retry, /ALLOWED SPECIFICS/, "and the strings the writer may use instead");
+  assert.match(retry, /"Dr\. Thomas Bond"/, "the allowed list carries a specific the prose actually shows");
+
+  // A retry with no SEC120 blocker keeps today's card: the appendix is targeted.
+  const other = buildSectionTaskMarkdown({
+    bookId: "money-book", kind: "learning-pack", blueprint: fx.blueprint, sourcePacket: packet,
+    outputPath: "/tmp/learning-pack.json", context: { voiceCard: null, bookScars: null }, chapterProse: prose,
+    retryFeedback: { blockerLines: ["SEC42.quiz_count@/quiz/questions:quiz count 8 != blueprint 9"], priorDraft: { quiz: { questions: [] } } },
+  });
+  assert.doesNotMatch(other.slice(other.indexOf("PREVIOUS DRAFT REJECTED BY SECTION GATES")), /DERIVABILITY RULE \(SEC120\)/);
+});
+
+test("the quiz-specifics preflight marks each required specific against the drafted prose (Task 11ao)", () => {
+  const fx = compileFixture();
+  const prose = bondProse(fx);
+  const card = buildSectionTaskMarkdown({
+    bookId: "money-book",
+    kind: "learning-pack",
+    blueprint: fx.blueprint,
+    sourcePacket: fx.packet,
+    outputPath: "/tmp/learning-pack.json",
+    context: { voiceCard: null, bookScars: null },
+    chapterProse: prose,
+  });
+  // The note itself points the writer at the CHAPTER PROSE block, so slice on the
+  // block's own header, not on the first mention of its name.
+  const preflight = card.slice(card.indexOf("QUIZ SLOT CASES AND THEIR SPECIFICS"), card.indexOf("\n\nCHAPTER PROSE —"));
+  assert.ok(preflight.length > 0, "the fixture must actually render the preflight block");
+  assert.match(preflight, /\[NOT ON THE PAGE\]/, "a required specific the prose never shows is marked, not silently required");
+  // Q04-W3: the block no longer requires a verbatim specific, so the note names
+  // the SEC120 consequence without the retired contradiction.
+  assert.match(preflight, /\[NOT ON THE PAGE\] is rejected by SEC120 wherever you use it/, "the SEC120 consequence is named for the writer");
+});
+
+// ── Review round 3 — TWO WAYS THE PREFLIGHT'S OWN SENTENCES MISLED ────────────
+// The preflight is the block that COMPELS strings, so a sentence in it that overstates
+// what is safe costs a live attempt. Round 2 fixed the stand-down note under the
+// computed lists but left this block's copy of the carve unqualified, and marked its
+// specifics with a different predicate than the ALLOWED list uses.
+
+test("the preflight's stand-down sentence carries SEC120's year caveat (review round 3, MAJOR)", () => {
+  const fx = compileFixture();
+  const prose = bondProse(fx);
+  const card = buildSectionTaskMarkdown({
+    bookId: "money-book",
+    kind: "learning-pack",
+    blueprint: fx.blueprint,
+    sourcePacket: fx.packet,
+    outputPath: "/tmp/learning-pack.json",
+    context: { voiceCard: null, bookScars: null },
+    chapterProse: prose,
+  });
+  const preflight = card.slice(card.indexOf("QUIZ SLOT CASES AND THEIR SPECIFICS"), card.indexOf("\n\nCHAPTER PROSE —"));
+  assert.ok(preflight.length > 0, "the fixture must actually render the preflight block");
+  // "there you may use one of them" is true of the SPECIFIC AS A STRING and false of a
+  // four-digit year inside it: SEC120's second rule has no stand-down. The note under
+  // the computed lists says so; this block compels the string, so it must say so too.
+  assert.match(
+    preflight,
+    /year rule has NO stand-down/,
+    "the preflight's stand-down carve must not imply a stood-down case's off-page year is safe",
+  );
+});
+
+test("the preflight marks a folding-only digit-bearing specific distinctly from one it offers (review round 3, MINOR 1)", () => {
+  const fx = compileFixture();
+  const citedId = (fx.blueprint.sections.quiz ?? [])
+    .flatMap((slot) => ((slot as { caseCueIds?: string[] }).caseCueIds ?? []))[0];
+  assert.ok(citedId, "fixture must deal at least one quiz slot a case cue");
+  const packet = {
+    ...fx.packet,
+    allowedAnchors: fx.packet.allowedAnchors.map((a) => (
+      a.id === citedId ? { ...a, hardSpecifics: ["1751 subscription drive", "Sherburne town"] } : a
+    )),
+  } as SourcePacketV1;
+  const prose = cloneSummary(fx.summary);
+  // The prose shows every word of "1751 subscription drive", in order, inside one
+  // sentence — so SEC120 rule 1 accepts it (clipped-phrase folding) — but never
+  // literally, so this module cannot vouch for the figure 1751 against rule 2.
+  prose.breakdown.deepRead = `${prose.breakdown.deepRead} In 1751 the managers opened a public subscription for the drive.`;
+  const card = buildSectionTaskMarkdown({
+    bookId: "money-book",
+    kind: "learning-pack",
+    blueprint: fx.blueprint,
+    sourcePacket: packet,
+    outputPath: "/tmp/learning-pack.json",
+    context: { voiceCard: null, bookScars: null },
+    chapterProse: prose,
+  });
+  const split = packetProseDerivability(packet, prose);
+  assert.equal(
+    split.derivable.some((s) => s.value === "1751 subscription drive"),
+    false,
+    "the ALLOWED list must not offer a digit-bearing specific it matched only by folding",
+  );
+  const preflight = card.slice(card.indexOf("QUIZ SLOT CASES AND THEIR SPECIFICS"), card.indexOf("\n\nCHAPTER PROSE —"));
+  assert.ok(preflight.includes(citedId), "the modified anchor must be the one the preflight cites");
+  // The bug: the mark said "[on the page]" while the ALLOWED list omitted the string,
+  // so the two blocks of one card contradicted each other.
+  assert.match(
+    preflight,
+    /"1751 subscription drive" \[on the page by folding — not offered\]/,
+    "a folding-only digit-bearing specific is marked distinctly from an offered one",
+  );
+  assert.match(preflight, /by folding — not offered/, "and the mark is explained in the note");
+});
+
 test("SEC120 blocks a quiz stem whose cited specific never appears in the chapter's drafted prose (Task 11ai)", () => {
   const fx = compileFixture();
   const anchor = fx.packet.allowedAnchors.find((a) => a.supportsClaimTypes.includes("quiz_prompt") && (a.hardSpecifics ?? []).length > 0);
   assert.ok(anchor, "fixture needs a specifics-rich quiz-capable anchor");
   const specific = anchor!.hardSpecifics![0];
-  assert.equal(fx.summary.breakdown.fullRead.includes(specific), false, "fixture prose must not already name the specific");
+  // SEC120 measures the STANDALONE tiers (Task 11ak: hook + counterintuition +
+  // fastRead + deepRead + keyTakeaway, fullRead excluded), and package 1B made the
+  // fixture teach its named cases in fullRead so SEC128 is satisfied. Assert on the
+  // haystack this check actually reads.
+  const standalone = [
+    fx.summary.hook.hook,
+    fx.summary.hook.counterintuition ?? "",
+    fx.summary.breakdown.fastRead,
+    fx.summary.breakdown.deepRead,
+    fx.summary.keyTakeaway,
+  ].join(" ");
+  assert.equal(standalone.includes(specific), false, "fixture prose must not already name the specific");
   // Task 11an: the anchor must be SATISFIABLE — at least one of its specifics on
   // the standalone page — or SEC58 would compel exactly what SEC120 forbids and
   // the pair would be unsatisfiable (SEC120 now stands down in that case, by
@@ -745,9 +1131,34 @@ test("v23 source packet fact extraction is behavior-preserving: the shared compi
   // were facts=sha256:5e4d1131… / packet=sha256:9da60abb… (captured before sourcePacketFacts.ts
   // existed). If either changes AGAIN without an intended packet-shape change, the extraction
   // broke behavior or the fixture drifted — re-derive deliberately, do not silently update.
+  //
+  // RE-DERIVED AGAIN for the 1C + wave-1 MERGE, which lands two packet-compiler changes at once:
+  //
+  //   R-116 (package 1C) — properNounTokens() gained a sentence-initial filter: a capitalized run
+  //     that starts a sentence has its opening word stripped (that word is capitalized by grammar),
+  //     and a run that is ONLY its opener is dropped unless the same token also occurs
+  //     mid-sentence. That changes one field, facts[].groundedEntities, which on this fixture
+  //     loses sentence-opening ordinary words — so it moves BOTH hashes.
+  //   R-055 (wave-1 source-ingestion) — adds `packet.chapterContext` (the chapter's focus,
+  //     coreClaim, hardEdge and keyClaims, which the packet used to discard so that no writer ever
+  //     saw what the chapter was about). Fact extraction is untouched, so it moves only the
+  //     WHOLE-PACKET hash, by exactly one added key.
+  //
+  // Facts hash: sha256:2ee22e0c… (P13, both branches' ancestor) → sha256:536899… (R-116). This is
+  // the R-116 value unchanged by the merge, which is the check that R-055 did not touch extraction.
+  // Packet hash: sha256:6fdb1b6e… (P13) → sha256:356f1913… (1C, R-116 alone) /
+  // sha256:31ceaed1… (main, R-055 alone) → sha256:9d0b594b… below, which carries both.
+  //
+  // The two assertions after the hashes pin the CONTENT of each change by name, so neither new
+  // hash can be a cover for an unrelated packet-shape drift.
   const { packet } = compileFixture();
-  assert.equal(canonicalJsonSha256(packet.facts), "sha256:2ee22e0c1244fada6d279d775fb4fcf965b6fdf317b7e8a9e60e5b90fb7717b7", "compiled facts must be byte-identical to the pinned output (incl. P13 teachingPriority)");
-  assert.equal(canonicalJsonSha256(packet), "sha256:6fdb1b6ed6e3333977f3b10df78c45317cf20d18b78894d9098fad587e5f7715", "the whole compiled packet must be byte-identical to the pinned output (incl. P13 ranking)");
+  const openerEntities = packet.facts.flatMap((f) => f.groundedEntities).filter((e) => /^(?:Readers|Repetition|Environments|Paying|Keeping|Carrying|The reader)\b/.test(e));
+  assert.deepEqual(openerEntities, [], `R-116: sentence-opening ordinary words must not be harvested as entities: ${openerEntities.join(", ")}`);
+  assert.equal(canonicalJsonSha256(packet.facts), "sha256:536899249fa41d581d1d003651664801c53121d45597f084a74e794ae848a459", "compiled facts must be byte-identical to the pinned output (incl. P13 teachingPriority and the R-116 entity filter)");
+  assert.equal(canonicalJsonSha256(packet), "sha256:9d0b594bc3d02048f3977b23d2386525531b21ca6602ee130add3653d8b850f1", "the whole compiled packet must be byte-identical to the pinned output (incl. P13 ranking, the R-116 entity filter and R-055 chapterContext)");
+  // The one added key, asserted by name so a future drift cannot be waved
+  // through as "the R-055 change".
+  assert.deepEqual(Object.keys(packet.chapterContext ?? {}).sort(), ["coreClaim", "focus", "hardEdge", "keyClaims"]);
 
   // The packet compiler must be USING the shared helper, not a parallel reimplementation:
   // calling compiledFactsFromSidecar directly on the same sidecar must equal packet.facts
@@ -793,9 +1204,20 @@ test("v23 blueprint compiler creates deterministic variety budgets and balanced 
   const counts = [0, 1, 2].map((i) => blueprint.reservedVariety.answerIndexPattern.filter((v) => v === i).length);
   assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, `balanced counts ${counts}`);
   assert.equal(blueprint.sections.quiz.every((q) => q.promptShape && q.answerStyle && q.distractorTrap), true, "quiz slots must carry anti-template shape guidance");
-  assert.equal(blueprint.sections.quiz.every((q) => q.caseCueIds.length > 0), true, "quiz slots must carry named-case cues");
+  // R-062 — this used to assert that EVERY quiz slot carries a case cue, which is exactly the
+  // contract the redesign retires: a cue is dealt only where the slot's fact is genuinely linked
+  // to a case, because SEC56 makes a dealt cue MANDATORY in the reader-facing prompt and
+  // explanation. On the live candidate that produced a Penn-negotiation question opening on a
+  // near-shipwreck. What is still required: some slot must cue (the chapter's cases have to reach
+  // the quiz at all), and every cue that IS dealt must name a real case of this packet.
+  const quizCued = blueprint.sections.quiz.filter((q) => q.caseCueIds.length > 0);
+  assert.ok(quizCued.length > 0, "at least one quiz slot must cue a named case");
+  const allowedCaseIds = new Set(blueprint.constraints.allowedCaseIds);
+  assert.equal(quizCued.every((q) => q.caseCueIds.every((id) => allowedCaseIds.has(id))), true, "every dealt quiz case cue must name a case of this packet");
   assert.equal(blueprint.sections.cards.every((c) => c.frontShape && c.retrievalTarget && c.backShape), true, "card slots must carry anti-template shape guidance");
-  assert.equal(blueprint.sections.cards.every((c) => c.caseCueIds.length > 0), true, "card slots must carry named-case cues");
+  const cardsCued = blueprint.sections.cards.filter((c) => c.caseCueIds.length > 0);
+  assert.ok(cardsCued.length > 0, "at least one card slot must cue a named case (R-062: cues follow fact linkage, not slot position)");
+  assert.equal(cardsCued.every((c) => c.caseCueIds.every((id) => allowedCaseIds.has(id))), true, "every dealt card case cue must name a case of this packet");
   assert.equal(blueprint.sections.action.ifThenPlanShapes.length, 3, "action slot must deal if-then plan shapes");
   assert.ok(blueprint.sections.action.practiceForm.length > 0, "action slot must deal a 24-hour practice form");
   assert.ok(blueprint.sections.action.practiceConstraint.length > 0, "action slot must deal a practice constraint");
@@ -1179,13 +1601,24 @@ test("v23 blueprint compiler excludes source-figure first names from fictional n
   assert.equal(blueprint.reservedVariety.forbiddenNames.includes("Benjamin"), true, "protected source names should be visible to writers as forbidden");
 });
 
-test("v23 blueprint compiler globally reserves canonical source-figure names from fictional casts", () => {
-  const { blueprint } = compileFixture();
+test("v23 blueprint compiler never DEALS a canonical source-figure name, and shows it as forbidden only where the genre reserves it", () => {
+  // R-115 — the five investing-canon names used to be added to EVERY book's protected set and
+  // shown at the head of EVERY book's writer-facing forbiddenNames, so a memoir by Benjamin
+  // Franklin opened its forbidden list with "Benjamin". They are now genre-keyed
+  // (config/genre-pools.json → genres.investing.reservedFigureNames).
+  //
+  // Split in two, because the two halves have different scopes:
+  //   the DEAL still excludes them for every book (sectionGate's SEC34 reserves them book-wide,
+  //   so dealing one would deadlock a compile — narrowing SEC34 is a section-gate change);
+  //   the GUIDANCE shows them only for a book whose genre actually reserves them.
+  const { blueprint } = compileFixture(); // money-book: no books.json genre → `generic`
   for (const name of ["Benjamin", "Graham", "Dodd", "Buffett", "Warren"]) {
     assert.equal(blueprint.reservedVariety.allowedNames.includes(name), false, `${name} must not be dealt as a fictional protagonist`);
     assert.equal(blueprint.sections.examples.some((slot) => slot.allowedNames.includes(name)), false, `${name} must not appear in example slot names`);
-    assert.equal(blueprint.reservedVariety.forbiddenNames.includes(name), true, `${name} should be visible in writer forbiddenNames`);
+    assert.equal(blueprint.reservedVariety.forbiddenNames.includes(name), false, `${name} is an investing-canon figure; a generic-genre book must not spend its forbidden-name guidance on it`);
   }
+  assert.deepEqual(reservedFigureNamesForGenre("investing"), ["Benjamin", "Graham", "Dodd", "Buffett", "Warren"], "the investing genre still reserves the canon");
+  assert.deepEqual(reservedFigureNamesForGenre("memoir-history"), [], "a memoir reserves no investing figures");
 });
 
 test("v23 blueprint compiler deals adjacent chapters disjoint protagonist name pools", () => {
@@ -1708,9 +2141,20 @@ test("v23 summary-pack validator rejects named-case anchors without hard specifi
   bad.breakdown.sourceAnchorIds ??= {};
   bad.breakdown.sourceAnchorIds.fullRead = [namedCaseAnchor];
 
-  const findings = validateSummaryPack(bad, fx.blueprint, fx.packet);
+  // Package 1B: SEC14 is now a CHAPTER-level check with a new id
+  // (SEC14.chapter_case_grounding) — the case must be taught ONCE somewhere in the
+  // reader-visible prose rather than twice in every citing unit. The defect this
+  // test pins is unchanged: a cited named-case anchor whose hardSpecifics appear
+  // nowhere in the chapter's prose still blocks.
+  const stripped = JSON.parse(JSON.stringify(bad)) as SummaryPackV1;
+  const unteach = (value: string): string => value
+    .replaceAll("300 to 850 scale", "familiar range")
+    .replaceAll("credit utilization", "the share you carry");
+  stripped.breakdown.deepRead = unteach(stripped.breakdown.deepRead);
+  stripped.breakdown.fullRead = unteach(stripped.breakdown.fullRead);
+  const findings = validateSummaryPack(stripped, fx.blueprint, fx.packet);
   assert.ok(
-    findings.some((f) => f.checkId === "SEC14.summary_anchor_specifics" && f.severity === "blocker"),
+    findings.some((f) => f.checkId === "SEC14.chapter_case_grounding" && f.severity === "blocker"),
     findings.map((f) => `${f.checkId}: ${f.message}`).join("\n"),
   );
 });
@@ -2838,17 +3282,18 @@ test("v23 example-pack validator rejects non-example anchors on examples", () =>
   );
 });
 
-test("v23 example-pack validator rejects named-case examples that omit hard specifics", () => {
+test("D16: the example-pack validator accepts named-case examples that omit hard specifics (SEC33 floor 0)", () => {
   const fx = compileFixture();
   const bad = JSON.parse(JSON.stringify(fx.examples)) as ExamplePackV1;
   bad.examples[0].scenario = "Maya stands at her kitchen table with the card app open and chooses whether to pay a small amount before the balance becomes visible. The decision is concrete: leave the signal alone, or make the balance match the careful behavior she already has.";
   bad.examples[0].whatToDo = "Open the account, identify the visible balance, and choose the smallest payment that changes the signal without breaking your cash plan.";
   bad.examples[0].whyItMatters = "The action works because account behavior is read as information, so a smaller visible balance can change what the system has to interpret.";
 
+  // Q06 PR 2 (owner decision D16): an example cites its case for provenance only.
   const findings = validateExamplePack(bad, fx.blueprint, fx.packet);
-  assert.ok(
-    findings.some((f) => f.checkId === "SEC33.example_anchor_specifics" && f.severity === "blocker"),
-    findings.map((f) => `${f.checkId}: ${f.message}`).join("\n"),
+  assert.deepEqual(
+    findings.filter((f) => f.checkId === "SEC33.example_anchor_specifics").map((f) => f.message),
+    [],
   );
 });
 
@@ -2863,9 +3308,13 @@ test("SEC33 counts a naturalized clipped specific — unit-side folding (Frankli
   const caseId = (ex.sourceAnchorIds as string[])[0];
   const anchor = fx.packet.allowedAnchors.find((a) => a.id === caseId);
   assert.ok(anchor && (anchor.hardSpecifics ?? []).length >= 2, "fixture example must cite a specifics-rich case");
-  const [first, second] = anchor!.hardSpecifics!;
+  // Package 1B: SEC33's floor is ONE specific pooled across the three fields, so the
+  // scenario must carry NEITHER specific verbatim for the folding to be what decides.
+  // (With `first` also present the assertions below would pass on that alone and say
+  // nothing about the fold.)
+  const [, second] = anchor!.hardSpecifics!;
   const naturalized = second.split(" ").join(" simply ");
-  ex.scenario = `Maya reviews the ${first} at the kitchen table while the ${naturalized} note sits beside her, and she weighs one small payment against the visible number before the snapshot lands.`;
+  ex.scenario = `Maya reviews the statement at the kitchen table while the ${naturalized} note sits beside her, and she weighs one small payment against the visible number before the snapshot lands.`;
   ex.whatToDo = "Open the account page and choose the smallest payment that changes the visible signal without breaking the weekly cash plan.";
   ex.whyItMatters = "The action works because the visible number is what gets read, so a smaller balance changes what the reader of the report concludes.";
   const clean = validateExamplePack(pack, fx.blueprint, fx.packet)
@@ -2873,10 +3322,12 @@ test("SEC33 counts a naturalized clipped specific — unit-side folding (Frankli
   assert.deepEqual(clean, [], "in-order tokens within the gap bound carry the fact");
 
   const scattered = second.split(" ").join(" one two three four five six seven eight nine ");
-  ex.scenario = `Maya reviews the ${first} at the kitchen table while the ${scattered} note sits beside her, and she weighs one small payment against the visible number before the snapshot lands.`;
+  ex.scenario = `Maya reviews the statement at the kitchen table while the ${scattered} note sits beside her, and she weighs one small payment against the visible number before the snapshot lands.`;
+  // Q06 PR 2 (owner decision D16): the floor is 0, so even with the tokens scattered
+  // beyond the gap bound SEC33 raises nothing.
   const blocked = validateExamplePack(pack, fx.blueprint, fx.packet)
     .filter((f) => f.checkId === "SEC33.example_anchor_specifics" && f.path === "/examples/0");
-  assert.equal(blocked.length, 1, "tokens scattered beyond the gap bound must still block");
+  assert.equal(blocked.length, 0, "D16: an example with no case specific passes SEC33");
 });
 
 test("v23 example-pack validator rejects whyItMatters lines that explain a neighboring source fact", () => {
@@ -2983,7 +3434,8 @@ test("learning-pack task pre-lists each quiz slot's required verbatim specifics 
     context: { bookScars: { bookId: "money-book", phrases: [], frames: [], notes: [], prohibitions: [] }, voiceCard: null },
     deliveryMode: "DIRECT_JSON",
   });
-  assert.match(md, /REQUIRED VERBATIM SPECIFICS BY QUIZ SLOT/, "preflight block missing");
+  // Q04-W3: renamed; the block lists each slot's dealt case, no longer a demand.
+  assert.match(md, /QUIZ SLOT CASES AND THEIR SPECIFICS/, "preflight block missing");
   const anchored = fx.packet.allowedAnchors.filter((a) => (a.hardSpecifics ?? []).length > 0);
   assert.ok(anchored.length > 0, "fixture needs a specifics-rich anchor");
   for (const a of anchored) {
@@ -2991,8 +3443,40 @@ test("learning-pack task pre-lists each quiz slot's required verbatim specifics 
       assert.ok(md.includes(`"${spec}"`), `missing specific ${spec}`);
     }
   }
-  assert.match(md, /at least 1 of its case's specifics verbatim/i);
-  assert.match(md, /into the prompt AND at least 1 into the explanation/i);
+  // Q04-W3: the retired SEC56 both-surfaces demand is gone (pinned in the Q04-W3 test).
+  assert.doesNotMatch(md, /into the prompt AND at least 1 into the explanation/i);
+});
+
+test("Q04-W3: the quiz preflight no longer demands a case specific in BOTH the prompt and the explanation, and states the same-episode rule", () => {
+  // SEC56 was retired (R-059, package 1B), but the preflight still ordered each
+  // citing question to weave its case's specifics into the prompt AND the
+  // explanation. On rr21 that forced fact-plus-case pairings into one sentence
+  // (ch19 q04 Denny's Madeira x the sixty-thousand-pound grant; ch07 q05).
+  const fx = compileFixture();
+  const md = buildSectionTaskMarkdown({
+    kind: "learning-pack",
+    bookId: "money-book",
+    blueprint: fx.blueprint,
+    sourcePacket: fx.packet,
+    outputPath: "/tmp/learning.json",
+    context: { bookScars: null, voiceCard: null },
+    deliveryMode: "DIRECT_JSON",
+    chapterProse: bondProse(fx),
+  });
+  assert.doesNotMatch(md, /SEC56 checks the PROMPT and the EXPLANATION separately/);
+  assert.doesNotMatch(md, /into the prompt AND at least 1 into the explanation/i);
+  assert.doesNotMatch(md, /REQUIRED VERBATIM SPECIFICS BY QUIZ SLOT/);
+  assert.doesNotMatch(md, /even though this block requires a verbatim specific/);
+  assert.match(md, /never join a slot's fact and its assigned case into one event, cause or time unless the SOURCE PACKET says they are the same episode/i);
+  assert.match(md, /the assigned case is context, cited by natural reference/i);
+  // What stays useful stays: the per-slot case list, its marks, and SEC120's year caveat.
+  assert.match(md, /Slots: q\d+:/);
+  assert.match(md, /\[NOT ON THE PAGE\]/);
+  assert.match(md, /year rule has NO stand-down/);
+  for (const a of fx.packet.allowedAnchors.filter((anchor) => (anchor.hardSpecifics ?? []).length > 0)) {
+    const cited = (fx.blueprint.sections.quiz ?? []).some((slot) => ((slot as { caseCueIds?: string[] }).caseCueIds ?? []).includes(a.id));
+    if (cited) for (const spec of a.hardSpecifics ?? []) assert.ok(md.includes(`"${spec}"`), `missing specific ${spec}`);
+  }
 });
 
 test("SEC12 assembled-ease blocker names per-tier eases and the lowest tier (Task 11s)", () => {
@@ -3028,7 +3512,11 @@ test("v23 example-pack validator rejects source-figure names as fictional actors
 test("v23 example-pack validator rejects undealt fictional protagonist names", () => {
   const fx = compileFixture();
   const bad = JSON.parse(JSON.stringify(fx.examples)) as ExamplePackV1;
-  bad.examples[0].scenario = "Jacob stands at the kitchen table with the card app open and chooses whether to pay a small amount before the balance becomes visible. Jacob decides to make the balance match the careful behavior already in place.";
+  // "Jacob" now also appears mid-sentence: after the sentence-opener fix an undealt
+  // token whose EVERY occurrence opens a sentence is read as grammar capitalization,
+  // not as a name (the Franklin "Long"/"Years"/"Whoever" family). A protagonist the
+  // scenario never mentions mid-sentence is the accepted recall cost of that fix.
+  bad.examples[0].scenario = "Jacob stands at the kitchen table with the card app open and chooses whether to pay a small amount before the balance becomes visible. The housemate asks Jacob to decide, and Jacob makes the balance match the careful behavior already in place.";
 
   const findings = validateExamplePack(bad, fx.blueprint, fx.packet);
   assert.ok(
@@ -3077,6 +3565,84 @@ test("v23 SEC35 ignores positional openers and scene prepositions (Partway, Besi
     [],
     `positional openers must not register as undealt names:\n${sec35.map((f) => f.message).join("\n")}`,
   );
+});
+
+test("v23 SEC35 ignores sentence-opening ordinary words (Long, Years, Whoever) — live Franklin ch02 wedge", () => {
+  // Franklin canary run 5 (compiler-run-bda264f9…, ch02 example-pack): three
+  // attempts, three sentence-opening ordinary words flagged as undealt
+  // protagonists — "Whoever" (attempt 1), "Years" (attempt 2), "Long"
+  // (attempt 3, the ONLY blocker on that draft) — and the slot died
+  // COMPILER_SECTION_BLOCKED. The scenario sentences below are the live ones
+  // with the invented protagonist swapped for this fixture's dealt name.
+  const fx = compileFixture();
+  const dealt = (fx.blueprint.sections.examples[0]?.allowedNames ?? [])[0] ?? fx.blueprint.reservedVariety.allowedNames[0];
+  const scenarios = [
+    `${dealt} took the blame, accepting a month's ban from the market to keep the fault off a child she had never met. Long since grown, ${dealt} sat at her own supper table when her daughter pushed the old story further than it should go, and chose to correct it before the balance of the tale hardened.`,
+    `${dealt} took the blame, accepting a month's ban from the market to keep the fault off a child she had never met. Years later, at her own supper table, ${dealt} heard her daughter push the old story further than it should go, and chose to correct it before the balance of the tale hardened.`,
+    `The editor read the paper over breakfast and pinned one line to the counter the next morning: 'Whoever wrote this reads older than their hand looks, keep sending.' ${dealt} weighed the praise against the risk and decided to keep a name off the next one before anyone could ask.`,
+  ];
+  for (const scenario of scenarios) {
+    const good = JSON.parse(JSON.stringify(fx.examples)) as ExamplePackV1;
+    good.examples[0].scenario = scenario;
+    const sec35 = validateExamplePack(good, fx.blueprint, fx.packet).filter((f) => f.checkId === "SEC35.example_dealt_name");
+    assert.deepEqual(
+      sec35.map((f) => f.message),
+      [],
+      `sentence-opening ordinary words must not register as undealt names:\n${scenario}\n${sec35.map((f) => f.message).join("\n")}`,
+    );
+  }
+});
+
+test("v23 SEC35 still blocks an undealt name used mid-sentence (Long as a person)", () => {
+  const fx = compileFixture();
+  const bad = JSON.parse(JSON.stringify(fx.examples)) as ExamplePackV1;
+  const dealt = (fx.blueprint.sections.examples[0]?.allowedNames ?? [])[0] ?? fx.blueprint.reservedVariety.allowedNames[0];
+  bad.examples[0].scenario = `${dealt} met Long at the market before the card app opened, and Long pressed for a payment the ledger could not show yet. ${dealt} weighed the tradeoff and made the balance match the careful behavior already in place before money moved.`;
+
+  const sec35 = validateExamplePack(bad, fx.blueprint, fx.packet).filter((f) => f.checkId === "SEC35.example_dealt_name" && f.severity === "blocker");
+  assert.equal(sec35.length, 1, sec35.map((f) => f.message).join("\n"));
+  assert.match(sec35[0].message, /Long/);
+});
+
+test("v23 SEC35 still blocks an undealt name that opens a sentence and also appears mid-sentence", () => {
+  const fx = compileFixture();
+  const bad = JSON.parse(JSON.stringify(fx.examples)) as ExamplePackV1;
+  const dealt = (fx.blueprint.sections.examples[0]?.allowedNames ?? [])[0] ?? fx.blueprint.reservedVariety.allowedNames[0];
+  bad.examples[0].scenario = `Long arrives before the card app opens and asks what the reported balance will say. ${dealt} answers that only the snapshot counts, then watches Long push for a payment the ledger cannot show yet, and makes the balance match the careful behavior already in place.`;
+
+  const sec35 = validateExamplePack(bad, fx.blueprint, fx.packet).filter((f) => f.checkId === "SEC35.example_dealt_name" && f.severity === "blocker");
+  assert.equal(sec35.length, 1, sec35.map((f) => f.message).join("\n"));
+  assert.match(sec35[0].message, /Long/);
+});
+
+test("v23 SEC35 still blocks an undealt name after a BARE colon (a colon opens a sentence only with a quote)", () => {
+  // Round-2 review guard. The sentence-opener widening exists for the live
+  // attempt-1 shape, which is a colon FOLLOWED BY an opening quote ("… the next
+  // morning: 'Whoever wrote this…"). A bare colon introduces an appositive or a
+  // list inside the SAME sentence, so a capitalized token after one is a name in
+  // mid-sentence position and must still block.
+  const fx = compileFixture();
+  const bad = JSON.parse(JSON.stringify(fx.examples)) as ExamplePackV1;
+  const dealt = (fx.blueprint.sections.examples[0]?.allowedNames ?? [])[0] ?? fx.blueprint.reservedVariety.allowedNames[0];
+  bad.examples[0].scenario = `${dealt} counted the takings at the counter: Long owed the shop for a month of bread and the ledger said so plainly. ${dealt} weighed the tradeoff and made the balance match the careful behavior already in place before money moved.`;
+
+  const sec35 = validateExamplePack(bad, fx.blueprint, fx.packet).filter((f) => f.checkId === "SEC35.example_dealt_name" && f.severity === "blocker");
+  assert.equal(sec35.length, 1, sec35.map((f) => f.message).join("\n"));
+  assert.match(sec35[0].message, /Long/);
+});
+
+test("v23 a dealt name that only ever opens a sentence still counts as USED cast (SEC119 input)", () => {
+  const fx = compileFixture();
+  const pack = JSON.parse(JSON.stringify(fx.examples)) as ExamplePackV1;
+  const dealt = (fx.blueprint.sections.examples[0]?.allowedNames ?? [])[0] ?? fx.blueprint.reservedVariety.allowedNames[0];
+  for (const ex of pack.examples) {
+    ex.scenario = ex.scenario.split(dealt).join("The clerk");
+    ex.whatToDo = ex.whatToDo.split(dealt).join("the clerk");
+    ex.whyItMatters = ex.whyItMatters.split(dealt).join("the clerk");
+  }
+  pack.examples[0].scenario = `${dealt} opens the card app at the kitchen table and chooses whether to pay a small amount before the reported balance is read. ${dealt} makes the balance match the careful behavior already in place before money moves anywhere near the limit.`;
+
+  assert.ok(usedExampleCast(fx.blueprint, pack).has(dealt), `${dealt} must count as used cast even when it only opens sentences`);
 });
 
 test("v23 SEC35 ignores capitalized hyphenated prefixes (Mid-career) — not undealt names (Task 11r)", () => {
@@ -3373,10 +3939,16 @@ test("R-016 SEC53 word balance blocks ABOVE 1.4x, the bound the learning contrac
 
 test("R-044 the summary pack's tryThisNow is grounded at the same bar as the action pack's", () => {
   // Both packs carry the SAME field with the SAME claim type, and the assembler
-  // ships `action.tryThisNow || summary.tryThisNow` (assembleSections.ts:269,342),
-  // so the action pack's copy is the one a reader sees. The summary copy was
-  // validated at min 2 hardSpecifics while SEC74 validates the shipped copy at 1 —
-  // retries spent on bytes that are discarded.
+  // ships `action.tryThisNow || summary.tryThisNow` (assembleSections.ts), so the
+  // action pack's copy is the one a reader sees. The summary copy was validated at
+  // min 2 hardSpecifics while SEC74 validates the shipped copy at 1 — retries spent
+  // on bytes that are discarded.
+  //
+  // Package 1B: the parity now holds from the other direction. SEC14 emits no
+  // per-unit specifics finding AT ALL (it became a chapter-level presence rule), so
+  // the discarded copy carries no per-unit quota, and SEC74 still binds the copy that
+  // ships. The assertions below pin both halves, including the bound on SEC74 — a
+  // vacuous "both are empty" would pass even if SEC74 had been retired too.
   const fx = compileFixture();
   const anchor = fx.packet.allowedAnchors.find((a) => a.supportsClaimTypes.includes("implementation_guidance") && (a.hardSpecifics ?? []).length >= 2);
   assert.ok(anchor, "fixture needs an implementation-capable anchor with 2+ hardSpecifics");
@@ -3394,6 +3966,17 @@ test("R-044 the summary pack's tryThisNow is grounded at the same bar as the act
 
   assert.deepEqual(actionHits, [], "SEC74 accepts one verbatim specific in the copy that actually ships");
   assert.deepEqual(summaryHits, [], "the discarded copy must not be held to a stricter bar than the shipped one");
+  assert.deepEqual(
+    validateSummaryPack(summary, fx.blueprint, fx.packet).filter((f) => f.path === "/tryThisNow" && f.checkId.startsWith("SEC14")),
+    [],
+    "SEC14 raises no per-unit specifics finding on the summary's tryThisNow at all",
+  );
+
+  // And SEC74 still BINDS: strip the specific from the shipped copy and it blocks.
+  const bare = JSON.parse(JSON.stringify(action)) as ActionPackV1;
+  bare.tryThisNow = "Open one account and check the number before the next snapshot happens today.";
+  const bareHits = validateActionPack(bare, fx.blueprint, fx.packet).filter((f) => f.path === "/tryThisNow" && f.checkId === "SEC74.action_anchor_specifics");
+  assert.equal(bareHits.length, 1, "zero specifics in the shipped copy still blocks");
 });
 test("R-043 memorable-line scoring rewards only the separators it can actually see", () => {
   // memorableLineScore rejects any sentence containing ":" before scoring, so the

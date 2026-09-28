@@ -4,20 +4,54 @@ import { isAbsolute, resolve } from "node:path";
 
 import type { BookContentReader, CandidateSnapshot } from "../books/candidateTypes.js";
 import type { CurrentPointerStore } from "../books/currentPointer.js";
+import type { ReviewAdvisoryStore } from "../books/reviewAdvisoryStore.js";
 import type { CandidateIdentity, Result, UtcIso } from "../contracts/v4Core.js";
+import {
+  BOOK_PATTERN_AUDIT_LOGICAL_PATH,
+  parseBookPatternAuditReport,
+} from "../critics/bookPatternAudit.js";
 import { isSafeResearchRunId } from "../lib/researchRunManifest.js";
 import type { QcDiagnosis, QcDiagnosisIndex, QcRoundResult, QcService } from "../qc/qcTypes.js";
 import type { PromotionService } from "../release/promotionTypes.js";
 import { createFileReleaseJournal } from "../release/releaseJournal.js";
+import { READER_PANEL_INFRA_FAILURE_CODE } from "../review/readerPanelIssueCodes.js";
 import type { CanonicalReviewResult, ReviewService } from "../review/reviewTypes.js";
+import { providerBlockKind, type ProviderBlockKind } from "../runtime/modelErrors.js";
 import { reconcileAttempt, RECONCILED_UNSETTLED_ON_RESUME } from "../run-state/reconcileAttempt.js";
 import type { RunStore } from "../run-state/runStore.js";
 import type { RunDefinition, RunSnapshot } from "../run-state/runTypes.js";
 import type { StageCoordinator } from "../run-state/stageTypes.js";
-import type { CandidateRepairApplicationPort } from "./candidateRepairApplicationPort.js";
-import { QUIZ_JUDGE_MAX_ATTEMPTS, type CandidateQcEvaluator } from "./candidateQcEvaluator.js";
+import {
+  CATALOG_RUBRIC_READERS,
+  aggregateCatalogRubric,
+  judgeCatalogRubric,
+  renderCatalogRubricScorecard,
+  resolveRubricBar,
+  type CatalogRubricAggregateV1,
+  type CatalogRubricVerdictV1,
+} from "../review/catalogRubric.js";
+import {
+  RUBRIC_RECORD_NOT_FOUND,
+  type CatalogRubricRecordV1,
+  type CatalogRubricStore,
+} from "../review/catalogRubricStore.js";
+import {
+  MAX_RUBRIC_READER_ATTEMPTS,
+  type CatalogRubricPanel,
+} from "./catalogRubricPanelEvaluator.js";
+import {
+  type CandidateRepairApplicationPort,
+  isAllDeclinedTerminalReason,
+} from "./candidateRepairApplicationPort.js";
+import {
+  QUIZ_JUDGE_MAX_ATTEMPTS,
+  SOURCE_FIDELITY_MAX_ATTEMPTS,
+  countSourceFidelityCalls,
+  type CandidateQcEvaluator,
+} from "./candidateQcEvaluator.js";
 import { isRepairReviewErrorTerminalReason } from "./contentRepairWorkflow.js";
 import type { CompilerApplicationPort } from "./compilerApplicationPort.js";
+import { recordReviewAdvisories } from "./reviewAdvisoryRecorder.js";
 import { researchSourcesFromChapterIndex } from "./researchCandidateApplicationPort.js";
 import type {
   ResearchCandidateApplicationPort,
@@ -34,6 +68,12 @@ export const BOOK_RUN_PHASES = Object.freeze([
   "review",
   "fresh-qc",
   "repair",
+  // R-080 — the whole-book catalog-rubric gate. It sits AFTER a fresh QC PASS
+  // (so it never scores bytes the deterministic gates already rejected) and
+  // BEFORE promotion (so nothing it rejects can reach the pointer). It is
+  // ADDITIVE: the per-chapter panel floor (AUTHOR_CHAPTER_BAR = 70) is
+  // untouched and still decides chapters; this decides the BOOK.
+  "rubric",
   "promotion",
 ] as const);
 
@@ -86,6 +126,27 @@ export interface BookRunApplicationRequest {
    * resumeRunId; default (absent/false) preserves the fail-closed contract.
    */
   readonly reconcileUnsettled?: boolean;
+  /**
+   * R-046 — absolute path to the book's own UTF-8 text. Threaded to the research
+   * port, which hashes it into the run's intent identity, freezes it into the
+   * research run, and hands each chapter its span. Absent ⇒ the run is recorded
+   * as `model-memory`.
+   */
+  readonly sourceTextPath?: string;
+  /**
+   * R-080 — the whole-book catalog-rubric promotion bar (`--rubric-bar N`),
+   * mirroring CHAPTERFLOW_RUBRIC_BAR. An integer 60-95; absent falls back to
+   * the env, then to the compiled default of 80. Out of range fails closed at
+   * the input boundary with every other budget, never silently reverts.
+   */
+  readonly rubricBar?: number;
+  /**
+   * How many chapters the COMPILE stage drafts at once (`--compile-concurrency`),
+   * threaded straight to the compiler port's `chapterConcurrency`. Absent leaves
+   * the compiler's own default. The port re-validates it fail-closed, so an
+   * out-of-range value costs nothing.
+   */
+  readonly compileChapterConcurrency?: number;
   readonly signal: AbortSignal;
 }
 
@@ -125,6 +186,40 @@ export interface BookRunApplicationResult {
   /** The exact command that turns this promoted candidate into a reader package
    *  + production-manifest sidecar. Present only when `readerPackage` is. */
   readonly readerPackageCommand?: string;
+  /**
+   * R-080 / R-254 — what the whole-book catalog-rubric panel said about the
+   * exact candidate this result names, and what bar it was judged against.
+   * Present on every result the stage reached, which is every non-error result:
+   * a run that got this far necessarily cleared the rubric gate.
+   */
+  readonly rubric?: BookRunRubricEvidence;
+  /** The rendered scorecard table for the same panel — the operator-facing view
+   *  of `rubric`, in the book-score skill's own layout. */
+  readonly rubricScorecard?: string;
+}
+
+/**
+ * The rubric evidence a book run carries out of the stage. Deliberately flat
+ * and self-describing: it is what the release sidecar records (R-254) and what
+ * an operator reads off the run result, so it must state the verdict, the bar
+ * it was reached against, and the medians behind it — not just a number.
+ */
+export interface BookRunRubricEvidence {
+  readonly schemaVersion: "1";
+  readonly instrumentVersion: string;
+  readonly candidate: CandidateIdentity;
+  readonly composite: number;
+  readonly tier: string;
+  readonly gate: CatalogRubricAggregateV1["gate"];
+  readonly churn: CatalogRubricAggregateV1["churn"];
+  readonly highQuality: boolean;
+  readonly bar: number;
+  readonly factorFloor: number;
+  readonly factorMedians: CatalogRubricAggregateV1["factorMedians"];
+  readonly sampledChapterNumbers: readonly number[];
+  readonly totalChapters: number;
+  readonly readerCount: number;
+  readonly replayed: boolean;
 }
 
 export interface BookRunApplicationDependencies {
@@ -141,6 +236,14 @@ export interface BookRunApplicationDependencies {
    *  missing wire must be a type error rather than a book silently stuck on the
    *  REPAIR_DIAGNOSIS_REQUIRED escalation this dependency exists to clear. */
   readonly diagnoses: QcDiagnosisIndex;
+  /** R-080 — the whole-book catalog-rubric panel. REQUIRED, not optional, for
+   *  the same reason `diagnoses` is: an optional gate dependency is a gate that
+   *  disappears when a composition forgets to wire it, and this one decides
+   *  whether a book may be promoted. A missing wire must be a type error. */
+  readonly rubric: CatalogRubricPanel;
+  /** The durable home of the rubric panel's result. Also REQUIRED: without it
+   *  the stage would re-score every resume at three whole-book reads. */
+  readonly rubricStore: CatalogRubricStore;
   readonly promotion: PromotionService;
   readonly currentPointer: CurrentPointerStore;
   readonly runStore: RunStore;
@@ -149,10 +252,54 @@ export interface BookRunApplicationDependencies {
   readonly ids: ChapterFlowIdFactory;
   readonly events: BookRunEventSink;
   readonly pipelineRoot: string;
+  /** R-166 — where a PASSING review's WARN advisories are kept for the next
+   *  compile's editor pass. Optional: absent means the advisories are dropped
+   *  exactly as they were before this package, and the operator flag that would
+   *  consume them has nothing to read. */
+  readonly reviewAdvisories?: ReviewAdvisoryStore;
+}
+
+/** Backoff before each RETRY of a durable phase-event append (R-187). Length is
+ *  the retry count: two waits, three attempts. Deliberately short — the write is
+ *  a local append, so anything that is going to clear clears fast, and anything
+ *  that does not is a real store failure the operator has to see. */
+const EVENT_WRITE_BACKOFF_MS: readonly number[] = Object.freeze([25, 100]);
+
+function sleep(milliseconds: number): Promise<void> {
+  return new Promise<void>((done) => { setTimeout(done, milliseconds); });
 }
 
 const REVIEW_STAGE = "canonical-review" as const;
 const FRESH_QC_STAGE = "fresh-qc" as const;
+/** The catalog-rubric panel's own run-state stage. Its OWN, deliberately: the
+ *  rubric run is admitted, capacity-bounded and settled independently of the
+ *  review and QC lanes, so a rubric failure can never consume a QC attempt and
+ *  a QC retry can never re-open a settled rubric. */
+const RUBRIC_STAGE = "catalog-rubric" as const;
+
+/**
+ * Successor budget for the catalog-rubric panel run (base + up to 2 successors).
+ *
+ * Same machinery as the fresh-qc judge's MAX_QC_JUDGE_RUNS and for the same
+ * reason: the run id is deterministic, a terminal run is immutable, and without
+ * a successor a single lost panel would wedge the book one step before
+ * promotion forever. SMALLER than the judge's five because one ordinal here is
+ * three whole-book reads at the review role's xhigh tier — the most expensive
+ * call in the pipeline — and a panel that has failed three times is an
+ * instrument problem an operator has to see, not variance to spend through.
+ *
+ * The DURABLE RECORD always short-circuits the walk, so a book whose panel
+ * succeeded is never re-scored no matter how many ordinals exist. Exhaustion is
+ * NOT a pass: the stage fails closed with the ceiling and the override named.
+ */
+const MAX_RUBRIC_RUNS = 3;
+
+/** Resolve the rubric-panel successor budget, honouring an optional
+ *  CHAPTERFLOW_RUBRIC_RUNS override — the exact shape and fail-closed contract
+ *  of resolveQcJudgeRuns. Bounded 1-10; resolved ONCE per run. */
+export function resolveRubricRuns(): number {
+  return resolveBudgetEnv("CHAPTERFLOW_RUBRIC_RUNS", MAX_RUBRIC_RUNS, 1, 10);
+}
 
 /** Successor budget for the fresh-qc judge run (base + up to 4 successors). A
  *  judge run that ends terminal WITHOUT a committed round (evaluation error /
@@ -160,6 +307,57 @@ const FRESH_QC_STAGE = "fresh-qc" as const;
  *  resume; the bound keeps a systematically-failing judge from minting runs
  *  forever. The committed round, once present, always short-circuits the walk. */
 const MAX_QC_JUDGE_RUNS = 5;
+
+/** Resolve the fresh-qc judge successor budget, honouring an optional
+ *  CHAPTERFLOW_QC_JUDGE_RUNS override — the exact shape of resolveQcRepairRuns
+ *  and resolveReviewRepairRounds.
+ *
+ *  R-185: this was the ONE budget in the file with no resolver, so
+ *  `fresh-qc judge successor budget exhausted after 5 runs` was the one
+ *  tombstone an operator could not raise at all and the message named no
+ *  remedy. Malformed or out-of-range values fail closed (never silently revert);
+ *  bounded 1-10; resolved ONCE per run so a mid-run env change cannot move the
+ *  budget under an in-flight walk. */
+export function resolveQcJudgeRuns(): number {
+  return resolveBudgetEnv("CHAPTERFLOW_QC_JUDGE_RUNS", MAX_QC_JUDGE_RUNS, 1, 10);
+}
+
+/**
+ * How many operator-authorized compile-retry IDENTITIES one book run may ever mint.
+ *
+ * R-178/R-203: `#grantOperatorCompileRetry` walked
+ * `compiler-operator-retry-{n}-run` with NO terminating condition, so a book
+ * that never compiled kept minting a fresh durable run directory per operator
+ * round forever (live: 176 run directories for one book). Every other lane in
+ * this file already carries an explicit ceiling — MAX_QC_JUDGE_RUNS,
+ * MAX_QC_REPAIR_RUNS, MAX_REVIEW_REPAIR_ORDINALS — and this is that ceiling.
+ *
+ * GENEROUS BY DESIGN, and an IDENTITY ceiling rather than a spend one: each
+ * flagged resume mints at most one grant, so 20 is twenty operator decisions to
+ * keep going, not twenty automatic recompiles. Exhaustion is NOT a pass: the
+ * grant fails closed with the ceiling and the override named.
+ */
+const MAX_OPERATOR_COMPILE_RETRIES = 20;
+
+/** Resolve the operator compile-retry ceiling, honouring an optional
+ *  CHAPTERFLOW_OPERATOR_COMPILE_RETRIES override. Same shape and same
+ *  fail-closed contract as the other three budgets; bounded 1-50. */
+export function resolveOperatorCompileRetries(): number {
+  return resolveBudgetEnv("CHAPTERFLOW_OPERATOR_COMPILE_RETRIES", MAX_OPERATOR_COMPILE_RETRIES, 1, 50);
+}
+
+/** Shared parse for every CHAPTERFLOW_* budget override: absent or empty keeps
+ *  the compiled default, anything else must be an integer inside the documented
+ *  range. Throws rather than silently reverting — a budget that quietly ignores
+ *  what the operator asked for is worse than one that refuses. */
+function resolveBudgetEnv(name: string, fallback: number, min: number, max: number): number {
+  const raw = globalThis.process?.env?.[name];
+  if (raw === undefined || raw.trim() === "") return fallback;
+  const parsed = Number(raw);
+  if (!Number.isInteger(parsed)) throw new Error(`${name} is set but not an integer: ${raw}`);
+  if (parsed < min || parsed > max) throw new Error(`${name} must be ${min}-${max} (got ${parsed})`);
+  return parsed;
+}
 
 /**
  * Successor budget for the QC-FAIL repair run (base + up to 2 successors).
@@ -255,8 +453,147 @@ export const MAX_REVIEW_REPAIR_ROUNDS = 2;
  * zero model calls, so this ceiling bounds identities, never spend — the round
  * cap is what bounds spend. Exhaustion is NOT a pass: it fails closed with the
  * ceiling named.
+ *
+ * The DEFAULT, not the ceiling: see resolveReviewRepairOrdinals below.
  */
 export const MAX_REVIEW_REPAIR_ORDINALS = 20;
+
+/**
+ * The repair port's terminal code for an ordinal in which EVERY targeted chapter
+ * came back byte-identical ("replacement did not change chapter <n>", naming the
+ * first one).
+ *
+ * READ THE PORT BEFORE TRUSTING THAT SENTENCE. This code means "all declined"
+ * only because `#repairChapters` now records each unchanged-with-blockers chapter
+ * in `declined`, finishes the loop, and answers this code AFTER it from
+ * `if (replacements.size === 0 && declined.length > 0)` — i.e. no chapter in the
+ * ordinal produced an accepted change. That post-loop check arrived with the
+ * REPAIR_CHAPTER_DECLINED change (PR #573), which THIS branch is stacked on.
+ * Before it, the port returned this code from INSIDE the per-chapter loop at the
+ * FIRST unchanged chapter, so a multi-chapter ordinal could carry it while the
+ * writer had already repaired earlier chapters and had never been shown the later
+ * ones. Superseding a review on that weaker premise would hand a fresh panel a
+ * candidate still carrying defects the writer had conceded — so if this file is
+ * ever rebased off #573, this branch's premise is gone and the dispute must be
+ * gated on an all-declined signal again, not on this code alone.
+ *
+ * The neighbouring no-change codes are deliberately NOT included: the floor-only
+ * REPAIR_NO_CHANGE_JUSTIFIED (no named defect was left unfixed, so there is no
+ * finding to dispute) and every model/validation failure (a writer that could not
+ * answer has said nothing about the page).
+ */
+const REPAIR_OUTPUT_NO_CHANGE_CODE = "REPAIR_OUTPUT_NO_CHANGE";
+
+/**
+ * How many DISPUTED reviews one flagged invocation may supersede: ONE.
+ *
+ * A dispute is the reviewer and the writer disagreeing about whether a defect is
+ * on the page (R-288). One fresh panel settles that — it re-reads the same
+ * candidate and either confirms the finding or does not. If the SUCCESSOR's own
+ * repair ordinal is all-declined in turn, the disagreement is systematic and no
+ * further panel is evidence: the run fails closed naming both. Without this bound
+ * a reviewer that keeps filing unrepairable findings would alternate
+ * panel/decline for as long as the round cap allowed.
+ *
+ * ACROSS invocations this counter resets, so it is NOT what bounds a resume —
+ * `disputedReviewSuccessorLabel` is. The declining ordinal is written durably
+ * FAILED and the walk skips FAILED ordinals, so a flagged resume necessarily
+ * spends a FRESH ordinal; if the successor label were keyed to that ordinal, each
+ * resume would derive a brand-new successor identity and buy another independent
+ * panel roll on byte-identical bytes — best-of-N against a nondeterministic
+ * reviewer, once per remaining ordinal, and the operator knob below would pay for
+ * up to 50 of them. Keying the label to the DISPUTED REVIEW instead makes the
+ * second resume re-derive the SAME label, find the stored successor verdict, and
+ * replay it with ZERO model calls. One panel per disputed review, for the life of
+ * the run — not one per resume.
+ */
+const MAX_DISPUTED_REVIEW_SUPERSESSIONS = 1;
+
+/**
+ * The successor label space a DISPUTED review owns — keyed to the REVIEW, never
+ * to the repair ordinal that happened to disclose the dispute. See
+ * MAX_DISPUTED_REVIEW_SUPERSESSIONS for why that is the whole cross-invocation
+ * bound. It cannot collide with the lane labels ("review", "review-repair-<n>",
+ * and their own "-successor-<n>" spaces), and a review id is already a stable
+ * derived id, so the label is stable for as long as the disputed review is.
+ */
+function disputedReviewSuccessorLabel(disputedReviewId: string): string {
+  return `disputed-${disputedReviewId}`;
+}
+
+/**
+ * DURABLE EVIDENCE that this run already superseded `disputedReviewId` — the
+ * review-phase STARTED event `#reviewSuccessor` writes on the way into the
+ * panel, which names both the review-keyed successor label and the
+ * DISPUTED_REVIEW reason (R-290).
+ *
+ * WHY THE WALK NEEDS THIS AND NOT JUST "AN ALL-DECLINED ORDINAL". A dispute is a
+ * decision this loop makes in memory, and the ordinal it was made from is
+ * durably FAILED either way — so "FAILED all-declined" alone cannot tell an
+ * ordinal whose dispute WAS applied from one the run merely stepped over. Live
+ * Franklin (book-run-39a37d06) carries both: ordinal 8 died all-declined
+ * against review-1720d489… on code with no DISPUTED path at all and the run
+ * walked on to COMPLETE ordinal 10 against that same review, while ordinal 12
+ * died all-declined against review-3406164e… and DID mint
+ * `disputed-review-3406164e…-successor-1`. Re-applying on the first shape would
+ * buy a reader panel nobody asked for, spend the single supersession slot on it,
+ * and swap the review that the next ordinal's recorded attempts belong to — the
+ * very mismatch this lane exists to stop, three ordinals early.
+ *
+ * So the predicate is the EVENT, not the failure: an ordinal with no such event
+ * leaves the lane behaving exactly as it did before R-290.
+ */
+function hasDurableDisputedSupersession(
+  events: readonly BookRunEvent[],
+  disputedReviewId: string,
+): boolean {
+  const label = `;label=${disputedReviewSuccessorLabel(disputedReviewId)}-successor-`;
+  return events.some((event) => event.phase === "review"
+    && event.status === "STARTED"
+    && event.detail?.includes(label) === true
+    && event.detail.includes(";reason=DISPUTED_REVIEW"));
+}
+
+/** The R-179-style remedy clause for a DISPUTED review, appended to the repair
+ *  lane's own terminal message. It names the flag AND the case, because the
+ *  operator reading `replacement did not change chapter 14` cannot otherwise tell
+ *  a declining writer from a broken one.
+ *
+ *  This clause is the operator's sole evidence for granting consent, so it says
+ *  only what the code establishes: every chapter this ordinal put in front of the
+ *  writer came back unchanged and none of them was accepted (see
+ *  REPAIR_OUTPUT_NO_CHANGE_CODE, and the port's post-loop check it depends on). */
+const DISPUTED_REVIEW_REMEDY = "; every chapter this repair ordinal put in front of the writer came back unchanged,"
+  + " so this FAIL review is DISPUTED"
+  + " — a writer handed the chapters the blockers point at and finding nothing to change is uncertainty about the finding,"
+  + " not a verdict about the book"
+  + " — resume with --reconcile-unsettled to supersede that review with ONE fresh panel"
+  + " instead of spending another repair ordinal on it";
+
+/** Resolve the review-repair ORDINAL ceiling, honouring an optional
+ *  CHAPTERFLOW_REVIEW_REPAIR_ORDINALS override — same fail-closed contract and
+ *  same shape as every other budget in this file (resolveBudgetEnv): absent or
+ *  empty keeps the compiled default, anything else must be an integer in range,
+ *  and a malformed value is refused at the INPUT boundary before any model work.
+ *
+ *  WHY AN OPERATOR NEEDS IT. Ordinals are IDENTITIES, and a single bad stored
+ *  review can burn them at no fault of the book: the live Franklin run
+ *  (book-run-39a37d06) spent ordinals 12, 13 and 14 in four minutes against one
+ *  review whose blocker mis-attributed ch09 material to ch14, reaching 14 of 20
+ *  with eleven rounds of real repairs already banked. A fresh run recompiles
+ *  from cached packs, NOT from repaired chapters, so exhausting the ordinal space
+ *  throws that work away. Extending the identity space costs one run-state read
+ *  per skipped ordinal and zero model calls — the ROUND cap
+ *  (CHAPTERFLOW_REVIEW_REPAIR_ROUNDS) is still what bounds spend, and it is
+ *  unchanged by this dial.
+ *
+ *  The default stays 20: a lane that keeps failing must not mint ids forever,
+ *  and raising the ceiling is an operator decision about one specific book.
+ *  Bounded 1-50, matching the other identity ceiling
+ *  (CHAPTERFLOW_OPERATOR_COMPILE_RETRIES). */
+export function resolveReviewRepairOrdinals(): number {
+  return resolveBudgetEnv("CHAPTERFLOW_REVIEW_REPAIR_ORDINALS", MAX_REVIEW_REPAIR_ORDINALS, 1, 50);
+}
 
 /** Resolve the review-repair cap, honouring an optional
  *  CHAPTERFLOW_REVIEW_REPAIR_ROUNDS override — the same shape as the chapter
@@ -319,6 +656,34 @@ function identity(candidate: CandidateSnapshot): CandidateIdentity {
 
 function sameIdentity(left: CandidateIdentity, right: CandidateIdentity): boolean {
   return left.candidateId === right.candidateId && left.manifestDigest === right.manifestDigest;
+}
+
+/** Fold the durable rubric record, its recomputed aggregate and the verdict the
+ *  run's bar produced into the flat evidence block the result and the release
+ *  sidecar carry (R-254). Pure. */
+function rubricEvidenceOf(
+  record: CatalogRubricRecordV1,
+  aggregate: CatalogRubricAggregateV1,
+  verdict: CatalogRubricVerdictV1,
+  replayed: boolean,
+): BookRunRubricEvidence {
+  return Object.freeze({
+    schemaVersion: "1",
+    instrumentVersion: record.instrumentVersion,
+    candidate: record.candidate,
+    composite: aggregate.composite,
+    tier: aggregate.tier,
+    gate: aggregate.gate,
+    churn: aggregate.churn,
+    highQuality: aggregate.highQuality,
+    bar: verdict.bar,
+    factorFloor: verdict.factorFloor,
+    factorMedians: aggregate.factorMedians,
+    sampledChapterNumbers: record.sampledChapterNumbers,
+    totalChapters: record.totalChapters,
+    readerCount: aggregate.readerCount,
+    replayed,
+  });
 }
 
 /**
@@ -569,7 +934,19 @@ export function freshQcRunDefinition(input: Readonly<{
   // JSON shape from one single-shot call was previously committed as a durable
   // CANDIDATE_QC_QUIZ_JUDGE_ERROR blocker that repair rejects as compiler-owned
   // and resume replays forever — a permanent dead end from one flaky call).
-  const capacity = Math.max(1, input.questionCount * QUIZ_JUDGE_MAX_ATTEMPTS);
+  //
+  // The fresh-qc stage now hosts a SECOND judge — the source-fidelity judge, one
+  // call per chapter source chunk — so the run's capacity covers both families.
+  // `countSourceFidelityCalls` derives the chunk count from the candidate's own
+  // frozen text and chapter map, which is the same derivation the evaluator
+  // performs, so the two cannot drift; an unreadable chapter counts one slot,
+  // because an unused admission slot costs nothing and a missing one wedges the
+  // run at the last step before promotion.
+  const capacity = Math.max(
+    1,
+    (input.questionCount * QUIZ_JUDGE_MAX_ATTEMPTS)
+    + (countSourceFidelityCalls(input.candidate) * SOURCE_FIDELITY_MAX_ATTEMPTS),
+  );
   return {
     schemaVersion: "1",
     bookId: input.bookId,
@@ -584,6 +961,35 @@ export function freshQcRunDefinition(input: Readonly<{
     })),
     inputCandidate: identity(input.candidate),
     attemptLimits: { run: capacity, byStage: { [FRESH_QC_STAGE]: capacity } },
+    createdAt: input.createdAt,
+  };
+}
+
+/** Run definition for the whole-book catalog-rubric panel run. Capacity covers
+ *  every reader times its bounded retry, so a panel that has to re-attempt a
+ *  reader is never refused by run-state admission mid-flight. */
+export function rubricRunDefinition(input: Readonly<{
+  bookId: string;
+  runId: string;
+  sourceGitSha: string;
+  candidate: CandidateSnapshot;
+  createdAt: UtcIso;
+}>): RunDefinition {
+  const capacity = CATALOG_RUBRIC_READERS * MAX_RUBRIC_READER_ATTEMPTS;
+  return {
+    schemaVersion: "1",
+    bookId: input.bookId,
+    runId: input.runId,
+    commandId: "catalog-rubric",
+    sourceGitSha: input.sourceGitSha,
+    requiredStages: [RUBRIC_STAGE],
+    requiredInventory: input.candidate.manifest.entries.map(({ kind, logicalPath, mediaType }) => ({
+      kind,
+      logicalPath,
+      mediaType,
+    })),
+    inputCandidate: identity(input.candidate),
+    attemptLimits: { run: capacity, byStage: { [RUBRIC_STAGE]: capacity } },
     createdAt: input.createdAt,
   };
 }
@@ -612,7 +1018,15 @@ async function exactReview(
     candidate: CandidateSnapshot;
     attemptRoot: string;
     signal: AbortSignal;
+    /** Per-invocation operator consent (`--reconcile-unsettled`). It licenses
+     *  ONE thing here: abandoning a panel run this process can prove nobody owns
+     *  (see the interrupted-panel block below). Every other path is unchanged. */
+    reconcileUnsettled: boolean;
   }>,
+  /** Set to true when THIS call ran the panel (reviewCanonical) rather than
+   *  replaying a stored review — a replay and a fresh review return identically
+   *  otherwise, and defect #20's stop applies only to the fresh one. */
+  freshness?: { fresh: boolean },
 ): Promise<Result<CanonicalReviewResult>> {
   const runId = derivedId("review-run", input.parentRunId);
   const reviewId = derivedId("review", input.parentRunId);
@@ -635,7 +1049,14 @@ async function exactReview(
   if (created.value.status === "CANCEL_REQUESTED" || created.value.status === "CANCELLED") {
     return failed("BOOK_RUN_CANCELLED", "canonical review run is cancelled");
   }
-  if (created.value.status === "FAILED") return failed("BOOK_RUN_REVIEW_UNAVAILABLE", "canonical review run is terminal FAILED");
+  // R-186: a DISTINCT code, because this is the one unavailability that is
+  // recoverable. A canonical-review run driven terminal FAILED by an infra loss
+  // wedges its runId forever — the id is deterministic, the status immutable,
+  // attemptLimits are {run:1}, and the 11ac ERROR successor cannot help (it needs
+  // a COMPLETED run carrying a stored ERROR review). The caller's successor walk
+  // routes around it under operator consent; every OTHER unavailability stays an
+  // opaque store failure that must not mint a fresh panel.
+  if (created.value.status === "FAILED") return failed("BOOK_RUN_REVIEW_RUN_TERMINAL", "canonical review run is terminal FAILED");
 
   const stored = await dependencies.reviews.get(input.bookId, reviewId);
   if (created.value.status === "COMPLETED") {
@@ -645,6 +1066,92 @@ async function exactReview(
       return failed("BOOK_RUN_REVIEW_UNAVAILABLE", "completed review run lacks exact stored review");
     }
     return stored;
+  }
+  // ── An INTERRUPTED panel, under operator consent ──────────────────────────
+  //
+  // The live shape (2026-09-16, book-run-4dc2a413): the machine rebooted with a
+  // 57-seat reader panel mid-flight, so the canonical review run is RUNNING, its
+  // one canonical attempt is settled (SUCCEEDED) or has outlived its lease, and
+  // NO review was ever stored. Both checks below then refuse the run forever
+  // with zero model calls — the run id is deterministic, attemptLimits are
+  // {run:1}, and re-entering this review is not viable anyway (the reader lane
+  // is in-memory with deterministic seat attempt ids, so its settled seats would
+  // be re-admitted). The designed remedy is the SUCCESSOR fresh panel, and the
+  // only thing standing between the operator and it is that reviewIsUncertain
+  // does not count this shape as uncertainty. So say it is: abandon the run this
+  // process can prove nobody owns, and answer with the code the successor walk
+  // already routes around.
+  //
+  // Narrow on purpose, mirroring the fresh-QC RUNNING-predecessor block:
+  //   - consent ONLY (`--reconcile-unsettled`); without it every byte of the
+  //     behaviour below is unchanged, down to the message;
+  //   - an ACTIVE attempt is NEVER touched — an unexpired lease may still be
+  //     owned by a live process (PR #563), and that run stays fail-closed;
+  //   - only a review that is genuinely ABSENT (REVIEW_NOT_FOUND) qualifies; a
+  //     store that cannot answer is uncertainty, not licence;
+  //   - the abandonment must actually land: a run left RUNNING would keep
+  //     advertising live work to every later reader.
+  if (
+    input.reconcileUnsettled
+    && created.value.status === "RUNNING"
+    && created.value.attempts.length > 0
+    && !stored.ok && stored.error.code === "REVIEW_NOT_FOUND"
+  ) {
+    const abandonAt = safeNow(dependencies.clock);
+    // A clock that cannot stamp the abandonment is not a licence to skip it.
+    if (!abandonAt.ok) return abandonAt;
+    // createRun projects attempt status at the run's CREATION time, where an
+    // unsettled attempt always still looks ACTIVE; whether its lease has since
+    // expired is only visible from a reading taken NOW.
+    const live = await dependencies.runStore.readRun(input.bookId, runId, abandonAt.value);
+    if (!live.ok) {
+      return failed(
+        "BOOK_RUN_REVIEW_UNAVAILABLE",
+        `interrupted canonical review run cannot be read back: ${live.error.code}:${live.error.message}`,
+      );
+    }
+    if (live.value.status === "RUNNING" && !live.value.attempts.some((attempt) => attempt.status === "ACTIVE")) {
+      for (const attempt of live.value.attempts) {
+        if (attempt.status !== "STALE" && attempt.status !== "UNKNOWN") continue;
+        const settled = await reconcileAttempt(dependencies.runStore, {
+          bookId: input.bookId,
+          runId,
+          attemptId: attempt.admission.attemptId,
+          outcome: "ABANDONED",
+          finishedAt: abandonAt.value,
+          detail: RECONCILED_UNSETTLED_ON_RESUME,
+        });
+        // CONFLICT = already settled by someone else: the outcome we wanted.
+        if (!settled.ok && settled.error.code !== "CONFLICT") {
+          return failed(
+            "BOOK_RUN_REVIEW_UNAVAILABLE",
+            `interrupted canonical review attempt cannot be reconciled: ${settled.error.code}:${settled.error.message}`,
+          );
+        }
+        console.error(
+          `[book-run] reconcile phase=${REVIEW_STAGE} run=${runId} attempt=${attempt.admission.attemptId} action=${RECONCILED_UNSETTLED_ON_RESUME}`,
+        );
+      }
+      const abandoned = await dependencies.runStore.finishRun({
+        bookId: input.bookId,
+        runId,
+        status: "FAILED",
+        finishedAt: abandonAt.value,
+        reason: "abandoned: panel interrupted, resumed with no stored review",
+      });
+      // Never claim an abandonment that did not happen: a run left RUNNING keeps
+      // advertising live panel work that no process owns.
+      if (!abandoned.ok) {
+        return failed(
+          "BOOK_RUN_REVIEW_UNAVAILABLE",
+          `interrupted canonical review run cannot be abandoned: ${abandoned.error.code}:${abandoned.error.message}`,
+        );
+      }
+      console.error(`[book-run] reconcile phase=review run=${runId} action=${RECONCILED_UNSETTLED_ON_RESUME}`);
+      return failed("BOOK_RUN_REVIEW_RUN_TERMINAL", "canonical review run abandoned: panel interrupted, resumed with no stored review");
+    }
+    // An ACTIVE lease may still be owned by a live process: fall through to the
+    // unchanged fail-closed answer below.
   }
   if (uncertainReviewAttempt(created.value)) {
     return failed("BOOK_RUN_REVIEW_ATTEMPT_UNCERTAIN", "canonical review attempt is unsettled; replay refused");
@@ -662,6 +1169,7 @@ async function exactReview(
   } else if (stored.error.code === "REVIEW_NOT_FOUND") {
     if (input.signal.aborted) return failed("BOOK_RUN_CANCELLED", "cancelled before canonical review");
     await mkdir(input.attemptRoot, { recursive: true });
+    if (freshness !== undefined) freshness.fresh = true;
     review = await dependencies.reviews.reviewCanonical({
       reviewId,
       candidate: input.candidate,
@@ -722,6 +1230,152 @@ async function exactReview(
     : failed("BOOK_RUN_REVIEW_UNAVAILABLE", "canonical review terminal readback failed");
 }
 
+/**
+ * How many canonical-review SUCCESSOR identities one lane of one book run may mint.
+ *
+ * An identity ceiling, not a spend one: each flagged resume mints at most ONE
+ * fresh panel (a successor ordinal whose own stored review is already ERROR is
+ * walked past with a store read and zero model calls), so this bounds how many
+ * times an operator may say "that was infrastructure, try again" before the run
+ * refuses and the reader lane has to be investigated instead. Exhaustion is NOT
+ * a pass: it fails closed with the ceiling named.
+ */
+const MAX_REVIEW_SUCCESSOR_ORDINALS = 3;
+
+/** The same identity ceiling for the fresh-qc lane (R-184). One fresh round per
+ *  flagged invocation; a successor ordinal whose own round is already ERROR is
+ *  walked past with a store read and zero model calls. */
+const MAX_FRESH_QC_SUCCESSOR_ORDINALS = 3;
+
+/**
+ * True when a canonical review result is UNCERTAINTY rather than a verdict, and
+ * therefore eligible to be superseded under `--reconcile-unsettled`:
+ *   - a stored ERROR outcome (task 11ac): the panel fail-closed on a transient
+ *     reader-lane failure, and the exact-single-attempt review run persists that
+ *     as canonical so every later resume replays it with zero model calls; or
+ *   - a review RUN that is terminal FAILED (R-186): an infra loss on the panel
+ *     run made that runId permanently unusable.
+ *
+ * PASS and FAIL are verdicts and are never eligible HERE — FAIL belongs to the
+ * review-repair lane, and neither may be laundered by re-running the panel.
+ *
+ * This predicate is therefore NOT the whole eligibility set any more. R-287 adds
+ * exactly one FAIL shape, in `reviewContradictsPassingPatternAudit` below and
+ * nowhere else: every BLOCKER is PATTERN_AUDIT_DEFECT while the candidate's own
+ * deterministic pattern audit reports `passed: true`. #reviewSuccessor takes the
+ * union of the two, still only under `--reconcile-unsettled`. Every other FAIL
+ * is still a verdict and still reaches the panel again by no path at all.
+ */
+function reviewIsUncertain(review: Result<CanonicalReviewResult>): boolean {
+  return review.ok ? review.value.outcome === "ERROR" : review.error.code === "BOOK_RUN_REVIEW_RUN_TERMINAL";
+}
+
+/**
+ * Defect #20 — the INFRASTRUCTURE blocker codes whose message can carry a
+ * provider's own words: a reader seat whose model run did not succeed, and the
+ * baseline reviewer's own failed model call (reviewService's evaluatorError).
+ * Content findings are never read, even when they quote the words.
+ */
+const PROVIDER_BLOCK_INFRA_CODES: ReadonlySet<string> = new Set([READER_PANEL_INFRA_FAILURE_CODE, "REVIEW_EVALUATOR_ERROR"]);
+
+/** The first infrastructure BLOCKER of an ERROR review that providerBlockKind()
+ *  classifies, with its kind — or undefined. */
+function providerBlockOfReview(
+  review: CanonicalReviewResult,
+): Readonly<{ kind: ProviderBlockKind; message: string }> | undefined {
+  if (review.outcome !== "ERROR") return undefined;
+  for (const issue of review.issues) {
+    if (issue.severity !== "BLOCKER" || !PROVIDER_BLOCK_INFRA_CODES.has(issue.code)) continue;
+    const kind = providerBlockKind(issue.message);
+    if (kind !== null) return Object.freeze({ kind, message: issue.message });
+  }
+  return undefined;
+}
+
+/**
+ * Defect #20 (live Franklin 2026-09-20 14:55Z): an ERROR review in which AT LEAST
+ * ONE infrastructure BLOCKER says the provider is walled off — a usage limit or
+ * an expired login. Such a panel is not a flake another panel can clear inside
+ * the window: the successor minted 13 ms later hit the same 429, and three
+ * relaunches spent the whole successor ceiling on the wall.
+ */
+export function isProviderBlockedReview(review: CanonicalReviewResult): boolean {
+  return providerBlockOfReview(review) !== undefined;
+}
+
+/** How many stored provider-blocked successor ordinals one label space's walk
+ *  may step over WITHOUT counting them against MAX_REVIEW_SUCCESSOR_ORDINALS
+ *  (defect #20). Three is the minimum that recovers run book-run-39a37d06, whose
+ *  successors 1-3 all hit the weekly limit. Its own constant, deliberately not
+ *  MAX_FORGIVEN_INFRA_ORDINALS: a different lane with a different history. */
+const MAX_PROVIDER_BLOCKED_SUCCESSOR_ORDINALS = 3;
+
+/**
+ * The stop for a review PRODUCED IN THIS INVOCATION that came back
+ * provider-blocked: minting a successor now would only buy another panel into
+ * the same wall. A review exactReview REPLAYED from the store is never stopped
+ * here — that is uncertainty for the successor walk — so the caller passes the
+ * freshness it observed, never inferred from the record.
+ */
+function providerBlockedStop(review: Result<CanonicalReviewResult>, fresh: boolean): Result<CanonicalReviewResult> | undefined {
+  if (!fresh || !review.ok) return undefined;
+  const block = providerBlockOfReview(review.value);
+  return block === undefined ? undefined : failed("BOOK_RUN_PROVIDER_BLOCKED", `${block.kind}: ${block.message}`);
+}
+
+/** Did the candidate's own DETERMINISTIC book pattern audit pass? False when the
+ *  sidecar is missing, unparseable, or itself reports a blocker — the safe answer
+ *  in every case, because the caller uses `true` to widen what may be superseded. */
+function patternAuditPassed(candidate: CandidateSnapshot): boolean {
+  const file = candidate.files.find((entry) => entry.logicalPath === BOOK_PATTERN_AUDIT_LOGICAL_PATH);
+  if (file === undefined) return false;
+  try {
+    const report = parseBookPatternAuditReport(JSON.parse(Buffer.from(file.bytes).toString("utf8")), {
+      bookId: candidate.manifest.bookId,
+      chapterCount: candidate.files.filter((entry) => entry.kind === "CHAPTER").length,
+    });
+    return report.passed;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * R-287 — the ONE FAIL shape that is uncertainty rather than a verdict.
+ *
+ * Live Franklin (run book-run-39a37d06, review-120c5985fc3838d8d670bc914a22c450):
+ * the panel returned FAIL on exactly one BLOCKER, PATTERN_AUDIT_DEFECT, saying
+ * the deterministic audit's counters were wrong — while that audit, handed to
+ * the reviewer in the same packet, reported `passed: true`. The reviewer's whole
+ * case was `examples[].planSpec` metadata that never reaches a reader (see
+ * modelGatewayReviewEvaluator's reader projection, which is what stops this
+ * recurring). The repair lane refuses the finding as compiler/context-owned, so
+ * the stored FAIL replayed on every resume and the book could not be finished by
+ * any path.
+ *
+ * A reviewer contradicting the deterministic audit, with no on-page defect named
+ * alongside it, is the panel and the audit disagreeing about the same question —
+ * uncertainty — and is eligible for the SAME bounded, consent-gated successor
+ * walk an ERROR already gets. NOT eligible, and deliberately so:
+ *   - any FAIL carrying a blocker of any other code (a real on-page defect is a
+ *     verdict, and the repair lane owns it);
+ *   - a PATTERN_AUDIT_DEFECT FAIL whose audit sidecar reports `passed: false` —
+ *     there the reviewer AGREES with the deterministic gate, which is a verdict;
+ *   - anything at all without `--reconcile-unsettled` on the invocation.
+ * Nothing here rewrites a verdict or lowers a bar: it only decides whether one
+ * more full panel may judge the same candidate.
+ */
+function reviewContradictsPassingPatternAudit(
+  review: Result<CanonicalReviewResult>,
+  candidate: CandidateSnapshot,
+): boolean {
+  if (!review.ok || review.value.outcome !== "FAIL") return false;
+  const blockers = review.value.issues.filter((issue) => issue.severity === "BLOCKER");
+  if (blockers.length === 0) return false;
+  if (!blockers.every((issue) => issue.code === "PATTERN_AUDIT_DEFECT")) return false;
+  return patternAuditPassed(candidate);
+}
+
 export class BookRunApplicationService {
   readonly #dependencies: BookRunApplicationDependencies;
 
@@ -729,6 +1383,20 @@ export class BookRunApplicationService {
     this.#dependencies = dependencies;
   }
 
+  /**
+   * Append one durable phase event, retrying a failed write before giving up.
+   *
+   * R-187: 54 call sites propagate BOOK_RUN_EVENT_WRITE_FAILED verbatim, so a
+   * SINGLE failed append to the append-only audit log aborted the run and threw
+   * away everything the run had already paid for — e.g. the compile COMPLETED
+   * event discarding a whole book's worth of section drafting. The write stays
+   * fail-closed (the log is what resume reads, so a silently-dropped event is a
+   * correctness problem, not a cosmetic one), but a transient filesystem error
+   * now costs a bounded retry instead of the run.
+   *
+   * The timestamp is stamped ONCE, before the first attempt: a retried event
+   * records when it happened, not when the write finally landed.
+   */
   async #event(
     runId: string,
     bookId: string,
@@ -739,21 +1407,37 @@ export class BookRunApplicationService {
   ): Promise<Result<void>> {
     const at = safeNow(this.#dependencies.clock);
     if (!at.ok) return at;
-    try {
-      await this.#dependencies.events.append({
-        schemaVersion: "1",
-        runId,
-        bookId,
-        phase,
-        status,
-        at: at.value,
-        ...(detail === undefined ? {} : { detail }),
-        ...(candidate === undefined ? {} : { candidate }),
-      });
-      return { ok: true, value: undefined };
-    } catch (cause) {
-      return failed("BOOK_RUN_EVENT_WRITE_FAILED", (cause as Error).message);
+    const event: BookRunEvent = {
+      schemaVersion: "1",
+      runId,
+      bookId,
+      phase,
+      status,
+      at: at.value,
+      ...(detail === undefined ? {} : { detail }),
+      ...(candidate === undefined ? {} : { candidate }),
+    };
+    let lastCause = "";
+    for (let attempt = 1; attempt <= EVENT_WRITE_BACKOFF_MS.length + 1; attempt += 1) {
+      try {
+        await this.#dependencies.events.append(event);
+        return { ok: true, value: undefined };
+      } catch (cause) {
+        lastCause = (cause as Error).message;
+        const backoff = EVENT_WRITE_BACKOFF_MS[attempt - 1];
+        if (backoff === undefined) break;
+        console.error(
+          `[book-run] event-write-retry book=${bookId} run=${runId} phase=${phase} status=${status}`
+          + ` attempt=${attempt}/${EVENT_WRITE_BACKOFF_MS.length + 1} detail=${lastCause}`,
+        );
+        await sleep(backoff);
+      }
     }
+    return failed(
+      "BOOK_RUN_EVENT_WRITE_FAILED",
+      `${lastCause}; the durable phase log is what resume reads, so the run stops rather than continue unlogged`
+      + " — free space / fix permissions on the book-run-events store and resume",
+    );
   }
 
   /** True iff a research intake bound to a run OTHER than the resumed run is a
@@ -888,6 +1572,8 @@ export class BookRunApplicationService {
     runId: string,
     observedAt: UtcIso,
     reconcileUnsettled: boolean,
+    /** Identity ceiling for this walk, resolved once per run (R-178/R-203). */
+    maxOperatorAttempts: number,
   ): Promise<Result<Readonly<
     | {
         kind: "GRANT";
@@ -903,7 +1589,7 @@ export class BookRunApplicationService {
         operatorAttempt: number;
       }
   >>> {
-    for (let operatorAttempt = 1; ; operatorAttempt += 1) {
+    for (let operatorAttempt = 1; operatorAttempt <= maxOperatorAttempts; operatorAttempt += 1) {
       const operatorRunId = derivedId(`compiler-operator-retry-${operatorAttempt}-run`, runId);
       const existing = await this.#dependencies.runStore.readRun(bookId, operatorRunId, observedAt);
       if (existing.ok) {
@@ -939,6 +1625,298 @@ export class BookRunApplicationService {
         }),
       };
     }
+    // R-178/R-203: the walk used to have NO terminating condition, so a book that
+    // never compiled minted a fresh durable run directory per operator round
+    // forever (live: 176 for one book, and round N re-read every lower ordinal).
+    // Exhaustion is NOT a pass — the pipeline refuses, with the ceiling and its
+    // override named, rather than leaning on the driver's guards.
+    return failed(
+      "BOOK_RUN_COMPILER_RETRY_EXHAUSTED",
+      `operator compile-retry ceiling reached after ${maxOperatorAttempts} slots;`
+      + " every operator compile retry for this run is spent"
+      + "; raise CHAPTERFLOW_OPERATOR_COMPILE_RETRIES (1-50) or start a fresh run",
+    );
+  }
+
+  /**
+   * Supersede an UNCERTAIN canonical review with a fresh full-panel one, bounded.
+   *
+   * Task 11ac built this for the FIRST review only, and left two wedges one lane
+   * over. R-165: the review-repair loop's RE-review had no ERROR successor at
+   * all, so one transient panel failure mid-repair ended the book permanently.
+   * R-186: a canonical-review run driven terminal FAILED could not be recovered
+   * by any path. Both lanes now walk the same successor space.
+   *
+   * ONE FRESH PANEL PER INVOCATION, and the walk is what makes that safe on a
+   * resume: an ordinal whose own stored review is ALREADY an ERROR is spent —
+   * re-deriving it replays that ERROR with zero model calls and answers nothing —
+   * so it is skipped with a store read, and the first unspent ordinal gets the
+   * panel. Without the walk the successor id was fixed at `-successor-1` and a
+   * successor that itself ERRORed re-wedged the run one level deeper.
+   *
+   * Gated on per-invocation operator consent (`--reconcile-unsettled`) exactly as
+   * 11ac was: without the flag the stored uncertainty replays fail-closed and the
+   * caller's message names the flag as the remedy (R-179). Exhaustion of the
+   * ordinal space is NOT a pass — it fails closed with the ceiling named.
+   *
+   * The ceiling is THREE ordinals only for the shapes whose spent ordinal is an
+   * ERROR, because that is the one the walk skips. R-287's PATTERN_AUDIT_DEFECT
+   * contradiction stores a FAIL, so its ordinal 1 is never spent: a second flagged
+   * resume re-derives ordinal 1, replays that stored FAIL with zero model calls,
+   * and the walk does not advance. That case therefore gets exactly ONE fresh
+   * panel per invocation and then falls back into the repair lane's own terminal
+   * answer — bounded, fail-closed, and never worse than the wedge it replaces.
+   * `reviewIsUncertain` is not the whole eligibility set. A CALLER that has
+   * established unsettledness this predicate cannot see passes `disputed` (R-288:
+   * every chapter the repair ordinal put in front of the writer came back
+   * unchanged). That is a SIBLING condition, never a widening of the predicate —
+   * a FAIL verdict is still ineligible here, and the one caller allowed to say
+   * otherwise is holding the repair lane's own refusal of that review as its
+   * evidence.
+   */
+  async #reviewSuccessor(args: Readonly<{
+    input: BookRunApplicationRequest;
+    runId: string;
+    candidate: CandidateSnapshot;
+    /** The lane's own label, so the base review and every review-repair round
+     *  walk DISJOINT successor spaces ("review-successor-1",
+     *  "review-repair-2-successor-1", …). Ordinal 1 of the base lane keeps the
+     *  historical 11ac id exactly, so a book already carrying one resumes onto it.
+     *
+     *  The R-288 dispute caller passes a REVIEW-keyed prefix instead
+     *  (disputedReviewSuccessorLabel), precisely so its space is NOT per-ordinal:
+     *  it wants a later resume to land back on the stored verdict. */
+    labelPrefix: string;
+    review: Result<CanonicalReviewResult>;
+    /** A reason token the CALLER has established for a review this method's own
+     *  predicate cannot see as unsettled (R-288: DISPUTED_REVIEW). It travels into
+     *  the durable event detail and the stderr line, so a supersession granted on
+     *  a caller's evidence is never anonymous. Absent = the 11ac/R-165/R-186
+     *  uncertainty set, exactly as before. */
+    disputed?: string;
+  }>): Promise<Result<CanonicalReviewResult>> {
+    const { input, runId, candidate, labelPrefix } = args;
+    const review = args.review;
+    if (input.reconcileUnsettled !== true) return review;
+    // R-287 adds ONE case to the ERROR/terminal-run uncertainty this walk was
+    // built for; R-288 adds a SIBLING caller-established case (`disputed`).
+    // Everything else about the gate, the walk and the ceiling is unchanged. See
+    // reviewContradictsPassingPatternAudit for why that FAIL is uncertainty and
+    // why every other FAIL stays a verdict.
+    const contradiction = reviewContradictsPassingPatternAudit(review, candidate);
+    if (args.disputed === undefined && !reviewIsUncertain(review) && !contradiction) return review;
+    const predecessor = (review.ok
+      ? `predecessorReviewId=${review.value.reviewId}`
+      : `predecessorError=${review.error.code}`)
+      + (contradiction ? ";reason=PATTERN_AUDIT_CONTRADICTION" : "")
+      + (args.disputed === undefined ? "" : `;reason=${args.disputed}`);
+    const landing = await this.#successorLanding(input.bookId, runId, labelPrefix);
+    if (landing === undefined) {
+      return failed(
+        "BOOK_RUN_REVIEW_FAILED",
+        `canonical review successor budget exhausted after ${MAX_REVIEW_SUCCESSOR_ORDINALS} ordinals;`
+        + ` every ${labelPrefix} successor carries a stored ERROR review — the reader lane, not this book,`
+        + " is what needs fixing before another resume",
+      );
+    }
+    // Defect #20: provider-blocked ordinals the walk stepped over uncounted are
+    // named, so an ordinal past the ceiling is never anonymous.
+    const providerSkipped = landing.providerBlockedSkipped > 0
+      ? `;providerBlockedSkipped=${landing.providerBlockedSkipped}/${MAX_PROVIDER_BLOCKED_SUCCESSOR_ORDINALS}`
+      : "";
+    const started = await this.#event(
+      runId,
+      input.bookId,
+      "review",
+      "STARTED",
+      `action=REVIEW_SUCCESSOR;ordinal=${landing.ordinal};label=${landing.label};${predecessor}${providerSkipped}`,
+      identity(candidate),
+    );
+    if (!started.ok) return started;
+    console.error(
+      `[book-run] review-successor book=${input.bookId} run=${runId} ordinal=${landing.ordinal}/${MAX_REVIEW_SUCCESSOR_ORDINALS}`
+      + ` label=${landing.label} ${predecessor}${providerSkipped} action=REVIEW_SUCCESSOR`,
+    );
+    const freshness = { fresh: false };
+    const successor = await exactReview(this.#dependencies, {
+      bookId: input.bookId,
+      sourceGitSha: input.sourceGitSha,
+      parentRunId: landing.parentRunId,
+      candidate,
+      attemptRoot: resolve(input.attemptRoot, landing.label),
+      signal: input.signal,
+      // A successor ordinal is NOT reconcilable: this walk skips only an
+      // ordinal whose own stored review is ERROR, so abandoning a successor's
+      // run would trade the wedge for a deeper one (a FAILED ordinal the walk
+      // re-derives and refuses forever). An interrupted successor stays
+      // fail-closed, exactly as today.
+      reconcileUnsettled: false,
+    }, freshness);
+    // Defect #20: a successor panel that itself hit the provider wall ends this
+    // invocation — the next ordinal would hit it too.
+    return providerBlockedStop(successor, freshness.fresh) ?? successor;
+  }
+
+  /**
+   * The successor ordinal a label space lands on next, and whether a verdict is
+   * ALREADY stored there.
+   *
+   * Lifted out of `#reviewSuccessor` unchanged — an ordinal whose stored review
+   * is an ERROR is spent (re-deriving it replays that ERROR with zero model
+   * calls and answers nothing) and is skipped; the first one that is not is
+   * where the panel runs. `undefined` = every ordinal in the space carries a
+   * stored ERROR.
+   *
+   * `replaying` is what the R-288 dispute bound needs and could not get from the
+   * return value of a panel it has already paid for: a STORED successor verdict
+   * costs nothing to re-read, so it must not be refused by a per-invocation
+   * supersession bound that exists to stop a run buying FRESH panels (R-290).
+   */
+  async #successorLanding(bookId: string, runId: string, labelPrefix: string): Promise<Readonly<{
+    ordinal: number;
+    label: string;
+    parentRunId: string;
+    replaying: boolean;
+    providerBlockedSkipped: number;
+  }> | undefined> {
+    // Defect #20: a stored PROVIDER-BLOCKED ERROR ordinal is stepped over
+    // WITHOUT counting against MAX_REVIEW_SUCCESSOR_ORDINALS — up to
+    // MAX_PROVIDER_BLOCKED_SUCCESSOR_ORDINALS of them; past that they count like
+    // any other ERROR. Every other ERROR ordinal still spends the ceiling.
+    let spent = 0;
+    let providerBlockedSkipped = 0;
+    for (let ordinal = 1; spent < MAX_REVIEW_SUCCESSOR_ORDINALS; ordinal += 1) {
+      const label = `${labelPrefix}-successor-${ordinal}`;
+      const parentRunId = derivedId(label, runId);
+      const stored = await this.#dependencies.reviews.get(bookId, derivedId("review", parentRunId));
+      if (stored.ok && stored.value.outcome === "ERROR") {
+        if (providerBlockedSkipped < MAX_PROVIDER_BLOCKED_SUCCESSOR_ORDINALS && isProviderBlockedReview(stored.value)) {
+          providerBlockedSkipped += 1;
+        } else {
+          spent += 1;
+        }
+        continue;
+      }
+      return Object.freeze({ ordinal, label, parentRunId, replaying: stored.ok, providerBlockedSkipped });
+    }
+    return undefined;
+  }
+
+  /**
+   * Apply — or RE-apply — a DISPUTED review's supersession (R-288, R-290).
+   *
+   * ONE body for both call sites, because they must answer identically. The
+   * first is the ordinal that has just declined every chapter in front of it;
+   * the second is a LATER INVOCATION whose ordinal walk stepped over that same
+   * ordinal, now durably FAILED, and which has to reach the same verdict without
+   * the failure in front of it. A dispute is not a durable fork in the walk — it
+   * is a decision this loop made in memory — so replaying the walk without
+   * replaying the decision carried the loop to the NEXT ordinal holding the
+   * DISPUTED review, and the port refused the mismatch
+   * (REVIEW_REPAIR_COMPLETED_MISMATCH; live Franklin 2026-09-20 07:30Z).
+   *
+   * `reason` is the repair lane's OWN terminal message — from the error at the
+   * first call site, from the FAILED ordinal's durable terminal reason at the
+   * second — so both fail-closed answers are byte-identical to the one an
+   * operator has already read.
+   */
+  async #supersedeDisputedReview(args: Readonly<{
+    input: BookRunApplicationRequest;
+    runId: string;
+    candidate: CandidateSnapshot;
+    /** The disputed verdict itself, which the successor re-judges. */
+    review: Result<CanonicalReviewResult>;
+    disputedReviewId: string;
+    /** The repair ordinal that disclosed the dispute, and its durable run id. */
+    disputedOrdinal: number;
+    disputedRepairRunId: string;
+    /** That ordinal's terminal message (= its durable terminal reason). */
+    reason: string;
+    /**
+     * WHICH CALL SITE THIS IS, because only one of them may buy a panel.
+     * `DECLINING_ORDINAL` is the ordinal that has just declined, under the
+     * MAX_DISPUTED_REVIEW_SUPERSESSIONS bound. `ORDINAL_WALK_REPLAY` is a later
+     * invocation re-applying a supersession its own phase log records; a replay
+     * that found no stored successor is not a replay, and it fails closed rather
+     * than spending a reader panel on an ordinal it merely walked past (R-290).
+     */
+    origin: "DECLINING_ORDINAL" | "ORDINAL_WALK_REPLAY";
+    round: number;
+    roundCap: number;
+    ordinalCap: number;
+    supersessions: number;
+  }>): Promise<Result<Readonly<{ review: Result<CanonicalReviewResult>; supersessions: number }>>> {
+    const { input, runId, candidate } = args;
+    if (input.reconcileUnsettled !== true) {
+      // Fail closed exactly as before, with the remedy named (R-179).
+      return failed(REPAIR_OUTPUT_NO_CHANGE_CODE, args.reason + DISPUTED_REVIEW_REMEDY);
+    }
+    const labelPrefix = disputedReviewSuccessorLabel(args.disputedReviewId);
+    // A STORED successor verdict replays with zero model calls, and the bound
+    // exists to stop a run BUYING panels. Counting a replay against it would
+    // refuse the second invocation of every disputed run — the walk necessarily
+    // replays the dispute before it can reach anything new — so a replay is
+    // never refused. It still OCCUPIES the slot: the chain bound (a successor
+    // whose own ordinal declines in turn is not something another panel can
+    // settle) is what the counter enforces, and a resume must not be able to buy
+    // the fresh panel the first invocation was already refused. A replay can
+    // therefore push the counter ABOVE the bound (one review, one label, but a
+    // pre-R-290 run could record two ordinals against the same disputed review);
+    // every such replay costs nothing and a higher counter only makes a FRESH
+    // panel harder to buy, so the direction is safe.
+    const landing = await this.#successorLanding(input.bookId, runId, labelPrefix);
+    const replaying = landing?.replaying === true;
+    if (args.origin === "ORDINAL_WALK_REPLAY" && !replaying) {
+      // A REPLAY MAY ONLY REPLAY. The walk got here from durable evidence that
+      // this review was superseded once already, so the stored verdict is what
+      // it re-applies; if that verdict is gone (deleted, or its ordinal carries
+      // a stored ERROR and the landing moved past it), the honest answer is the
+      // ordinal's own terminal one. Buying a fresh panel here would hand a
+      // resume a reader roll the declining invocation already paid for, on bytes
+      // nothing has changed since.
+      return failed(
+        REPAIR_OUTPUT_NO_CHANGE_CODE,
+        `${args.reason}; repair ordinal ${args.disputedOrdinal} (run ${args.disputedRepairRunId}) superseded review`
+        + ` ${args.disputedReviewId} on an earlier invocation, but no stored successor verdict remains under ${labelPrefix}`
+        + "; a resume REPLAYS that supersession — it never buys a fresh reader panel for an ordinal it walked past"
+        + " — so restore that successor review or start a fresh run",
+      );
+    }
+    if (!replaying && args.supersessions >= MAX_DISPUTED_REVIEW_SUPERSESSIONS) {
+      return failed(
+        REPAIR_OUTPUT_NO_CHANGE_CODE,
+        `${args.reason}; this run already superseded one DISPUTED review with a fresh panel`
+        + ` and repair ordinal ${args.disputedOrdinal} (run ${args.disputedRepairRunId}) declined every chapter the successor named too`
+        + "; a reviewer and a writer that disagree twice in one run is not something another panel can settle"
+        + " — fix the reviewer or the brief, then start a fresh run",
+      );
+    }
+    const supersessions = args.supersessions + 1;
+    console.error(
+      `[book-run] review-repair book=${input.bookId} run=${runId} round=${args.round}/${args.roundCap}`
+      + ` ordinal=${args.disputedOrdinal}/${args.ordinalCap} action=DISPUTED_REVIEW`
+      + ` disputedReviewId=${args.disputedReviewId} failedRepairRunId=${args.disputedRepairRunId}`
+      + `;supersession=${supersessions}/${MAX_DISPUTED_REVIEW_SUPERSESSIONS}`
+      + (replaying ? ";replayed=true" : ""),
+    );
+    // The candidate is UNCHANGED (the ordinal staged nothing), so the successor
+    // panel re-judges exactly what the disputed review judged.
+    //
+    // The label is keyed to the DISPUTED REVIEW, not to the ordinal that
+    // disclosed it: the declining ordinal is durably FAILED and the walk skips
+    // FAILED ordinals, so a later flagged resume disputing the SAME stored review
+    // arrives on a different ordinal — and must land on the same successor
+    // identity, where the stored verdict is replayed with zero model calls. That
+    // is the cross-invocation bound; see MAX_DISPUTED_REVIEW_SUPERSESSIONS.
+    const review = await this.#reviewSuccessor({
+      input,
+      runId,
+      candidate,
+      labelPrefix,
+      review: args.review,
+      disputed: "DISPUTED_REVIEW",
+    });
+    return { ok: true, value: Object.freeze({ review, supersessions }) };
   }
 
   /**
@@ -1009,7 +1987,35 @@ export class BookRunApplicationService {
      * Absent = today's behaviour exactly: every FAILED ordinal is spent.
      */
     forgivableTerminalReason?: (reason: string | undefined) => boolean;
-  }>): Promise<Result<Readonly<{ label: string; ordinal: number }>>> {
+    /**
+     * R-290 — a FAILED ordinal whose terminal reason satisfies this predicate is
+     * still SPENT and still skipped, but the walk REPORTS the first one it
+     * stepped over (`disputedSkip`), because its failure was a decision the
+     * caller made IN MEMORY and has to make again.
+     *
+     * The walk is the only reader of run state here, so this costs nothing: the
+     * terminal reason is already in hand from the same read that classified the
+     * ordinal as spent.
+     */
+    disputedTerminalReason?: (reason: string | undefined) => boolean;
+    /** The CHAPTERFLOW_* override an operator can raise when this lane exhausts,
+     *  named verbatim in the exhaustion message (R-168). */
+    budgetEnvVar?: string;
+    /** That override's documented range, printed with it. Defaults to the spend
+     *  dials' 1-10; an IDENTITY ceiling (review-repair ordinals) passes 1-50, so
+     *  the message never tells an operator to set a value its own resolver would
+     *  refuse. */
+    budgetEnvRange?: string;
+  }>): Promise<Result<Readonly<{
+    label: string;
+    ordinal: number;
+    replaying: boolean;
+    /** The FIRST spent ordinal this walk stepped over whose durable terminal
+     *  reason matched `disputedTerminalReason`, with that reason. One at a time,
+     *  on purpose: the caller re-applies it and restarts the walk past it, so a
+     *  run carrying several is re-applied in walk order. */
+    disputedSkip?: Readonly<{ ordinal: number; reason: string }>;
+  }>>> {
     /** Ordinals absorbed as infrastructure loss; each one raises the identity
      *  ceiling by one WITHOUT raising the lane's spend budget.
      *
@@ -1021,6 +2027,8 @@ export class BookRunApplicationService {
      *  reasons so forgiveness is a property of the RUN STATE, not of which call
      *  happens to walk it. */
     let forgiven = 0;
+    /** R-290: the first spent ordinal that died of the caller's disputed reason. */
+    let disputedSkip: Readonly<{ ordinal: number; reason: string }> | undefined;
     if (walk.forgivableTerminalReason !== undefined) {
       for (let below = 1; below < walk.firstOrdinal && forgiven < MAX_FORGIVEN_INFRA_ORDINALS; below += 1) {
         const priorBelow = await this.#dependencies.runStore.readRun(
@@ -1038,10 +2046,22 @@ export class BookRunApplicationService {
         if (prior.error.code !== "NOT_FOUND") {
           return failed(walk.errorCode, `${prior.error.code}:${prior.error.message}`);
         }
-        return { ok: true, value: Object.freeze({ label, ordinal }) };
+        return { ok: true, value: Object.freeze({ label, ordinal, replaying: false, ...(disputedSkip === undefined ? {} : { disputedSkip }) }) };
       }
       if (prior.value.status !== "FAILED") {
-        return { ok: true, value: Object.freeze({ label, ordinal }) };
+        // R-169: a COMPLETED ordinal is a REPLAY — the port re-reads its durable
+        // successor with zero model calls — and the caller needs to know that
+        // BEFORE it calls the port, so the phase log can say so instead of
+        // recording another full STARTED/COMPLETED repair that never happened.
+        return {
+          ok: true,
+          value: Object.freeze({
+            label,
+            ordinal,
+            replaying: prior.value.status === "COMPLETED",
+            ...(disputedSkip === undefined ? {} : { disputedSkip }),
+          }),
+        };
       }
       const forgivable = forgiven < MAX_FORGIVEN_INFRA_ORDINALS
         && walk.forgivableTerminalReason?.(prior.value.terminalReason) === true;
@@ -1051,11 +2071,21 @@ export class BookRunApplicationService {
         + (forgivable ? `;forgiven=${forgiven + 1}/${MAX_FORGIVEN_INFRA_ORDINALS};reason=${prior.value.terminalReason ?? ""}` : ""),
       );
       if (forgivable) forgiven += 1;
+      const reason = prior.value.terminalReason;
+      if (disputedSkip === undefined && reason !== undefined && walk.disputedTerminalReason?.(reason) === true) {
+        disputedSkip = Object.freeze({ ordinal, reason });
+      }
     }
+    // R-168: 64 live invocations died on this exact string with no remedy in it.
+    // The escape hatch exists (each lane's CHAPTERFLOW_* override); it just never
+    // reached the operator reading the failure.
     return failed(
       walk.errorCode,
       `${walk.lane} successor budget exhausted after ${walk.maxOrdinal} ordinals;`
-      + ` every ${walk.lane} ordinal is spent`,
+      + ` every ${walk.lane} ordinal is spent`
+      + (walk.budgetEnvVar === undefined
+        ? ""
+        : `; raise ${walk.budgetEnvVar} (${walk.budgetEnvRange ?? "1-10"}) or start a fresh run`),
     );
   }
 
@@ -1093,6 +2123,7 @@ export class BookRunApplicationService {
       // spent no judgment on this book — only infrastructure. It must not cost
       // the book one of its three repair rounds (the live Franklin wedge).
       forgivableTerminalReason: isRepairReviewErrorTerminalReason,
+      budgetEnvVar: "CHAPTERFLOW_QC_REPAIR_RUNS",
     });
   }
 
@@ -1155,6 +2186,9 @@ export class BookRunApplicationService {
     candidate: CandidateSnapshot,
     review: CanonicalReviewResult,
     roundId: string,
+    /** Resolved ONCE per run by run() (R-177), so a mid-run env change cannot
+     *  move the budget under an in-flight walk. */
+    judgeBudget: number,
   ): Promise<Result<QcRoundResult>> {
     const baseJudgeRunId = derivedId("qc-judge-run", parentRunId);
     const observedAt = safeNow(this.#dependencies.clock);
@@ -1172,7 +2206,7 @@ export class BookRunApplicationService {
       // the round already durable (the short-circuit above returns before the
       // walk can ever abandon it). Only one ordinal can be RUNNING here: every
       // lower one was driven terminal before the walk moved past it.
-      for (let ordinal = 1; ordinal <= MAX_QC_JUDGE_RUNS; ordinal += 1) {
+      for (let ordinal = 1; ordinal <= judgeBudget; ordinal += 1) {
         const ordinalRunId = ordinal === 1 ? baseJudgeRunId : `${baseJudgeRunId}-r${ordinal}`;
         const settled = await this.#dependencies.runStore.readRun(input.bookId, ordinalRunId, observedAt.value);
         if (!settled.ok) break;
@@ -1206,7 +2240,7 @@ export class BookRunApplicationService {
     // COMPLETED-without-round stays an honest legacy error: that judge already
     // ran to completion and cannot legally re-run.
     let judgeRunId: string | undefined;
-    for (let ordinal = 1; ordinal <= MAX_QC_JUDGE_RUNS; ordinal += 1) {
+    for (let ordinal = 1; ordinal <= judgeBudget; ordinal += 1) {
       const candidateRunId = ordinal === 1 ? baseJudgeRunId : `${baseJudgeRunId}-r${ordinal}`;
       const prior = await this.#dependencies.runStore.readRun(input.bookId, candidateRunId, observedAt.value);
       if (!prior.ok) {
@@ -1271,7 +2305,11 @@ export class BookRunApplicationService {
       // FAILED / CANCELLED (including just-abandoned): try the next ordinal.
     }
     if (judgeRunId === undefined) {
-      return failed("BOOK_RUN_QC_UNAVAILABLE", `fresh-qc judge successor budget exhausted after ${MAX_QC_JUDGE_RUNS} runs`);
+      return failed(
+        "BOOK_RUN_QC_UNAVAILABLE",
+        `fresh-qc judge successor budget exhausted after ${judgeBudget} runs`
+        + "; raise CHAPTERFLOW_QC_JUDGE_RUNS (1-10) or start a fresh run",
+      );
     }
     const created = await this.#dependencies.runStore.createRun(freshQcRunDefinition({
       bookId: input.bookId,
@@ -1338,6 +2376,222 @@ export class BookRunApplicationService {
     return round;
   }
 
+  /**
+   * THE WHOLE-BOOK CATALOG-RUBRIC PANEL (R-080), run under its own run-state
+   * run and recorded durably against the exact candidate it judged.
+   *
+   * The DURABLE RECORD is the authority, not any run's status — the same
+   * contract the fresh-qc judge round has, for the same reason: the panel is
+   * non-deterministic, so a resume that re-ran it would produce a different
+   * verdict for identical bytes and could spend its way past a gate it had
+   * already failed. A record whose candidate does not bind EXACTLY (candidateId
+   * AND manifestDigest) is refused, never adapted.
+   *
+   * RUN IDENTITY IS DERIVED FROM THE CANDIDATE, not from the book run. That is
+   * deliberate and it is stronger than the parent-run derivation the other
+   * lanes use: the thing being judged is a candidate's bytes, so a second
+   * operator round — a fresh run id, a resume, a repair successor that landed
+   * on the same candidate — addresses the same rubric run and the same record,
+   * and cannot mint a second panel for bytes that already have one.
+   */
+  async #runCatalogRubric(
+    input: BookRunApplicationRequest,
+    candidate: CandidateSnapshot,
+    /** Resolved ONCE per run by run(), so a mid-run env change cannot move the
+     *  budget under an in-flight walk. */
+    rubricBudget: number,
+    /** The bar THIS run gates against, resolved with the budgets above. It is
+     *  stamped onto the durable record so the release can state the bar the gate
+     *  enforced instead of re-resolving one from its own environment. */
+    rubricBar: number,
+  ): Promise<Result<Readonly<{ record: CatalogRubricRecordV1; replayed: boolean }>>> {
+    const candidateId = candidate.manifest.candidateId;
+    const baseRunId = derivedId("rubric-run", `${candidateId}:${candidate.manifest.manifestDigest}`);
+    const observedAt = safeNow(this.#dependencies.clock);
+    if (!observedAt.ok) return observedAt;
+
+    const stored = await this.#dependencies.rubricStore.getRecord(input.bookId, candidateId);
+    if (stored.ok) {
+      if (!sameIdentity(stored.value.candidate, identity(candidate))) {
+        return failed(
+          "BOOK_RUN_RUBRIC_UNAVAILABLE",
+          `stored catalog-rubric record for ${candidateId} binds manifestDigest ${stored.value.candidate.manifestDigest},`
+          + ` not this candidate's ${candidate.manifest.manifestDigest}`,
+        );
+      }
+      // Settle a run a crash left RUNNING after the record was already written.
+      // Only one ordinal can be RUNNING here: every lower one was driven
+      // terminal before the walk moved past it.
+      for (let ordinal = 1; ordinal <= rubricBudget; ordinal += 1) {
+        const ordinalRunId = ordinal === 1 ? baseRunId : `${baseRunId}-r${ordinal}`;
+        const snapshot = await this.#dependencies.runStore.readRun(input.bookId, ordinalRunId, observedAt.value);
+        if (!snapshot.ok) break;
+        if (snapshot.value.status !== "RUNNING") continue;
+        const settleAt = safeNow(this.#dependencies.clock);
+        if (settleAt.ok) {
+          await this.#dependencies.runStore.finishRun({
+            bookId: input.bookId,
+            runId: ordinalRunId,
+            status: "COMPLETED",
+            finishedAt: settleAt.value,
+          });
+        }
+        break;
+      }
+      return { ok: true, value: Object.freeze({ record: stored.value, replayed: true }) };
+    }
+    if (stored.error.code !== RUBRIC_RECORD_NOT_FOUND) {
+      return failed("BOOK_RUN_RUBRIC_UNAVAILABLE", `${stored.error.code}:${stored.error.message}`);
+    }
+
+    // No record: pick the run to score under. Walk base, -r2, -r3 … to the first
+    // free ordinal, abandoning a RUNNING-with-no-record predecessor (only a dead
+    // process can own one here — this process has not created its run yet).
+    // COMPLETED-without-record stays an honest error: that panel already ran to
+    // completion, and a non-deterministic instrument may not silently re-run.
+    let rubricRunId: string | undefined;
+    for (let ordinal = 1; ordinal <= rubricBudget; ordinal += 1) {
+      const ordinalRunId = ordinal === 1 ? baseRunId : `${baseRunId}-r${ordinal}`;
+      const prior = await this.#dependencies.runStore.readRun(input.bookId, ordinalRunId, observedAt.value);
+      if (!prior.ok) {
+        if (prior.error.code !== "NOT_FOUND") {
+          return failed("BOOK_RUN_RUBRIC_UNAVAILABLE", `${prior.error.code}:${prior.error.message}`);
+        }
+        rubricRunId = ordinalRunId;
+        break;
+      }
+      if (prior.value.status === "COMPLETED") {
+        return failed(
+          "BOOK_RUN_RUBRIC_UNAVAILABLE",
+          `catalog-rubric run ${ordinalRunId} is COMPLETED but its record is missing`
+          + " — the panel cannot legally re-score the same candidate; restore or remove the record before resuming",
+        );
+      }
+      if (prior.value.status === "RUNNING") {
+        const abandonAt = safeNow(this.#dependencies.clock);
+        if (!abandonAt.ok) return abandonAt;
+        for (const attempt of prior.value.attempts) {
+          if (attempt.status !== "ACTIVE" && attempt.status !== "STALE") continue;
+          const settled = await reconcileAttempt(this.#dependencies.runStore, {
+            bookId: input.bookId,
+            runId: ordinalRunId,
+            attemptId: attempt.admission.attemptId,
+            outcome: "ABANDONED",
+            finishedAt: abandonAt.value,
+            detail: RECONCILED_UNSETTLED_ON_RESUME,
+          });
+          if (!settled.ok && settled.error.code !== "CONFLICT") {
+            return failed(
+              "BOOK_RUN_RUBRIC_UNAVAILABLE",
+              `crashed catalog-rubric attempt cannot be reconciled: ${settled.error.code}:${settled.error.message}`,
+            );
+          }
+          console.error(
+            `[book-run] reconcile phase=${RUBRIC_STAGE} run=${ordinalRunId} attempt=${attempt.admission.attemptId} action=${RECONCILED_UNSETTLED_ON_RESUME}`,
+          );
+        }
+        const abandoned = await this.#dependencies.runStore.finishRun({
+          bookId: input.bookId,
+          runId: ordinalRunId,
+          status: "FAILED",
+          finishedAt: abandonAt.value,
+          reason: "abandoned: resumed with no committed rubric record",
+        });
+        if (!abandoned.ok) {
+          return failed(
+            "BOOK_RUN_RUBRIC_UNAVAILABLE",
+            `crashed catalog-rubric run cannot be abandoned: ${abandoned.error.code}:${abandoned.error.message}`,
+          );
+        }
+      }
+      // FAILED / CANCELLED (including just-abandoned): try the next ordinal.
+    }
+    if (rubricRunId === undefined) {
+      return failed(
+        "BOOK_RUN_RUBRIC_UNAVAILABLE",
+        `catalog-rubric successor budget exhausted after ${rubricBudget} runs`
+        + "; raise CHAPTERFLOW_RUBRIC_RUNS (1-10) or start a fresh run",
+      );
+    }
+    const created = await this.#dependencies.runStore.createRun(rubricRunDefinition({
+      bookId: input.bookId,
+      runId: rubricRunId,
+      sourceGitSha: input.sourceGitSha,
+      candidate,
+      createdAt: observedAt.value,
+    }));
+    if (!created.ok) return failed("BOOK_RUN_RUBRIC_UNAVAILABLE", `${created.error.code}:${created.error.message}`);
+    if (created.value.status !== "RUNNING") {
+      return failed("BOOK_RUN_RUBRIC_UNAVAILABLE", `catalog-rubric run is ${created.value.status}, not RUNNING`);
+    }
+    const scoredAt = safeNow(this.#dependencies.clock);
+    if (!scoredAt.ok) return scoredAt;
+    // The rubric readers run on the ATTEMPT-scoped read-json profile (the same
+    // one the canonical review panel uses), whose workDirPolicy is ATTEMPT_ROOT
+    // — so the workDir is the run's attempt root, NOT the pipeline root. The
+    // fresh-qc judge's pipelineRoot workDir belongs to its own PIPELINE_ROOT
+    // profile and is not interchangeable: passing it here is rejected by the
+    // execution policy as MODEL_PROFILE_INVALID before any read happens.
+    const rubricWorkDir = resolve(input.attemptRoot, "catalog-rubric");
+    await mkdir(rubricWorkDir, { recursive: true });
+    const scored = await this.#dependencies.rubric.score({
+      bookId: input.bookId,
+      title: input.title,
+      author: input.author,
+      candidate,
+      completedAt: scoredAt.value,
+      taskContext: {
+        bookId: input.bookId,
+        runId: rubricRunId,
+        attemptId: derivedId("rubric-attempt", rubricRunId),
+        stageId: RUBRIC_STAGE,
+        operationId: RUBRIC_STAGE,
+        workDir: rubricWorkDir,
+        signal: input.signal,
+      },
+    });
+    if (!scored.ok) {
+      const failedAt = safeNow(this.#dependencies.clock);
+      if (failedAt.ok) {
+        await this.#dependencies.runStore.finishRun({
+          bookId: input.bookId,
+          runId: rubricRunId,
+          // Operator intent stays distinguishable from infrastructure failure in
+          // the durable record; both are non-COMPLETED, so the successor walk
+          // above re-scores either on the next resume.
+          status: scored.error.code === "CATALOG_RUBRIC_CANCELLED" ? "CANCELLED" : "FAILED",
+          finishedAt: failedAt.value,
+          reason: scored.error.code,
+        });
+      }
+      // An ERROR is never a verdict: it is neither a rubric PASS nor a rubric
+      // FAIL, and it is reported under its own uncertainty code.
+      return failed("BOOK_RUN_RUBRIC_UNAVAILABLE", `${scored.error.code}:${scored.error.message}`);
+    }
+    // Crash-safe ordering, exactly as the fresh-qc judge does it: commit the
+    // durable record FIRST, finish the run COMPLETED second. If the write fails
+    // the run stays RUNNING and a resume re-enters cleanly; if the process dies
+    // after the write, the resume finds the record and settles the run.
+    // The panel measures; the RUN owns the bar. Stamping it here (rather than
+    // asking the panel for it) keeps the instrument bar-free while giving the
+    // record the provenance the release-side evidence reads.
+    const written = await this.#dependencies.rubricStore.putRecord(
+      input.bookId,
+      { ...scored.value, gateBar: rubricBar },
+    );
+    if (!written.ok) return failed("BOOK_RUN_RUBRIC_UNAVAILABLE", `${written.error.code}:${written.error.message}`);
+    const finishedAt = safeNow(this.#dependencies.clock);
+    if (finishedAt.ok) {
+      await this.#dependencies.runStore.finishRun({
+        bookId: input.bookId,
+        runId: rubricRunId,
+        status: "COMPLETED",
+        finishedAt: finishedAt.value,
+      });
+    }
+    return { ok: true, value: Object.freeze({ record: written.value, replayed: false }) };
+  }
+
   async run(input: BookRunApplicationRequest): Promise<Result<BookRunApplicationResult>> {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.bookId) || !input.title.trim() || !input.author.trim() || !input.sourceGitSha.trim()) {
       return failed("BOOK_RUN_INPUT_INVALID", "bookId, title, author, and sourceGitSha are required");
@@ -1351,6 +2605,35 @@ export class BookRunApplicationService {
     if (!(input.signal instanceof AbortSignal)) return failed("BOOK_RUN_INPUT_INVALID", "signal must be AbortSignal");
     if (input.researchRunId !== undefined && input.resumeRunId !== undefined) {
       return failed("BOOK_RUN_INPUT_INVALID", "researchRunId and resumeRunId are mutually exclusive");
+    }
+    // R-177 — EVERY budget override is parsed here, with the rest of the input
+    // validation, and every one is resolved ONCE for the whole run. They used to
+    // be resolved at their point of use: resolveQcRepairRuns() sat inside the
+    // `qc.value.outcome === "FAIL"` branch, reached only after research, compile,
+    // the full panel and the whole per-question judge had run — so a typo in
+    // CHAPTERFLOW_QC_REPAIR_RUNS threw a raw Error, escaped run(), and burned an
+    // entire book run before the operator learned about it. A malformed budget is
+    // an input error and is answered like one, before any work is spent.
+    let qcRepairBudget: number;
+    let reviewRepairCap: number;
+    let reviewRepairOrdinalCap: number;
+    let qcJudgeBudget: number;
+    let operatorCompileRetryCap: number;
+    let rubricBudget: number;
+    let rubricBar: number;
+    try {
+      qcRepairBudget = resolveQcRepairRuns();
+      reviewRepairCap = resolveReviewRepairRounds();
+      reviewRepairOrdinalCap = resolveReviewRepairOrdinals();
+      qcJudgeBudget = resolveQcJudgeRuns();
+      operatorCompileRetryCap = resolveOperatorCompileRetries();
+      rubricBudget = resolveRubricRuns();
+      // R-080 — the promotion bar is resolved HERE with every other dial, not at
+      // the gate: an out-of-range --rubric-bar must cost nothing, and a mid-run
+      // env change must not move the bar under a panel that already ran.
+      rubricBar = resolveRubricBar(input.rubricBar);
+    } catch (cause) {
+      return failed("BOOK_RUN_INPUT_INVALID", (cause as Error).message);
     }
     // Shape-validate at the INPUT boundary, not just in the research port. The
     // port's check (isSafeResearchRunId, applied at path-resolution time) is the
@@ -1432,6 +2715,15 @@ export class BookRunApplicationService {
           `[book-run] research-pin book=${input.bookId} pinned-research-run=${input.researchRunId} regen=true action=REGEN_SUPERSEDES_POINTER_ONLY`,
         );
       }
+      if (input.resumeRunId !== undefined && input.regen) {
+        // The same split on the resume axis. A resumed round continues the run's
+        // OWN research run: reading --regen as "refresh research" there is what
+        // discarded 16 durable chapter sidecars on 2026-09-04 (run
+        // book-run-37fa7f92-bd58-4d5e-b589-c648722f56b5, round 2). Never silent.
+        console.error(
+          `[book-run] resume book=${input.bookId} resume-run=${input.resumeRunId} regen=true action=REGEN_SUPERSEDES_POINTER_ONLY`,
+        );
+      }
       try {
         researched = await this.#dependencies.research.run({
           bookId: input.bookId,
@@ -1442,11 +2734,15 @@ export class BookRunApplicationService {
           attemptRoot: resolve(input.attemptRoot, "research"),
           ...(input.resumeRunId === undefined ? { newRunId: runId } : { resumeRunId: input.resumeRunId }),
           ...(input.researchRunId === undefined ? {} : { researchRunId: input.researchRunId }),
-          // The --regen split: a pin owns the research axis, so regen retains
-          // only its promotion-pointer meaning (the ALREADY_PROMOTED bypass
-          // above). Unpinned behaviour is byte-unchanged.
-          forceRefresh: input.researchRunId === undefined && input.regen,
+          // The --regen split: research refresh is a FIRST-ROUND axis. A pin owns
+          // that axis, and so does a resume — a resumed round continues the run's
+          // own research run, reusing every succeeded chapter from disk. In both
+          // cases regen retains only its promotion-pointer meaning (the
+          // ALREADY_PROMOTED bypass above). A first, unpinned round is
+          // byte-unchanged.
+          forceRefresh: input.researchRunId === undefined && input.resumeRunId === undefined && input.regen,
           reconcileUnsettled: input.reconcileUnsettled === true,
+          ...(input.sourceTextPath === undefined ? {} : { sourceTextPath: input.sourceTextPath }),
           signal: input.signal,
         });
       } catch (cause) {
@@ -1527,6 +2823,13 @@ export class BookRunApplicationService {
       const baseCompilerRunId = derivedId("compiler-run", runId);
       let compilerRunId = baseCompilerRunId;
       let compilerAttemptRoot = resolve(input.attemptRoot, "compiler");
+      // R-285 — the compiler run whose rejected section drafts the round about to run
+      // may open its attempt 1 on. Set ONLY on a resumed round that is stepping past a
+      // failed predecessor, and always to that immediate predecessor: the base compile
+      // for the deterministic retry, the deterministic retry for operator attempt 1,
+      // operator attempt n-1 for operator attempt n. Left undefined for the base
+      // compile — there is nothing before it — so a first round is unchanged.
+      let carryOverFromRunId: string | undefined;
       if (input.resumeRunId !== undefined) {
         const observedAt = safeNow(this.#dependencies.clock);
         if (!observedAt.ok) return observedAt;
@@ -1589,10 +2892,18 @@ export class BookRunApplicationService {
                   : "single deterministic compiler retry was cancelled; resume with --reconcile-unsettled to grant the next compile slot",
               );
             }
-            const granted = await this.#grantOperatorCompileRetry(input.bookId, runId, retryAt.value, input.reconcileUnsettled === true);
+            const granted = await this.#grantOperatorCompileRetry(
+              input.bookId, runId, retryAt.value, input.reconcileUnsettled === true, operatorCompileRetryCap);
             if (!granted.ok) return granted;
             compilerRunId = granted.value.compilerRunId;
             compilerAttemptRoot = resolve(input.attemptRoot, granted.value.attemptSubdir);
+            // A GRANT drafts; a RECONCILE_WEDGED only settles a crashed run and then
+            // fails closed, so it has nothing to carry into.
+            if (granted.value.kind === "GRANT") {
+              carryOverFromRunId = granted.value.operatorAttempt === 1
+                ? retryRunId
+                : derivedId(`compiler-operator-retry-${granted.value.operatorAttempt - 1}-run`, runId);
+            }
             if (granted.value.kind === "RECONCILE_WEDGED") {
               // FINDING 25: a prior operator grant crashed INSIDE the grant (e.g. ENOSPC),
               // leaving its control run durably RUNNING with an admitted-unsettled attempt.
@@ -1631,6 +2942,7 @@ export class BookRunApplicationService {
           } else {
             compilerRunId = retryRunId;
             compilerAttemptRoot = resolve(input.attemptRoot, "compiler-retry-1");
+            carryOverFromRunId = baseCompilerRunId;
           }
         }
       }
@@ -1650,6 +2962,8 @@ export class BookRunApplicationService {
           sources: intake.sources,
           profileId: "attempt-read-json-v1",
           reconcileUnsettled: input.reconcileUnsettled === true,
+          ...(carryOverFromRunId === undefined ? {} : { carryOverFromRunId }),
+          ...(input.compileChapterConcurrency === undefined ? {} : { chapterConcurrency: input.compileChapterConcurrency }),
           signal: input.signal,
         });
       } catch (cause) {
@@ -1681,6 +2995,7 @@ export class BookRunApplicationService {
 
     const reviewStarted = await this.#event(runId, input.bookId, "review", "STARTED", undefined, identity(candidate));
     if (!reviewStarted.ok) return reviewStarted;
+    const baseFreshness = { fresh: false };
     let review = await exactReview(this.#dependencies, {
       bookId: input.bookId,
       sourceGitSha: input.sourceGitSha,
@@ -1688,42 +3003,25 @@ export class BookRunApplicationService {
       candidate,
       attemptRoot: resolve(input.attemptRoot, "review"),
       signal: input.signal,
-    });
-    // Task 11ac / finding 38 LAYER B — ERROR-review successor on flagged resume.
-    // A stored canonical review whose outcome is ERROR is UNCERTAINTY (a transient
-    // reader-lane failure fail-closed the panel), NOT a verdict — yet the exact-single-
-    // attempt review run persists it as canonical, so every resume replays the ERROR
-    // with ZERO model calls. Under per-invocation operator consent (--reconcile-unsettled)
-    // it is superseded EXACTLY ONCE by a fresh full-panel review keyed off a distinct
-    // seed (fresh reviewId / run / attempt), mirroring the research (11d) and compile
-    // (operator-slot) successor paths. A stored FAIL is deliberately NOT eligible: FAIL is
-    // a real verdict repair machinery owns, so `outcome === "ERROR"` gates this exactly.
+      reconcileUnsettled: input.reconcileUnsettled === true,
+    }, baseFreshness);
+    // Task 11ac / finding 38 LAYER B — supersede an UNCERTAIN review on a flagged
+    // resume. A stored ERROR outcome (a transient reader-lane failure fail-closed
+    // the panel) and a review run left terminal FAILED (R-186) are both
+    // uncertainty, not verdicts, yet the exact-single-attempt review run persists
+    // them as canonical so every resume replays them with ZERO model calls.
     // Fresh-QC binds to the review id it is handed, so reassigning `review` to the
-    // successor keeps downstream identity coherent. Idempotent on repeated flagged
-    // resumes: the successor's own exact-review run replays its stored result model-free.
-    if (review.ok && review.value.outcome === "ERROR" && input.reconcileUnsettled === true) {
-      const predecessorReviewId = review.value.reviewId;
-      const successorStarted = await this.#event(
-        runId,
-        input.bookId,
-        "review",
-        "STARTED",
-        `action=REVIEW_SUCCESSOR;predecessorReviewId=${predecessorReviewId}`,
-        identity(candidate),
-      );
-      if (!successorStarted.ok) return successorStarted;
-      console.error(
-        `[book-run] review-successor book=${input.bookId} run=${runId} predecessorReviewId=${predecessorReviewId} action=REVIEW_SUCCESSOR`,
-      );
-      review = await exactReview(this.#dependencies, {
-        bookId: input.bookId,
-        sourceGitSha: input.sourceGitSha,
-        parentRunId: derivedId("review-successor-1", runId),
-        candidate,
-        attemptRoot: resolve(input.attemptRoot, "review-successor-1"),
-        signal: input.signal,
-      });
-    }
+    // successor keeps downstream identity coherent. See #reviewSuccessor for the
+    // ordinal walk and the consent gate. A FAIL verdict is not eligible here with
+    // ONE exception (R-287): a FAIL whose BLOCKERs are all PATTERN_AUDIT_DEFECT
+    // while the candidate's deterministic pattern audit passed — the reviewer
+    // contradicting the audit with no on-page defect. See
+    // reviewContradictsPassingPatternAudit for why that shape is uncertainty and
+    // why every other FAIL is still a verdict the repair lane below owns.
+    // Defect #20: a panel THIS invocation ran into a provider wall is not
+    // superseded here — the terminal path below reports the block instead.
+    review = providerBlockedStop(review, baseFreshness.fresh)
+      ?? await this.#reviewSuccessor({ input, runId, candidate, labelPrefix: "review", review });
     // ── Canonical review FAIL -> repair -> RE-REVIEW, bounded ──────────────────
     //
     // A review FAIL used to be TERMINAL here, and that was the convergence
@@ -1777,12 +3075,18 @@ export class BookRunApplicationService {
     /** Where the next round's ordinal walk starts. Advances past every ordinal
      *  this run has already used, so one run never re-enters its own link. */
     let nextReviewRepairOrdinal = 1;
-    // Resolved ONCE per run so a mid-run env change cannot move the cap under it.
-    const reviewRepairCap = resolveReviewRepairRounds();
+    /** Disputed reviews this invocation has superseded (R-288). Bounded by
+     *  MAX_DISPUTED_REVIEW_SUPERSESSIONS; see that constant for why one is enough
+     *  and how the bound holds across resumes. */
+    let disputedSupersessions = 0;
     let reviewRepairNote = "";
+    /** ONE spelling of the lane's identity label, so the walk, the dispute
+     *  re-application and the run ids it derives cannot drift apart. */
+    const reviewRepairLabel = (ordinal: number): string => `review-repair-${ordinal}`;
     while (reviewRepair !== undefined && review.ok && review.value.outcome === "FAIL") {
       if (reviewRepairRounds >= reviewRepairCap) {
-        reviewRepairNote = `; unresolved after ${reviewRepairRounds} of ${reviewRepairCap} review-repair round(s) (cap reached)`;
+        reviewRepairNote = `; unresolved after ${reviewRepairRounds} of ${reviewRepairCap} review-repair round(s) (cap reached)`
+          + "; raise CHAPTERFLOW_REVIEW_REPAIR_ROUNDS (1-10) or start a fresh run";
         const capped = await this.#event(
           runId,
           input.bookId,
@@ -1803,8 +3107,19 @@ export class BookRunApplicationService {
         runId,
         observedAt: walkAt.value,
         firstOrdinal: nextReviewRepairOrdinal,
-        maxOrdinal: MAX_REVIEW_REPAIR_ORDINALS,
-        label: (ordinal) => `review-repair-${ordinal}`,
+        maxOrdinal: reviewRepairOrdinalCap,
+        label: reviewRepairLabel,
+        // R-290: a spent ordinal that died of an ALL-DECLINED repair disputed the
+        // review the loop is holding right now, on the invocation that spent it.
+        // The walk steps over it either way; reporting it is what lets the loop
+        // re-apply that dispute instead of carrying the disputed review into the
+        // next ordinal, which was executed against the successor's verdict.
+        disputedTerminalReason: isAllDeclinedTerminalReason,
+        // The ORDINAL space is what exhausts here, so the remedy named is the
+        // ordinal dial. Naming the ROUND dial sent an operator whose identities
+        // were spent to raise a cap that bounds spend and would not move the wall.
+        budgetEnvVar: "CHAPTERFLOW_REVIEW_REPAIR_ORDINALS",
+        budgetEnvRange: "1-50",
       });
       if (!chosen.ok) {
         await this.#event(
@@ -1817,6 +3132,81 @@ export class BookRunApplicationService {
         );
         return chosen;
       }
+      // R-290 — RE-APPLY A DISPUTE THE WALK JUST REPLAYED PAST.
+      //
+      // Before this ordinal is spent, because the dispute happened BEFORE it: on
+      // the invocation that declined, the supersession is what produced the
+      // verdict this ordinal was then executed against. Skipping the decision
+      // and keeping the disputed review is what handed the port a targeted
+      // chapter set the completed run's attempts could not match.
+      const disputedSkip = chosen.value.disputedSkip;
+      const disputedCandidateReviewId = review.value.reviewId;
+      // THE TRIGGER IS TWO PIECES OF DURABLE EVIDENCE, BOTH REQUIRED.
+      //
+      // (1) The skipped ordinal ran against the review the loop is holding right
+      // now — its own repair STARTED event names that failedReviewId — so a
+      // resume arriving along a different path cannot supersede the wrong
+      // verdict. (2) This run ALREADY superseded that review once: a review
+      // STARTED event under the review-keyed successor label with
+      // reason=DISPUTED_REVIEW. Without (2), "FAILED all-declined" is just a
+      // dead ordinal the run stepped over (live Franklin ordinal 8), and
+      // re-applying there buys an unasked-for panel and swaps the review the
+      // NEXT ordinal's recorded attempts belong to; see
+      // `hasDurableDisputedSupersession`. When either is absent the lane behaves
+      // exactly as it did before R-290.
+      //
+      // BOTH READ `priorEvents`, WHICH IS POPULATED ONLY ON A RESUME
+      // (`input.resumeRunId !== undefined`; see where it is read). That is not
+      // an accident this relies on silently: a fresh runId has no ordinals to
+      // walk, so there is nothing to re-apply — and a future caller that
+      // re-drove an existing runId WITHOUT resumeRunId would find no evidence
+      // and degrade to the pre-R-290 behaviour (the mismatch), never to
+      // something looser.
+      if (disputedSkip !== undefined
+        && priorEvents.some((phaseEvent) => (
+          phaseEvent.phase === "repair"
+          && phaseEvent.status === "STARTED"
+          && phaseEvent.detail?.includes(
+            `;label=${reviewRepairLabel(disputedSkip.ordinal)};failedReviewId=${disputedCandidateReviewId};`,
+          ) === true
+        ))
+        && hasDurableDisputedSupersession(priorEvents, disputedCandidateReviewId)) {
+        const applied = await this.#supersedeDisputedReview({
+          input,
+          runId,
+          candidate,
+          review,
+          disputedReviewId: disputedCandidateReviewId,
+          disputedOrdinal: disputedSkip.ordinal,
+          disputedRepairRunId: derivedId(`${reviewRepairLabel(disputedSkip.ordinal)}-run`, runId),
+          reason: disputedSkip.reason,
+          origin: "ORDINAL_WALK_REPLAY",
+          round: reviewRepairRounds,
+          roundCap: reviewRepairCap,
+          ordinalCap: reviewRepairOrdinalCap,
+          supersessions: disputedSupersessions,
+        });
+        if (!applied.ok) {
+          await this.#event(
+            runId,
+            input.bookId,
+            "repair",
+            "FAILED",
+            `action=REVIEW_REPAIR_DISPUTE_REPLAY;ordinal=${disputedSkip.ordinal}`
+            + `;${applied.error.code}:${applied.error.message}`,
+            identity(candidate),
+          );
+          return applied;
+        }
+        review = applied.value.review;
+        disputedSupersessions = applied.value.supersessions;
+        // Restart the walk PAST the ordinal just re-applied — it is terminal and
+        // its decision is now made — so the loop can neither re-apply it nor
+        // spin on it, and a run carrying several disputes re-applies them in
+        // walk order. Nothing was spent: no round, no ordinal, no model call.
+        nextReviewRepairOrdinal = disputedSkip.ordinal + 1;
+        continue;
+      }
       reviewRepairRounds += 1;
       const ordinal = chosen.value.ordinal;
       nextReviewRepairOrdinal = ordinal + 1;
@@ -1826,15 +3216,25 @@ export class BookRunApplicationService {
         .filter((issue) => issue.severity === "BLOCKER")
         .map((issue) => issue.code)
         .join(",");
-      const repairStarted = await this.#event(
-        runId,
-        input.bookId,
-        "repair",
-        "STARTED",
-        `action=REVIEW_REPAIR;round=${reviewRepairRounds};label=${label};failedReviewId=${failedReviewId};blockers=${blockerCodes}`,
-        identity(candidate),
-      );
-      if (!repairStarted.ok) return repairStarted;
+      // R-169: a REPLAY is not a repair. The walk already knows this ordinal's run
+      // is COMPLETED, which means the port will re-read its durable successor with
+      // zero model calls, so emitting the full STARTED/COMPLETED repair pair for it
+      // wrote fiction into the durable phase log — live Franklin: 637 REVIEW_REPAIR
+      // STARTED and 620 COMPLETED across 11 distinct ordinals, against 33 real
+      // model admissions. A replayed ordinal emits ONE SKIPPED event instead, after
+      // the port confirms the replay.
+      const replaying = chosen.value.replaying;
+      if (!replaying) {
+        const repairStarted = await this.#event(
+          runId,
+          input.bookId,
+          "repair",
+          "STARTED",
+          `action=REVIEW_REPAIR;round=${reviewRepairRounds};label=${label};failedReviewId=${failedReviewId};blockers=${blockerCodes}`,
+          identity(candidate),
+        );
+        if (!repairStarted.ok) return repairStarted;
+      }
       console.error(
         // The RESOLVED cap, not the constant. The loop honours
         // resolveReviewRepairRounds(); interpolating MAX_REVIEW_REPAIR_ROUNDS
@@ -1846,18 +3246,29 @@ export class BookRunApplicationService {
         // durable identity, and a spent ordinal left by an earlier operator round
         // pushes the second ahead of the first.
         `[book-run] review-repair book=${input.bookId} run=${runId} round=${reviewRepairRounds}/${reviewRepairCap}`
-        + ` ordinal=${ordinal}/${MAX_REVIEW_REPAIR_ORDINALS} label=${label}`
-        + ` failedReviewId=${failedReviewId} action=REVIEW_REPAIR`,
+        + ` ordinal=${ordinal}/${reviewRepairOrdinalCap} label=${label}`
+        + ` failedReviewId=${failedReviewId} action=${replaying ? "REVIEW_REPAIR_REPLAY" : "REVIEW_REPAIR"}`,
       );
       const repairedCandidate = await reviewRepair.runFromReviewFail({
         bookId: input.bookId,
         failedCandidate: identity(candidate),
         failedReviewId,
+        // R-170: the transition's own durable history identity, derived from the
+        // ordinal's label exactly as its run and successor ids are, so a replay
+        // re-derives the same record rather than appending a second one.
+        repairId: derivedId(`${label}-repair`, runId),
+        ordinal,
         successorCandidateId: derivedId(`${label}-candidate`, runId),
         repairRunId: derivedId(`${label}-run`, runId),
         sourceGitSha: input.sourceGitSha,
         attemptRoot: resolve(input.attemptRoot, label),
         signal: input.signal,
+        // Operator consent travels with the request: a review-repair run that a
+        // killed process left RUNNING with an admitted attempt is otherwise
+        // unrecoverable (live 2026-09-08 Franklin, review-repair-5). The port
+        // reconciles it and answers with its ordinary terminal failure, which
+        // the ordinal walk above skips on the next resume.
+        reconcileUnsettled: input.reconcileUnsettled === true,
       });
       if (!repairedCandidate.ok) {
         await this.#event(
@@ -1868,6 +3279,55 @@ export class BookRunApplicationService {
           `action=REVIEW_REPAIR;round=${reviewRepairRounds};${repairedCandidate.error.code}:${repairedCandidate.error.message}`,
           identity(candidate),
         );
+        // R-288 — A DISPUTED REVIEW IS NOT A REPAIR FAILURE.
+        //
+        // REPAIR_OUTPUT_NO_CHANGE means every chapter this ordinal put in front of
+        // the writer came back byte-identical and none was accepted (the port's
+        // post-loop all-declined check from #573, which this branch is stacked on
+        // — see REPAIR_OUTPUT_NO_CHANGE_CODE). Two parties who both read the
+        // candidate disagree about whether the defect is on the page, and the
+        // repair lane has no move left: the writer will decline the identical
+        // brief on every later ordinal.
+        //
+        // Live Franklin (book-run-39a37d06): the baseline reviewer's single BLOCKER
+        // placed ch09 material ("Society of the Free and Easy", notes dated May
+        // 19th, 1731) in ch14's quiz q03. ch14 contains neither string; its q03 is
+        // about the Board of Trade rejecting the union plan. The writer, handed the
+        // real ch14, returned it unchanged — correctly — and ordinals 12, 13 and 14
+        // were spent on that one stored FAIL in four minutes, 14 of 20 gone with
+        // eleven rounds of real repairs banked and a fresh run unable to inherit
+        // any of them.
+        //
+        // So the REVIEW is what gets re-judged, not the book: one fresh panel
+        // (baseline + reader seats) re-reads the SAME candidate and either confirms
+        // the finding — in which case the loop repairs the new findings normally —
+        // or does not. Nothing is laundered: no verdict is rewritten, no gate or bar
+        // moves, no chapter is marked passed, and the successor review is itself a
+        // full panel whose FAIL is as binding as its predecessor's.
+        if (repairedCandidate.error.code === REPAIR_OUTPUT_NO_CHANGE_CODE) {
+          // Same body as the replay above (#supersedeDisputedReview): what a
+          // resume re-applies has to be what this invocation applied, and the
+          // durable terminal reason the resume reads is this very message.
+          const applied = await this.#supersedeDisputedReview({
+            input,
+            runId,
+            candidate,
+            review,
+            disputedReviewId: failedReviewId,
+            disputedOrdinal: ordinal,
+            disputedRepairRunId: derivedId(`${label}-run`, runId),
+            reason: repairedCandidate.error.message,
+            origin: "DECLINING_ORDINAL",
+            round: reviewRepairRounds,
+            roundCap: reviewRepairCap,
+            ordinalCap: reviewRepairOrdinalCap,
+            supersessions: disputedSupersessions,
+          });
+          if (!applied.ok) return applied;
+          review = applied.value.review;
+          disputedSupersessions = applied.value.supersessions;
+          continue;
+        }
         return repairedCandidate;
       }
       if (repairedCandidate.value.replayed) {
@@ -1881,16 +3341,32 @@ export class BookRunApplicationService {
         reviewRepairRounds -= 1;
       }
       candidate = repairedCandidate.value.successor;
-      const repairCompleted = await this.#event(
-        runId,
-        input.bookId,
-        "repair",
-        "COMPLETED",
-        `action=REVIEW_REPAIR;round=${reviewRepairRounds};failedReviewId=${failedReviewId}`
-        + `;chapters=${repairedCandidate.value.targetChapterNumbers.join("|")}`,
-        identity(candidate),
-      );
-      if (!repairCompleted.ok) return repairCompleted;
+      // COMPLETED means a repair actually ran; a replayed ordinal is recorded as
+      // SKIPPED with the label it re-read, so the phase log counts real rewrites.
+      // `replayed` comes from the PORT (it is the authority on whether it spent
+      // model calls); `replaying` is the walk's prediction and only gates the
+      // STARTED event, so a disagreement is reported rather than hidden.
+      const repairSettled = repairedCandidate.value.replayed
+        ? await this.#event(
+          runId,
+          input.bookId,
+          "repair",
+          "SKIPPED",
+          `action=REVIEW_REPAIR_REPLAY;round=${reviewRepairRounds};label=${label};failedReviewId=${failedReviewId}`
+          + `;chapters=${repairedCandidate.value.targetChapterNumbers.join("|")}`
+          + (replaying ? "" : ";unexpectedReplay=true"),
+          identity(candidate),
+        )
+        : await this.#event(
+          runId,
+          input.bookId,
+          "repair",
+          "COMPLETED",
+          `action=REVIEW_REPAIR;round=${reviewRepairRounds};failedReviewId=${failedReviewId}`
+          + `;chapters=${repairedCandidate.value.targetChapterNumbers.join("|")};replayed=false`,
+          identity(candidate),
+        );
+      if (!repairSettled.ok) return repairSettled;
       const reReviewStarted = await this.#event(
         runId,
         input.bookId,
@@ -1900,6 +3376,7 @@ export class BookRunApplicationService {
         identity(candidate),
       );
       if (!reReviewStarted.ok) return reReviewStarted;
+      const reReviewFreshness = { fresh: false };
       review = await exactReview(this.#dependencies, {
         bookId: input.bookId,
         sourceGitSha: input.sourceGitSha,
@@ -1907,15 +3384,72 @@ export class BookRunApplicationService {
         candidate,
         attemptRoot: resolve(input.attemptRoot, `${label}-review`),
         signal: input.signal,
-      });
+        reconcileUnsettled: input.reconcileUnsettled === true,
+      }, reReviewFreshness);
+      // R-165: the re-review is as capable of a transient panel ERROR as the
+      // first review, and until now it had no successor at all — so one flaky
+      // reader-lane call mid-repair ended the book permanently, with the repaired
+      // successor candidate stranded and the loop unable to advance (it only
+      // continues on FAIL). Same consent gate, same bounded walk, own label space.
+      review = providerBlockedStop(review, reReviewFreshness.fresh)
+        ?? await this.#reviewSuccessor({ input, runId, candidate, labelPrefix: label, review });
+    }
+    if (!review.ok && review.error.code === "BOOK_RUN_PROVIDER_BLOCKED") {
+      // Defect #20: the terminal line the driver greps —
+      // BOOK_RUN_PROVIDER_BLOCKED:<kind>: <provider message> — with its own code,
+      // never re-wrapped as a review verdict.
+      await this.#event(runId, input.bookId, "review", "FAILED", `${review.error.code}:${review.error.message}`, identity(candidate));
+      return review;
     }
     if (!review.ok || review.value.outcome !== "PASS") {
-      const message = (review.ok ? `canonical review outcome=${review.value.outcome}` : review.error.message) + reviewRepairNote;
+      // R-179: 36 live invocations died on the bare string `canonical review
+      // outcome=ERROR` while the one thing that could clear it — a flagged
+      // resume — went unnamed. Uncertainty says so; a FAIL verdict does not get
+      // this line (R-287's metadata-only contradiction excepted, below), because
+      // --reconcile-unsettled is not a remedy for a verdict.
+      // R-287 extends the line to the one FAIL shape that is also uncertainty:
+      // every BLOCKER is PATTERN_AUDIT_DEFECT while the deterministic audit the
+      // reviewer was handed passed. Every other FAIL still gets no remedy line.
+      const remedy = input.reconcileUnsettled === true
+        ? ""
+        : reviewIsUncertain(review)
+          ? "; a stored ERROR canonical review is uncertainty, not a verdict"
+            + " — resume with --reconcile-unsettled to supersede it with a fresh panel"
+          : reviewContradictsPassingPatternAudit(review, candidate)
+            ? "; every BLOCKER is PATTERN_AUDIT_DEFECT while the deterministic pattern audit passed"
+              + " — the reviewer contradicts the audit with no on-page defect, which is uncertainty, not a verdict"
+              + " — resume with --reconcile-unsettled to supersede it with a fresh panel"
+            : "";
+      const message = (review.ok ? `canonical review outcome=${review.value.outcome}` : review.error.message) + reviewRepairNote + remedy;
       await this.#event(runId, input.bookId, "review", "FAILED", message, identity(candidate));
       return failed("BOOK_RUN_REVIEW_FAILED", message);
     }
     const reviewCompleted = await this.#event(runId, input.bookId, "review", "COMPLETED", `reviewId=${review.value.reviewId}`, identity(candidate));
     if (!reviewCompleted.ok) return reviewCompleted;
+
+    // R-166 — a PASSING review's WARN advisories used to end here, unread: the
+    // repair lane is reachable only from a FAIL and reviewService refuses a PASS
+    // only on a BLOCKER, so 92 chapter-scoped reader judgements on the shipped
+    // Franklin revision were produced at panel cost and consumed by nothing. They
+    // are now recorded for the next compile's editor pass, per chapter and
+    // bounded. Best-effort and OFF unless the operator sets
+    // CHAPTERFLOW_EDITOR_ADVISORY_PASS=1: a passing book must never fail because a
+    // store write did, and an advisory no gate enforces is an operator's call to
+    // spend on. See src/app/reviewAdvisoryRecorder.ts.
+    try {
+      await recordReviewAdvisories({
+        ...(this.#dependencies.reviewAdvisories ? { store: this.#dependencies.reviewAdvisories } : {}),
+        bookId: input.bookId,
+        reviewId: review.value.reviewId,
+        issues: review.value.issues,
+        candidate,
+      });
+    } catch (cause) {
+      console.error(
+        `[book-run] review-advisory book=${input.bookId} action=RECORD_PASS_ADVISORIES_FAILED`
+        + ` detail=${(cause as Error).message.slice(0, 200)}`,
+      );
+    }
 
     const qcStarted = await this.#event(runId, input.bookId, "fresh-qc", "STARTED", undefined, identity(candidate));
     if (!qcStarted.ok) return qcStarted;
@@ -1926,24 +3460,80 @@ export class BookRunApplicationService {
       // non-deterministic, so re-running it would break QC-round idempotency on
       // replay; the committed round is authoritative (mirrors canonical review).
       const stored = await this.#dependencies.qc.getRound(input.bookId, roundId);
-      if (!stored.ok) {
-        await this.#event(runId, input.bookId, "fresh-qc", "FAILED", stored.error.message, identity(candidate));
-        return failed("BOOK_RUN_QC_FAILED", stored.error.message);
+      // R-176: the fresh-QC round is the artifact that AUTHORIZES promotion, and
+      // it was the one such artifact read back by run-derived id alone. exactReview
+      // refuses a stored review unless its candidate AND its reviewId bind exactly
+      // (see exactReview), and contentRepairWorkflow.validateQcResult does the same
+      // for a repair round; this is the same check on the same class of artifact.
+      // A resume whose review lane landed on a different candidate (a fresh repair
+      // ordinal, say) would otherwise promote on a round bound to the old one.
+      if (!stored.ok
+        || !sameIdentity(stored.value.candidate, identity(candidate))
+        || stored.value.reviewId !== review.value.reviewId) {
+        const message = stored.ok
+          ? "stored fresh QC round does not bind this exact candidate and canonical review"
+          : stored.error.message;
+        await this.#event(runId, input.bookId, "fresh-qc", "FAILED", message, identity(candidate));
+        return failed("BOOK_RUN_QC_FAILED", message);
       }
       qc = stored;
     } else {
       // Initial: deterministic gates + the LLM answer-key judge, the latter run
       // as per-question model work under a dedicated fresh-qc run, then committed.
-      const judged = await this.#runFreshQcWithJudge(input, runId, candidate, review.value, roundId);
+      const judged = await this.#runFreshQcWithJudge(input, runId, candidate, review.value, roundId, qcJudgeBudget);
       if (!judged.ok) {
         await this.#event(runId, input.bookId, "fresh-qc", "FAILED", judged.error.message, identity(candidate));
         return judged;
       }
       qc = judged;
     }
+    // R-184 — fresh-qc ERROR was TERMINAL with no successor at all: the exact
+    // wedge the review lane's 11ac successor was built to fix, left unfixed one
+    // lane over. Worse, the round is durable, so the resume short-circuit above
+    // replayed the ERROR model-free forever. Same shape as #reviewSuccessor: one
+    // fresh round per invocation under per-invocation operator consent, walking
+    // past successor ordinals whose own round is already ERROR (a store read,
+    // zero model calls), bounded, failing closed with the ceiling named.
+    if (qc.value.outcome === "ERROR" && input.reconcileUnsettled === true) {
+      const predecessorRoundId = qc.value.roundId;
+      for (let ordinal = 1; ordinal <= MAX_FRESH_QC_SUCCESSOR_ORDINALS; ordinal += 1) {
+        const label = `qc-successor-${ordinal}`;
+        const successorRoundId = derivedId(label, runId);
+        const spent = await this.#dependencies.qc.getRound(input.bookId, successorRoundId);
+        if (spent.ok && spent.value.outcome === "ERROR") continue;
+        const successorStarted = await this.#event(
+          runId,
+          input.bookId,
+          "fresh-qc",
+          "STARTED",
+          `action=QC_SUCCESSOR;ordinal=${ordinal};roundId=${successorRoundId};predecessorRoundId=${predecessorRoundId}`,
+          identity(candidate),
+        );
+        if (!successorStarted.ok) return successorStarted;
+        console.error(
+          `[book-run] qc-successor book=${input.bookId} run=${runId} ordinal=${ordinal}/${MAX_FRESH_QC_SUCCESSOR_ORDINALS}`
+          + ` roundId=${successorRoundId} predecessorRoundId=${predecessorRoundId} action=QC_SUCCESSOR`,
+        );
+        const judged = await this.#runFreshQcWithJudge(
+          input, derivedId(label, runId), candidate, review.value, successorRoundId, qcJudgeBudget);
+        if (!judged.ok) {
+          await this.#event(runId, input.bookId, "fresh-qc", "FAILED", judged.error.message, identity(candidate));
+          return judged;
+        }
+        // The successor round is the one promotion binds to from here on.
+        qc = judged;
+        roundId = successorRoundId;
+        break;
+      }
+    }
     if (qc.value.outcome === "ERROR") {
-      await this.#event(runId, input.bookId, "fresh-qc", "FAILED", "fresh QC outcome=ERROR", identity(candidate));
-      return failed("BOOK_RUN_QC_FAILED", "fresh QC outcome=ERROR");
+      const remedy = input.reconcileUnsettled === true
+        ? `; every fresh-qc successor ordinal (max ${MAX_FRESH_QC_SUCCESSOR_ORDINALS}) already carries a stored ERROR round`
+          + " — the answer-key judge, not this book, is what needs fixing before another resume"
+        : "; a stored ERROR fresh-QC round is uncertainty, not a verdict"
+          + " — resume with --reconcile-unsettled to supersede it with a fresh round";
+      await this.#event(runId, input.bookId, "fresh-qc", "FAILED", `fresh QC outcome=ERROR${remedy}`, identity(candidate));
+      return failed("BOOK_RUN_QC_FAILED", `fresh QC outcome=ERROR${remedy}`);
     }
     const qcCompleted = await this.#event(runId, input.bookId, "fresh-qc", "COMPLETED", `outcome=${qc.value.outcome};roundId=${qc.value.roundId}`, identity(candidate));
     if (!qcCompleted.ok) return qcCompleted;
@@ -1990,8 +3580,6 @@ export class BookRunApplicationService {
       /** Where the next link's ordinal walk starts — never re-enters a link this
        *  run already drove. */
       let nextQcRepairOrdinal = 1;
-      // Resolved ONCE per run so a mid-run env change cannot move the budget.
-      const qcRepairBudget = resolveQcRepairRuns();
       /** The round + candidate the NEXT repair is aimed at. Starts as the failed
        *  fresh-QC round, then becomes each link's own. */
       let failedRoundId = qc.value.roundId;
@@ -2032,6 +3620,8 @@ export class BookRunApplicationService {
           sourceGitSha: input.sourceGitSha,
           attemptRoot: resolve(input.attemptRoot, label),
           signal: input.signal,
+          // Same consent-gated crash recovery as the review lane above.
+          reconcileUnsettled: input.reconcileUnsettled === true,
           // Only a chained link carries one. The port's gate answers
           // REPAIR_DIAGNOSIS_STALE if it does not match the request's exact
           // round + candidate, and that error is RETURNED, never swallowed into
@@ -2076,6 +3666,56 @@ export class BookRunApplicationService {
       if (!repairSkipped.ok) return repairSkipped;
     }
 
+    // ── THE WHOLE-BOOK CATALOG-RUBRIC GATE (R-080) ──────────────────────────
+    //
+    // Placed here, after a fresh QC PASS and before ANY promotion branch, and
+    // gating BOTH outcomes — the local promotion AND the `--no-promote` READY
+    // result. Gating only the promoting branch would let a book the owner's own
+    // ruler rejects be reported READY and then promoted by `promote-book`,
+    // which is a different route and never consults this panel: the same
+    // fail-open R-229 describes one layer up.
+    //
+    // ADDITIVE, never a replacement. Everything before this point still
+    // decides what it decided — AUTHOR_CHAPTER_BAR stays 70 and the per-chapter
+    // panel is still the floor (R-144, R-147). This is the ceiling.
+    const rubricStarted = await this.#event(runId, input.bookId, "rubric", "STARTED", `bar=${rubricBar}`, identity(candidate));
+    if (!rubricStarted.ok) return rubricStarted;
+    const scored = await this.#runCatalogRubric(input, candidate, rubricBudget, rubricBar);
+    if (!scored.ok) {
+      await this.#event(runId, input.bookId, "rubric", "FAILED", scored.error.message, identity(candidate));
+      return scored;
+    }
+    const rubricAggregate = aggregateCatalogRubric(scored.value.record.readers);
+    const rubricVerdict = judgeCatalogRubric(rubricAggregate, rubricBar);
+    const rubricEvidence = rubricEvidenceOf(scored.value.record, rubricAggregate, rubricVerdict, scored.value.replayed);
+    const rubricScorecard = renderCatalogRubricScorecard({
+      title: input.title,
+      chapterLabels: scored.value.record.sampledChapterNumbers.map((number) => String(number)),
+      readers: scored.value.record.readers,
+      aggregate: rubricAggregate,
+      verdict: rubricVerdict,
+    });
+    // The scorecard is printed on EVERY path, pass or fail, and on a replay too:
+    // reading it costs nothing and it is the operator's only view of why the
+    // book was or was not promotable. A failing run that printed nothing would
+    // leave the reason inside a JSON file nobody was told about.
+    console.log(rubricScorecard);
+    if (!rubricVerdict.promotable) {
+      const message = rubricVerdict.message ?? "catalog-rubric verdict is not promotable";
+      await this.#event(runId, input.bookId, "rubric", "FAILED", `${rubricVerdict.failureCode};${message}`, identity(candidate));
+      return failed(rubricVerdict.failureCode ?? "RUBRIC_BELOW_BAR", message);
+    }
+    const rubricCompleted = await this.#event(
+      runId,
+      input.bookId,
+      "rubric",
+      "COMPLETED",
+      `composite=${rubricAggregate.composite.toFixed(1)};bar=${rubricBar};gate=${rubricAggregate.gate}`
+      + `;churn=${rubricAggregate.churn};replayed=${scored.value.replayed}`,
+      identity(candidate),
+    );
+    if (!rubricCompleted.ok) return rubricCompleted;
+
     if (!input.promoteLocal) {
       const skipped = await this.#event(runId, input.bookId, "promotion", "SKIPPED", "promoteLocal=false", identity(candidate));
       if (!skipped.ok) return skipped;
@@ -2088,6 +3728,8 @@ export class BookRunApplicationService {
           candidate: identity(candidate),
           reviewId: review.value.reviewId,
           qcRoundId: roundId,
+          rubric: rubricEvidence,
+          rubricScorecard,
         },
       };
     }
@@ -2137,6 +3779,8 @@ export class BookRunApplicationService {
           qcRoundId: roundId,
           bookRevision: livePointer.value.revision,
           readback: "VERIFIED",
+          rubric: rubricEvidence,
+          rubricScorecard,
           // The resumed pointer is the SAME local-only promotion: it moved the
           // pointer and produced no reader package either.
           readerPackage: "NOT_PRODUCED",
@@ -2220,6 +3864,8 @@ export class BookRunApplicationService {
         qcRoundId: roundId,
         bookRevision: promoted.value.bookRevision,
         readback: "VERIFIED",
+        rubric: rubricEvidence,
+        rubricScorecard,
         // --promote-local advanced the local V25 pointer and stopped there. No
         // book-packages/<bookId>.v21.json and no production-manifest sidecar
         // exist, so publish-final has nothing to verify and register-web has

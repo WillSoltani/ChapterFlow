@@ -7,12 +7,16 @@ import { createBookContentReader } from "../books/bookContentReader.js";
 import { createCandidateStore } from "../books/candidateStore.js";
 import { createFileSectionPackCache } from "../books/sectionPackCache.js";
 import { createFileSectionAvoidStore } from "../books/sectionAvoidStore.js";
+import { createFileChapterEditCache } from "../books/chapterEditCache.js";
+import { createFileReviewAdvisoryStore } from "../books/reviewAdvisoryStore.js";
 import { createCurrentPointerStore } from "../books/currentPointer.js";
 import { createQcService } from "../qc/qcService.js";
 import { createQcStore } from "../qc/qcStore.js";
+import { createCatalogRubricStore } from "../review/catalogRubricStore.js";
 import { CandidateRepairService } from "../qc/repairCoordinator.js";
 import { FileRepairHistoryStore } from "../qc/repairHistoryStore.js";
 import { createPromotionService } from "../release/promotionService.js";
+import { MAX_READER_SEAT_ATTEMPTS, READER_PANEL_SEATS } from "../review/laneOrchestrator.js";
 import { createReviewServiceFactory } from "../review/reviewService.js";
 import type { CanonicalReviewResult, ReviewService } from "../review/reviewTypes.js";
 import { createDefaultModelRouteSelector } from "../runtime/codexRoute.js";
@@ -251,62 +255,176 @@ function dedicatedRepairReviewService(input: Readonly<{
  *  single review attempt — sharing that run would exhaust its capacity and
  *  violate the exact-single-attempt review invariant. */
 const READER_LANE_STAGE = "reader-experience-review";
-/** Generous per-run cap; a book-run reviews once, so at most one reader attempt
- *  per chapter (and per reader, in Task 9) lands in this run. */
-const READER_LANE_ATTEMPT_CAP = 4096;
+
+/**
+ * R-172 — the reader-lane run's attempt capacity, sized to the panel it admits
+ * instead of to a round number.
+ *
+ * It was a flat 4096 for both `attemptLimits.run` and `attemptLimits.byStage`,
+ * which is not a bound: the canonical-review run itself is `{run: 1}` and the
+ * fresh-qc run is sized exactly to its two judges' admissible attempts, so
+ * run-state provided a real spend ceiling on every model lane EXCEPT the panel —
+ * the most expensive one. `runReaderLanes` admits at most one attempt per
+ * (chapter, seat, retry), so that product IS the ceiling; anything past it is a
+ * bug, and run-state now fails it closed with a capacity error rather than
+ * letting it run.
+ */
+function readerLaneAttemptCap(chapterCount: number): number {
+  return Math.max(1, READER_PANEL_SEATS.length * chapterCount * MAX_READER_SEAT_ATTEMPTS);
+}
+
+/** The reader-lane run id for a parent canonical-review run. Derived, not stored,
+ *  so the runner that provisions it and the settle pass that finishes it (R-188)
+ *  cannot drift. */
+function readerLaneRunId(parentRunId: string): string {
+  return `reader-lane-run-${createHash("sha256").update(parentRunId).digest("hex").slice(0, 32)}`;
+}
 
 /**
  * A ModelTaskRunner the semantic panel uses ONLY for reader-experience tasks.
  * It provisions (once per parent review run) a dedicated reader-lane run with
  * its own attempt capacity, then redirects each reader task into that run,
  * keeping the caller-supplied per-chapter attemptId. The canonical-review run is
- * untouched, so its single-attempt invariant holds. The reader-lane run is left
- * RUNNING; it carries only advisory reader evidence and is never promoted from.
+ * untouched, so its single-attempt invariant holds.
+ *
+ * `settle` ENDS that run when the review it belongs to finishes (R-215 / R-188).
+ * It used to be left RUNNING for ever — "it carries only advisory evidence and is
+ * never promoted from" explains why nothing READS it, not why it may leak: every
+ * review left one more live run behind that no resume, cancel or reconcile path
+ * could ever settle (live: 182 RUNNING reader-lane run directories for ONE book,
+ * each advertising a 4096-attempt budget, which cancel/doctor/capacity readers
+ * all treat as live work).
  */
 function createReaderLaneRunner(deps: Readonly<{
   base: ModelTaskRunner;
   runStore: ReturnType<typeof createFileRunStore>;
   clock: ChapterFlowClock;
-}>): ModelTaskRunner {
+}>): ModelTaskRunner & {
+  settle(input: Readonly<{ bookId: string; parentRunId: string; outcome: "COMPLETED" | "FAILED"; reason?: string }>): Promise<void>;
+} {
   const provisioned = new Set<string>();
+  /**
+   * In-flight provisioning, keyed by reader-lane run id — the ONE thing that has
+   * to be serialized now that the panel calls this runner concurrently.
+   *
+   * The `provisioned` Set alone is a check-then-await race: the panel's seats all
+   * enter `run()` in the same tick, all see an unprovisioned lane, and all walk
+   * the readRun → readRun → createRun path. That is not benign. `createdAt` is
+   * part of a run's IDENTITY (`sameRunIdentity`, run-state fileRunStore), and each
+   * racing caller stamps its own `deps.clock.now()` on a lane that does not exist
+   * yet — so the first `createRun` wins and every other one CONFLICTS on a
+   * different `createdAt`, surfacing as READER_LANE_RUN_UNAVAILABLE and erroring
+   * the whole panel. Sharing one promise makes the losers await the winner's
+   * result instead of racing it, which is also what keeps `createdAt` a single
+   * observation of the clock.
+   */
+  const provisioning = new Map<string, Promise<{ readonly ok: true } | { readonly ok: false; readonly code: string; readonly message: string }>>();
+
+  async function provisionReaderLaneRun(
+    bookId: string,
+    parentRunId: string,
+    readerRunId: string,
+  ): Promise<{ readonly ok: true } | { readonly ok: false; readonly code: string; readonly message: string }> {
+    const observedAt = deps.clock.now();
+    const parent = await deps.runStore.readRun(bookId, parentRunId, observedAt);
+    if (!parent.ok) {
+      return { ok: false, code: "READER_LANE_PARENT_RUN_UNAVAILABLE", message: parent.error.message };
+    }
+    let createdAt = observedAt;
+    const prior = await deps.runStore.readRun(bookId, readerRunId, observedAt);
+    if (prior.ok) createdAt = prior.value.definition.createdAt;
+    else if (prior.error.code !== "NOT_FOUND") {
+      return { ok: false, code: "READER_LANE_RUN_UNAVAILABLE", message: prior.error.message };
+    }
+    const created = await deps.runStore.createRun({
+      schemaVersion: "1",
+      bookId,
+      runId: readerRunId,
+      commandId: "reader-experience-review",
+      sourceGitSha: parent.value.definition.sourceGitSha,
+      requiredStages: [READER_LANE_STAGE],
+      requiredInventory: parent.value.definition.requiredInventory,
+      ...(parent.value.definition.inputCandidate === undefined ? {} : { inputCandidate: parent.value.definition.inputCandidate }),
+      // The parent review run's inventory IS the candidate's inventory, so the
+      // chapter count the panel will read comes straight off it.
+      attemptLimits: (() => {
+        const chapters = parent.value.definition.requiredInventory.filter((entry) => entry.kind === "CHAPTER").length;
+        const cap = readerLaneAttemptCap(chapters);
+        return { run: cap, byStage: { [READER_LANE_STAGE]: cap } };
+      })(),
+      createdAt,
+    });
+    if (!created.ok) {
+      return { ok: false, code: "READER_LANE_RUN_UNAVAILABLE", message: created.error.message };
+    }
+    provisioned.add(readerRunId);
+    return { ok: true };
+  }
+
   return {
     async run(request) {
       const { bookId } = request.context;
       const parentRunId = request.context.runId;
-      const readerRunId = `reader-lane-run-${createHash("sha256").update(parentRunId).digest("hex").slice(0, 32)}`;
+      const readerRunId = readerLaneRunId(parentRunId);
       if (!provisioned.has(readerRunId)) {
-        const observedAt = deps.clock.now();
-        const parent = await deps.runStore.readRun(bookId, parentRunId, observedAt);
-        if (!parent.ok) {
-          return { attemptId: request.context.attemptId, outcome: "FAILED", error: { code: "READER_LANE_PARENT_RUN_UNAVAILABLE", message: parent.error.message } };
+        let inflight = provisioning.get(readerRunId);
+        if (inflight === undefined) {
+          inflight = provisionReaderLaneRun(bookId, parentRunId, readerRunId);
+          provisioning.set(readerRunId, inflight);
+          // A FAILED provision is not cached: the next reader task re-attempts it
+          // rather than inheriting a stale refusal for the life of the process.
+          void inflight.then((outcome) => {
+            if (!outcome.ok) provisioning.delete(readerRunId);
+          }, () => provisioning.delete(readerRunId));
         }
-        let createdAt = observedAt;
-        const prior = await deps.runStore.readRun(bookId, readerRunId, observedAt);
-        if (prior.ok) createdAt = prior.value.definition.createdAt;
-        else if (prior.error.code !== "NOT_FOUND") {
-          return { attemptId: request.context.attemptId, outcome: "FAILED", error: { code: "READER_LANE_RUN_UNAVAILABLE", message: prior.error.message } };
+        const outcome = await inflight;
+        if (!outcome.ok) {
+          return { attemptId: request.context.attemptId, outcome: "FAILED", error: { code: outcome.code, message: outcome.message } };
         }
-        const created = await deps.runStore.createRun({
-          schemaVersion: "1",
-          bookId,
-          runId: readerRunId,
-          commandId: "reader-experience-review",
-          sourceGitSha: parent.value.definition.sourceGitSha,
-          requiredStages: [READER_LANE_STAGE],
-          requiredInventory: parent.value.definition.requiredInventory,
-          ...(parent.value.definition.inputCandidate === undefined ? {} : { inputCandidate: parent.value.definition.inputCandidate }),
-          attemptLimits: { run: READER_LANE_ATTEMPT_CAP, byStage: { [READER_LANE_STAGE]: READER_LANE_ATTEMPT_CAP } },
-          createdAt,
-        });
-        if (!created.ok) {
-          return { attemptId: request.context.attemptId, outcome: "FAILED", error: { code: "READER_LANE_RUN_UNAVAILABLE", message: created.error.message } };
-        }
-        provisioned.add(readerRunId);
       }
       return deps.base.run({
         ...request,
         context: { ...request.context, runId: readerRunId, stageId: READER_LANE_STAGE },
       });
+    },
+    async settle(input) {
+      // The run id is derived (readerLaneRunId), so provisioning here and
+      // settling cannot drift apart. Idempotent: a lane that was never
+      // provisioned — or was already settled — is a no-op.
+      const readerRunId = readerLaneRunId(input.parentRunId);
+      if (!provisioned.has(readerRunId)) return;
+      provisioned.delete(readerRunId);
+      // Drop the memoized provision with it, so a later reader task for the same
+      // parent run re-reads the (now settled) lane instead of being told by a
+      // cached success that it is still live.
+      provisioning.delete(readerRunId);
+      // The REVIEW's outcome is authoritative and already decided by the time
+      // this runs; failing a completed review because its advisory-evidence run
+      // could not be closed would trade a real result for bookkeeping. Every
+      // failure path here is reported rather than swallowed (R-188), including a
+      // store that throws.
+      try {
+        const live = await deps.runStore.readRun(input.bookId, readerRunId, deps.clock.now());
+        if (!live.ok || live.value.status !== "RUNNING") return;
+        const finished = await deps.runStore.finishRun({
+          bookId: input.bookId,
+          runId: readerRunId,
+          status: input.outcome,
+          finishedAt: deps.clock.now(),
+          ...(input.outcome === "FAILED" ? { reason: input.reason ?? "canonical review did not complete" } : {}),
+        });
+        if (!finished.ok) {
+          console.error(
+            `[book-run] reader-lane book=${input.bookId} run=${readerRunId} action=READER_LANE_SETTLE_FAILED`
+            + ` detail=${finished.error.code}:${finished.error.message}`,
+          );
+        }
+      } catch (cause) {
+        console.error(
+          `[book-run] reader-lane book=${input.bookId} run=${readerRunId}`
+          + ` action=READER_LANE_SETTLE_FAILED detail=${(cause as Error).message}`,
+        );
+      }
     },
   };
 }
@@ -318,6 +436,16 @@ export async function createProductionBookRunComposition(input: Readonly<{
   attemptRoot: string;
   logPath?: string;
   processSupervisor?: ProcessSupervisor;
+  /** How many CHAPTERS the reader panel reads concurrently. Defaults to
+   *  `DEFAULT_PANEL_CHAPTER_CONCURRENCY`; each chapter fans out to
+   *  `READER_PANEL_SEATS.length` seats, so concurrent model subprocesses are
+   *  this x 3. The panel evaluator refuses a non-positive value.
+   *
+   *  OPERATOR-REACHABLE: the `book-run` / `book-autopilot` CLI flag
+   *  `--reader-concurrency N` sets this (cli.ts `runV4BookProduction`), so an
+   *  operator whose subscription route starts rate-limiting mid-run can lower it
+   *  from the command line instead of editing source and restarting. */
+  readerPanelChapterConcurrency?: number;
 }>): Promise<ProductionBookRunComposition> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.bookId)) {
     throw new Error("BOOK_RUN_COMPOSITION_INVALID:bookId must be a lowercase-dash slug");
@@ -359,6 +487,12 @@ export async function createProductionBookRunComposition(input: Readonly<{
   // assembly livelock: an assembly cross-chapter blocker evicts the implicated
   // cached packs and records here the phrase(s) their re-drafts must avoid.
   const sectionAvoidStore = createFileSectionAvoidStore({ booksRoot, writeLock });
+  // Package 2B — the whole-chapter editor pass. Both stores live under the same
+  // booksRoot and book write lock as every other book store. Composing them is
+  // what turns the editor ON in production; CHAPTERFLOW_EDITOR_PASS=0 turns it off
+  // at run time and records that it was off.
+  const chapterEditCache = createFileChapterEditCache({ booksRoot, writeLock });
+  const reviewAdvisoryStore = createFileReviewAdvisoryStore({ booksRoot, writeLock });
   const contentReader = createBookContentReader({ booksRoot, currentPointerStore });
   const runStore = createFileRunStore(runRoot);
   const stageCoordinator = createFileStageCoordinator(runRoot);
@@ -384,11 +518,56 @@ export async function createProductionBookRunComposition(input: Readonly<{
   // plus the restored reader-experience lane. Reader tasks run through a
   // dedicated reader-lane run (createReaderLaneRunner) so the single-attempt
   // canonical-review run stays intact.
-  const reviewService = createReviewServiceFactory({ booksRoot, contentReader, now: () => clock.now() })
-    .create(new SemanticPanelReviewEvaluator({
-      baseline: new ModelGatewayReviewEvaluator(runner, "attempt-read-json-v1"),
-      runner: createReaderLaneRunner({ base: runner, runStore, clock }),
-    }));
+  const readerLaneRunner = createReaderLaneRunner({ base: runner, runStore, clock });
+  const panel = new SemanticPanelReviewEvaluator({
+    baseline: new ModelGatewayReviewEvaluator(runner, "attempt-read-json-v1"),
+    runner: readerLaneRunner,
+    // The panel's chapter reads run through a bounded pool. This is the single
+    // operator-facing dial; seat fan-out is fixed at READER_PANEL_SEATS.length,
+    // so live concurrent `claude -p` processes = this value x 3.
+    ...(input.readerPanelChapterConcurrency === undefined
+      ? {}
+      : { chapterConcurrency: input.readerPanelChapterConcurrency }),
+  });
+  const panelReviewService = createReviewServiceFactory({ booksRoot, contentReader, now: () => clock.now() })
+    .create({
+      // R-188: a panel that THREW never reaches the reviewCanonical settle below
+      // — the throw escapes past it — so the evaluate() boundary closes the lane
+      // run the panel opened, recording the throw as the reason. The panel is the
+      // only thing that knows when its reader lane is finished; the runner sees
+      // individual seat calls and no ending.
+      async evaluate(evaluateInput) {
+        try {
+          return await panel.evaluate(evaluateInput);
+        } catch (cause) {
+          await readerLaneRunner.settle({
+            bookId: evaluateInput.taskContext.bookId,
+            parentRunId: evaluateInput.taskContext.runId,
+            outcome: "FAILED",
+            reason: `READER_PANEL_THREW:${(cause as Error).message}`,
+          });
+          throw cause;
+        }
+      },
+    });
+  // The reader-lane run is opened lazily by the first reader task of a review and
+  // closed here when that review returns (R-215) — this is the one place that
+  // knows a review is over AND knows its verdict, so the lane run carries the
+  // review's own outcome instead of an unconditional COMPLETED.
+  const reviewService: typeof panelReviewService = {
+    screen: (candidate) => panelReviewService.screen(candidate),
+    get: (bookId, reviewId) => panelReviewService.get(bookId, reviewId),
+    async reviewCanonical(request) {
+      const reviewed = await panelReviewService.reviewCanonical(request);
+      await readerLaneRunner.settle({
+        bookId: request.candidate.manifest.bookId,
+        parentRunId: request.taskContext.runId,
+        outcome: reviewed.ok ? "COMPLETED" : "FAILED",
+        ...(reviewed.ok ? {} : { reason: `${reviewed.error.code}:${reviewed.error.message}` }),
+      });
+      return reviewed;
+    },
+  };
   const qcService = createQcService({
     booksRoot,
     contentReader,
@@ -529,6 +708,11 @@ export async function createProductionBookRunComposition(input: Readonly<{
     repairApplication,
     sectionPackCache,
     sectionAvoidStore,
+    chapterEditCache,
+    reviewAdvisoryStore,
+    // R-080 — the whole-book rubric panel's durable record, under the same
+    // booksRoot as every other per-book artifact.
+    catalogRubricStore: createCatalogRubricStore({ booksRoot }),
   });
   return { app, contentReader, currentPointerStore, reviewService, qcService };
 }

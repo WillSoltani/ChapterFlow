@@ -258,10 +258,23 @@ function snapshotTask(task: ModelTask): ModelTaskSnapshotResult {
       if (typeof input.name !== "string" || typeof input.mediaType !== "string" || !(input.bytes instanceof Uint8Array)) {
         return { ok: false, attemptId: attemptIdForResult, message: "prompt request rejected" };
       }
+      // `trust` is copied here on purpose, and the R-223 whitelist rule is why
+      // it has to be: a field a call site sets and this snapshot drops goes
+      // WITHOUT ERROR. Dropping this one would be silently worse than never
+      // having it — every port test asserts on the request the runner receives,
+      // one layer above here, so they would all stay green while production kept
+      // rendering the pipeline's own task text inside the untrusted envelope,
+      // which is the contradiction that made five Franklin reader seats refuse
+      // to answer on 2026-09-06. The end-to-end pin is on the process's STDIN
+      // (tests/v25/model-gateway.test.ts), not on the request.
+      if (input.trust !== undefined && input.trust !== "instruction") {
+        return { ok: false, attemptId: attemptIdForResult, message: "prompt request rejected" };
+      }
       inputs.push(Object.freeze({
         name: input.name,
         mediaType: input.mediaType as PromptRequest["inputs"][number]["mediaType"],
         bytes: new Uint8Array(input.bytes),
+        ...(input.trust === undefined ? {} : { trust: "instruction" as const }),
       }));
     }
     const prompt = Object.freeze({
@@ -487,6 +500,7 @@ function terminalDetail(
   outcome: ModelResult["outcome"],
   errorCode: ModelErrorCode,
   provenance: string,
+  route: ModelProcessRoute,
 ): string {
   if (process === null) return `gateway=${outcome}; supervisor=rejected;${provenance}`;
   const fields = [
@@ -505,6 +519,23 @@ function terminalDetail(
     if (stdoutHead) fields.push(`stdoutHead=${stdoutHead}`);
     const stderrHead = sanitizedStreamHead(process.stderr);
     if (stderrHead) fields.push(`stderrHead=${stderrHead}`);
+  }
+  // Defect #20: the route's CLASSIFIED provider message, journaled only when it
+  // is a provider block. The stdout head cannot be relied on for it: claude CLI
+  // 2.1.265 prints `usage` before `result`, so a 429 envelope's words sit past
+  // the head (live 2026-09-20, 1,192 bytes). Provider error text only — the
+  // route classifier answers solely for an is_error envelope, never for model
+  // output — sanitized to one line, `;`-free and capped.
+  if (outcome === "FAILED" && errorCode === "MODEL_PROCESS_FAILED") {
+    const classified = classifyRouteStdout(route, process.stdout);
+    const kind = classified === null ? null : providerBlockKind(classified.message);
+    if (classified !== null && kind !== null) {
+      const providerMessage = classified.message
+        .replace(/[\u0000-\u001f;]+/g, " ")
+        .slice(0, DIAGNOSTIC_HEAD_CHARS)
+        .trim();
+      fields.push(`providerBlock=${kind}`, `providerMessage=${providerMessage}`);
+    }
   }
   fields.push(provenance);
   return fields.join(";");
@@ -676,7 +707,7 @@ export function createModelGateway(dependencies: ModelGatewayDependencies): Mode
         attemptId: task.attemptId,
         outcome: attemptOutcome(outcome),
         finishedAt,
-        detail: terminalDetail(process, outcome, errorCode, provenance),
+        detail: terminalDetail(process, outcome, errorCode, provenance, route),
       });
     } catch {
       return result(task.attemptId, "UNKNOWN", "MODEL_TERMINAL_RECORD_FAILED", "attempt terminal state could not be recorded");

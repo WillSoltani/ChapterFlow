@@ -50,6 +50,8 @@ import type { SourceSidecarV2 } from "../../src/source/sidecarSchema.js";
 import type { ChapterV21 } from "../../src/types.js";
 import { makeGateCleanChapter } from "../helpers.js";
 import { finishV25Tests, requiredTest, type TestContext } from "./harness.js";
+import { createCatalogRubricStore } from "../../src/review/catalogRubricStore.js";
+import { passingRubricPanel } from "./catalogRubricFakes.js";
 
 const BOOK = "fresh-qc-e2e";
 const SOURCE_SHA = "8f14e45fceea167a5a36dedd4bea2543cb1e5d7f";
@@ -260,6 +262,35 @@ async function buildWorld(
   const judgeRunner: ModelTaskRunner = {
     async run(request): Promise<ModelResult> {
       const userPrompt = Buffer.from(request.prompt.inputs[1].bytes).toString("utf8");
+      // Fresh-qc hosts a SECOND judge on this run: the source-fidelity judge,
+      // one call per chapter source chunk. It admits and settles its own
+      // run-state attempt exactly as the answer-key judge does (so the capacity
+      // and attempt-uniqueness assertions below still cover it) and answers with
+      // an empty finding set, keeping these promotion cases about the key judge.
+      if (request.context.operationId.startsWith("source-fidelity-judge-")) {
+        const fidelityAdmittedAt = now();
+        const fidelityAdmitted = await runStore.admitAttempt({
+          bookId: request.context.bookId,
+          runId: request.context.runId,
+          attemptId: request.context.attemptId,
+          stageId: request.context.stageId,
+          operationId: request.context.operationId,
+          admittedAt: fidelityAdmittedAt,
+          staleAt: new Date(Date.parse(fidelityAdmittedAt) + 60_000).toISOString(),
+        });
+        if (!fidelityAdmitted.ok) {
+          return { attemptId: request.context.attemptId, outcome: "UNKNOWN", error: { code: fidelityAdmitted.error.code, message: fidelityAdmitted.error.message } };
+        }
+        const fidelitySettled = await runStore.finishAttempt({
+          bookId: request.context.bookId,
+          runId: request.context.runId,
+          attemptId: request.context.attemptId,
+          outcome: "SUCCEEDED",
+          finishedAt: now(),
+        });
+        assert.equal(fidelitySettled.ok, true, JSON.stringify(fidelitySettled));
+        return { attemptId: request.context.attemptId, outcome: "SUCCEEDED", output: { findings: [] } };
+      }
       const match = /^QUESTION:\n([\s\S]*?)\n\nCHOICES:/.exec(userPrompt);
       assert.ok(match, "quiz-key judge prompt must carry its question");
       const question = questionsByPrompt.get(match[1]);
@@ -397,6 +428,11 @@ async function buildWorld(
     reviews,
     qc: overrides.qc ?? qc,
     diagnoses: createQcStore({ booksRoot }),
+    // R-080 — the whole-book rubric gate every book run now passes through.
+    // These cases are about OTHER lanes, so the panel is a passing fake and the
+    // store is the real one: the gate is exercised, not bypassed.
+    rubric: passingRubricPanel(),
+    rubricStore: createCatalogRubricStore({ booksRoot }),
     promotion: overrides.promotion ?? promotion,
     currentPointer: overrides.currentPointer ?? currentPointer,
     runStore,
@@ -495,12 +531,22 @@ requiredTest("fresh QC judge PASS commits a durable round and promotes the revie
   const judgeRun = await world.runStore.readRun(BOOK, derived("qc-judge-run", BOOK_RUN_ID), world.now());
   assert.ok(judgeRun.ok, JSON.stringify(judgeRun));
   assert.equal(judgeRun.value.status, "COMPLETED", "the fresh-qc judge run must not be left RUNNING");
-  assert.equal(judgeRun.value.attempts.length, world.chapter.quiz.questions.length);
+  // One attempt per quiz question (the answer-key judge) plus one per chapter
+  // source chunk (the source-fidelity judge). This fixture book is one chapter
+  // researched WITHOUT a source text, so its fidelity judgment is a single
+  // model-memory call — hence exactly one extra admission.
+  assert.equal(judgeRun.value.attempts.length, world.chapter.quiz.questions.length + 1);
+  assert.equal(
+    judgeRun.value.attempts.filter((attempt) => attempt.admission.operationId.startsWith("source-fidelity-judge-")).length,
+    1,
+    "the source-fidelity judge admits its own attempt against the same fresh-qc run",
+  );
   assert.equal(judgeRun.value.attempts.every((attempt) => attempt.status === "SUCCEEDED"), true);
 
   // The durable phase-event sequence is the whole contract of the run.
   assert.deepEqual(completedPhases(world.events), [
-    "intake", "research", "seed", "compile", "review", "fresh-qc", "promotion",
+    // R-080: the whole-book rubric gate between the fresh QC PASS and promotion.
+    "intake", "research", "seed", "compile", "review", "fresh-qc", "rubric", "promotion",
   ]);
   assert.ok(world.events.some((event) => event.phase === "repair" && event.status === "SKIPPED"));
   const qcCompleted = world.events.find((event) => event.phase === "fresh-qc" && event.status === "COMPLETED");
@@ -653,7 +699,9 @@ requiredTest("a fresh QC FAIL routes to repair and promotes the repaired success
   assert.ok(pointer.ok && pointer.value, JSON.stringify(pointer));
   assert.equal(pointer.value.candidateId, successorId);
   assert.deepEqual(completedPhases(world.events), [
-    "intake", "research", "seed", "compile", "review", "fresh-qc", "repair", "promotion",
+    // R-080: the whole-book rubric gate runs on the REPAIRED successor, between
+    // the repair that produced it and the promotion it authorizes.
+    "intake", "research", "seed", "compile", "review", "fresh-qc", "repair", "rubric", "promotion",
   ]);
 });
 
