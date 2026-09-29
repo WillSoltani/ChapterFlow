@@ -76,18 +76,21 @@ export function ModerationReportsClient() {
   const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
   const [closeStatusById, setCloseStatusById] = useState<Record<string, ModerationReportStatus>>({});
   const [noteById, setNoteById] = useState<Record<string, string>>({});
+  // A real 409 report_conflict means another admin already moved this report
+  // OUT of the status being viewed, so the reload that follows can never
+  // find it there again — the row itself is gone, legitimately. The
+  // disclosure that a conflict happened must therefore live at the PAGE
+  // level, outside the row list and outside the loading/error branches that
+  // replace the whole card, or the reload reads as a silent success
+  // (invariant 22). It is cleared on the next explicit user action (a tab
+  // switch, a Retry click, or starting another close) — never by the
+  // automatic reload the conflict itself triggers.
+  const [conflictNotice, setConflictNotice] = useState<{ reportId: string; message: string } | null>(null);
 
   const loadFirstPage = useCallback((forStatus: ModerationReportStatus) => {
     setLoading(true);
     setLoadError(null);
     setLoadErrorSource(null);
-    // Clear the previously loaded status's rows and cursor IMMEDIATELY, not
-    // only on success. Otherwise a failed load for a NEW status (a tab switch,
-    // or the reload after a 409 conflict) would leave the OLD status's rows
-    // on screen — a stale total, a stale overdue count and stale detail for a
-    // status whose own load never actually answered (invariant 21).
-    setReports([]);
-    setNextCursor(null);
     adminGet<ReportsResponse>(listPath(forStatus, null))
       .then((payload) => {
         setReports(payload.reports);
@@ -95,9 +98,16 @@ export function ModerationReportsClient() {
         setLoading(false);
       })
       .catch((err: unknown) => {
-        // A failed load must show the error with Retry — never the empty-queue
-        // state. `reports` is already [] (cleared above), so the render branch
-        // stays on "error", not "empty" (invariant 21).
+        // A failed load must show the error with Retry — never the previous
+        // status's rows or the empty-queue state. The render branch is
+        // `loading ? … : loadError && source === "first" ? <ErrorAlert> : …`,
+        // so while `loading` is true nothing reads `reports`/`nextCursor` at
+        // all, and once this catch sets `loadError`, the error branch is
+        // checked BEFORE the row list — it wins regardless of what `reports`
+        // and `nextCursor` still hold from the previous status or from
+        // before a 409-conflict reload (invariant 21, invariant 22). There is
+        // therefore nothing for an early clear of those two to protect: it
+        // was removed after round 2's tester proved it unpinned.
         setLoadError(errorMessage(err, "Unable to load moderation reports."));
         setLoadErrorSource("first");
         setLoading(false);
@@ -110,6 +120,7 @@ export function ModerationReportsClient() {
 
   const loadMore = () => {
     if (!nextCursor || loadingMore) return;
+    setConflictNotice(null);
     setLoadingMore(true);
     setLoadError(null);
     setLoadErrorSource(null);
@@ -131,6 +142,9 @@ export function ModerationReportsClient() {
     const nextStatus = closeStatusById[reportId] ?? "reviewed";
     const note = noteById[reportId]?.trim() || undefined;
     setClosingId(reportId);
+    // Starting a new close attempt is itself a user action: drop any
+    // stale conflict notice from a previous attempt.
+    setConflictNotice(null);
     setRowErrors((prev) => {
       const next = { ...prev };
       delete next[reportId];
@@ -146,10 +160,13 @@ export function ModerationReportsClient() {
       setReports((prev) => prev.filter((report) => report.reportId !== reportId));
     } catch (err) {
       if (err instanceof BookClientError && err.code === "report_conflict") {
-        setRowErrors((prev) => ({
-          ...prev,
-          [reportId]: "Another admin changed this report. Reloading the list…",
-        }));
+        // The row may legitimately vanish from the reload below (it moved
+        // out of this status), so the disclosure lives in page-level state,
+        // not in `rowErrors`, which only renders for a row still on screen.
+        setConflictNotice({
+          reportId,
+          message: "Another admin changed this report. Reloading the list…",
+        });
         loadFirstPage(status);
       } else {
         setRowErrors((prev) => ({
@@ -183,7 +200,12 @@ export function ModerationReportsClient() {
             type="button"
             role="tab"
             aria-selected={status === tab}
-            onClick={() => setStatus(tab)}
+            onClick={() => {
+              // Switching tabs is a fresh user action: a conflict notice
+              // from a different status's close attempt no longer applies.
+              setConflictNotice(null);
+              setStatus(tab);
+            }}
             className={[
               "rounded-xl px-3.5 py-1.5 text-sm font-semibold transition",
               status === tab
@@ -197,6 +219,19 @@ export function ModerationReportsClient() {
       </div>
 
       <AdminCard>
+        {conflictNotice ? (
+          // Rendered UNCONDITIONALLY, above the loading/error/list branches
+          // below, so neither the "Loading reports…" state nor the reload it
+          // triggers can make this disappear along with the row it was
+          // about (invariant 22). Retrying a load is itself a user action
+          // that dismisses it (the ErrorAlert `onRetry` handlers below).
+          <p
+            role="status"
+            className="mb-3 rounded-xl border border-(--cf-border) bg-(--cf-surface-muted) px-3 py-2 text-cf-label-sm text-(--cf-text-2)"
+          >
+            {conflictNotice.message}
+          </p>
+        ) : null}
         {loading ? (
           <p className="text-cf-label text-(--cf-text-3)">Loading reports…</p>
         ) : loadError && loadErrorSource === "first" ? (
@@ -205,7 +240,13 @@ export function ModerationReportsClient() {
           // total, a stale overdue count or the empty-queue state (invariant
           // 21, "unknown is not empty"). Retry re-issues the SAME failed
           // first-page load, never a load-more call with a stale cursor.
-          <ErrorAlert error={loadError} onRetry={() => loadFirstPage(status)} />
+          <ErrorAlert
+            error={loadError}
+            onRetry={() => {
+              setConflictNotice(null);
+              loadFirstPage(status);
+            }}
+          />
         ) : reports.length === 0 && nextCursor === null ? (
           <EmptyState
             icon={Flag}

@@ -104,9 +104,15 @@ shell, gated the same as every other admin route —
 time (`received` by default, then `reviewed`, `dismissed`, `actioned`), shows
 the overdue flag, and closes a report with a chosen status and an optional
 note. It reads and writes only the two admin routes documented above and never
-removes a row until the close PATCH has actually answered 200 — a `409
-report_conflict` (another admin closed it first) keeps the row, explains it,
-and reloads. While more pages remain unloaded it never states a total report
+removes a row until the close PATCH has actually answered 200. A `409
+report_conflict` means another admin already moved the report out of the
+status being viewed, so the reload that follows can legitimately no longer
+contain that row — the page never removes it itself; the row simply stops
+coming back from the server. What the page guarantees is disclosure, not row
+survival: a page-level notice names the conflict, is never scoped to (or
+hidden by) the row it was about, and stays visible through the reload and the
+loading state that follows it, so this never reads as a silent successful
+close. While more pages remain unloaded it never states a total report
 count or claims nothing is overdue among rows it hasn't fetched yet — unknown
 is not empty.
 

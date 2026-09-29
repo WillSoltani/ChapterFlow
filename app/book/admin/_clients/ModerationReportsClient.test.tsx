@@ -165,16 +165,25 @@ test("RED-TEAM (J): a report leaves the list only after the PATCH answers 200", 
   assert.equal(patchCalls, 1);
 });
 
-test("RED-TEAM (J): 409 report_conflict keeps the row, explains it, and reloads", async () => {
+test("invariant 22: a real 409 report_conflict discloses the conflict even though the reload legitimately no longer has the row", async () => {
+  // A real 409 comes from the move branch of setModerationReportStatus: the
+  // conditional Delete of the RECEIVED queue row fails because another admin
+  // already moved the report out of `received`. So the reload that follows
+  // can never return that row again under this status — modeling it as
+  // still present (as an earlier version of this test did) is not something
+  // the real backend can produce. The conflict must still be disclosed, or
+  // this reads identically to a successful close.
   let getCalls = 0;
   handler = async (_input, init) => {
     if (init?.method === "PATCH") {
       return envelope(409, errorBody("report_conflict", "Another admin already changed this report."));
     }
     getCalls += 1;
-    // After the conflict, the reload should still find the row (it was NOT
-    // closed by this admin's failed PATCH).
-    return envelope(200, { status: "received", reports: [REPORT_A], nextCursor: null });
+    return envelope(200, {
+      status: "received",
+      reports: getCalls === 1 ? [REPORT_A] : [],
+      nextCursor: null,
+    });
   };
   stubFetch();
 
@@ -184,15 +193,40 @@ test("RED-TEAM (J): 409 report_conflict keeps the row, explains it, and reloads"
   const article = screen.getByText("report-a").closest("article");
   fireEvent.click(within(article as HTMLElement).getByRole("button", { name: /^close$/i }));
 
-  await waitFor(() => {
-    assert.match(
-      screen.getByRole("alert").textContent ?? "",
-      /another admin/i,
-    );
-  });
-  // Row is still present — never removed optimistically or on a conflict.
-  assert.ok(screen.getByText("report-a"));
+  // The row is genuinely gone once the reload completes...
+  await waitFor(() => assert.equal(screen.queryByText("report-a"), null));
+  // ...but the conflict notice survived the loading state the reload passed
+  // through, and is still on screen once it lands — never scoped to a row
+  // that no longer exists.
+  assert.match(screen.getByText(/another admin/i).textContent ?? "", /another admin/i);
+  assert.equal(screen.queryByText("report-a"), null);
   assert.ok(getCalls >= 2, "a conflict must trigger a reload GET");
+});
+
+test("invariant 22: the conflict notice clears on the next user action (switching tabs)", async () => {
+  let getCalls = 0;
+  handler = async (_input, init) => {
+    if (init?.method === "PATCH") {
+      return envelope(409, errorBody("report_conflict", "Another admin already changed this report."));
+    }
+    getCalls += 1;
+    return envelope(200, {
+      status: "received",
+      reports: getCalls === 1 ? [REPORT_A] : [],
+      nextCursor: null,
+    });
+  };
+  stubFetch();
+
+  render(<ModerationReportsClient />);
+  await waitFor(() => assert.ok(screen.getByText("report-a")));
+
+  const article = screen.getByText("report-a").closest("article");
+  fireEvent.click(within(article as HTMLElement).getByRole("button", { name: /^close$/i }));
+  await waitFor(() => assert.ok(screen.getByText(/another admin/i)));
+
+  fireEvent.click(screen.getByRole("tab", { name: /reviewed/i }));
+  await waitFor(() => assert.equal(screen.queryByText(/another admin/i), null));
 });
 
 test("an error other than report_conflict keeps the row and shows the error, without reloading it away", async () => {
