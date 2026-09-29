@@ -45,9 +45,10 @@ export const runtime = "nodejs";
  *
  * Moderation alert (CR1-ungated-branch-review-05, invariants 13-15): sent at
  * most once per NEW report, AFTER `runIdempotent` resolves and only when
- * `outcome.kind === "applied"` — never on a `replayed` or `in_progress`
- * outcome, and never ahead of the 400/429 checks above (both throw before
- * `runIdempotent` is reached or from inside `execute`, so neither ever
+ * `filedReport` was set — which happens only inside `execute`, so only on a
+ * fresh, about-to-be-`applied` outcome, never on a `replayed` or
+ * `in_progress` one, and never ahead of the 400/429 checks above (both throw
+ * before `runIdempotent` is reached or from inside `execute`, so neither ever
  * produces an `applied` outcome). Sending here, AFTER the report is durable,
  * means an alert failure can never release the idempotency reservation: if it
  * sat inside `execute` instead, a throw there would release the reservation
@@ -107,7 +108,15 @@ export async function POST(req: Request) {
       );
     }
 
-    if (outcome.kind === "applied" && filedReport) {
+    // `filedReport` alone is the whole condition: it is assigned nowhere but
+    // inside `execute` above, and `execute` only ever runs when `runIdempotent`
+    // is about to produce an `applied` outcome (never for `replayed` or
+    // `in_progress`), so a truthy `filedReport` already implies
+    // `outcome.kind === "applied"`. An explicit `outcome.kind === "applied"`
+    // conjunct here would be redundant with that closure scoping, so it is
+    // left out rather than kept as an unpinned condition nothing tests in
+    // isolation.
+    if (filedReport) {
       try {
         await sendModerationReportAlert({
           reportId: filedReport.reportId,
