@@ -33,6 +33,10 @@ import {
 import type { BookUserNotebookEntryItem, HighlightAnchor, NotebookEntry } from "./types";
 
 /**
+ * Every assert.ok here carries an explicit message: without one, Node 20 builds
+ * the failure message by re-parsing the (transpiled) source line, which can spin
+ * at 100% CPU under tsx, so a regression would hang the lane instead of failing.
+ *
  * W1-BE-NOTEBOOK stage 1 (CL-047, CL-100): the pure data layer behind first-class
  * notebook notes, bookmarks and unanchored Share/Action captures. Every test here
  * was written first and recorded failing at base 3cd307a6a (the module did not
@@ -145,7 +149,10 @@ function seqIds(...ids: string[]): () => string {
 
 test("keys: first-class entry, bookmark-uniqueness and capture SKs are deterministic and distinct from highlight rows", () => {
   assert.equal(notebookEntrySk("note", UUID_A), `NOTEBOOK_ENTRY#note#${UUID_A}`);
-  assert.ok(notebookEntrySk("bookmark", UUID_A).startsWith(NOTEBOOK_ENTRY_SK_PREFIX));
+  assert.ok(
+    notebookEntrySk("bookmark", UUID_A).startsWith(NOTEBOOK_ENTRY_SK_PREFIX),
+    "every first-class entry SK is under NOTEBOOK_ENTRY_SK_PREFIX",
+  );
   assert.equal(notebookCaptureSk(CAPTURE_ID), notebookEntrySk("capture", CAPTURE_ID));
   assert.equal(
     notebookBookmarkUniqueSk("atomic-habits", 3),
@@ -155,8 +162,11 @@ test("keys: first-class entry, bookmark-uniqueness and capture SKs are determini
   assert.notEqual(notebookBookmarkUniqueSk("atomic-habits", 3), notebookBookmarkUniqueSk("atomic-habits", 4));
   assert.notEqual(notebookBookmarkUniqueSk("atomic-habits", 3), notebookBookmarkUniqueSk("deep-work", 3));
   // The uniqueness marker must never be listed as an entry row.
-  assert.ok(!notebookBookmarkUniqueSk("atomic-habits", 3).startsWith(NOTEBOOK_ENTRY_SK_PREFIX));
-  assert.ok(!NOTEBOOK_ENTRY_SK_PREFIX.startsWith("HIGHLIGHT#"));
+  assert.ok(
+    !notebookBookmarkUniqueSk("atomic-habits", 3).startsWith(NOTEBOOK_ENTRY_SK_PREFIX),
+    "a bookmark uniqueness marker is never listed as an entry row",
+  );
+  assert.ok(!NOTEBOOK_ENTRY_SK_PREFIX.startsWith("HIGHLIGHT#"), "entry rows never collide with highlight rows");
 });
 
 // ── A. Note create validation and projection ─────────────────────────────────
@@ -213,9 +223,9 @@ test("note create accepts content with null or integer chapterNumber and project
   assert.equal(entry.bookTitle, "atomic-habits", "bookTitle defaults to bookId (highlight convention)");
   assert.equal(entry.mutable, true);
   // Absent optional fields are omitted, not null.
-  assert.ok(!("snippet" in entry));
-  assert.ok(!("color" in entry));
-  assert.ok(!("anchor" in entry));
+  assert.ok(!("snippet" in entry), "an absent snippet is omitted");
+  assert.ok(!("color" in entry), "an absent color is omitted");
+  assert.ok(!("anchor" in entry), "an absent anchor is omitted");
 });
 
 test("note create validation: content bounds, chapterNumber, tags, snippet clip, anchor, color, titles", () => {
@@ -569,9 +579,15 @@ test("applyNoteUpdate keeps identity and createdAt, applies the patch, and alway
 
   // A clock that has not advanced (or went backwards) still yields a later updatedAt.
   const sameInstant = applyNoteUpdate(item, { color: "green" }, T0);
-  assert.ok(Date.parse(sameInstant.updatedAt) > Date.parse(item.updatedAt));
+  assert.ok(
+    Date.parse(sameInstant.updatedAt) > Date.parse(item.updatedAt),
+    `updatedAt must move later when the clock has not advanced (got ${sameInstant.updatedAt})`,
+  );
   const backwards = applyNoteUpdate(item, { color: "green" }, "2026-09-01T00:00:00.000Z");
-  assert.ok(Date.parse(backwards.updatedAt) > Date.parse(item.updatedAt));
+  assert.ok(
+    Date.parse(backwards.updatedAt) > Date.parse(item.updatedAt),
+    `updatedAt must move later when the clock went backwards (got ${backwards.updatedAt})`,
+  );
   assert.equal(item.updatedAt, T0, "the input item is not mutated");
 });
 
@@ -666,7 +682,7 @@ test("buildFirstClassNotebookEntries omits captures unless include=captures; par
   );
   const withCaptures = buildFirstClassNotebookEntries(items, { includeCaptures: true });
   assert.deepEqual(withCaptures.map((e) => e.type).sort(), ["bookmark", "capture", "note"]);
-  assert.ok(withCaptures.every((e) => e.mutable === true));
+  assert.ok(withCaptures.every((e) => e.mutable === true), "every first-class entry is mutable");
 
   assert.deepEqual(parseNotebookIncludes([]), { captures: false });
   assert.deepEqual(parseNotebookIncludes(["captures"]), { captures: true });

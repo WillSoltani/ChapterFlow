@@ -166,7 +166,10 @@ test("note create, update and delete round-trip; list paginates past one 1MB pag
   const updated = await repo.updateNotebookNote(TABLE_NAME, userId, noteId, { content: "Edited.", tags: ["x"] });
   assert.equal(updated.content, "Edited.");
   assert.deepEqual(updated.tags, ["x"]);
-  assert.ok(Date.parse(updated.updatedAt) > Date.parse(created.body.entry.updatedAt!));
+  assert.ok(
+    Date.parse(updated.updatedAt) > Date.parse(created.body.entry.updatedAt!),
+    "a note update moves updatedAt later",
+  );
   const reread = await repo.getNotebookEntryItem(TABLE_NAME, userId, "note", noteId);
   assert.equal(reread?.content, "Edited.");
 
