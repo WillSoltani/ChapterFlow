@@ -475,8 +475,10 @@ test("native inventory equals the verified 83-operation / 92-producer iOS source
   // moderation-report.post), moving them from blocked to partial: 61 -> 65
   // partial, 22 -> 18 blocked. Re-pin, never relax: partial may only grow and
   // blocked may only shrink as backend routes land.
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 65);
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 18);
+  // W1-BE-PROFILE-PREFS implemented GET /book/users/{userId}/profile, moving
+  // public-profile.get from blocked to partial: 65 -> 66 partial, 18 -> 17 blocked.
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 66);
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 17);
 });
 
 test("shared expected-missing route paths form a unique provenance input set", () => {
@@ -496,11 +498,12 @@ test("shared expected-missing route paths form a unique provenance input set", (
   // path" — an accident of the drift set, not an invariant worth keeping (the
   // goal is zero missing routes). Pinning the EXACT remaining set is strictly
   // stronger than the old count bound: it fails on any addition OR removal.
+  // W1-BE-PROFILE-PREFS implemented /book/users/{userId}/profile, removing it
+  // from the set.
   assert.deepEqual([...paths].sort(), [
     "app/app/api/book/me/gifts/route.ts",
     "app/app/api/book/me/referrals/apply/route.ts",
     "app/app/api/book/me/referrals/route.ts",
-    "app/app/api/book/users/[userId]/profile/route.ts",
   ]);
 });
 
@@ -726,7 +729,8 @@ test("recent-auth routes that bypass the active-user guard use the precise auth 
 test("every blocker has closed resolution ownership and decision metadata", () => {
   const blocked = buildBundle().operations.filter((operation) => operation.coverage === "blocked");
   // 22 -> 18: the four user-safety operations are implemented (WP-BE-MODERATION-01).
-  assert.equal(blocked.length, 18);
+  // 18 -> 17: public-profile.get is implemented (W1-BE-PROFILE-PREFS).
+  assert.equal(blocked.length, 17);
   const validOwners = new Set([
     "ios",
     "backend",
@@ -1200,13 +1204,97 @@ test("all missing-route blockers fail closed against their expected route path",
     (operation) => operation.blocker?.kind === "missing_route"
   );
   // 8 -> 4: the four user-safety routes now exist on disk (WP-BE-MODERATION-01).
-  // The remaining four are separate, out-of-scope drifts — notably
-  // /book/users/{userId}/profile.
-  assert.equal(missingRoutes.length, 4);
+  // 4 -> 3: /book/users/{userId}/profile now exists (W1-BE-PROFILE-PREFS). The
+  // remaining three are separate, out-of-scope drifts.
+  assert.equal(missingRoutes.length, 3);
   for (const operation of missingRoutes) {
     assert.ok(operation.blocker?.expectedRouteSource, operation.id);
     assert.equal(existsSync(resolve(repoRoot, operation.blocker.expectedRouteSource)), false);
   }
+});
+
+test("public-profile.get is a matched partial operation with the brief's 200, 403 and 404 bodies", async () => {
+  const { BLOCK_REFUSAL_MESSAGE } = await import("../_lib/safety-core");
+  const { PUBLIC_PROFILE_FIELDS, PUBLIC_PROFILE_NOT_FOUND_MESSAGE } = await import(
+    "../_lib/public-profile-core"
+  );
+  const operation = buildBundle().operations.find(
+    (candidate) => candidate.id === "public-profile.get"
+  );
+  assert.ok(operation, "public-profile.get must be registered");
+  assert.equal(operation.coverage, "partial");
+  assert.equal(operation.blocker, undefined);
+  assert.equal(operation.method, "GET");
+  assert.equal(operation.routeTemplate, "/book/users/{userId}/profile");
+  assert.equal(operation.cache.class, "private");
+  assert.equal(operation.idempotency.class, "safe_read");
+  assert.equal(operation.backend?.routeSource, "app/app/api/book/users/[userId]/profile/route.ts");
+  assert.equal(operation.backend?.exportedMethod, "GET");
+  assert.equal(existsSync(resolve(repoRoot, operation.backend.routeSource)), true);
+  assert.ok(
+    operation.backend.sourceFiles.some(
+      (source) =>
+        source.path === "app/app/api/book/_lib/public-profile-core.ts" &&
+        source.role === "response_builder"
+    ),
+    "the projection core must be fenced"
+  );
+  assert.deepEqual(
+    operation.nativeRequestFixtures.map((request) => [request.operationVariantId, request.compatibility]),
+    [["public-profile.get:getpublicprofile", "canonical"]]
+  );
+
+  assert.ok(operation.fixtures?.success.payload.kind === "json");
+  assert.equal(operation.fixtures.success.status, 200);
+  assert.deepEqual(operation.fixtures.success.headers, [
+    { name: "Cache-Control", value: "private, no-store" },
+  ]);
+  const body = operation.fixtures.success.payload.value as { profile: Record<string, unknown> };
+  assert.deepEqual(body, {
+    profile: {
+      userId: "user-partner-synthetic",
+      displayName: "Synthetic Partner",
+      avatarUrl: null,
+      avatarEmoji: null,
+      tier: "analyst",
+      currentStreak: null,
+      booksFinished: null,
+      equippedFrame: null,
+      equippedTheme: null,
+      badgeCount: 3,
+      joinedAt: "2026-01-01T00:00:00.000Z",
+    },
+  });
+  assert.deepEqual(Object.keys(body.profile), [...PUBLIC_PROFILE_FIELDS]);
+
+  const errors = operation.fixtures.errors;
+  const blockedError = errors.find((error) => error.status === 403);
+  const notFoundError = errors.find((error) => error.status === 404);
+  assert.equal(blockedError?.code, "blocked");
+  assert.equal(
+    (blockedError?.body as { error: { message: string } } | undefined)?.error.message,
+    BLOCK_REFUSAL_MESSAGE
+  );
+  assert.equal(notFoundError?.code, "not_found");
+  assert.equal(
+    (notFoundError?.body as { error: { message: string } } | undefined)?.error.message,
+    PUBLIC_PROFILE_NOT_FOUND_MESSAGE
+  );
+});
+
+test("public-profile.get no longer carries a missing-route blocker or resolution", () => {
+  const operation = nativeContractOperationDefinitions.find(
+    (candidate) => candidate.id === "public-profile.get"
+  );
+  assert.ok(operation);
+  assert.equal(operation.coverage, "partial");
+  assert.equal(operation.blocker, undefined);
+  assert.equal(
+    nativeContractExpectedMissingInputPaths(nativeContractOperationDefinitions).some((path) =>
+      path.includes("users/[userId]/profile")
+    ),
+    false
+  );
 });
 
 test("drift canary rejects a changed route hash", () => {

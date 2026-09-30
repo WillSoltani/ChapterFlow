@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "61d481d868ed1798261dba7f6495a32b2359ce16c4e951deda9cdfdbfd48d0c7",
+    "generatorTreeDigest": "446e78f0677444c7cd9b16cefd46b3ba09740772d7fadef72251826a747b1e84",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -9608,17 +9608,17 @@
           "body": {
             "kind": "none"
           },
-          "compatibility": "client_drift",
+          "compatibility": "canonical",
           "notes": "Synthetic request derived from the named native producer."
         }
       ],
       "cache": {
         "class": "private",
-        "notes": "No cache was observed."
+        "notes": "Private no-store response; served only to the owner and their active reading partner (OD-11)."
       },
       "idempotency": {
         "class": "safe_read",
-        "notes": "Safe read if implemented."
+        "notes": "Safe read: never creates a streak, tier, profile or settings row for either user."
       },
       "responseContract": {
         "iosModels": [
@@ -9628,7 +9628,7 @@
         "decoders": [
           "Decodable<PublicProfileResponse|PublicProfile>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "Every profile key is always present. currentStreak and booksFinished are null unless the owner's settings.privacy.publicProfile.showStreak / showBooksFinished is exactly true (absent settings mean hidden), and currentStreak is also null when the owner has no stored streak row. avatarUrl, avatarEmoji, equippedFrame and equippedTheme are always null in v1. displayName and joinedAt are null when not stored. Additive unknown fields are allowed.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -9657,27 +9657,224 @@
         "getPublicProfile@Packages/Networking/Sources/Networking/Endpoint.swift:323",
         "LiveSocialRepository.swift:45"
       ],
-      "coverage": "blocked",
+      "coverage": "partial",
       "gaps": [
         {
-          "kind": "missing_route",
-          "reason": "No backend /book/users/[userId]/profile route exists."
+          "kind": "response_path_execution",
+          "reason": "The response path has no exported hermetic serializer seam."
+        },
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
         }
       ],
-      "blocker": {
-        "kind": "missing_route",
-        "reason": "No backend /book/users/[userId]/profile route exists.",
-        "evidence": [
-          "backend tree at behavior revision 968ff67 contains no users profile route"
-        ],
-        "resolution": {
-          "owner": "product_or_security_decision",
-          "rationale": "A public-profile route cannot be added until field visibility, block enforcement, and privacy defaults are approved.",
-          "dependency": "WP-SAFE-01 and WP-PRIV-01",
-          "decisionRequired": true,
-          "unresolvedDecision": "Approve the public profile field allowlist, privacy defaults, and block/moderation enforcement."
+      "fixtures": {
+        "request": {
+          "operationVariantId": "public-profile.get:getpublicprofile",
+          "producerEvidence": [
+            "getPublicProfile@Packages/Networking/Sources/Networking/Endpoint.swift:323"
+          ],
+          "pathParameters": {
+            "userId": "userId-synthetic"
+          },
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "none"
+          },
+          "compatibility": "canonical",
+          "notes": "Synthetic request derived from the named native producer."
         },
-        "expectedRouteSource": "app/app/api/book/users/[userId]/profile/route.ts"
+        "requestVariants": [
+          {
+            "operationVariantId": "public-profile.get:getpublicprofile",
+            "producerEvidence": [
+              "getPublicProfile@Packages/Networking/Sources/Networking/Endpoint.swift:323"
+            ],
+            "pathParameters": {
+              "userId": "userId-synthetic"
+            },
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "none"
+            },
+            "compatibility": "canonical",
+            "notes": "Synthetic request derived from the named native producer."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Cache-Control",
+              "value": "private, no-store"
+            }
+          ],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "profile": {
+                "userId": "user-partner-synthetic",
+                "displayName": "Synthetic Partner",
+                "avatarUrl": null,
+                "avatarEmoji": null,
+                "tier": "analyst",
+                "currentStreak": null,
+                "booksFinished": null,
+                "equippedFrame": null,
+                "equippedTheme": null,
+                "badgeCount": 3,
+                "joinedAt": "2026-01-01T00:00:00.000Z"
+              }
+            }
+          },
+          "requiredAuthorityFields": []
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_public_profile_get"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_public_profile_get"
+              }
+            }
+          },
+          {
+            "status": 403,
+            "code": "blocked",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "blocked",
+                "message": "This action isn't available between these accounts.",
+                "requestId": "req_synthetic_public_profile_get_blocked"
+              }
+            }
+          },
+          {
+            "status": 404,
+            "code": "not_found",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "not_found",
+                "message": "Profile not found.",
+                "requestId": "req_synthetic_public_profile_get_not_found"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/users/[userId]/profile/route.ts",
+        "exportedMethod": "GET",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/users/[userId]/profile/route.ts",
+            "role": "route",
+            "sourceSha256": "d85b802f6de321546623fa83c080f0f8ddb1b377409d2b108e87bda168d3e237"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/public-profile-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "bb180beb525f644fc6332d22d2f21bad5571fdd30d9f4e0589b153fda97905c5"
+          },
+          {
+            "path": "app/app/api/book/_lib/user-profile-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "13123b61233d4375f8ec10dc4713fe081105561be9378e5111c3e4b311d534f4"
+          },
+          {
+            "path": "app/app/api/book/_lib/user-settings-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+          },
+          {
+            "path": "app/app/api/book/_lib/streak-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "6306b93b1d224f4fb554c8c89a58deca7f690abe4705a568b019ab4022976061"
+          },
+          {
+            "path": "app/app/api/book/_lib/tier-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "cd9fa51acaeb25266dc4e87b4997251458a75565b2a3b88bf7493f8610e0ebe2"
+          },
+          {
+            "path": "app/app/api/book/_lib/book-metrics-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "d0dd94f23ce8f1f4199f9b680b8108873e14fbc84fa7123e33e11f43a1a4ace0"
+          },
+          {
+            "path": "app/app/api/book/_lib/progress-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "9444f9a2188e0f4281c605ad1ff3faab1932f5109841f1b8d5a22e779bc426b8"
+          },
+          {
+            "path": "app/app/api/book/_lib/safety-core.ts",
+            "role": "auth_policy",
+            "sourceSha256": "9e1364d21fd55b3d69d6bd46a676d1fe8c237cb8e7fbf1f4b982c14b09cfe259"
+          },
+          {
+            "path": "app/app/api/book/_lib/block-repo.ts",
+            "role": "auth_policy",
+            "sourceSha256": "ee9f3099491fbf763571d4b000a2446328aaf170f37fdc9de5decdfb3ae93e33"
+          },
+          {
+            "path": "app/app/api/book/_lib/pair-repo.ts",
+            "role": "auth_policy",
+            "sourceSha256": "c6a61cdee35bdd8f8eb9e8aa991e462c617a5392035b3648305136a42a97dbb3"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-repo.ts",
+            "role": "auth_policy",
+            "sourceSha256": "c0b205d06919a95cee1339941602b4169834f5124f32e58137afcd1507160380"
+          }
+        ],
+        "serializerProof": {
+          "kind": "source_fenced",
+          "reason": "The response path has no exported hermetic serializer seam."
+        }
       }
     },
     {
