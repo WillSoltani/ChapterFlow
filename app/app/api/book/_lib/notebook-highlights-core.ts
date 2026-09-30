@@ -237,6 +237,9 @@ export function highlightItemToNotebookEntry(item: BookUserHighlightItem): Noteb
     color: item.color,
     snippet: item.snippet,
     anchor: item.anchor,
+    // W1-BE-NOTEBOOK (Invariant 9): a highlight is a first-class row that
+    // PATCH/DELETE address, so it is mutable.
+    mutable: true,
   };
 }
 

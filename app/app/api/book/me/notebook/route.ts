@@ -13,6 +13,12 @@ import { BookApiError } from "@/app/app/api/book/_lib/errors";
 import { queryChapterStatesForNotebook } from "@/app/app/api/book/_lib/book-state-repo";
 import { queryCommitmentItemsForNotebook } from "@/app/app/api/book/_lib/commitment-repo";
 import { loadNotebookReads } from "@/app/app/api/book/_lib/notebook-read-core";
+import {
+  buildFirstClassNotebookEntries,
+  filterNotebookEntries,
+  parseNotebookIncludes,
+} from "@/app/app/api/book/_lib/notebook-entries-core";
+import { listNotebookEntryItems } from "@/app/app/api/book/_lib/notebook-entry-repo";
 import { buildChapterStateNotebookEntries } from "@/app/app/api/book/_lib/notebook-entries";
 import { paginateArray, parseListPaginationParams } from "@/app/app/api/book/_lib/list-pagination-core";
 import {
@@ -70,18 +76,23 @@ export async function GET(req: Request) {
     const bookIdFilter = url.searchParams.get("bookId");
     const chapterFilter = parseChapterFilter(url);
     const searchFilter = url.searchParams.get("search")?.toLowerCase();
+    // W1-BE-NOTEBOOK (Invariant 8): captures are returned only on request.
+    const includes = parseNotebookIncludes(url.searchParams.getAll("include"));
 
-    // WS4-009: the three reads below are independent (no read depends on
-    // another's result), so fan them out concurrently instead of paying each
-    // one's full round-trip serially.
+    // WS4-009: the reads below are independent (no read depends on another's
+    // result), so fan them out concurrently instead of paying each one's full
+    // round-trip serially. W1-BE-NOTEBOOK adds the first-class notebook-entry
+    // read (notes, bookmarks, captures) to the same fail-together fan-out.
     const {
       chapterStates: chapterStatesItems,
       commitments: commitmentItems,
       highlights,
+      notebookEntries,
     } = await loadNotebookReads({
       chapterStates: () => queryChapterStatesForNotebook(tableName, user.sub),
       commitments: () => queryCommitmentItemsForNotebook(tableName, user.sub),
       highlights: () => listHighlights(tableName, user.sub),
+      notebookEntries: () => listNotebookEntryItems(tableName, user.sub),
     });
 
     const entries: NotebookEntry[] = [];
@@ -132,6 +143,8 @@ export async function GET(req: Request) {
         content: `${item.ifThenPlan}\n\nFollow-through: ${reflection}`,
         tags: [],
         createdAt: (item.followThroughSubmittedAt as string) || "",
+        // Derived from a commitment's follow-through: read-only (Invariant 9).
+        mutable: false,
       });
     }
 
@@ -145,23 +158,20 @@ export async function GET(req: Request) {
       }),
     );
 
-    // Apply the chapter filter uniformly to the derived (note/bookmark/
-    // commitment) entries too. No-op when the param is absent, so existing
-    // callers see unchanged results.
-    let filtered = entries;
-    if (chapterFilter != null) {
-      filtered = filtered.filter((e) => e.chapterNumber === chapterFilter);
-    }
+    // First-class notes, bookmarks and (only with include=captures) captures.
+    entries.push(
+      ...buildFirstClassNotebookEntries(notebookEntries, { includeCaptures: includes.captures }),
+    );
 
-    // Apply search filter
-    if (searchFilter) {
-      filtered = filtered.filter(
-        (e) =>
-          e.content.toLowerCase().includes(searchFilter) ||
-          e.bookTitle.toLowerCase().includes(searchFilter) ||
-          e.chapterTitle.toLowerCase().includes(searchFilter),
-      );
-    }
+    // Apply the bookId / chapter / search filters uniformly to every entry type.
+    // Null-safe: a null bookId or chapterNumber never matches its filter, and a
+    // null title never throws (Invariant 11). Absent params are no-ops, so
+    // existing callers see unchanged results.
+    const filtered = filterNotebookEntries(entries, {
+      bookId: bookIdFilter,
+      chapter: chapterFilter,
+      search: searchFilter,
+    });
 
     // Sort by date descending
     filtered.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));

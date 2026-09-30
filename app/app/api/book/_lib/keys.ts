@@ -595,6 +595,46 @@ export function highlightSk(highlightId: string): string {
 /** SK prefix matching EVERY highlight row under a user partition (`begins_with`). */
 export const HIGHLIGHT_SK_PREFIX = "HIGHLIGHT#";
 
+// ── First-class notebook entry keys (W1-BE-NOTEBOOK — notes, bookmarks, captures) ──
+//
+// All rows live under the user partition `bookUserPk(sub)`, so the account-erasure
+// partition sweep removes them. No retention case: the default (durable, ttl:false)
+// matches highlights — a user's notes must never silently expire.
+
+/** SK prefix matching EVERY first-class notebook entry row (`begins_with`). */
+export const NOTEBOOK_ENTRY_SK_PREFIX = "NOTEBOOK_ENTRY#";
+
+/**
+ * SK for one first-class notebook entry. `entryId` is a server-minted uuid for a
+ * note or bookmark and the extension-minted `captureId` for a capture, so the
+ * public id `<entryType>:<entryId>` maps to exactly one row.
+ */
+export function notebookEntrySk(
+  entryType: "note" | "bookmark" | "capture",
+  entryId: string,
+): string {
+  return `${NOTEBOOK_ENTRY_SK_PREFIX}${entryType}#${entryId}`;
+}
+
+/**
+ * SK for a capture row, keyed by its extension-minted `captureId`: a conditional
+ * put on it is what makes a repeated capture upload first-write-wins.
+ */
+export function notebookCaptureSk(captureId: string): string {
+  return notebookEntrySk("capture", captureId);
+}
+
+/**
+ * Deterministic uniqueness-marker SK for a first-class bookmark on
+ * (bookId, chapterNumber). Written in the same transaction as the bookmark row
+ * (condition `attribute_not_exists`), it holds the owning `entryId` so a second
+ * create finds and returns the existing bookmark. Deliberately NOT under
+ * `NOTEBOOK_ENTRY_SK_PREFIX`, so listing entries never returns a marker.
+ */
+export function notebookBookmarkUniqueSk(bookId: string, chapterNumber: number): string {
+  return `NOTEBOOK_BOOKMARK_KEY#${bookId}#${padChapterNumber(chapterNumber)}`;
+}
+
 // ── AI Chat keys (Feature #16) ───────────────────────────────────────────────
 
 export function aiQuestionCountSk(date: string): string {

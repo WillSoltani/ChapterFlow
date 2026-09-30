@@ -777,7 +777,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
+            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
           }
         ],
         "serializerProof": {
@@ -1507,7 +1507,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
+            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -2168,7 +2168,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
+            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -2721,7 +2721,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
+            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -4945,7 +4945,7 @@
             {
               "path": "app/app/api/book/me/notebook/route.ts",
               "role": "route",
-              "sourceSha256": "c9a97d54e3328d9e329d72537eb883ee26466801aae6aeb75b14b442af1e091e"
+              "sourceSha256": "d37f7b138792a78846565f5307a366c62e63e3a9e7319b74107199146476df95"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
@@ -5841,7 +5841,7 @@
           {
             "path": "app/app/api/book/me/notebook/route.ts",
             "role": "route",
-            "sourceSha256": "c9a97d54e3328d9e329d72537eb883ee26466801aae6aeb75b14b442af1e091e"
+            "sourceSha256": "d37f7b138792a78846565f5307a366c62e63e3a9e7319b74107199146476df95"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -5861,7 +5861,7 @@
           {
             "path": "app/app/api/book/_lib/notebook-entries.ts",
             "role": "response_builder",
-            "sourceSha256": "23deb87614d2a86578608c6fd93ab91f6088afac71ea57e9de413c327d8d97a7"
+            "sourceSha256": "722ce46b4ee4db815101cb5883dc4d8873651ed2b4814549f7e581b84f518153"
           }
         ],
         "serializerProof": {
@@ -8907,7 +8907,7 @@
           {
             "path": "app/app/api/book/_lib/keys.ts",
             "role": "schema",
-            "sourceSha256": "3bf32afcb8607dda25daca9331bb67b757e868040a25dff574ecc77663b887a2"
+            "sourceSha256": "6416c7cebefab5e8b4667ae1e025357221419f51579c7f130f44717c84355098"
           }
         ],
         "serializerProof": {
@@ -9971,7 +9971,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
+            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
           }
         ],
         "serializerProof": {
@@ -10329,7 +10329,7 @@
             {
               "path": "app/app/api/book/me/notebook/route.ts",
               "role": "route",
-              "sourceSha256": "c9a97d54e3328d9e329d72537eb883ee26466801aae6aeb75b14b442af1e091e"
+              "sourceSha256": "d37f7b138792a78846565f5307a366c62e63e3a9e7319b74107199146476df95"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
@@ -14795,7 +14795,7 @@
           {
             "path": "app/app/api/book/me/notebook/route.ts",
             "role": "route",
-            "sourceSha256": "c9a97d54e3328d9e329d72537eb883ee26466801aae6aeb75b14b442af1e091e"
+            "sourceSha256": "d37f7b138792a78846565f5307a366c62e63e3a9e7319b74107199146476df95"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -14815,7 +14815,7 @@
           {
             "path": "app/app/api/book/_lib/notebook-entries.ts",
             "role": "response_builder",
-            "sourceSha256": "23deb87614d2a86578608c6fd93ab91f6088afac71ea57e9de413c327d8d97a7"
+            "sourceSha256": "722ce46b4ee4db815101cb5883dc4d8873651ed2b4814549f7e581b84f518153"
           }
         ],
         "serializerProof": {
@@ -17020,7 +17020,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "9825fdf40df38673a077cc618d733805278b6caeeab15054efe9be058f9aa5b0"
+            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
           }
         ],
         "serializerProof": {

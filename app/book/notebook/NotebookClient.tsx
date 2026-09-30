@@ -67,8 +67,10 @@ export function NotebookClient() {
       result = result.filter(
         (e) =>
           e.content.toLowerCase().includes(q) ||
-          e.bookTitle.toLowerCase().includes(q) ||
-          e.chapterTitle.toLowerCase().includes(q),
+          // Titles are null for unanchored entries (W1-BE-NOTEBOOK widened
+          // NotebookEntry); search them as "" rather than throwing.
+          (e.bookTitle ?? "").toLowerCase().includes(q) ||
+          (e.chapterTitle ?? "").toLowerCase().includes(q),
       );
     }
     return result;
@@ -81,10 +83,13 @@ export function NotebookClient() {
       { bookId: string; bookTitle: string; entries: NotebookEntry[] }
     >();
     for (const e of filtered) {
+      // The page never requests include=captures, so every entry it receives
+      // has a bookId; "" only keeps the grouping total over the widened type.
+      const bookId = e.bookId ?? "";
       const g =
-        map.get(e.bookId) ?? { bookId: e.bookId, bookTitle: e.bookTitle, entries: [] };
+        map.get(bookId) ?? { bookId, bookTitle: e.bookTitle ?? bookId, entries: [] };
       g.entries.push(e);
-      map.set(e.bookId, g);
+      map.set(bookId, g);
     }
     return Array.from(map.values());
   }, [filtered]);

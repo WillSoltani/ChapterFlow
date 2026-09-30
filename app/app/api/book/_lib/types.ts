@@ -934,7 +934,19 @@ export type NotebookEntryType =
   | "reflection"
   | "bookmark"
   | "commitment"
-  | "highlight";
+  | "highlight"
+  | "capture";
+
+/**
+ * Entry types a client can create as first-class account rows through
+ * `POST /book/me/notebook` besides highlights (W1-BE-NOTEBOOK, CL-047/CL-100).
+ * Their ids are `<type>:<uuid>`; a capture's uuid is the extension-minted
+ * `captureId`.
+ */
+export type NotebookFirstClassEntryType = "note" | "bookmark" | "capture";
+
+/** What a Share/Action extension captured (mirrors iOS `ImportedCapture.kind`). */
+export type NotebookCaptureKind = "text" | "link" | "askQuery";
 
 /**
  * Highlight colours the iOS reader may tag a selection with. A small closed
@@ -961,19 +973,76 @@ export type HighlightAnchor = {
 export type NotebookEntry = {
   id: string;
   type: NotebookEntryType;
-  bookId: string;
-  bookTitle: string;
-  chapterNumber: number;
-  chapterTitle: string;
+  /** null only for an unanchored capture. */
+  bookId: string | null;
+  /** null only when `bookId` is null. */
+  bookTitle: string | null;
+  /** null for a book-level note and an unanchored capture; never matches `chapter=`. */
+  chapterNumber: number | null;
+  /** null exactly when `chapterNumber` is null (never "Chapter null"). */
+  chapterTitle: string | null;
   content: string;
   tags: string[];
   createdAt: string;
-  // Highlight-only fields (Feature B6). Present ONLY on `type: "highlight"`
-  // entries; omitted for every existing entry type, which keeps the existing
-  // note/bookmark/commitment shape unchanged.
+  /** Present on highlights' stored rows and on first-class notes, bookmarks and captures. */
+  updatedAt?: string;
+  /**
+   * true for highlights and first-class notes, bookmarks and captures (PATCH /
+   * DELETE address them); false for entries derived from chapter state
+   * (`note:<bookId>:<n>`, `bookmark:<bookId>:<n>:<i>`) and for `commitment:*`.
+   */
+  mutable: boolean;
+  // Anchoring fields: highlights (Feature B6) and, when the client sent them,
+  // first-class notes (snippet/color/anchor) and bookmarks (snippet/anchor).
+  // Omitted when absent, so derived note/bookmark/commitment entries keep their
+  // original shape.
   color?: HighlightColor;
   snippet?: string;
   anchor?: HighlightAnchor;
+  // Capture-only fields (CL-100). Present ONLY on `type: "capture"` entries;
+  // keys mirror iOS `ImportedCapture` (`text` → `content`).
+  kind?: NotebookCaptureKind;
+  userNote?: string;
+  sourceTitle?: string;
+  sourceURL?: string;
+  capturedAt?: string;
+};
+
+/**
+ * Persisted first-class notebook entry (note, bookmark or capture). Lives under
+ * the user partition (`BOOKUSER#<sub>`) keyed
+ * `NOTEBOOK_ENTRY#<entryType>#<entryId>` (see `notebookEntrySk`), so the
+ * account-erasure partition sweep reaches it and one begins_with Query lists
+ * every first-class entry. A bookmark also owns a uniqueness marker row
+ * (`notebookBookmarkUniqueSk`) so an account holds at most one first-class
+ * bookmark per (bookId, chapterNumber).
+ *
+ * Titles are stored exactly as the client sent them (null when absent); the
+ * defaults (`bookTitle` → `bookId`, `chapterTitle` → `Chapter <n>`) are applied
+ * only by the projection in notebook-entries-core.ts.
+ */
+export type BookUserNotebookEntryItem = {
+  userId: string;
+  entryType: NotebookFirstClassEntryType;
+  /** Server-minted uuid for note/bookmark; the extension-minted `captureId` for capture. */
+  entryId: string;
+  bookId: string | null;
+  bookTitle: string | null;
+  chapterNumber: number | null;
+  chapterTitle: string | null;
+  /** Note text; a bookmark's snippet (or ""); a capture's captured text. */
+  content: string;
+  tags: string[];
+  snippet?: string;
+  color?: HighlightColor;
+  anchor?: HighlightAnchor;
+  kind?: NotebookCaptureKind;
+  userNote?: string;
+  sourceTitle?: string;
+  sourceURL?: string;
+  capturedAt?: string;
+  createdAt: string;
+  updatedAt: string;
 };
 
 /**
