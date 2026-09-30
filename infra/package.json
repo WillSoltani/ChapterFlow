@@ -8,7 +8,8 @@
   "scripts": {
     "build": "tsc",
     "cdk": "cdk",
-    "test": "tsx --test lambda/lib/*.test.ts lib/*.test.ts"
+    "test": "tsx --test lambda/lib/*.test.ts lib/*.test.ts",
+    "typecheck:lambda": "tsc -p tsconfig.lambda.json"
   },
   "dependencies": {
     "aws-cdk-lib": "^2.260.0",
