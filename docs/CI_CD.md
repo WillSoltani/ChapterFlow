@@ -52,15 +52,29 @@ Default env is **`dev`**: a bare `cdk deploy` / `cdk synth` never touches prod.
   toggles. The run pauses for the `prod` GitHub Environment's required-reviewer
   approval before anything is applied, then runs the blocking health gate and
   prod-blocking deep readiness smoke in `_deploy-app.yml`.
-- **Staging is deliberately absent** from this entry point: the staging AWS
-  stacks and GitHub Environment secrets do not exist, so a prod deploy ships a
-  dev-validated commit directly rather than promoting through a staging stage.
-  `deploy.yml`'s `environment` choice is `[dev, prod]` only.
-  `_deploy-infra.yml` / `_deploy-app.yml` and `infra/lib/env-config.ts` keep
-  their `dev`/`staging`/`prod` modeling for later use — re-introducing a
-  staging promotion stage requires standing up the staging GitHub Environment
-  (scoped secrets) and AWS stacks first, then adding it back to `deploy.yml`'s
-  options.
+- **Staging is deliberately absent; deploys go direct to prod, gated on green
+  CI** (OD-06). The staging AWS stacks and GitHub Environment secrets do not
+  exist, and there is no pre-prod stack: the owner dispatches each deploy, and
+  every dispatch (dev or prod) first runs the `ci-gate` job in `deploy.yml`.
+  It runs `scripts/ci/require-green-ci.mjs`, which reads the required checks
+  from `.github/rulesets/main-branch.json` (the same list branch protection
+  uses; there is no second copy) and refuses to continue unless every one of
+  them concluded `success` on exactly the commit being deployed
+  (`github.sha`). A missing, queued, in-progress, skipped, neutral, failed,
+  cancelled or timed-out check is not green, and neither is a check-runs API
+  answer the gate cannot read. Both deploy jobs (`infra`, `app`) need the
+  gate; it has no bypass input and no `continue-on-error`. So a prod deploy
+  ships only a commit that is green in CI, after the `prod` Environment's
+  required-reviewer approval, and is then held to the blocking health gate
+  and the prod-blocking deep readiness smoke in `_deploy-app.yml`. If CI is
+  still running or a check failed or was cancelled (CI's
+  `cancel-in-progress` can cancel a run), wait for or re-run that check on
+  the same commit, then dispatch again. `deploy.yml`'s `environment` choice is
+  `[dev, prod]` only. `_deploy-infra.yml` / `_deploy-app.yml` and
+  `infra/lib/env-config.ts` keep their `dev`/`staging`/`prod` modeling for
+  later use — re-introducing a staging promotion stage requires standing up
+  the staging GitHub Environment (scoped secrets) and AWS stacks first, then
+  adding it back to `deploy.yml`'s options.
 
 ## 4) One-time AWS / GitHub setup
 
