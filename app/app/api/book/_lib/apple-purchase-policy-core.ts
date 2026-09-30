@@ -167,6 +167,86 @@ export function validateAppleNotificationEnvelopePolicy(input: {
   return null;
 }
 
+/**
+ * CL-119: the opt-in Production TestFlight notification lane. Open only on a
+ * Production deployment with APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED on.
+ * Notifications carry no user, so the QA allowlist cannot gate them; what
+ * keeps the lane to QA users is that a TestFlightSandbox reverse-map claim is
+ * created only by an allowlisted user's verify (resolveAppleStorageLane), and a
+ * lane notification without such a claim writes nothing.
+ */
+export function isAppleTestFlightSandboxNotificationLaneEnabled(
+  policy: ApplePurchasePolicy,
+): boolean {
+  return (
+    policy.environment === "Production" && policy.testFlightSandbox.enabled
+  );
+}
+
+/**
+ * Resolve a verified notification envelope to the environment it applies in.
+ * Deployment-environment notifications go through the unchanged
+ * validateAppleNotificationEnvelopePolicy. A Sandbox envelope on a Production
+ * deployment is accepted only while the TestFlight lane is enabled, for this
+ * exact bundle id; Apple omits appAppleId in Sandbox, and when present it must
+ * still match.
+ */
+export function resolveAppleNotificationEnvelope(input: {
+  bundleId: string | undefined;
+  appAppleId: number | undefined;
+  environment: string | undefined;
+  policy: ApplePurchasePolicy;
+}):
+  | { violation: ApplePurchasePolicyViolation }
+  | { violation: null; environment: AppleStoreEnvironment } {
+  if (
+    input.environment === "Sandbox" &&
+    input.policy.environment === "Production" &&
+    isAppleTestFlightSandboxNotificationLaneEnabled(input.policy)
+  ) {
+    if (input.bundleId !== input.policy.bundleId) {
+      return { violation: "bundle_mismatch" };
+    }
+    if (
+      input.appAppleId !== undefined &&
+      input.appAppleId !== input.policy.appAppleId
+    ) {
+      return { violation: "app_apple_id_mismatch" };
+    }
+    return { violation: null, environment: "Sandbox" };
+  }
+  const violation = validateAppleNotificationEnvelopePolicy(input);
+  return violation
+    ? { violation }
+    : { violation: null, environment: input.policy.environment };
+}
+
+/**
+ * The purchase policy for a notification's nested transaction. On the
+ * TestFlight lane the transaction must itself be Sandbox and pass every other
+ * rule (bundle, product, group, type, ownership) unchanged; otherwise it is
+ * exactly validateApplePurchasePolicy.
+ */
+export function validateAppleNotificationTransactionPolicy(
+  transaction: AppleTransactionInfo,
+  policy: ApplePurchasePolicy,
+  notificationEnvironment: AppleStoreEnvironment,
+): ApplePurchasePolicyViolation | null {
+  if (notificationEnvironment === policy.environment) {
+    return validateApplePurchasePolicy(transaction, policy);
+  }
+  if (
+    notificationEnvironment === "Sandbox" &&
+    isAppleTestFlightSandboxNotificationLaneEnabled(policy)
+  ) {
+    return validateApplePurchasePolicy(transaction, {
+      ...policy,
+      environment: "Sandbox",
+    });
+  }
+  return "transaction_environment_mismatch";
+}
+
 export type AppleNotificationMutationViolation =
   | "unsupported_transaction"
   | "transaction_expired";
