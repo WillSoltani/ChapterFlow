@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "d250b60e0ea7df12d2378599d1574c38e0570cbe527f14e699daaa3ae553c118",
+    "generatorTreeDigest": "9d395f867a2b9088c42c6863e8f5321882e2ce09b39f5764630ce5edcf8bf71c",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -10367,14 +10367,25 @@
             "kind": "json",
             "value": {
               "notifications": {
-                "enabled": true,
-                "reminderHour": 9,
-                "reminderMinute": 0
+                "channels": {
+                  "push": true,
+                  "email": false
+                },
+                "readingReminderEnabled": true,
+                "reminderTimeLocal": "20:00",
+                "reminderTimezone": "America/Toronto",
+                "streakReminderEnabled": true,
+                "badgeCelebrationEnabled": true,
+                "weeklyDigestEnabled": false,
+                "quietHoursEnabled": true,
+                "quietHoursStart": "22:00",
+                "quietHoursEnd": "08:00",
+                "marketingPush": false
               }
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical notifications body the route accepts (server key names plus quietHoursEnabled and marketingPush, OD-14); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends iOS-only key names and adapts to this body in W5-NOTIFY-PUSH."
         },
         {
           "operationVariantId": "settings.patch:updatesettings",
@@ -10387,13 +10398,18 @@
           "body": {
             "kind": "json",
             "value": {
-              "privacy": {
-                "analyticsParticipation": false
+              "settings": {
+                "privacy": {
+                  "publicProfile": {
+                    "showStreak": false,
+                    "showBooksFinished": false
+                  }
+                }
               }
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical social-privacy body the route accepts: only showStreak/showBooksFinished under privacy.publicProfile (OD-30); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends {displayName, avatarEmoji, privacySettings} and adapts to this body in W1-SOCIAL-CONTRACT."
         }
       ],
       "cache": {
@@ -10496,14 +10512,25 @@
             "kind": "json",
             "value": {
               "notifications": {
-                "enabled": true,
-                "reminderHour": 9,
-                "reminderMinute": 0
+                "channels": {
+                  "push": true,
+                  "email": false
+                },
+                "readingReminderEnabled": true,
+                "reminderTimeLocal": "20:00",
+                "reminderTimezone": "America/Toronto",
+                "streakReminderEnabled": true,
+                "badgeCelebrationEnabled": true,
+                "weeklyDigestEnabled": false,
+                "quietHoursEnabled": true,
+                "quietHoursStart": "22:00",
+                "quietHoursEnd": "08:00",
+                "marketingPush": false
               }
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical notifications body the route accepts (server key names plus quietHoursEnabled and marketingPush, OD-14); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends iOS-only key names and adapts to this body in W5-NOTIFY-PUSH."
         },
         "requestVariants": [
           {
@@ -10518,14 +10545,25 @@
               "kind": "json",
               "value": {
                 "notifications": {
-                  "enabled": true,
-                  "reminderHour": 9,
-                  "reminderMinute": 0
+                  "channels": {
+                    "push": true,
+                    "email": false
+                  },
+                  "readingReminderEnabled": true,
+                  "reminderTimeLocal": "20:00",
+                  "reminderTimezone": "America/Toronto",
+                  "streakReminderEnabled": true,
+                  "badgeCelebrationEnabled": true,
+                  "weeklyDigestEnabled": false,
+                  "quietHoursEnabled": true,
+                  "quietHoursStart": "22:00",
+                  "quietHoursEnd": "08:00",
+                  "marketingPush": false
                 }
               }
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical notifications body the route accepts (server key names plus quietHoursEnabled and marketingPush, OD-14); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends iOS-only key names and adapts to this body in W5-NOTIFY-PUSH."
           },
           {
             "operationVariantId": "settings.patch:updatesettings",
@@ -10538,13 +10576,18 @@
             "body": {
               "kind": "json",
               "value": {
-                "privacy": {
-                  "analyticsParticipation": false
+                "settings": {
+                  "privacy": {
+                    "publicProfile": {
+                      "showStreak": false,
+                      "showBooksFinished": false
+                    }
+                  }
                 }
               }
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical social-privacy body the route accepts: only showStreak/showBooksFinished under privacy.publicProfile (OD-30); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends {displayName, avatarEmoji, privacySettings} and adapts to this body in W1-SOCIAL-CONTRACT."
           }
         ],
         "success": {
@@ -10555,12 +10598,26 @@
             "value": {
               "settings": {
                 "notifications": {
-                  "enabled": true,
-                  "reminderHour": 9,
-                  "reminderMinute": 0
+                  "channels": {
+                    "push": true,
+                    "email": false
+                  },
+                  "readingReminderEnabled": true,
+                  "reminderTimeLocal": "20:00",
+                  "reminderTimezone": "America/Toronto",
+                  "streakReminderEnabled": true,
+                  "badgeCelebrationEnabled": true,
+                  "weeklyDigestEnabled": false,
+                  "quietHoursEnabled": true,
+                  "quietHoursStart": "22:00",
+                  "quietHoursEnd": "08:00",
+                  "marketingPush": false
                 },
                 "privacy": {
-                  "analyticsParticipation": false
+                  "publicProfile": {
+                    "showStreak": false,
+                    "showBooksFinished": false
+                  }
                 }
               },
               "updatedAt": "2026-01-01T00:00:00.000Z"
@@ -10606,7 +10663,7 @@
           {
             "path": "app/app/api/book/me/settings/route.ts",
             "role": "route",
-            "sourceSha256": "50def61daa70ac1654629c7fbaf1eb1a55d473bf2dcca24db39601d1997b572c"
+            "sourceSha256": "bbb61c1d3146581cf2f8aa4e72ff3e5f46574233350a9d8ba2cf86d51127833d"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -10627,6 +10684,11 @@
             "path": "app/app/api/book/_lib/http-guards-core.ts",
             "role": "request_validator",
             "sourceSha256": "752be27f539e7302f8219c45b2062fad3f6f3b40ba6c2762f25c7c0e77c039fd"
+          },
+          {
+            "path": "app/app/api/book/_lib/settings-patch-core.ts",
+            "role": "request_validator",
+            "sourceSha256": "c93bbc36662b55f01545644f15b7ff01ef3226aeb5fde7ff0abcbb55689a1009"
           }
         ],
         "serializerProof": {
@@ -12852,8 +12914,37 @@
           "payload": {
             "kind": "json",
             "value": {
-              "settings": null,
-              "updatedAt": null
+              "settings": {
+                "notifications": {
+                  "channels": {
+                    "push": true,
+                    "email": false
+                  },
+                  "readingReminderEnabled": true,
+                  "reminderTimeLocal": "20:00",
+                  "reminderTimezone": "America/Toronto",
+                  "streakReminderEnabled": true,
+                  "badgeCelebrationEnabled": true,
+                  "weeklyDigestEnabled": false,
+                  "quietHoursEnabled": true,
+                  "quietHoursStart": "22:00",
+                  "quietHoursEnd": "08:00",
+                  "marketingPush": false
+                },
+                "privacy": {
+                  "publicProfile": {
+                    "showStreak": false,
+                    "showBooksFinished": false
+                  }
+                },
+                "reading": {
+                  "defaultDepth": "medium",
+                  "readingTone": "direct",
+                  "fontScale": 1,
+                  "audioSpeed": 1
+                }
+              },
+              "updatedAt": "2026-01-01T00:00:00.000Z"
             }
           },
           "requiredAuthorityFields": [
@@ -12896,7 +12987,7 @@
           {
             "path": "app/app/api/book/me/settings/route.ts",
             "role": "route",
-            "sourceSha256": "50def61daa70ac1654629c7fbaf1eb1a55d473bf2dcca24db39601d1997b572c"
+            "sourceSha256": "bbb61c1d3146581cf2f8aa4e72ff3e5f46574233350a9d8ba2cf86d51127833d"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",

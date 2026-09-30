@@ -2245,13 +2245,31 @@ nativeContractOperationDefinitions.push(
         producer:
           "patchNotificationSettings@Packages/Networking/Sources/Networking/Endpoint+Notifications.swift:15",
         body: jsonBody({
-          notifications: { enabled: true, reminderHour: 9, reminderMinute: 0 },
+          notifications: {
+            channels: { push: true, email: false },
+            readingReminderEnabled: true,
+            reminderTimeLocal: "20:00",
+            reminderTimezone: "America/Toronto",
+            streakReminderEnabled: true,
+            badgeCelebrationEnabled: true,
+            weeklyDigestEnabled: false,
+            quietHoursEnabled: true,
+            quietHoursStart: "22:00",
+            quietHoursEnd: "08:00",
+            marketingPush: false,
+          },
         }),
+        notes:
+          "Canonical notifications body the route accepts (server key names plus quietHoursEnabled and marketingPush, OD-14); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends iOS-only key names and adapts to this body in W5-NOTIFY-PUSH.",
       },
       {
         producer:
           "updateSettings@Packages/Networking/Sources/Networking/Endpoint.swift:318",
-        body: jsonBody({ privacy: { analyticsParticipation: false } }),
+        body: jsonBody({
+          settings: { privacy: { publicProfile: { showStreak: false, showBooksFinished: false } } },
+        }),
+        notes:
+          "Canonical social-privacy body the route accepts: only showStreak/showBooksFinished under privacy.publicProfile (OD-30); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends {displayName, avatarEmoji, privacySettings} and adapts to this body in W1-SOCIAL-CONTRACT.",
       },
     ],
     callSites: [
@@ -2264,14 +2282,27 @@ nativeContractOperationDefinitions.push(
     idempotencyNotes: "Repeated identical partial PATCHes are logically idempotent; optimistic concurrency uses updatedAt where supplied.",
     responseBody: json({
       settings: {
-        notifications: { enabled: true, reminderHour: 9, reminderMinute: 0 },
-        privacy: { analyticsParticipation: false },
+        notifications: {
+          channels: { push: true, email: false },
+          readingReminderEnabled: true,
+          reminderTimeLocal: "20:00",
+          reminderTimezone: "America/Toronto",
+          streakReminderEnabled: true,
+          badgeCelebrationEnabled: true,
+          weeklyDigestEnabled: false,
+          quietHoursEnabled: true,
+          quietHoursStart: "22:00",
+          quietHoursEnd: "08:00",
+          marketingPush: false,
+        },
+        privacy: { publicProfile: { showStreak: false, showBooksFinished: false } },
       },
       updatedAt: "2026-01-01T00:00:00.000Z",
     }),
     responseSources: [
       { path: "app/app/api/book/_lib/user-settings-repo.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/http-guards-core.ts", role: "request_validator" },
+      { path: "app/app/api/book/_lib/settings-patch-core.ts", role: "request_validator" },
     ],
     authority: { classification: "private_data", pointers: ["/settings"] },
   }),
@@ -2651,7 +2682,26 @@ nativeContractOperationDefinitions.push(
     iosModels: ["UserSettingsResponse", "ReadingSettingsResponse"],
     cacheNotes: "No client repository cache was observed.",
     idempotencyNotes: "Safe authenticated read.",
-    responseBody: json({ settings: null, updatedAt: null }),
+    responseBody: json({
+      settings: {
+        notifications: {
+          channels: { push: true, email: false },
+          readingReminderEnabled: true,
+          reminderTimeLocal: "20:00",
+          reminderTimezone: "America/Toronto",
+          streakReminderEnabled: true,
+          badgeCelebrationEnabled: true,
+          weeklyDigestEnabled: false,
+          quietHoursEnabled: true,
+          quietHoursStart: "22:00",
+          quietHoursEnd: "08:00",
+          marketingPush: false,
+        },
+        privacy: { publicProfile: { showStreak: false, showBooksFinished: false } },
+        reading: { defaultDepth: "medium", readingTone: "direct", fontScale: 1.0, audioSpeed: 1.0 },
+      },
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    }),
     responseSources: [
       { path: "app/app/api/book/_lib/user-settings-repo.ts", role: "response_builder" },
     ],
