@@ -470,8 +470,13 @@ test("native inventory equals the verified 83-operation / 92-producer iOS source
   assert.equal(bundle.inventory.uniqueOperationCount, 83);
   assert.equal(bundle.inventory.nativeProducerCount, 92);
   assert.equal(bundle.inventory.matrixRowCount, 29);
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 61);
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 22);
+  // WP-BE-MODERATION-01 implemented the four user-safety operations
+  // (block-user.post, blocked-user.delete, blocked-users.get,
+  // moderation-report.post), moving them from blocked to partial: 61 -> 65
+  // partial, 22 -> 18 blocked. Re-pin, never relax: partial may only grow and
+  // blocked may only shrink as backend routes land.
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 65);
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 18);
 });
 
 test("shared expected-missing route paths form a unique provenance input set", () => {
@@ -481,7 +486,22 @@ test("shared expected-missing route paths form a unique provenance input set", (
   ).length;
 
   assert.equal(new Set(paths).size, paths.length);
-  assert.ok(paths.length < missingRouteOperationCount);
+  // The path set is derived from the missing-route blockers and deduplicated, so
+  // it can never exceed them.
+  assert.ok(paths.length <= missingRouteOperationCount);
+  // Previously this asserted a STRICT `<`, which held only because
+  // block-user.post and blocked-users.get shared /book/me/blocks. Implementing
+  // them (WP-BE-MODERATION-01) removed the only duplicate pair, so the strict
+  // bound now encodes "at least two routes must still be missing and share a
+  // path" — an accident of the drift set, not an invariant worth keeping (the
+  // goal is zero missing routes). Pinning the EXACT remaining set is strictly
+  // stronger than the old count bound: it fails on any addition OR removal.
+  assert.deepEqual([...paths].sort(), [
+    "app/app/api/book/me/gifts/route.ts",
+    "app/app/api/book/me/referrals/apply/route.ts",
+    "app/app/api/book/me/referrals/route.ts",
+    "app/app/api/book/users/[userId]/profile/route.ts",
+  ]);
 });
 
 test("relational inventory rejects producer reassignment with unchanged counts", () => {
@@ -705,7 +725,8 @@ test("recent-auth routes that bypass the active-user guard use the precise auth 
 
 test("every blocker has closed resolution ownership and decision metadata", () => {
   const blocked = buildBundle().operations.filter((operation) => operation.coverage === "blocked");
-  assert.equal(blocked.length, 22);
+  // 22 -> 18: the four user-safety operations are implemented (WP-BE-MODERATION-01).
+  assert.equal(blocked.length, 18);
   const validOwners = new Set([
     "ios",
     "backend",
@@ -742,8 +763,11 @@ test("authority metadata separates structural, production-consumer, and blocked 
       blockedOrUnprovenOperationCount: number;
     };
   };
+  // 52 -> 56 structural: the four implemented safety operations now carry
+  // success fixtures with required authority pointers instead of blocked-unproven
+  // ones (WP-BE-MODERATION-01). blockedOrUnproven stays 0.
   assert.deepEqual(bundle.authorityProofSummary, {
-    structuralFixtureVerifiedOperationCount: 52,
+    structuralFixtureVerifiedOperationCount: 56,
     productionConsumerVerifiedOperationCount: 4,
     blockedOrUnprovenOperationCount: 0,
   });
@@ -1175,7 +1199,10 @@ test("all missing-route blockers fail closed against their expected route path",
   const missingRoutes = buildBundle().operations.filter(
     (operation) => operation.blocker?.kind === "missing_route"
   );
-  assert.equal(missingRoutes.length, 8);
+  // 8 -> 4: the four user-safety routes now exist on disk (WP-BE-MODERATION-01).
+  // The remaining four are separate, out-of-scope drifts — notably
+  // /book/users/{userId}/profile.
+  assert.equal(missingRoutes.length, 4);
   for (const operation of missingRoutes) {
     assert.ok(operation.blocker?.expectedRouteSource, operation.id);
     assert.equal(existsSync(resolve(repoRoot, operation.blocker.expectedRouteSource)), false);

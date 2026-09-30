@@ -120,31 +120,10 @@ const BLOCKER_RESOLUTIONS: Record<string, BlockerResolution> = {
     decisionRequired: false,
     unresolvedDecision: null,
   },
-  "moderation-report.post": {
-    owner: "product_or_security_decision",
-    rationale: "A moderation route requires approved report categories, abuse controls, retention, operator handling, and user feedback semantics.",
-    dependency: "WP-SAFE-01",
-    decisionRequired: true,
-    unresolvedDecision: "Approve the report taxonomy, moderation workflow, retention, and reporter feedback contract.",
-  },
-  "blocked-user.delete": {
-    owner: "backend",
-    rationale: "Server-side unblock and cross-surface enforcement are mandatory safety invariants, while the explicit native route has no backend implementation.",
-    dependency: "WP-SAFE-01",
-    decisionRequired: false,
-    unresolvedDecision: null,
-  },
   "notebook.delete": {
     owner: "ios",
     rationale: "Backend already exposes DELETE on the notebook collection with highlightId; the native path producer is the divergent side.",
     dependency: "WP-NOTE-01",
-    decisionRequired: false,
-    unresolvedDecision: null,
-  },
-  "block-user.post": {
-    owner: "backend",
-    rationale: "Server-side block enforcement is mandatory across user-content surfaces, and the explicit native contract has no backend route.",
-    dependency: "WP-SAFE-01",
     decisionRequired: false,
     unresolvedDecision: null,
   },
@@ -222,13 +201,6 @@ const BLOCKER_RESOLUTIONS: Record<string, BlockerResolution> = {
     owner: "ios",
     rationale: "Backend already returns the journey definition with nested progress; the native decoder requires the progress fields at the wrong level.",
     dependency: "WP-READER-01",
-    decisionRequired: false,
-    unresolvedDecision: null,
-  },
-  "blocked-users.get": {
-    owner: "backend",
-    rationale: "A server-owned blocklist is required for cross-device and server enforcement, while the explicit native list route is absent.",
-    dependency: "WP-SAFE-01 and WP-PRIV-01",
     decisionRequired: false,
     unresolvedDecision: null,
   },
@@ -1399,7 +1371,7 @@ nativeContractOperationDefinitions.push(
       pointers: ["/currentTier", "/overallProgress"],
     },
   }),
-  blocked({
+  matched({
     id: "moderation-report.post",
     method: "POST",
     routeTemplate: "/book/moderation/reports",
@@ -1411,24 +1383,45 @@ nativeContractOperationDefinitions.push(
         body: jsonBody({
           targetUserId: "user-synthetic",
           contentId: "content-synthetic",
-          contentType: "profile",
+          contentType: "public_profile",
           reason: "other",
           details: "Synthetic report details",
         }),
-        compatibility: "client_drift",
       },
     ],
     callSites: ["LiveSocialRepository.swift:198"],
     iosModels: ["ReportResponse"],
     cacheNotes: "Report mutation is not cached.",
-    idempotencyNotes: "No handler exists to define dedupe/rate-limit semantics.",
-    blocker: {
-      kind: "missing_route",
-      reason: "No backend /book/moderation/reports route exists.",
-      evidence: ["backend tree at behavior revision 968ff67 contains no moderation reports route"],
+    idempotencyNotes:
+      "The client's outbox row id arrives as Idempotency-Key; runIdempotent replays the stored 201 so a retry files no second report and consumes no second unit of the 20/day cap.",
+    successStatus: 201,
+    responseBody: json({ reportId: "report-synthetic", status: "received" }),
+    responseSources: [
+      { path: "app/app/api/book/_lib/safety-core.ts", role: "request_validator" },
+      { path: "app/app/api/book/_lib/moderation-repo.ts", role: "response_builder" },
+    ],
+    // The 429 the client is documented to handle. Registered explicitly because
+    // it is the one route-specific failure the native contract names.
+    additionalErrorFixtures: [
+      {
+        status: 429,
+        code: "rate_limited",
+        headers: [],
+        body: {
+          error: {
+            code: "rate_limited",
+            message: "Daily limit reached for moderation reports (20/day). Try again tomorrow.",
+            requestId: "req_synthetic_moderation_report_post",
+          },
+        },
+      },
+    ],
+    authority: {
+      classification: "server_decision",
+      pointers: ["/reportId", "/status"],
     },
   }),
-  blocked({
+  matched({
     id: "blocked-user.delete",
     method: "DELETE",
     routeTemplate: "/book/me/blocks/{userId}",
@@ -1437,18 +1430,18 @@ nativeContractOperationDefinitions.push(
       {
         producer:
           "unblockUser@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:32",
-        compatibility: "client_drift",
       },
     ],
     callSites: ["LiveSocialRepository.swift:177"],
     iosModels: ["BlockActionResponse"],
-    cacheNotes: "iOS source marks backend support as TODO.",
-    idempotencyNotes: "Unblock should be idempotent if implemented.",
-    blocker: {
-      kind: "missing_route",
-      reason: "No backend /book/me/blocks/[userId] route exists.",
-      evidence: ["backend tree at behavior revision 968ff67 contains no me/blocks route"],
-    },
+    cacheNotes: "No server cache; the client re-fetches GET /book/me/blocks.",
+    idempotencyNotes:
+      "The delete is unconditional, so unblocking twice — or unblocking someone who was never blocked — is a success no-op returning the same body.",
+    responseBody: json({ success: true }),
+    responseSources: [
+      { path: "app/app/api/book/_lib/block-repo.ts", role: "response_builder" },
+    ],
+    authority: { classification: "server_decision", pointers: ["/success"] },
   }),
   blocked({
     id: "notebook.delete",
@@ -1790,7 +1783,7 @@ nativeContractOperationDefinitions.push(
 );
 
 nativeContractOperationDefinitions.push(
-  blocked({
+  matched({
     id: "block-user.post",
     method: "POST",
     routeTemplate: "/book/me/blocks",
@@ -1800,18 +1793,19 @@ nativeContractOperationDefinitions.push(
         producer:
           "blockUser@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:23",
         body: jsonBody({ userId: "userId-synthetic" }),
-        compatibility: "client_drift",
       },
     ],
     callSites: ["LiveSocialRepository.swift:172"],
     iosModels: ["BlockActionResponse"],
-    cacheNotes: "iOS source marks the backend as TODO.",
-    idempotencyNotes: "Block should be idempotent if implemented.",
-    blocker: {
-      kind: "missing_route",
-      reason: "No backend /book/me/blocks route exists.",
-      evidence: ["backend tree at behavior revision 968ff67 contains no me/blocks route"],
-    },
+    cacheNotes: "No server cache; the client holds the block locally and re-fetches GET /book/me/blocks.",
+    idempotencyNotes:
+      "Idempotent twice over: the outbox row id arrives as Idempotency-Key and replays the stored 200, and placeBlock's conditional Put makes a keyless repeat a no-op that preserves the original blockedAt. Blocking an active partner also ends the pair server-side, and a fresh block also clears the blocked user's pre-block rows from the blocker's inbox. If the pair-end or inbox-cleanup step fails after the block row is durable, the route answers 502 (block_pair_end_failed / block_inbox_cleanup_failed) and stores no idempotency outcome for that key, so a same-key retry re-attempts exactly the failed step (placeBlock itself is a no-op on replay) instead of replaying a stale response.",
+    responseBody: json({ success: true }),
+    responseSources: [
+      { path: "app/app/api/book/_lib/safety-core.ts", role: "request_validator" },
+      { path: "app/app/api/book/_lib/block-repo.ts", role: "response_builder" },
+    ],
+    authority: { classification: "server_decision", pointers: ["/success"] },
   }),
   matched({
     id: "scenario.post",
@@ -3141,7 +3135,7 @@ nativeContractOperationDefinitions.push(
     ],
     authority: { classification: "private_data", pointers: ["/awards"] },
   }),
-  blocked({
+  matched({
     id: "blocked-users.get",
     method: "GET",
     routeTemplate: "/book/me/blocks",
@@ -3150,21 +3144,23 @@ nativeContractOperationDefinitions.push(
       {
         producer:
           "getBlockedUsers@Packages/Networking/Sources/Networking/Endpoint+Safety.swift:39",
-        compatibility: "client_drift",
       },
     ],
     callSites: ["LiveSocialRepository.swift:186"],
     iosModels: ["BlockedUsersResponse"],
-    cacheNotes: "iOS keeps an in-memory set; its source marks the backend as TODO.",
-    idempotencyNotes: "Safe read if implemented.",
-    blocker: {
-      kind: "missing_route",
-      reason: "No backend route exists at app/app/api/book/me/blocks/route.ts.",
-      evidence: [
-        "Packages/Networking/Sources/Networking/Endpoint+Safety.swift:39-41",
-        "backend tree at behavior revision 968ff67 contains no me/blocks route",
+    cacheNotes: "iOS keeps an in-memory set and reconciles it against this server-owned list.",
+    idempotencyNotes: "Safe read.",
+    responseBody: json({
+      blockedUsers: [
+        { userId: "userId-synthetic", blockedAt: "2026-01-01T00:00:00.000Z" },
       ],
-    },
+    }),
+    responseSources: [
+      { path: "app/app/api/book/_lib/block-repo.ts", role: "response_builder" },
+    ],
+    optionality:
+      "Each entry emits `userId` and `blockedAt` exactly. BlockedUser decodes several identity spellings because a mis-keyed list would decode to empty and render blocked users as UNBLOCKED; the documented spelling is what the route emits.",
+    authority: { classification: "private_data", pointers: ["/blockedUsers"] },
   }),
   matched({
     id: "scenarios.get",

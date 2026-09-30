@@ -1,4 +1,5 @@
 import type { ProSource } from "@/lib/entitlement-types";
+import type { ModerationReportStatus } from "./keys";
 
 // ── BookPackage domain model (RAW / tone-keyed stage) ───────────────────────
 //
@@ -1088,4 +1089,45 @@ export type EventParticipationItem = {
   ipBonusAwarded: boolean;
   createdAt: string;
   updatedAt: string;
+};
+
+// ── User safety: blocks & moderation reports (WP-BE-MODERATION-01) ──────────
+
+/**
+ * One block, stored in the BLOCKER's partition. `userId` is the blocker and
+ * `blockedUserId` the opaque Cognito sub they blocked — deliberately not
+ * validated against an existing account (invariant 7): the client cannot verify
+ * an identity either, and a block whose subject later erases their account keeps
+ * only this opaque sub, which is why the row is allowed to outlive them.
+ */
+export type BookUserBlockItem = {
+  /** The blocker (partition owner). */
+  userId: string;
+  /** The blocked account's opaque Cognito sub. */
+  blockedUserId: string;
+  blockedAt: string;
+  createdAt: string;
+};
+
+/**
+ * A user-filed moderation report. Stored OUTSIDE the reporter's partition, in a
+ * per-status moderation queue an admin lists and closes.
+ */
+export type BookModerationReportItem = {
+  reportId: string;
+  /** The account that filed the report. */
+  reporterUserId: string;
+  targetUserId: string | null;
+  contentId: string | null;
+  /** Client surface tag; see KNOWN_REPORT_CONTENT_TYPES in safety-core.ts. */
+  contentType: string | null;
+  reason: string;
+  details: string | null;
+  status: ModerationReportStatus;
+  createdAt: string;
+  updatedAt: string;
+  /** Admin sub that last changed the status; null while the report is untouched. */
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  reviewNote: string | null;
 };

@@ -88,6 +88,28 @@ export function buildEndedPairHistoryItem(input: {
 export const ACCEPT_PAIR_CONDITION = "attribute_not_exists(SK)";
 
 /**
+ * The per-day nudge-dedup marker's KEY ONLY (no item body) — shared between the
+ * write (`buildNudgeDedupItem`, below) and the release
+ * (`pair-repo.releaseNudgeSent`), so a release can never target a different row
+ * than the one the matching claim wrote: both derive the same (PK, SK) from the
+ * same (userId, partnerId, dayKey) through this one function
+ * (CR1-ungated-branch-review-11). `dayKey` is a YYYY-MM-DD UTC day string; the
+ * caller carries the SAME dayKey the claim returned through to the release
+ * rather than recomputing "today", which could roll over at UTC midnight
+ * between the two calls.
+ */
+export function buildNudgeDedupKey(input: {
+  userId: string;
+  partnerId: string;
+  dayKey: string;
+}): { PK: string; SK: string } {
+  return {
+    PK: bookUserPk(input.userId),
+    SK: pairNudgeSk(input.partnerId, input.dayKey),
+  };
+}
+
+/**
  * The per-day nudge-dedup marker. Keyed by (partnerId, dayKey) in the nudging
  * user's own partition, so it bounds nudges to one-per-partner-per-day and is
  * reaped by account-erasure's partition sweep + a short TTL. `dayKey` is a
@@ -101,8 +123,7 @@ export function buildNudgeDedupItem(input: {
   ttl: number;
 }): DdbPutItem & { ttl: number } {
   return {
-    PK: bookUserPk(input.userId),
-    SK: pairNudgeSk(input.partnerId, input.dayKey),
+    ...buildNudgeDedupKey(input),
     entity: "NUDGE_DEDUP",
     createdAt: input.createdAt,
     ttl: input.ttl,

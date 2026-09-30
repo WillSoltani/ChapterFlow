@@ -13,6 +13,7 @@ import {
   ttlEpochSeconds,
   retentionPolicyFor,
   RETENTION_DAYS_18_MONTHS,
+  RETENTION_DAYS_MODERATION_REPORT,
 } from "./keys";
 
 const NOW_MS = 1_700_000_000_000; // fixed epoch ms (2023-11-14T22:13:20Z)
@@ -55,6 +56,10 @@ const TTL_ENTITIES = [
   "BOOK_ANALYTICS_EVENT",
   "BOOK_OPS_FAILURE",
   "BOOK_USER_SHARE_EVENT",
+  // WP-BE-MODERATION-01: moderation evidence expires on an owner-delegated
+  // 365-day default (docs/DATA-RETENTION.md), and its locator must expire with it.
+  "BOOK_MODERATION_REPORT",
+  "BOOK_MODERATION_REPORT_LOOKUP",
 ] as const;
 
 // Entities that MUST NEVER get a TTL (durable / legal / fraud / compliance).
@@ -67,6 +72,9 @@ const DURABLE_ENTITIES = [
   // The webhook idempotency marker owns its own ttl lifecycle in #10; retention
   // (#16) must not stamp/alter it, so retentionPolicyFor reports ttl:false here.
   "BOOK_STRIPE_WEBHOOK_EVENT",
+  // WP-BE-MODERATION-01: a safety block must never silently lapse. It is removed
+  // only by an explicit unblock or by the blocker's account erasure.
+  "BOOK_USER_BLOCK",
 ] as const;
 
 for (const entity of TTL_ENTITIES) {
@@ -110,4 +118,74 @@ test("ephemeral operational classes are OUT of #16 scope (they set their own ttl
   assert.equal(policy.ttl, false, "#16 does not stamp the rate-limit counter");
   assert.equal(policy.retentionDays, undefined);
   assert.match(policy.reason, /not managed by #16/);
+});
+
+// ─── WP-BE-MODERATION-01 — the safety classes, pinned precisely ───────────────
+
+// The fail-safe `default:` branch of retentionPolicyFor ALSO returns
+// {ttl:false, retentionDays:undefined}. A ttl:false assertion alone therefore
+// cannot tell an explicit `case` apart from a class nobody classified — so
+// deleting the BOOK_USER_BLOCK or BOOK_MODERATION_REPORT_COUNT case would be a
+// silent no-op under the suite. Each safety entity is pinned by its REASON
+// being distinct from the default one, which breaks the moment its case goes.
+const DEFAULT_UNCLASSIFIED_REASON = retentionPolicyFor(
+  "BOOK_ENTITY_THAT_MUST_NEVER_BE_CLASSIFIED_ZZZ",
+).reason;
+
+test("every WP-BE-MODERATION-01 entity is classified by an EXPLICIT case, not the fail-safe default", () => {
+  for (const entity of [
+    "BOOK_USER_BLOCK",
+    "BOOK_MODERATION_REPORT",
+    "BOOK_MODERATION_REPORT_LOOKUP",
+    "BOOK_MODERATION_REPORT_COUNT",
+  ]) {
+    const policy = retentionPolicyFor(entity);
+    assert.notEqual(
+      policy.reason,
+      DEFAULT_UNCLASSIFIED_REASON,
+      `${entity} must be classified by its own case in retentionPolicyFor — it is currently falling through to the unclassified default, so its policy is unpinned`,
+    );
+    assert.ok(policy.reason.length > 0);
+  }
+});
+
+test("moderation reports and their locator expire on the SAME 365-day schedule", () => {
+  const report = retentionPolicyFor("BOOK_MODERATION_REPORT");
+  const lookup = retentionPolicyFor("BOOK_MODERATION_REPORT_LOOKUP");
+  assert.equal(report.retentionDays, RETENTION_DAYS_MODERATION_REPORT);
+  assert.equal(RETENTION_DAYS_MODERATION_REPORT, 365);
+  assert.equal(
+    lookup.retentionDays,
+    report.retentionDays,
+    "a locator that outlives its report points at nothing; they must share a period",
+  );
+});
+
+test("a block is durable while a moderation report expires (the safety distinction)", () => {
+  // A block protects the person who placed it for as long as they keep it; the
+  // report is evidence with a retention period. Flipping either is a policy
+  // change, not an implementation detail.
+  const block = retentionPolicyFor("BOOK_USER_BLOCK");
+  assert.equal(block.ttl, false);
+  assert.equal(block.retentionDays, undefined);
+  // ttl:false + retentionDays:undefined is also what the fail-safe default
+  // returns, so pin the explicit case by its reason text as well.
+  assert.notEqual(block.reason, DEFAULT_UNCLASSIFIED_REASON);
+  assert.match(block.reason, /never silently lapse/);
+  assert.equal(retentionPolicyFor("BOOK_MODERATION_REPORT").ttl, true);
+});
+
+test("the daily report counter is an ephemeral operational key, out of #16 scope", () => {
+  // Same class as BOOK_EXPORT_COUNT: enforceDailyUserLimit sets its own 3-day
+  // ttl at the writer, so #16 reporting ttl:false is "not stamped here", not
+  // "durable forever".
+  const policy = retentionPolicyFor("BOOK_MODERATION_REPORT_COUNT");
+  assert.equal(policy.ttl, false);
+  assert.equal(policy.retentionDays, undefined);
+  assert.match(policy.reason, /not managed by #16/);
+  // /not managed by #16/ matches the fail-safe default reason too, so this
+  // entity's explicit case is pinned by the parts only that case says.
+  assert.notEqual(policy.reason, DEFAULT_UNCLASSIFIED_REASON);
+  assert.match(policy.reason, /moderation-report counter/);
+  assert.match(policy.reason, /enforceDailyUserLimit/);
 });

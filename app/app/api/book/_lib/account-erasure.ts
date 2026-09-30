@@ -389,8 +389,26 @@ export async function eraseUserData(
   // reverse-indexes are now auto-erased via reverse-pointers written at WRITE
   // time — but only for records created AFTER that change deployed. Pre-deploy
   // records have no pointer and remain unreachable without a userId GSI.
+  //
+  // MODERATION REPORTS are the deliberate exception to that pattern
+  // (WP-BE-MODERATION-01, invariant 4). They are keyed outside every user
+  // partition and carry NO reverse-pointer ON PURPOSE: a report is evidence held
+  // for the safety of the person reported ON, so a reporter must not be able to
+  // delete it by erasing their own account. They are retained on their own
+  // 365-day TTL under an abuse-prevention basis (docs/DATA-RETENTION.md;
+  // owner-delegated default, reversible). Their absence from the pointer set is
+  // therefore a decision, not an oversight — do not "fix" it by adding one.
+  //
+  // BLOCKS need no pointer either, for the opposite reason: they live inside the
+  // blocker's own partition and are swept above with the rest of it. A block
+  // placed AGAINST this user, however, lives in the OTHER user's partition and
+  // survives — it holds only an opaque sub, and it is what keeps that user's
+  // block working.
   residualWarnings.push(
     "Externally-keyed risk, referral, pair-invite, and Apple transaction-map records are auto-erased only when a reverse pointer exists; PRE-EXISTING records without one require operator reconciliation."
+  );
+  residualWarnings.push(
+    "Moderation reports filed BY this user are intentionally retained as abuse-prevention evidence (365-day TTL) and were NOT deleted; blocks placed AGAINST this user remain in the other users' partitions as opaque subs."
   );
 
   const erasedAt = nowIso();

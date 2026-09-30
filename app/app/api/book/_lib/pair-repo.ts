@@ -1,6 +1,7 @@
 import "server-only";
 
 import {
+  DeleteCommand,
   GetCommand,
   PutCommand,
   TransactWriteCommand,
@@ -16,6 +17,7 @@ import {
   buildActivePairItem,
   buildEndedPairHistoryItem,
   buildNudgeDedupItem,
+  buildNudgeDedupKey,
 } from "./pair-write-core";
 import { getBookContentBucket } from "./env";
 import { listPublishedLibraryCatalog } from "./library-catalog";
@@ -101,10 +103,27 @@ export async function createPairInvite(
   throw new Error("Failed to generate unique invite code after retries");
 }
 
+/**
+ * Options for {@link acceptPairInvite}.
+ *
+ * `assertNotBlocked` exists because the inviter's identity is not known to the
+ * caller until the invite row is read — an invite code names no target, so the
+ * block check cannot happen in the route BEFORE this function runs. Passing the
+ * guard in (rather than importing block-repo here) keeps pair-repo free of a
+ * dependency on the safety layer and lets the route own the HTTP mapping: it
+ * throws its own `BookApiError`, which propagates out of the accept untouched
+ * and is distinguishable from the `{ error }` results this function returns for
+ * ordinary invite problems.
+ */
+export type AcceptPairInviteOptions = {
+  assertNotBlocked?: (inviterUserId: string) => Promise<void>;
+};
+
 export async function acceptPairInvite(
   tableName: string,
   inviteCode: string,
   acceptingUserId: string,
+  opts: AcceptPairInviteOptions = {},
 ): Promise<{ pair: BookUserPairItem; error?: string }> {
   // Get invite
   const inviteResult = await ddbDoc.send(
@@ -119,6 +138,14 @@ export async function acceptPairInvite(
   if (invite.status !== "pending") return { pair: null as never, error: "Invite already used" };
   if (new Date(invite.expiresAt) < new Date()) return { pair: null as never, error: "Invite expired" };
   if (invite.inviterUserId === acceptingUserId) return { pair: null as never, error: "Cannot pair with yourself" };
+
+  // Block enforcement (WP-BE-MODERATION-01, invariant 1). Runs after the invite
+  // is validated — so a blocked pair cannot be distinguished from a plain
+  // expired/used invite by timing — and BEFORE any write, so a refused accept
+  // consumes nothing: the invite stays pending for someone else and neither
+  // user's single active-pair slot is touched. Throws (it is a 403, not one of
+  // the 400 `error` strings below).
+  if (opts.assertNotBlocked) await opts.assertNotBlocked(invite.inviterUserId);
 
   // Best-effort early-exit (friendlier error than a generic "Invite already
   // used"), but NOT the correctness gate: this read is separate from the write,
@@ -412,21 +439,36 @@ export async function deletePair(
   await Promise.all([endSide(userId, partnerId), endSide(partnerId, userId)]);
 }
 
+/** Result of a `recordNudgeSent` attempt. */
+export type RecordNudgeSentResult = {
+  /** True only for the writer that actually created the per-day marker. */
+  claimed: boolean;
+  /**
+   * The UTC day key (`YYYY-MM-DD`) this call used for the marker — whether it
+   * won or lost the race. A caller that later needs to RELEASE the slot (see
+   * `releaseNudgeSent`, CR1-ungated-branch-review-11) must carry THIS value
+   * through rather than recomputing "today", which could roll over at UTC
+   * midnight between the claim and the release.
+   */
+  dayKey: string;
+};
+
 /**
  * Atomically claim today's one-nudge-per-partner slot. The daily cap is enforced
  * here as a CONDITIONAL write (`attribute_not_exists(SK)` on the per-day marker),
  * NOT a separate read-then-write — so two concurrent nudges to the same partner
  * can't both pass a stale "no marker yet" read and both deliver a notification
- * (H15). Returns true only for the writer that actually created the marker; a
- * loser (ConditionalCheckFailed) returns false and the caller treats it as the
- * `nudge_limit` (429) case. The marker carries a 2-day TTL so the slot self-clears.
+ * (H15). `claimed` is true only for the writer that actually created the marker;
+ * a loser (ConditionalCheckFailed) gets `claimed: false` and the caller treats it
+ * as the `nudge_limit` (429) case. The marker carries a 2-day TTL so the slot
+ * self-clears even if nothing ever releases it.
  */
 export async function recordNudgeSent(
   tableName: string,
   userId: string,
   partnerId: string,
-): Promise<boolean> {
-  const today = new Date().toISOString().slice(0, 10);
+): Promise<RecordNudgeSentResult> {
+  const dayKey = new Date().toISOString().slice(0, 10);
   const ttl = Math.floor(Date.now() / 1000) + 2 * 86400;
   try {
     await ddbDoc.send(
@@ -435,19 +477,45 @@ export async function recordNudgeSent(
         Item: buildNudgeDedupItem({
           userId,
           partnerId,
-          dayKey: today,
+          dayKey,
           createdAt: nowIso(),
           ttl,
         }),
         ConditionExpression: NUDGE_DEDUP_CONDITION,
       }),
     );
-    return true;
+    return { claimed: true, dayKey };
   } catch (err: unknown) {
     const name = err && typeof err === "object" && "name" in err ? (err as { name: string }).name : "";
     // The per-day marker already exists — either a same-day prior nudge or a
     // concurrent racer that won the slot. Either way this caller is over the cap.
-    if (name === "ConditionalCheckFailedException") return false;
+    if (name === "ConditionalCheckFailedException") return { claimed: false, dayKey };
     throw err;
   }
+}
+
+/**
+ * Release a per-day nudge slot THIS request's `recordNudgeSent` claimed, for
+ * exactly the same (userId, partnerId, dayKey) — never a recomputed "today"
+ * (CR1-ungated-branch-review-11, invariant 25). Used when the slot was claimed
+ * but the notification the claim was FOR then turned out to be refused by
+ * `createNotification`'s own actor-block filter (a block that landed between
+ * the route's own block check and the fan-out), so the sender does not silently
+ * lose their one nudge for the day to a delivery that never happened.
+ * Unconditional delete: releasing an already-released (or already-expired)
+ * marker is a safe no-op, and `buildNudgeDedupKey` guarantees this targets the
+ * EXACT row `buildNudgeDedupItem` wrote.
+ */
+export async function releaseNudgeSent(
+  tableName: string,
+  userId: string,
+  partnerId: string,
+  dayKey: string,
+): Promise<void> {
+  await ddbDoc.send(
+    new DeleteCommand({
+      TableName: tableName,
+      Key: buildNudgeDedupKey({ userId, partnerId, dayKey }),
+    }),
+  );
 }
