@@ -46,13 +46,14 @@ function evaluateCondition(
   return expression.split(/\s+AND\s+/).every((raw) => {
     const clause = raw.trim();
     const notExists = /^attribute_not_exists\((\S+)\)$/.exec(clause);
-    if (notExists) return resolveOperand(notExists[1], item, names, values) === undefined;
+    if (notExists) return resolveOperand(notExists[1] ?? "", item, names, values) === undefined;
     const binary = /^(\S+)\s*(=|<)\s*(\S+)$/.exec(clause);
     if (!binary) throw new Error(`fake doc client: unsupported condition clause "${clause}"`);
-    const left = resolveOperand(binary[1], item, names, values);
-    const right = resolveOperand(binary[3], item, names, values);
+    const [, leftToken = "", operator, rightToken = ""] = binary;
+    const left = resolveOperand(leftToken, item, names, values);
+    const right = resolveOperand(rightToken, item, names, values);
     if (left === undefined || right === undefined) return false;
-    return binary[2] === "=" ? left === right : (left as string) < (right as string);
+    return operator === "=" ? left === right : (left as string) < (right as string);
   });
 }
 
@@ -64,8 +65,8 @@ function applySet(
 ): void {
   const match = /^SET\s+(.+)$/.exec(expression.trim());
   if (!match) throw new Error(`fake doc client: unsupported update "${expression}"`);
-  for (const assignment of match[1].split(",")) {
-    const [lhs, rhs] = assignment.split("=").map((part) => part.trim());
+  for (const assignment of (match[1] ?? "").split(",")) {
+    const [lhs = "", rhs = ""] = assignment.split("=").map((part) => part.trim());
     const attribute = lhs.startsWith("#") ? names[lhs] : lhs;
     assert.ok(attribute, `missing ExpressionAttributeName ${lhs}`);
     item[attribute] = resolveOperand(rhs, item, names, values);

@@ -255,7 +255,7 @@ test("complete() failure after a successful execute returns the applied result a
   const events = lines.map((line) => JSON.parse(line) as { event?: string; level?: string });
   const failed = events.filter(({ event }) => event === "idempotency_complete_failed");
   assert.equal(failed.length, 1, "the unrecorded outcome is logged once");
-  assert.equal(failed[0].level, "error");
+  assert.equal(failed[0]?.level, "error");
 
   // The reservation is NOT released (a release would let a retry re-apply the write at once).
   assert.deepEqual(await inner.reserve("acct-a", "mut-1"), { kind: "in_progress" });
