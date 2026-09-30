@@ -12,7 +12,6 @@ import {
   applyTermsAcceptance,
   buildTermsStatus,
   parseTermsAcceptance,
-  termsVersionMismatchError,
 } from "@/app/app/api/book/_lib/terms-consent-core";
 import { LEGAL_TERMS_VERSION } from "@/lib/legal-entity";
 
@@ -50,9 +49,8 @@ export async function POST(req: Request) {
     const tableName = await getBookTableName();
     const body: unknown = await req.json().catch(() => null);
     const request = parseTermsAcceptance(body);
-    if (request.version !== LEGAL_TERMS_VERSION) {
-      throw termsVersionMismatchError(LEGAL_TERMS_VERSION);
-    }
+    // applyTermsAcceptance throws the 409 terms_version_mismatch before
+    // deciding anything, so a stale version writes nothing.
     const saved = await updateUserProfileConsent(tableName, user.sub, (storedProfile) =>
       applyTermsAcceptance({
         storedProfile,

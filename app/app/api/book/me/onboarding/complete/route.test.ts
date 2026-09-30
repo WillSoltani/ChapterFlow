@@ -260,6 +260,22 @@ test("cookie-session onboarding completion still stamps termsAcceptedAt once", a
   assert.equal(profileItem?.profile.termsVersion, LEGAL_TERMS_VERSION);
 });
 
+test("the onboarding stamp writes only the consent attributes, never a whole-profile put", async () => {
+  profileItem = {
+    userId: "user-1",
+    profile: { displayName: "Web Reader" },
+    createdAt: "2026-09-01T00:00:00.000Z",
+    updatedAt: "2026-09-01T00:00:00.000Z",
+  };
+  const res = await POST(cookieSession());
+  assert.equal(res.status, 200);
+  assert.equal(putUserProfileItem.calls.length, 0, "no blind put of the whole profile");
+  assert.equal(updateUserProfileConsent.calls.length, 1, "one consent-only write");
+  assert.equal(updateUserProfileConsent.calls[0]?.[1], "user-1", "scoped to the guard's user");
+  assert.equal(profileItem?.profile.displayName, "Web Reader");
+  assert.equal(profileItem?.profile.termsVersion, LEGAL_TERMS_VERSION);
+});
+
 test("cookie-session completion keeps an earlier recorded Terms acceptance and the rest of the profile", async () => {
   profileItem = {
     userId: "user-1",
