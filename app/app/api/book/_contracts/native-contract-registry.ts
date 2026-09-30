@@ -12,6 +12,7 @@ import type {
   NativeContractSourceFileDefinition,
 } from "./native-contract-types";
 import { buildBookStateGetResponse } from "../_lib/book-state-status-core";
+import { buildStreakHistory } from "../_lib/streak-history-core";
 
 type RequestSeed = {
   producer: string;
@@ -2744,15 +2745,29 @@ nativeContractOperationDefinitions.push(
     iosModels: ["StreakResponse", "StreakState"],
     cacheNotes: "iOS uses memory TTL and account-owned disk cache.",
     idempotencyNotes: "Safe authoritative read.",
+    optionality:
+      "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. Additive unknown fields are allowed.",
+    // The history fields are built by the same pure core the route calls.
     responseBody: json({
-      currentStreak: 0,
-      longestStreak: 0,
-      lastActiveDate: null,
-      shieldsHeld: 0,
-      nextMilestone: null,
+      currentStreak: 3,
+      longestStreak: 9,
+      lastActiveDate: "2026-09-26",
+      shieldsHeld: 1,
+      consistencyScore: 40,
+      ...buildStreakHistory(
+        "2026-09-26",
+        [
+          { dayKey: "2026-09-20", totalActiveMs: 30_000 },
+          { dayKey: "2026-09-26", totalActiveMs: 12 * 60_000 },
+        ],
+        { saveReadingHistory: true }
+      ),
+      nextMilestone: { days: 7, ip: 50, daysRemaining: 4 },
+      milestonesReached: [3],
     }),
     responseSources: [
       { path: "app/app/api/book/_lib/streak-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/streak-history-core.ts", role: "response_builder" },
     ],
     authority: {
       classification: "server_decision",

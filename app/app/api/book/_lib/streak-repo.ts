@@ -29,6 +29,7 @@ import {
   type StreakMode,
 } from "@/app/app/api/book/_lib/streak-mode";
 import { decideStreakOnActiveDay } from "@/app/app/api/book/_lib/streak-policy";
+import { queryAllItems } from "@/app/app/api/book/_lib/repo-shared";
 
 // ── Streak milestone thresholds and IP awards (§2.4) ────────────────────────
 
@@ -167,6 +168,71 @@ export async function getOrCreateStreak(
   }
 
   return initial;
+}
+
+// ── Read-only helpers (W1-BE-PROFILE-PREFS) ─────────────────────────────────
+//
+// These never create or update a row. `readStreakSnapshot` is for reads about a
+// user who is not the caller (the public profile) and for W2-BE-READING-DAY;
+// `listReadingDaysInRange` backs the 30-day history on GET /book/me/streak.
+
+/**
+ * The stored streak row, or `null` when the user has none. Unlike
+ * getOrCreateStreak it never writes: no row means unknown, not a zero streak.
+ */
+export async function readStreakSnapshot(
+  tableName: string,
+  userId: string
+): Promise<BookUserStreakItem | null> {
+  const res = await ddbDoc.send(
+    new GetCommand({
+      TableName: tableName,
+      Key: { PK: bookUserPk(userId), SK: streakSk() },
+    })
+  );
+  if (!res.Item) return null;
+  return parseStreakItem(res.Item as Record<string, unknown>, userId);
+}
+
+function isCalendarDayKey(dayKey: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dayKey);
+  if (!match) return false;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return date.toISOString().slice(0, 10) === dayKey;
+}
+
+/**
+ * The user's `READINGDAY#<dayKey>` rows for `startDayKey..endDayKey` inclusive:
+ * one BETWEEN on the sort key (never a partition scan), following pages. Rows
+ * are the reading-session writer's (`book-metrics-repo.ts`
+ * addReadingDayActivity): `dayKey` and the accumulated `totalActiveMs`.
+ */
+export async function listReadingDaysInRange(
+  tableName: string,
+  userId: string,
+  startDayKey: string,
+  endDayKey: string
+): Promise<Array<{ dayKey: string; totalActiveMs: number }>> {
+  if (!isCalendarDayKey(startDayKey) || !isCalendarDayKey(endDayKey) || startDayKey > endDayKey) {
+    throw new RangeError(
+      `reading-day range must be two YYYY-MM-DD dates in order, got ${startDayKey}..${endDayKey}`
+    );
+  }
+  const rows = await queryAllItems({
+    TableName: tableName,
+    KeyConditionExpression: "PK = :pk AND SK BETWEEN :start AND :end",
+    ExpressionAttributeValues: {
+      ":pk": bookUserPk(userId),
+      ":start": readingDaySk(startDayKey),
+      ":end": readingDaySk(endDayKey),
+    },
+    ScanIndexForward: true,
+  });
+  const prefix = readingDaySk("");
+  return rows.map((item) => ({
+    dayKey: readStr(item.dayKey) ?? (readStr(item.SK) ?? "").slice(prefix.length),
+    totalActiveMs: readNum(item.totalActiveMs) ?? 0,
+  }));
 }
 
 /**

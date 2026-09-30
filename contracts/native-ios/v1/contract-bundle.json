@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "9d395f867a2b9088c42c6863e8f5321882e2ce09b39f5764630ce5edcf8bf71c",
+    "generatorTreeDigest": "61d481d868ed1798261dba7f6495a32b2359ce16c4e951deda9cdfdbfd48d0c7",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -13272,7 +13272,7 @@
         "decoders": [
           "Decodable<StreakResponse|StreakState>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. Additive unknown fields are allowed.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -13374,11 +13374,142 @@
           "payload": {
             "kind": "json",
             "value": {
-              "currentStreak": 0,
-              "longestStreak": 0,
-              "lastActiveDate": null,
-              "shieldsHeld": 0,
-              "nextMilestone": null
+              "currentStreak": 3,
+              "longestStreak": 9,
+              "lastActiveDate": "2026-09-26",
+              "shieldsHeld": 1,
+              "consistencyScore": 40,
+              "consistencyLast30": [
+                {
+                  "date": "2026-08-28",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-08-29",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-08-30",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-08-31",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-01",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-02",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-03",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-04",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-05",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-06",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-07",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-08",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-09",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-10",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-11",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-12",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-13",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-14",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-15",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-16",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-17",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-18",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-19",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-20",
+                  "minutesRead": 1
+                },
+                {
+                  "date": "2026-09-21",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-22",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-23",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-24",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-25",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-26",
+                  "minutesRead": 12
+                }
+              ],
+              "consistencyTimezone": "UTC",
+              "nextMilestone": {
+                "days": 7,
+                "ip": 50,
+                "daysRemaining": 4
+              },
+              "milestonesReached": [
+                3
+              ]
             }
           },
           "requiredAuthorityFields": [
@@ -13422,7 +13553,7 @@
           {
             "path": "app/app/api/book/me/streak/route.ts",
             "role": "route",
-            "sourceSha256": "cf090a54517bad53479bb646a90acf3127883e8637ec149f05fcf15a68488572"
+            "sourceSha256": "abb925765c31d6665e0730cd1e3185538fca1da56c3884746915694d683d2dd7"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -13437,7 +13568,12 @@
           {
             "path": "app/app/api/book/_lib/streak-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "81082d571398cc16c909c039546eea5de572bcd7a52b269a3118682b7384b20c"
+            "sourceSha256": "6306b93b1d224f4fb554c8c89a58deca7f690abe4705a568b019ab4022976061"
+          },
+          {
+            "path": "app/app/api/book/_lib/streak-history-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "e9e136a45320af9ccb8a51fd6139839137ffeb21ab816d3151923247912b04a2"
           }
         ],
         "serializerProof": {
