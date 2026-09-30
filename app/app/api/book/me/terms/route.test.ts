@@ -279,11 +279,13 @@ test("GET requires re-acceptance when the stored version differs from the curren
 });
 
 test("POST terms records only the named documents", async () => {
+  // Terms were accepted at an OLDER version, so they still need acceptance:
+  // naming only conduct must leave them exactly as stored.
   seedProfile({
     displayName: "Web Reader",
     avatarAccent: "sky",
-    termsAcceptedAt: "2026-06-12T09:00:00.000Z",
-    termsVersion: LEGAL_TERMS_VERSION,
+    termsAcceptedAt: "2026-01-02T09:00:00.000Z",
+    termsVersion: "2026-01-01",
   });
   const res = await POST(postBearer({ version: LEGAL_TERMS_VERSION, documents: ["conduct"] }));
   assert.equal(res.status, 200);
@@ -297,7 +299,8 @@ test("POST terms records only the named documents", async () => {
   const profile = storedProfile()!;
   assert.equal(typeof profile.conductAcceptedAt, "string", "conduct recorded");
   assert.equal(profile.conductVersion, LEGAL_TERMS_VERSION);
-  assert.equal(profile.termsAcceptedAt, "2026-06-12T09:00:00.000Z", "terms untouched");
+  assert.equal(profile.termsAcceptedAt, "2026-01-02T09:00:00.000Z", "terms untouched");
+  assert.equal(profile.termsVersion, "2026-01-01", "terms version untouched");
   assert.equal(profile.displayName, "Web Reader", "unrelated profile fields survive");
   assert.equal(profile.avatarAccent, "sky");
   // The response is the GET shape built from the stored state.
@@ -306,7 +309,7 @@ test("POST terms records only the named documents", async () => {
     version: LEGAL_TERMS_VERSION,
   });
   assert.equal(payload.requiresConductAcceptance, false);
-  assert.equal(payload.requiresTermsAcceptance, false);
+  assert.equal(payload.requiresTermsAcceptance, true, "terms were not named, so still required");
 
   // The one write sets only consent attributes (and updatedAt), nothing else.
   const [write] = writes();
