@@ -15,28 +15,63 @@ import { bookOk, requireBodyObject, withBookApiErrors } from "@/app/app/api/book
 import { getCachedChapterValidation } from "@/app/app/api/book/_lib/chapter-validation-cache";
 import { awardFlowPoints } from "@/app/app/api/book/_lib/flow-points-repo";
 import { analyticsTrackFlowPointsTransaction } from "@/app/app/api/book/_lib/analytics-repo";
+import { nowIso, reflectionFeedbackSk } from "@/app/app/api/book/_lib/keys";
+import {
+  buildChapterReflectionsResponse,
+  parseReflectionRouteParams,
+  parseReflectionSubmitInput,
+  reflectionItemToChapterReflection,
+} from "@/app/app/api/book/_lib/reflection-core";
+import { getReflectionFeedbackCache } from "@/app/app/api/book/_lib/reflection-feedback-repo";
+import {
+  listChapterReflectionFeedbackRows,
+  listChapterReflectionItems,
+  upsertReflection,
+} from "@/app/app/api/book/_lib/reflection-repo";
 import { INSIGHT_POINTS_AMOUNTS } from "@/app/book/_lib/flow-points-economy";
 
 export const runtime = "nodejs";
 
-// Minimum trimmed reflection length required before any IP is awarded. Matches
-// the AI-feedback route's "short_reflection" threshold so a non-empty
-// reflection has the same definition everywhere and the economy copy
-// ("Empty submissions don't count") is actually enforceable server-side.
-const REFLECTION_MIN_LENGTH = 20;
+type Params = { params: Promise<{ bookId: string; chapterNumber: string }> };
 
-export async function POST(
-  req: Request,
-  { params }: { params: Promise<{ bookId: string; chapterNumber: string }> }
-) {
+/**
+ * GET /book/me/reflections/{bookId}/{chapterNumber}
+ *
+ * The account's stored reflections for one chapter (W1-BE-NOTEBOOK; CL-065,
+ * OD-11), `{ reflections: [...] }` sorted by `createdAt`. Side-effect-free: it
+ * never calls `ensureUserBookStarted` and writes nothing. A failed read is a
+ * 5xx, never an empty list; `[]` means the account has no stored reflection
+ * for the chapter.
+ */
+export async function GET(req: Request, { params }: Params) {
   return withBookApiErrors(req, async () => {
     const user = await requireActiveBookUser();
-    const { bookId, chapterNumber } = await params;
-    const chapterNum = Number(chapterNumber);
-    if (!bookId || !Number.isFinite(chapterNum) || chapterNum < 1) {
-      throw new BookApiError(400, "invalid_chapter", "Invalid chapter number.");
-    }
-    const chapterNumberInt = Math.floor(chapterNum);
+    const { bookId, chapterNumber } = parseReflectionRouteParams(await params);
+    const tableName = await getBookTableName();
+
+    const [items, feedbackRows] = await Promise.all([
+      listChapterReflectionItems(tableName, user.sub, bookId, chapterNumber),
+      listChapterReflectionFeedbackRows(tableName, user.sub, bookId, chapterNumber),
+    ]);
+
+    return bookOk(buildChapterReflectionsResponse(items, feedbackRows), {
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  });
+}
+
+/**
+ * POST /book/me/reflections/{bookId}/{chapterNumber}  body `{ exampleId, reflectionText }`
+ *
+ * Stores the reflection text (one row per example; latest text wins,
+ * `createdAt` kept) BEFORE awarding the once-per-example flow points, and
+ * returns the stored item under `reflection` next to the existing award keys.
+ * A 2xx therefore means the next GET returns that text.
+ */
+export async function POST(req: Request, { params }: Params) {
+  return withBookApiErrors(req, async () => {
+    const user = await requireActiveBookUser();
+    const { bookId, chapterNumber: chapterNumberInt } = parseReflectionRouteParams(await params);
 
     let bodyRaw: unknown;
     try {
@@ -46,23 +81,10 @@ export async function POST(
     }
     const body = requireBodyObject(bodyRaw);
 
-    const exampleId = typeof body.exampleId === "string" ? body.exampleId.trim() : "";
     // The actual reflection text is the source of truth for "did the user
-    // write something" — never the client-supplied reflectionLength, which a
-    // farmer could set to any value with no real text. Mirrors the 20-char
-    // minimum the AI-feedback route enforces so the two stay consistent.
-    const reflectionText = typeof body.reflectionText === "string" ? body.reflectionText.trim() : "";
-
-    if (!exampleId) {
-      throw new BookApiError(400, "invalid_example_id", "exampleId is required.");
-    }
-    if (reflectionText.length < REFLECTION_MIN_LENGTH) {
-      throw new BookApiError(
-        400,
-        "empty_reflection",
-        `Reflection must be at least ${REFLECTION_MIN_LENGTH} characters.`
-      );
-    }
+    // write something", never a client-supplied length. The 20-character
+    // minimum mirrors the AI-feedback route so the two stay consistent.
+    const { exampleId, text: reflectionText } = parseReflectionSubmitInput(body);
 
     const tableName = await getBookTableName();
     const contentBucket = await getBookContentBucket();
@@ -95,6 +117,25 @@ export async function POST(
     if (!exampleIds.has(exampleId)) {
       throw new BookApiError(400, "invalid_example_id", "exampleId not found in chapter.");
     }
+
+    // Read before any reflection write so a failed read changes nothing; the
+    // projection attaches the cached feedback only if it was generated for
+    // exactly the text stored below.
+    const feedbackRow = await getReflectionFeedbackCache(
+      tableName,
+      user.sub,
+      reflectionFeedbackSk(bookId, chapterNumberInt, exampleId),
+    );
+
+    // Persist BEFORE awarding: a reflection that earned points is always stored.
+    const stored = await upsertReflection(tableName, {
+      userId: user.sub,
+      bookId,
+      chapterNumber: chapterNumberInt,
+      exampleId,
+      text: reflectionText,
+      now: nowIso(),
+    });
 
     const result = await awardFlowPoints(tableName, {
       userId: user.sub,
@@ -139,6 +180,7 @@ export async function POST(
       alreadyClaimed: result.reason === "duplicate",
       reason: result.reason,
       balance: result.state.points,
+      reflection: reflectionItemToChapterReflection(stored, feedbackRow),
     });
     return applyStartDeviceCookie(response, started);
   });

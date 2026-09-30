@@ -452,6 +452,34 @@ export function reflectionFeedbackSk(
   return `FEEDBACK#${bookId}#${padChapterNumber(chapterNumber)}#${exampleId}`;
 }
 
+/**
+ * `begins_with` prefix of every reflection-feedback cache row of one chapter.
+ * `reflectionFeedbackSk(bookId, n, exampleId)` always starts with it, so the
+ * reflections GET reads a chapter's feedback in one Query.
+ */
+export function reflectionFeedbackChapterSkPrefix(bookId: string, chapterNumber: number): string {
+  return `FEEDBACK#${bookId}#${padChapterNumber(chapterNumber)}#`;
+}
+
+// ── Chapter reflection keys (W1-BE-NOTEBOOK; CL-065, OD-11) ──────────────────
+//
+// Durable (no TTL): a reader's own writing must never silently expire. The rows
+// live under `bookUserPk(sub)`, so the account-erasure partition sweep removes
+// them.
+
+/** SK prefix matching EVERY stored reflection row of an account (`begins_with`). */
+export const REFLECTION_SK_PREFIX = "REFLECTION#";
+
+/** `begins_with` prefix of every stored reflection row of one chapter. */
+export function reflectionChapterSkPrefix(bookId: string, chapterNumber: number): string {
+  return `${REFLECTION_SK_PREFIX}${bookId}#${padChapterNumber(chapterNumber)}#`;
+}
+
+/** SK of the one stored reflection per (bookId, chapterNumber, exampleId). */
+export function reflectionSk(bookId: string, chapterNumber: number, exampleId: string): string {
+  return `${reflectionChapterSkPrefix(bookId, chapterNumber)}${exampleId}`;
+}
+
 export function feedbackLimitSk(date: string, exampleId: string): string {
   return `FEEDBACK_LIMIT#${date}#${exampleId}`;
 }

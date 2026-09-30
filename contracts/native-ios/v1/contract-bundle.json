@@ -777,7 +777,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
+            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
           }
         ],
         "serializerProof": {
@@ -1507,7 +1507,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
+            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -2168,7 +2168,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
+            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -2721,7 +2721,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
+            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -3331,7 +3331,7 @@
           {
             "path": "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/route.ts",
             "role": "route",
-            "sourceSha256": "f24e2477290ce0f99a7a51b4ab0dd5ee6e4aacdb130c569b4beb5dfcae714d57"
+            "sourceSha256": "bfaaf05b404fc8d64f5e16e3a2f1c463a9c37d75ea8f17f6d2cb85451d38f159"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -3460,7 +3460,7 @@
             {
               "path": "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/feedback/route.ts",
               "role": "route",
-              "sourceSha256": "8cbce2b10033700e94c94dc0114ceb3fda792b9c9074f6b5141440bdd9529b4b"
+              "sourceSha256": "bb228e47e1039718792932dc9480be6599f01724072be00d867da2a91b6467bd"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
@@ -8907,7 +8907,7 @@
           {
             "path": "app/app/api/book/_lib/keys.ts",
             "role": "schema",
-            "sourceSha256": "6416c7cebefab5e8b4667ae1e025357221419f51579c7f130f44717c84355098"
+            "sourceSha256": "0cb5f3e6969f7f3e06f8f6dada62b9551680c376c665de81a183393b56cb6ebf"
           }
         ],
         "serializerProof": {
@@ -9971,7 +9971,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
+            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
           }
         ],
         "serializerProof": {
@@ -12266,7 +12266,7 @@
             {
               "path": "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/route.ts",
               "role": "route",
-              "sourceSha256": "f24e2477290ce0f99a7a51b4ab0dd5ee6e4aacdb130c569b4beb5dfcae714d57"
+              "sourceSha256": "bfaaf05b404fc8d64f5e16e3a2f1c463a9c37d75ea8f17f6d2cb85451d38f159"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
@@ -13991,7 +13991,7 @@
           {
             "path": "app/app/api/book/me/export/route.ts",
             "role": "route",
-            "sourceSha256": "855501ac62bbb8180a4d294a867b75bb2cf70ec7ba622ca8da8734d50becc962"
+            "sourceSha256": "19f18d5d7859102c7b486dc2cc1ffac77f0b9fbbe089eec672a563c746832ef9"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -17020,7 +17020,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "386174fbe6713b7db377929bb6662f73924082b5b0ad9ad30e08eb0665bc9a6d"
+            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
           }
         ],
         "serializerProof": {

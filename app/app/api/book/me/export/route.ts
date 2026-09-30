@@ -31,6 +31,10 @@ import {
   getUserFlowPointsState,
   listAllFlowPointsLedger,
 } from "@/app/app/api/book/_lib/flow-points-repo";
+import { exportAllNotebookEntries } from "@/app/app/api/book/_lib/notebook-entry-repo";
+import { exportAllReflectionItems } from "@/app/app/api/book/_lib/reflection-repo";
+import { reflectionItemToExportRecord } from "@/app/app/api/book/_lib/reflection-core";
+import type { NotebookEntry } from "@/app/app/api/book/_lib/types";
 
 export const runtime = "nodejs";
 
@@ -61,6 +65,13 @@ type ExportData = {
   chapterStates: Array<Record<string, unknown>>;
   savedBooks: Array<Record<string, unknown>>;
   badges: Array<Record<string, unknown>>;
+  /**
+   * Highlights plus first-class notes, bookmarks and captures, in the notebook
+   * GET projection (W1-BE-NOTEBOOK, Invariant 15).
+   */
+  notebookEntries: NotebookEntry[];
+  /** Stored chapter reflections (W1-BE-NOTEBOOK, Invariant 15). */
+  reflections: Array<ReturnType<typeof reflectionItemToExportRecord>>;
   flowPoints: { balance: number; ledger: Array<Record<string, unknown>> };
   consent: { termsAcceptedAt: string | null; termsVersion: string | null };
   analytics: {
@@ -90,7 +101,8 @@ function cleanAnalyticsItem(item: Record<string, unknown>): Record<string, unkno
  *
  * Full user data export. Returns a downloadable file containing all
  * user data: reading history, notes, bookmarks, quiz results, progress,
- * profile, settings, badges, flow points, saved books, and entitlements.
+ * profile, settings, badges, flow points, saved books, entitlements, the
+ * notebook (highlights, notes, bookmarks, captures) and chapter reflections.
  */
 export async function GET(req: Request) {
   return withBookApiErrors(req, async () => {
@@ -134,6 +146,8 @@ export async function GET(req: Request) {
       chapterStates,
       savedBooks,
       badges,
+      notebookEntries,
+      reflectionItems,
       flowPointsState,
       flowPointsLedger,
       analyticsSnapshot,
@@ -148,6 +162,12 @@ export async function GET(req: Request) {
       tracker.runSource("chapterStates", () => exportAllChapterStates(tableName, user.sub), []),
       tracker.runSource("savedBooks", () => exportAllSavedBooks(tableName, user.sub), []),
       tracker.runSource("badges", () => exportAllBadgeAwards(tableName, user.sub), []),
+      tracker.runSource(
+        "notebookEntries",
+        () => exportAllNotebookEntries(tableName, user.sub),
+        [] as NotebookEntry[],
+      ),
+      tracker.runSource("reflections", () => exportAllReflectionItems(tableName, user.sub), []),
       tracker.runScalar<{ points: number }>(
         "flowPointsBalance",
         () => getUserFlowPointsState(tableName, user.sub),
@@ -256,6 +276,8 @@ export async function GET(req: Request) {
         tier: b.tier,
         earnedAt: b.earnedAt,
       })),
+      notebookEntries,
+      reflections: reflectionItems.map(reflectionItemToExportRecord),
       flowPoints: {
         balance: flowPointsState.points,
         ledger: flowPointsLedger.map((l) => ({
@@ -385,6 +407,63 @@ function exportToCsv(data: ExportData): string {
           cs.notes,
           JSON.stringify(bookmarkDisplayValues(cs)),
           cs.updatedAt,
+        ])
+      )
+    );
+  }
+
+  // Notebook (highlights, notes, bookmarks, captures)
+  if (data.notebookEntries.length > 0) {
+    sections.push(
+      csvSection(
+        "Notebook",
+        [
+          "Entry ID",
+          "Type",
+          "Book ID",
+          "Chapter",
+          "Content",
+          "Snippet",
+          "Tags",
+          "Capture Kind",
+          "User Note",
+          "Source Title",
+          "Source URL",
+          "Created At",
+          "Updated At",
+        ],
+        data.notebookEntries.map((e) => [
+          e.id,
+          e.type,
+          e.bookId,
+          e.chapterNumber,
+          e.content,
+          e.snippet,
+          JSON.stringify(e.tags),
+          e.kind,
+          e.userNote,
+          e.sourceTitle,
+          e.sourceURL,
+          e.createdAt,
+          e.updatedAt,
+        ])
+      )
+    );
+  }
+
+  // Chapter Reflections
+  if (data.reflections.length > 0) {
+    sections.push(
+      csvSection(
+        "Reflections",
+        ["Book ID", "Chapter", "Example ID", "Reflection", "Created At", "Updated At"],
+        data.reflections.map((r) => [
+          r.bookId,
+          r.chapterNumber,
+          r.exampleId,
+          r.text,
+          r.createdAt,
+          r.updatedAt,
         ])
       )
     );
@@ -538,6 +617,34 @@ function exportToMarkdown(data: ExportData): string {
         }
         lines.push("");
       }
+    }
+  }
+
+  // Notebook (highlights, notes, bookmarks, captures)
+  if (data.notebookEntries.length > 0) {
+    lines.push("## Notebook", "");
+    for (const e of data.notebookEntries) {
+      const where =
+        e.bookId === null
+          ? "unanchored"
+          : e.chapterNumber === null
+            ? `${e.bookId}, book-level`
+            : `${e.bookId}, chapter ${e.chapterNumber}`;
+      lines.push(`- **${e.type}** (${where}, ${e.createdAt}): ${e.content}`);
+      if (e.userNote) lines.push(`  - Note: ${e.userNote}`);
+      if (e.sourceURL || e.sourceTitle) {
+        lines.push(`  - Source: ${[e.sourceTitle, e.sourceURL].filter(Boolean).join(" — ")}`);
+      }
+    }
+    lines.push("");
+  }
+
+  // Chapter Reflections
+  if (data.reflections.length > 0) {
+    lines.push("## Reflections", "");
+    for (const r of data.reflections) {
+      lines.push(`### ${r.bookId} - Chapter ${r.chapterNumber} - ${r.exampleId}`, "");
+      lines.push(r.text, "");
     }
   }
 

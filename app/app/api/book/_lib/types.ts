@@ -852,6 +852,43 @@ export type BookUserReflectionFeedbackItem = {
   updatedAt: string;
 };
 
+// ── Chapter reflections (W1-BE-NOTEBOOK; CL-065, OD-11) ──────────────────────
+
+/**
+ * Persisted chapter reflection: one row per (account, bookId, chapterNumber,
+ * exampleId) under the user partition (`BOOKUSER#<sub>`), keyed
+ * `reflectionSk(bookId, chapterNumber, exampleId)`, so the account-erasure
+ * partition sweep removes it. `text` is the trimmed text the reader submitted
+ * (latest wins); `createdAt` is the first submission and never moves.
+ */
+export type BookUserReflectionItem = {
+  userId: string;
+  bookId: string;
+  chapterNumber: number;
+  exampleId: string;
+  text: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/**
+ * One item of `GET /book/me/reflections/{bookId}/{chapterNumber}` (and the
+ * `reflection` key of the POST response). `reflectionId` is opaque and stable
+ * per (bookId, chapterNumber, exampleId). `feedbackText` is the cached AI
+ * feedback only when it was generated for exactly the stored `text`; otherwise
+ * null.
+ */
+export type ChapterReflectionItem = {
+  reflectionId: string;
+  bookId: string;
+  chapterN: number;
+  exampleId: string;
+  text: string;
+  createdAt: string;
+  updatedAt: string;
+  feedbackText: string | null;
+};
+
 // ── Journey (Feature #6) ─────────────────────────────────────────────────────
 
 export type BookUserJourneyItem = {

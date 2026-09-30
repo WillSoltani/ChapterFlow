@@ -4,12 +4,14 @@ import {
   DeleteCommand,
   GetCommand,
   PutCommand,
+  QueryCommand,
   TransactWriteCommand,
 } from "@aws-sdk/lib-dynamodb";
 import { ddbDoc } from "@/app/app/api/_lib/aws";
 import { BookApiError, isTransactionConditionFailedAt } from "./errors";
 import {
   bookUserPk,
+  HIGHLIGHT_SK_PREFIX,
   NOTEBOOK_ENTRY_SK_PREFIX,
   notebookBookmarkUniqueSk,
   notebookCaptureSk,
@@ -18,12 +20,20 @@ import {
 } from "./keys";
 import {
   applyNoteUpdate,
+  notebookEntryItemToNotebookEntry,
   rowToNotebookEntryItem,
   type NotebookEntryCreateStore,
   type ParsedNoteUpdate,
 } from "./notebook-entries-core";
+import { highlightItemToNotebookEntry } from "./notebook-highlights-core";
+import { paginateQuery } from "./query-pagination-core";
 import { isConditionalCheckFailed, queryAllItems } from "./repo-shared";
-import type { BookUserNotebookEntryItem, NotebookFirstClassEntryType } from "./types";
+import type {
+  BookUserHighlightItem,
+  BookUserNotebookEntryItem,
+  NotebookEntry,
+  NotebookFirstClassEntryType,
+} from "./types";
 
 /**
  * Persistence for first-class notebook entries: notes, bookmarks and captures
@@ -328,4 +338,61 @@ export async function deleteNotebookEntry(
     }
     throw err;
   }
+}
+
+/** Every row under (user partition, SK prefix), following pages with no cap. */
+async function queryAllUserRowsUncapped(
+  tableName: string,
+  userId: string,
+  skPrefix: string,
+): Promise<Record<string, unknown>[]> {
+  return paginateQuery(async (exclusiveStartKey) => {
+    const res = await ddbDoc.send(
+      new QueryCommand({
+        TableName: tableName,
+        KeyConditionExpression: "PK = :pk AND begins_with(SK, :prefix)",
+        ExpressionAttributeValues: { ":pk": bookUserPk(userId), ":prefix": skPrefix },
+        ExclusiveStartKey: exclusiveStartKey,
+      }),
+    );
+    return {
+      items: res.Items ?? [],
+      lastEvaluatedKey: res.LastEvaluatedKey as Record<string, unknown> | undefined,
+    };
+  }, Number.POSITIVE_INFINITY);
+}
+
+function highlightRowOrThrow(row: Record<string, unknown>): BookUserHighlightItem {
+  if (
+    typeof row.highlightId !== "string" ||
+    !row.highlightId ||
+    typeof row.bookId !== "string" ||
+    typeof row.chapterNumber !== "number"
+  ) {
+    throw new Error(`Malformed highlight row ${String(row.SK)}.`);
+  }
+  return row as BookUserHighlightItem;
+}
+
+/**
+ * The account export's `notebookEntries` source (Invariant 15): every highlight
+ * plus every first-class note, bookmark and capture, projected exactly as the
+ * notebook GET projects them, oldest first. Unbounded (no page cap), like the
+ * other export readers, because a right-of-access copy must not silently
+ * truncate. A malformed row rejects the read, which the export records as
+ * `complete: false`.
+ */
+export async function exportAllNotebookEntries(
+  tableName: string,
+  userId: string,
+): Promise<NotebookEntry[]> {
+  const [highlightRows, entryRows] = await Promise.all([
+    queryAllUserRowsUncapped(tableName, userId, HIGHLIGHT_SK_PREFIX),
+    queryAllUserRowsUncapped(tableName, userId, NOTEBOOK_ENTRY_SK_PREFIX),
+  ]);
+  const entries = [
+    ...highlightRows.map((row) => highlightItemToNotebookEntry(highlightRowOrThrow(row))),
+    ...entryRows.map((row) => notebookEntryItemToNotebookEntry(toItemOrThrow(row))),
+  ];
+  return entries.sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
 }

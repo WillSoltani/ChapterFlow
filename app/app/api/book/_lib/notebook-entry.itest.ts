@@ -10,7 +10,13 @@
  *  - a repeated capture with the same captureId returns 200 with the stored
  *    entry unchanged, first write wins (red-team H);
  *  - deleting a bookmark frees its chapter, list paginates to completion, and
- *    a note update moves updatedAt later.
+ *    a note update moves updatedAt later;
+ *  - the account export's notebook reader returns highlights plus first-class
+ *    entries across pages (Invariant 15);
+ *  - the chapter-reflection repo (stage 3; CL-065) stores one row per example
+ *    where the latest text wins and createdAt is kept (`text` is a DynamoDB
+ *    reserved word), lists per chapter with the feedback cache rows the GET
+ *    joins, and exports every reflection of the account.
  *
  * `.itest.ts` suffix so the `*.test.ts` glob (`npm test`) does NOT pick it up;
  * run via `npm run test:integration` (DynamoDB Local service container in CI).
@@ -25,6 +31,7 @@ import {
   dropTableIfExists,
   assertLoopbackEndpoint,
 } from "@/tests/_lib/dynamo-local";
+import { reflectionFeedbackSk } from "./keys";
 
 // ── Env MUST be set before importing any module that constructs an AWS client ──
 // A table of our own (see notebook-read.itest.ts): tsx --test runs each file in
@@ -38,9 +45,17 @@ process.env.AWS_SECRET_ACCESS_KEY ||= "dummy";
 
 type RepoModule = typeof import("./notebook-entry-repo");
 type CoreModule = typeof import("./notebook-entries-core");
+type HighlightRepoModule = typeof import("./notebook-highlight-repo");
+type ReflectionRepoModule = typeof import("./reflection-repo");
+type ReflectionCoreModule = typeof import("./reflection-core");
+type FeedbackRepoModule = typeof import("./reflection-feedback-repo");
 
 let repo: RepoModule;
 let core: CoreModule;
+let highlightRepo: HighlightRepoModule;
+let reflectionRepo: ReflectionRepoModule;
+let reflectionCore: ReflectionCoreModule;
+let feedbackRepo: FeedbackRepoModule;
 
 const adminClient = makeAdminClient();
 
@@ -51,6 +66,10 @@ before(async () => {
   const restore = installServerOnlyShim();
   repo = await import("./notebook-entry-repo");
   core = await import("./notebook-entries-core");
+  highlightRepo = await import("./notebook-highlight-repo");
+  reflectionRepo = await import("./reflection-repo");
+  reflectionCore = await import("./reflection-core");
+  feedbackRepo = await import("./reflection-feedback-repo");
   restore();
 });
 
@@ -197,4 +216,71 @@ test("note create, update and delete round-trip; list paginates past one 1MB pag
   }
   const all = await repo.listNotebookEntryItems(TABLE_NAME, pageUser);
   assert.equal(all.length, COUNT, `expected all ${COUNT} note rows, got ${all.length} (truncated at a 1MB page?)`);
+
+  // The account export reads highlights plus every first-class entry, across pages.
+  await highlightRepo.createHighlight(TABLE_NAME, {
+    userId: pageUser,
+    highlightId: "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    bookId: "atomic-habits",
+    bookTitle: "Atomic Habits",
+    chapterNumber: 3,
+    chapterTitle: "The Habit Loop",
+    color: "yellow",
+    snippet: "The cue triggers the brain",
+    anchor: { variant: "standard", tone: "direct", blockType: "paragraph", blockIndex: 2, startChar: 10, endChar: 42 },
+    createdAt: "",
+    updatedAt: "",
+  });
+  const exported = await repo.exportAllNotebookEntries(TABLE_NAME, pageUser);
+  assert.equal(exported.length, COUNT + 1, `export must carry every entry, got ${exported.length}`);
+  assert.equal(exported.filter((e) => e.type === "highlight").length, 1, "the highlight is exported");
+  assert.equal(exported.filter((e) => e.type === "note").length, COUNT, "every note is exported");
+  assert.ok(
+    exported.every((e, i) => i === 0 || exported[i - 1]!.createdAt <= e.createdAt),
+    "export entries are oldest first",
+  );
+});
+
+test("reflection upsert keeps createdAt and stores the latest text; chapter list, feedback join and export", async () => {
+  const userId = "itest-reflection-user";
+  const textA = "I stack the cue onto brushing my teeth.";
+  const textB = "I stack the cue onto my morning coffee instead.";
+  const base = { userId, bookId: "atomic-habits", chapterNumber: 3, exampleId: "ex-cue-2" };
+
+  const first = await reflectionRepo.upsertReflection(TABLE_NAME, { ...base, text: textA, now: "2026-10-01T12:00:00.000Z" });
+  assert.deepEqual(first, { ...base, text: textA, createdAt: "2026-10-01T12:00:00.000Z", updatedAt: "2026-10-01T12:00:00.000Z" });
+  const second = await reflectionRepo.upsertReflection(TABLE_NAME, { ...base, text: textB, now: "2026-10-02T08:00:00.000Z" });
+  assert.deepEqual(
+    second,
+    { ...base, text: textB, createdAt: "2026-10-01T12:00:00.000Z", updatedAt: "2026-10-02T08:00:00.000Z" },
+    "latest text wins and createdAt is kept",
+  );
+  await reflectionRepo.upsertReflection(TABLE_NAME, { ...base, chapterNumber: 30, text: textA, now: "2026-10-03T08:00:00.000Z" });
+
+  const chapter = await reflectionRepo.listChapterReflectionItems(TABLE_NAME, userId, "atomic-habits", 3);
+  assert.deepEqual(chapter, [second], "one row for the example, and chapter 30 is not listed under chapter 3");
+
+  // Feedback cached by the feedback route for the FIRST text, and for another chapter.
+  for (const [chapterNumber, text] of [[3, textA], [4, textB]] as const) {
+    await feedbackRepo.putReflectionFeedbackCache(TABLE_NAME, {
+      userId,
+      bookId: "atomic-habits",
+      chapterNumber,
+      exampleId: "ex-cue-2",
+      feedbackSk: reflectionFeedbackSk("atomic-habits", chapterNumber, "ex-cue-2"),
+      reflectionHash: reflectionCore.simpleHash(text),
+      feedbackText: `Feedback for chapter ${chapterNumber}.`,
+      model: "itest",
+      now: "2026-10-01T12:30:00.000Z",
+      ttlEpochSeconds: Math.floor(Date.now() / 1000) + 86400,
+    });
+  }
+  const feedbackRows = await reflectionRepo.listChapterReflectionFeedbackRows(TABLE_NAME, userId, "atomic-habits", 3);
+  assert.equal(feedbackRows.length, 1, "only chapter 3's feedback row");
+  const { reflections } = reflectionCore.buildChapterReflectionsResponse(chapter, feedbackRows);
+  assert.equal(reflections[0]?.text, textB);
+  assert.equal(reflections[0]?.feedbackText, null, "feedback for the replaced text is not attached");
+
+  const exported = await reflectionRepo.exportAllReflectionItems(TABLE_NAME, userId);
+  assert.equal(exported.length, 2, "every stored reflection of the account, and no feedback row");
 });

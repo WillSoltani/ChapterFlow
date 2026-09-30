@@ -14,6 +14,9 @@ import {
   releaseFeedbackRateLimitSlot,
 } from "@/app/app/api/book/_lib/reflection-feedback-repo";
 import { streamReflectionFeedback } from "@/app/app/api/book/_lib/ai-service";
+// Shared with the reflections GET, which attaches cached feedback only when its
+// reflectionHash equals the hash of the stored text (W1-BE-NOTEBOOK, CL-065).
+import { simpleHash } from "@/app/app/api/book/_lib/reflection-core";
 import { getReflectionFeedbackModel } from "@/app/app/api/book/_lib/ai-config";
 import { getServerEnv } from "@/app/app/api/_lib/server-env";
 import { logger } from "@/lib/logging/logger";
@@ -251,14 +254,4 @@ export async function POST(req: Request, ctx: Params) {
     logger.error("reflection_feedback_error", { err });
     return bookErr(req, 500, "internal_error", "An unexpected error occurred");
   }
-}
-
-function simpleHash(text: string): string {
-  let hash = 0;
-  for (let i = 0; i < text.length; i++) {
-    const char = text.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
-    hash = hash & hash; // Convert to 32-bit integer
-  }
-  return hash.toString(36);
 }
