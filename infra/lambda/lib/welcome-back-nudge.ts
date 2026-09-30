@@ -8,6 +8,7 @@ import { welcomeBackEmail } from "./email-templates/welcome-back";
 import { sendCompliantEmail, type EmailConfig } from "./email-compliance";
 import { emailChannelConsented } from "./email-consent";
 import { REMINDER_CONCURRENCY, runWithConcurrency } from "./concurrency";
+import type { CronPushSink } from "./cron-push";
 
 type UserSettings = {
   PK: string;
@@ -26,6 +27,7 @@ export async function processWelcomeBackNudge(
   tableName: string,
   config: EmailConfig,
   userItems: UserSettings[],
+  push?: CronPushSink,
 ): Promise<{ sent: number; skipped: number }> {
   // Per-user welcome-back nudge: streak Get → dedup Get → profile Get, then the
   // in-app notification + dedup marker (+ best-effort email). Processed with
@@ -78,6 +80,8 @@ export async function processWelcomeBackNudge(
       // Write in-app notification
       const notifId = crypto.randomUUID();
       const now = new Date().toISOString();
+      const title = `We saved your spot, ${name}`;
+      const body = `It's been ${daysSinceActive} days. Jump back in and earn 30 Insight Points.`;
       await ddb.send(
         new PutCommand({
           TableName: tableName,
@@ -88,8 +92,8 @@ export async function processWelcomeBackNudge(
             userId,
             notificationId: notifId,
             type: "welcome_back_nudge",
-            title: `We saved your spot, ${name}`,
-            body: `It's been ${daysSinceActive} days. Jump back in and earn 30 Insight Points.`,
+            title,
+            body,
             channel: "in_app",
             readAt: null,
             createdAt: now,
@@ -109,6 +113,16 @@ export async function processWelcomeBackNudge(
           Item: { PK: item.PK, SK: dedupKey, entity: "NUDGE_DEDUP", createdAt: now, ttl },
         }),
       );
+
+      // Push the same nudge (the in-app row above was written in this pass, and
+      // the dedup marker is durable, so a retry cannot push it twice). Shared gate
+      // + payload builder via cron-push. Never throws.
+      await push?.push({
+        pk: item.PK,
+        settings: item.settings,
+        notification: { type: "welcome_back_nudge", title, body },
+        inAppRowWritten: true,
+      });
 
       // Best-effort email (second channel). A send failure is logged but not
       // retried: the in-app notification already counts as the delivered nudge.
