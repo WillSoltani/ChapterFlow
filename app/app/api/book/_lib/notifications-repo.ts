@@ -4,6 +4,8 @@ import { logger } from "@/lib/logging/logger";
 import { DeleteCommand, PutCommand, QueryCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { ddbDoc } from "@/app/app/api/_lib/aws";
 import { MAX_PUSH_FANOUT } from "@/app/app/api/book/_lib/device-cap-core";
+import { pruneDeviceTokenRow } from "@/app/app/api/book/_lib/device-token-repo";
+import { fanOutPush } from "@/app/app/api/book/_lib/push-fanout-core";
 import { bookUserPk, notificationSk, nowIso } from "@/app/app/api/book/_lib/keys";
 import { getUserSettingsItem, isEmailSuppressed } from "@/app/app/api/book/_lib/repo";
 import { sendEmail } from "@/app/app/api/book/_lib/email-service";
@@ -61,6 +63,14 @@ type CreateNotificationParams = {
    * this stays a checked claim rather than an asserted one.
    */
   actorUserId?: string | undefined;
+  /**
+   * A commercial (marketing) send — today only the admin segment blast. Its push
+   * channel is delivered only to users with `marketingPush === true`
+   * (push-fanout-core.ts; CR2-third-party-extensions-policy-03). The in-app row
+   * and email are unchanged. Every call site's classification is pinned by
+   * `notification-actor-callsites.test.ts` (W1-BE-INFRA-IAP invariant 9).
+   */
+  promotional?: boolean | undefined;
 };
 
 /**
@@ -186,63 +196,61 @@ export async function createNotification(
     }
   }
 
-  // Push notification (if enabled — looks up device tokens from DDB). Branches
-  // per device on platform: web-push (VAPID) for browser rows, APNs for iOS
-  // rows. Both emit the documented payload (push-payload-core / PUSH-CONTRACT.md).
+  // Push notification. Every gate — the push channel, the in-app row written
+  // above, the promotional opt-in (`marketingPush`), quiet hours — and the
+  // per-device routing, bound and prune decision live in ONE shared core,
+  // push-fanout-core.ts, which the hourly cron uses too (W1-BE-INFRA-IAP
+  // invariant 3). This branch only supplies the I/O: the device read, the
+  // badge, the two transports (push-service.ts) and the conditional prune.
+  // Devices are sent to concurrently and each settles within the bound, so one
+  // stalled device cannot hold the others or the caller.
   let pushSent = false;
-  if (notifPrefs.channels?.push === true) {
-    try {
-      const { sendPushNotification, sendApnsNotification } = await import(
-        "@/app/app/api/book/_lib/push-service"
-      );
-      // Bound the fan-out (E4): cap how many device rows we POST to per
-      // notification. The register route caps a user at MAX_DEVICES_PER_USER
-      // rows, but legacy partitions may still hold more (a register only prunes
-      // on its own write), so `Limit` bounds the read and the loop bound below
-      // is belt-and-suspenders if a page returns more than the cap.
-      const deviceRes = await ddbDoc.send(
-        new QueryCommand({
-          TableName: tableName,
-          KeyConditionExpression: "PK = :pk AND begins_with(SK, :prefix)",
-          ExpressionAttributeValues: {
-            ":pk": bookUserPk(params.userId),
-            ":prefix": "DEVICE#",
-          },
-          Limit: MAX_PUSH_FANOUT,
-        })
-      );
-      const devices = (deviceRes.Items ?? []).slice(0, MAX_PUSH_FANOUT);
-      if (devices.length > 0) {
+  try {
+    const pushService = () => import("@/app/app/api/book/_lib/push-service");
+    const summary = await fanOutPush(
+      {
+        settings: settings?.settings,
+        notification: { type: params.type, promotional: params.promotional === true },
+        now: new Date(),
+        inAppRowWritten: inAppCreated,
+      },
+      {
+        // Bound the fan-out (E4): `Limit` bounds the read; the core also caps
+        // the loop at MAX_PUSH_FANOUT for legacy partitions holding more rows.
+        loadDevices: async () => {
+          const deviceRes = await ddbDoc.send(
+            new QueryCommand({
+              TableName: tableName,
+              KeyConditionExpression: "PK = :pk AND begins_with(SK, :prefix)",
+              ExpressionAttributeValues: {
+                ":pk": bookUserPk(params.userId),
+                ":prefix": "DEVICE#",
+              },
+              Limit: MAX_PUSH_FANOUT,
+            })
+          );
+          return deviceRes.Items ?? [];
+        },
         // Badge = unread inbox count (the notification just created is already
         // counted). Best-effort: a count failure must not block the push.
-        const badge = await countUnreadNotifications(tableName, params.userId).catch(() => undefined);
-        const message = {
+        buildMessage: async () => ({
           type: params.type,
           title: params.title,
           body: params.body,
           metadata: params.metadata,
-          badge,
-        };
-        for (const device of devices) {
-          if (device.platform === "ios") {
-            const apnsToken = device.apnsToken as string;
-            if (apnsToken) {
-              const result = await sendApnsNotification(apnsToken, message);
-              if (result.sent) pushSent = true;
-            }
-          } else {
-            const endpoint = device.endpoint as string;
-            const keys = device.keys as { p256dh: string; auth: string };
-            if (endpoint && keys?.p256dh && keys?.auth) {
-              const result = await sendPushNotification({ endpoint, keys }, message);
-              if (result.sent) pushSent = true;
-            }
-          }
-        }
+          badge: await countUnreadNotifications(tableName, params.userId).catch(() => undefined),
+        }),
+        sendApns: async (apnsToken, message) =>
+          (await pushService()).sendApnsNotification(apnsToken, message),
+        sendWebPush: async (subscription, message) =>
+          (await pushService()).sendPushNotification(subscription, message),
+        pruneDevice: (device) => pruneDeviceTokenRow(tableName, params.userId, device),
+        log: (event, fields) => logger.warn(event, fields),
       }
-    } catch (e) {
-      logger.error("notifications_repo_push_send_failed", { err: e });
-    }
+    );
+    pushSent = summary.sent > 0;
+  } catch (e) {
+    logger.error("notifications_repo_push_send_failed", { err: e });
   }
 
   return { created: inAppCreated, emailSent, pushSent };
