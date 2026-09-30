@@ -12,6 +12,19 @@ import type {
   NativeContractSourceFileDefinition,
 } from "./native-contract-types";
 import { buildBookStateGetResponse } from "../_lib/book-state-status-core";
+import { paginateArray } from "../_lib/list-pagination-core";
+import {
+  buildFirstClassNotebookEntries,
+  buildNotebookEntryItem,
+  notebookEntryItemToNotebookEntry,
+  parseBookmarkCreateInput,
+  parseNoteCreateInput,
+} from "../_lib/notebook-entries-core";
+import {
+  buildChapterReflectionsResponse,
+  buildReflectionItem,
+  reflectionItemToChapterReflection,
+} from "../_lib/reflection-core";
 
 type RequestSeed = {
   producer: string;
@@ -128,11 +141,11 @@ const BLOCKER_RESOLUTIONS: Record<string, BlockerResolution> = {
     unresolvedDecision: null,
   },
   "event-progress.post": {
-    owner: "product_or_security_decision",
-    rationale: "Backend exposes a server-owned read while native emits an empty progress write; mutation authority cannot be inferred from either side.",
-    dependency: "WP-READER-01 and WP-SYNC-01",
-    decisionRequired: true,
-    unresolvedDecision: "Decide whether event progress is server-derived or accepts an idempotent client signal and define its authority semantics.",
+    owner: "ios",
+    rationale: "Decided by OD-07: seasonal-event progress is server-derived. The quiz-submit loop records it (quiz-submit-service.ts calls events-repo.ts recordEventChapter), the progress route stays GET-only, and the client POST is deleted rather than served.",
+    dependency: "W2-SURFACES (delete postEventProgress per OD-07)",
+    decisionRequired: false,
+    unresolvedDecision: null,
   },
   "gift-create.post": {
     owner: "product_or_security_decision",
@@ -177,9 +190,9 @@ const BLOCKER_RESOLUTIONS: Record<string, BlockerResolution> = {
     unresolvedDecision: null,
   },
   "pair.get": {
-    owner: "coordinated",
-    rationale: "The item route is delete-only while native expects a detail read; collection reuse versus a new detail response must be coordinated.",
-    dependency: "WP-CONTRACT-01 follow-up",
+    owner: "ios",
+    rationale: "The partner item route stays DELETE-only; the client derives pair detail from the pairs.get collection response (GET /book/me/pairs), which already carries the pair and partner.",
+    dependency: "W1-SOCIAL-CONTRACT (derive getPair from pairs.get)",
     decisionRequired: false,
     unresolvedDecision: null,
   },
@@ -187,13 +200,6 @@ const BLOCKER_RESOLUTIONS: Record<string, BlockerResolution> = {
     owner: "coordinated",
     rationale: "Backend exposes a smaller embedded referral aggregate while native expects a richer standalone reward profile; neither source proves unilateral ownership.",
     dependency: "WP-NET-01 and WP-ENT-01",
-    decisionRequired: false,
-    unresolvedDecision: null,
-  },
-  "reflections.get": {
-    owner: "coordinated",
-    rationale: "Backend item route is write-only while native expects a read projection; persistence and response semantics span both sides.",
-    dependency: "WP-CONTRACT-01 follow-up",
     decisionRequired: false,
     unresolvedDecision: null,
   },
@@ -205,9 +211,9 @@ const BLOCKER_RESOLUTIONS: Record<string, BlockerResolution> = {
     unresolvedDecision: null,
   },
   "commitment.get": {
-    owner: "coordinated",
-    rationale: "Backend exposes collection GET and item PATCH; list filtering versus a stable item GET/not-found contract must be chosen across callers.",
-    dependency: "WP-READER-01",
+    owner: "ios",
+    rationale: "The commitment item route stays PATCH-only; the client derives commitment detail from the commitments.get collection response (GET /book/me/commitments) and treats an absent id as not found.",
+    dependency: "W2-SURFACES (derive getCommitment from commitments.get)",
     decisionRequired: false,
     unresolvedDecision: null,
   },
@@ -598,6 +604,150 @@ function jsonBody(value: JsonValue): NativeContractRequestBody {
   return { kind: "json", value };
 }
 
+/** The JSON a route actually sends for a builder's value (undefined keys dropped). */
+function wireJson(value: unknown): JsonValue {
+  return JSON.parse(JSON.stringify(value)) as JsonValue;
+}
+
+// W1-BE-NOTEBOOK: success fixtures produced by executing the exported pure
+// builders the routes serialize with (serializerProof executed_pure_builder),
+// so no hand-written body can disagree with the serializer.
+const BUILDER_FIXTURE_USER = "user-synthetic";
+const BUILDER_FIXTURE_NOW = "2026-10-01T12:00:00.000Z";
+
+const NOTEBOOK_NOTE_CREATE_REQUEST = {
+  type: "note",
+  bookId: "atomic-habits",
+  chapterNumber: 3,
+  content: "Make the cue obvious.",
+  tags: ["ai-answer"],
+  snippet: "The cue triggers the brain",
+  color: "yellow",
+  anchor: {
+    variant: "standard",
+    tone: "direct",
+    blockType: "paragraph",
+    blockIndex: 2,
+    startChar: 10,
+    endChar: 42,
+  },
+  bookTitle: "Atomic Habits",
+  chapterTitle: "The Habit Loop",
+};
+
+const NOTEBOOK_POST_SUCCESS = wireJson({
+  entry: notebookEntryItemToNotebookEntry(
+    buildNotebookEntryItem(BUILDER_FIXTURE_USER, parseNoteCreateInput(NOTEBOOK_NOTE_CREATE_REQUEST), {
+      entryId: "6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a",
+      now: BUILDER_FIXTURE_NOW,
+    })
+  ),
+});
+
+// GET /book/me/notebook for an account with one book-level note and one
+// bookmark (no captures: the default request omits include=captures), sorted
+// by createdAt descending and paginated with the route's default page size.
+const NOTEBOOK_GET_ENTRIES = buildFirstClassNotebookEntries(
+  [
+    buildNotebookEntryItem(
+      BUILDER_FIXTURE_USER,
+      parseNoteCreateInput({
+        bookId: "atomic-habits",
+        chapterNumber: null,
+        content: "Habits are the compound interest of self-improvement.",
+        tags: ["ai-answer"],
+        bookTitle: "Atomic Habits",
+      }),
+      { entryId: "0b7d4c3e-8a91-4f6b-a2d5-3c4e5f6a7b8c", now: "2026-10-02T08:00:00.000Z" }
+    ),
+    buildNotebookEntryItem(
+      BUILDER_FIXTURE_USER,
+      parseBookmarkCreateInput({
+        bookId: "atomic-habits",
+        chapterNumber: 3,
+        snippet: "The cue triggers the brain",
+        bookTitle: "Atomic Habits",
+        chapterTitle: "The Habit Loop",
+      }),
+      { entryId: "9e8d7c6b-5a49-4382-b1a0-f9e8d7c6b5a4", now: BUILDER_FIXTURE_NOW }
+    ),
+  ],
+  { includeCaptures: false }
+);
+const NOTEBOOK_GET_PAGE = paginateArray(NOTEBOOK_GET_ENTRIES, { limit: 500 });
+const NOTEBOOK_GET_SUCCESS = wireJson({
+  entries: NOTEBOOK_GET_PAGE.items,
+  items: NOTEBOOK_GET_PAGE.items,
+  totalCount: NOTEBOOK_GET_ENTRIES.length,
+  nextCursor: NOTEBOOK_GET_PAGE.nextCursor,
+  hasMore: NOTEBOOK_GET_PAGE.hasMore,
+});
+
+const REFLECTION_SUBMIT_REQUEST = {
+  exampleId: "ex-cue-2",
+  reflectionText: "I stack the cue onto brushing my teeth.",
+};
+const REFLECTION_FIXTURE_ITEM = buildReflectionItem(
+  BUILDER_FIXTURE_USER,
+  {
+    bookId: "atomic-habits",
+    chapterNumber: 3,
+    exampleId: REFLECTION_SUBMIT_REQUEST.exampleId,
+    text: REFLECTION_SUBMIT_REQUEST.reflectionText,
+  },
+  BUILDER_FIXTURE_NOW
+);
+const REFLECTIONS_GET_SUCCESS = wireJson(
+  buildChapterReflectionsResponse([REFLECTION_FIXTURE_ITEM], [])
+);
+
+/** One route-specific error fixture in the canonical envelope. */
+function routeError(operationId: string, status: number, code: string, message: string): NativeContractErrorFixture {
+  return {
+    status,
+    code,
+    headers: [],
+    body: {
+      error: {
+        code,
+        message,
+        requestId: `req_synthetic_${operationId.replaceAll(/[^a-z0-9]+/g, "_")}_${code}`,
+      },
+    },
+  };
+}
+
+// Chapter and quiz GET: what the default mode writes, and what `?prefetch=1`
+// guarantees instead (W1-BE-NOTEBOOK; CR2-unaudited-surfaces-and-residual-contract-05).
+function chapterReadIdempotencyNotes(read: "chapter" | "quiz"): string {
+  return [
+    `Default mode is not a pure read: before serving the ${read} it runs ensureUserBookStarted, which creates the progress row on first open, advances currentChapterNumber to the requested unlocked chapter, stamps lastOpenedAt/lastActiveAt, may reserve a free-book slot for a FREE account (402 paywall_book_limit when none remain), records a free-unlock risk signal, awards first-book-started flow points once, may activate a pending referral, and may set a device-id cookie. Repeating it converges, apart from the timestamps.`,
+    `?prefetch=1 (or true; absent, 0 and false select the default mode; any other value is 400 invalid_input) never calls ensureUserBookStarted: it makes a read-only access decision (404 book_not_found / book_version_not_found, 403 book_not_started / book_not_unlocked / chapter_locked; never 402, never a reservation) and serves the same body and Cache-Control with no device-id cookie.`,
+    "The one write a prefetch read can still cause is the loss-free content-version re-pointing every chapter and quiz read performs (content-service.ts resolveReaderProgress), which records no reading. iOS does not send prefetch yet (W5-SYNC-RESILIENCE adopts it).",
+  ].join(" ");
+}
+
+/**
+ * The default chapter/quiz GET writes (ensureUserBookStarted), so it is not a
+ * `safe_read`; repeating it converges apart from its timestamps.
+ */
+function convergentWriteRead(
+  definition: NativeContractOperationDefinition
+): NativeContractOperationDefinition {
+  return {
+    ...definition,
+    idempotency: { ...definition.idempotency, class: "idempotent_write" },
+  };
+}
+
+const CHAPTER_READ_PREFETCH_ERRORS = (operationId: string): NativeContractErrorFixture[] => [
+  routeError(operationId, 400, "invalid_input", "prefetch must be given once as 1, true, 0 or false."),
+  routeError(operationId, 403, "book_not_started", "Open this book before downloading its chapters."),
+  routeError(operationId, 403, "book_not_unlocked", "Unlock this book before downloading its chapters."),
+  routeError(operationId, 403, "chapter_locked", "This chapter is locked."),
+  routeError(operationId, 404, "book_not_found", "Book is not available."),
+];
+
 export const nativeContractOperationDefinitions: NativeContractOperationDefinition[] = [];
 
 nativeContractOperationDefinitions.push(
@@ -832,7 +982,7 @@ nativeContractOperationDefinitions.push(
     ],
     versionSemantics: "publishedVersion pins the public detail to its published content revision.",
   }),
-  matched({
+  convergentWriteRead(matched({
     id: "chapter.get",
     method: "GET",
     routeTemplate: "/book/books/{bookId}/chapters/{chapterNumber}",
@@ -848,8 +998,8 @@ nativeContractOperationDefinitions.push(
     ],
     callSites: ["LiveReaderRepository.swift:48", "DownloadManager.swift:361"],
     iosModels: ["ChapterResponse", "Chapter", "BookProgress"],
-    cacheNotes: "Private no-store response; iOS persists account-scoped chapter content.",
-    idempotencyNotes: "Safe authenticated read.",
+    cacheNotes: "Backend sets private, max-age=300, stale-while-revalidate=600 in both modes; iOS persists account-scoped chapter content.",
+    idempotencyNotes: chapterReadIdempotencyNotes("chapter"),
     responseBody: json({
       chapter: {
         chapterId: "book-synthetic-ch01",
@@ -869,19 +1019,24 @@ nativeContractOperationDefinitions.push(
         bestScoreByChapter: {},
       },
     }),
-    responseHeaders: [{ name: "Cache-Control", value: "private, no-store" }],
+    responseHeaders: [
+      { name: "Cache-Control", value: "private, max-age=300, stale-while-revalidate=600" },
+    ],
     responseSources: [
       { path: "app/app/api/book/_lib/content-service.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/types.ts", role: "schema" },
       { path: "lib/book-package-types.ts", role: "schema" },
+      { path: "app/app/api/book/_lib/ensure-book-started.ts", role: "request_validator" },
+      { path: "app/app/api/book/_lib/ensure-book-started-core.ts", role: "request_validator" },
     ],
+    additionalErrorFixtures: CHAPTER_READ_PREFETCH_ERRORS("chapter.get"),
     authority: {
       classification: "server_decision",
       pointers: ["/progress/unlockedThroughChapterNumber"],
     },
     assetSemantics: "Chapter content may be stored for offline reading under an account/content-version key.",
-  }),
-  matched({
+  })),
+  convergentWriteRead(matched({
     id: "quiz.get",
     method: "GET",
     routeTemplate: "/book/books/{bookId}/chapters/{chapterNumber}/quiz",
@@ -895,8 +1050,8 @@ nativeContractOperationDefinitions.push(
     ],
     callSites: ["LiveQuizRepository.swift:64", "DownloadManager.swift:368"],
     iosModels: ["QuizResponse", "QuizClientSession", "BookProgress"],
-    cacheNotes: "Private no-store response; iOS may persist the assigned quiz account-scoped.",
-    idempotencyNotes: "Safe authenticated read.",
+    cacheNotes: "Backend sets private, max-age=10, stale-while-revalidate=30 in both modes; iOS may persist the assigned quiz account-scoped.",
+    idempotencyNotes: chapterReadIdempotencyNotes("quiz"),
     responseBody: json({
       quiz: {
         questions: [
@@ -918,16 +1073,21 @@ nativeContractOperationDefinitions.push(
         bestScoreByChapter: {},
       },
     }),
-    responseHeaders: [{ name: "Cache-Control", value: "private, no-store" }],
+    responseHeaders: [
+      { name: "Cache-Control", value: "private, max-age=10, stale-while-revalidate=30" },
+    ],
     responseSources: [
       { path: "app/app/api/book/_lib/content-service.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/quiz-session.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/ensure-book-started.ts", role: "request_validator" },
+      { path: "app/app/api/book/_lib/ensure-book-started-core.ts", role: "request_validator" },
     ],
+    additionalErrorFixtures: CHAPTER_READ_PREFETCH_ERRORS("quiz.get"),
     authority: {
       classification: "server_decision",
       pointers: ["/progress/unlockedThroughChapterNumber"],
     },
-  }),
+  })),
   blocked({
     id: "audio-plan.get",
     method: "GET",
@@ -1208,30 +1368,38 @@ nativeContractOperationDefinitions.push(
       {
         producer:
           "postReflection@Packages/Networking/Sources/Networking/Endpoint+Reflections.swift:11",
-        body: jsonBody({ text: "Synthetic reflection" }),
+        pathParameters: { bookId: "atomic-habits", chapterNumber: 3 },
+        body: jsonBody(REFLECTION_SUBMIT_REQUEST),
+        notes: "Canonical request the route validates ({ exampleId, reflectionText }, text trimmed, 20 to 20000 characters). The current iOS factory sends { text }, which the route rejects; W2-SOCIAL-SURFACES adopts this body (CL-114).",
       },
     ],
     callSites: ["LiveSocialRepository.swift:134"],
     iosModels: ["PostReflectionResponse", "ChapterReflection"],
     cacheNotes: "ReflectionOutbox retries the write but has no stable HTTP mutation ID.",
-    idempotencyNotes: "Duplicate reflection creation is possible on retry.",
+    idempotencyNotes: "Retry-safe without a key: the text is stored as one row per (account, bookId, chapterNumber, exampleId), where the latest text wins and createdAt is kept, before the once-per-example flow-point award, so a retry never duplicates the reflection or the award (alreadyClaimed true, amount 0). The route also runs ensureUserBookStarted for the chapter.",
     responseBody: json({
-      reflection: {
-        reflectionId: "reflection-synthetic",
-        bookId: "bookId-synthetic",
-        chapterNumber: 1,
-        text: "Synthetic reflection",
-        createdAt: "2026-01-01T00:00:00.000Z",
-      },
-      pointsAwarded: 0,
+      awarded: true,
+      amount: 5,
+      alreadyClaimed: false,
+      reason: null,
+      balance: 105,
+      reflection: wireJson(reflectionItemToChapterReflection(REFLECTION_FIXTURE_ITEM, null)),
     }),
     responseSources: [
       { path: "app/app/api/book/_lib/flow-points-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/reflection-core.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/types.ts", role: "schema" },
     ],
     authority: {
       classification: "private_data",
       pointers: ["/reflection/reflectionId"],
     },
+    additionalErrorFixtures: [
+      routeError("reflection.post", 400, "invalid_chapter", "Invalid chapter number."),
+      routeError("reflection.post", 400, "invalid_example_id", "exampleId is required."),
+      routeError("reflection.post", 400, "empty_reflection", "Reflection must be at least 20 characters."),
+      routeError("reflection.post", 400, "reflection_too_long", "Reflection must be at most 20000 characters."),
+    ],
   }),
   blocked({
     id: "reflection-feedback.post",
@@ -1461,7 +1629,7 @@ nativeContractOperationDefinitions.push(
     idempotencyNotes: "Delete should be idempotent, but path contracts do not align.",
     blocker: {
       kind: "path_mismatch",
-      reason: "Backend DELETE exists on /book/me/notebook with highlightId query; iOS sends /book/me/notebook/{entryId}.",
+      reason: "Backend DELETE is served on the collection /book/me/notebook with ?id=<entry id> (legacy ?highlightId=): it deletes a first-class note, bookmark or capture, or a highlight, and answers 409 entry_read_only for a derived id and 404 not_found for a missing row. iOS sends the entry id as a path segment instead.",
       evidence: ["app/app/api/book/me/notebook/route.ts exports DELETE on the base path"],
       candidate: {
         routeSource: "app/app/api/book/me/notebook/route.ts",
@@ -1564,35 +1732,44 @@ nativeContractOperationDefinitions.push(
       {
         producer:
           "postNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:329",
-        body: jsonBody({
-          bookId: "book-synthetic",
-          chapterId: "book-synthetic-ch01",
-          type: "note",
-          content: "Synthetic note",
-        }),
+        body: jsonBody(NOTEBOOK_NOTE_CREATE_REQUEST),
+        notes: "Canonical note create the route accepts (type note, bookId, content, chapterNumber integer or null for a book-level note). The same route creates bookmark ({ type: bookmark, bookId, chapterNumber }) and capture ({ type: capture, captureId, kind, content, capturedAt, bookId and chapterNumber optional }) entries, and highlights when type is absent or highlight. The current iOS factory refuses note and bookmark before transport and sends chapterId; W3-NOTEBOOK adopts this body.",
       },
     ],
     callSites: ["LiveAnnotationRepository.swift:130", "SyncDispatch.swift:107"],
     iosModels: ["NotebookCreateResponse", "NotebookEntry"],
     cacheNotes: "Client has durable local outboxes; backend remains the cross-device source.",
-    idempotencyNotes: "No stable HTTP mutation ID is sent; duplicate create risk remains.",
-    responseBody: json({
-      entry: {
-        entryId: "entry-synthetic",
-        bookId: "book-synthetic",
-        chapterId: "book-synthetic-ch01",
-        type: "note",
-        content: "Synthetic note",
-        createdAt: "2026-01-01T00:00:00.000Z",
-        updatedAt: "2026-01-01T00:00:00.000Z",
-      },
-    }),
+    idempotencyNotes: "The server honours an optional Idempotency-Key header (the native client sends its mutation id): every create type runs in runIdempotent (store notebook.post, per account and key), so a replay returns the first outcome and never mints a second row, and a concurrent duplicate gets 409 idempotency_in_progress. Without a key, a bookmark is still unique per (bookId, chapterNumber) and a capture per captureId: a repeat create returns 200 with the stored entry; a note without a key can be created twice.",
+    responseBody: json(NOTEBOOK_POST_SUCCESS),
     successStatus: 201,
     responseSources: [
+      { path: "app/app/api/book/_lib/notebook-entries-core.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/notebook-entry-repo.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/notebook-highlight-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/notebook-highlights-core.ts", role: "request_validator" },
       { path: "app/app/api/book/_lib/notebook-entries.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/types.ts", role: "schema" },
     ],
-    authority: { classification: "private_data", pointers: ["/entry/entryId"] },
+    serializerProof: {
+      kind: "executed_pure_builder",
+      module: "app/app/api/book/_lib/notebook-entries-core.ts",
+      exportedSymbol: "notebookEntryItemToNotebookEntry",
+      fixtureId: "notebook.post:success",
+    },
+    authority: { classification: "private_data", pointers: ["/entry/id"] },
+    additionalGaps: [
+      {
+        kind: "route_error_execution",
+        reason: "The note success body is executed through buildNotebookEntryItem and notebookEntryItemToNotebookEntry; the POST wrapper, the idempotency replay, the 200 existing-bookmark/capture branch and the error branches are source-fenced rather than executed by this exporter.",
+      },
+    ],
+    additionalErrorFixtures: [
+      routeError("notebook.post", 400, "invalid_input", "content is required."),
+      routeError("notebook.post", 400, "invalid_anchor", "anchor must be an object."),
+      routeError("notebook.post", 400, "unsupported_type", "Only highlight, note, bookmark and capture entries can be created via this endpoint."),
+      routeError("notebook.post", 400, "capture_too_large", "A capture's text may total at most 131072 bytes of UTF-8."),
+      routeError("notebook.post", 409, "idempotency_in_progress", "A prior identical request is still being processed. Please retry shortly."),
+    ],
   }),
   matched({
     id: "notifications-read-all.post",
@@ -2039,7 +2216,7 @@ nativeContractOperationDefinitions.push(
     callSites: ["SeasonalEventRepository.swift:115"],
     iosModels: ["EventProgressResponse", "EventProgress"],
     cacheNotes: "Client expects server-authoritative progress after the mutation.",
-    idempotencyNotes: "Mutation semantics cannot be established because the handler is absent.",
+    idempotencyNotes: "No write is served (OD-07): event progress is derived server-side by the quiz-submit loop (recordEventChapter) and read through event-progress.get.",
     blocker: {
       kind: "method_mismatch",
       reason: "The backend event progress route exports GET only.",
@@ -2227,7 +2404,7 @@ nativeContractOperationDefinitions.push(
     idempotencyNotes: "No HTTP idempotency identity is sent.",
     blocker: {
       kind: "path_mismatch",
-      reason: "Backend PATCH exists on /book/me/notebook with highlightId in the body; iOS sends /book/me/notebook/{entryId}.",
+      reason: "Backend PATCH is served on the collection /book/me/notebook with the entry id in the body (id, or the legacy highlightId): a note:<uuid> accepts content, tags, snippet, anchor and color; a bare or highlight:-prefixed id keeps highlight semantics; bookmark and capture ids answer 400 unsupported_update and derived ids 409 entry_read_only. iOS sends the entry id as a path segment instead.",
       evidence: ["app/app/api/book/me/notebook/route.ts exports PATCH on the base path"],
       candidate: {
         routeSource: "app/app/api/book/me/notebook/route.ts",
@@ -2563,7 +2740,7 @@ nativeContractOperationDefinitions.push(
       evidence: ["backend tree at behavior revision 968ff67 contains no me/referrals route"],
     },
   }),
-  blocked({
+  matched({
     id: "reflections.get",
     method: "GET",
     routeTemplate: "/book/me/reflections/{bookId}/{chapterNumber}",
@@ -2571,25 +2748,36 @@ nativeContractOperationDefinitions.push(
       {
         producer:
           "getReflections@Packages/Networking/Sources/Networking/Endpoint+Reflections.swift:6",
-        compatibility: "client_drift",
+        pathParameters: { bookId: "atomic-habits", chapterNumber: 3 },
       },
     ],
     callSites: ["LiveSocialRepository.swift:119"],
     iosModels: ["ReflectionsResponse", "ChapterReflection"],
-    cacheNotes: "A local outbox exists for writes; no backend read can currently reconcile it.",
-    idempotencyNotes: "Safe read if implemented.",
-    blocker: {
-      kind: "method_mismatch",
-      reason: "The backend reflection item route exports POST only.",
-      evidence: [
-        "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/route.ts:28 exports POST",
-      ],
-      candidate: {
-        routeSource:
-          "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/route.ts",
-        methods: ["POST"],
-      },
+    cacheNotes: "Backend sets private, no-store; the local write outbox can reconcile against this read.",
+    idempotencyNotes: "Side-effect-free authenticated read: it never calls ensureUserBookStarted and writes nothing. [] means the account has no stored reflection for the chapter; a failed read is a 5xx, never an empty list. feedbackText is the cached AI feedback only when it was generated for exactly the stored text, otherwise null.",
+    responseBody: json(REFLECTIONS_GET_SUCCESS),
+    responseHeaders: [{ name: "Cache-Control", value: "private, no-store" }],
+    responseSources: [
+      { path: "app/app/api/book/_lib/reflection-core.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/reflection-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/types.ts", role: "schema" },
+    ],
+    serializerProof: {
+      kind: "executed_pure_builder",
+      module: "app/app/api/book/_lib/reflection-core.ts",
+      exportedSymbol: "buildChapterReflectionsResponse",
+      fixtureId: "reflections.get:success",
     },
+    authority: { classification: "private_data", pointers: ["/reflections"] },
+    additionalGaps: [
+      {
+        kind: "route_error_execution",
+        reason: "The success body is executed through buildChapterReflectionsResponse; the GET wrapper, its two consistent repo reads and the invalid_chapter 400 are source-fenced rather than executed by this exporter.",
+      },
+    ],
+    additionalErrorFixtures: [
+      routeError("reflections.get", 400, "invalid_chapter", "Invalid chapter number."),
+    ],
   }),
   matched({
     id: "reviews.get",
@@ -2927,15 +3115,33 @@ nativeContractOperationDefinitions.push(
     callSites: ["NotebookRepository.swift:83"],
     iosModels: ["NotebookResponse", "NotebookEntry"],
     cacheNotes: "iOS memory and disk cache must be account-scoped.",
-    idempotencyNotes: "Safe authenticated read.",
-    responseBody: json({ entries: [], totalCount: 0 }),
+    idempotencyNotes: "Safe authenticated read; writes nothing. Chapter-state notes and bookmarks, commitment follow-throughs, highlights and first-class notes, bookmarks and captures are read in one fail-together fan-out, each paginated to completion, so a failed source is a 5xx and never a partial list. Captures are returned only with include=captures. Every entry carries mutable (true for highlights and first-class entries, false for derived ones).",
+    responseBody: json(NOTEBOOK_GET_SUCCESS),
     responseSources: [
+      { path: "app/app/api/book/_lib/notebook-entries-core.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/notebook-entry-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/notebook-read-core.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/notebook-highlight-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/notebook-highlights-core.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/notebook-entries.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/list-pagination-core.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/types.ts", role: "schema" },
     ],
+    serializerProof: {
+      kind: "executed_pure_builder",
+      module: "app/app/api/book/_lib/notebook-entries-core.ts",
+      exportedSymbol: "buildFirstClassNotebookEntries",
+      fixtureId: "notebook.get:success",
+    },
     authority: { classification: "private_data", pointers: ["/entries"] },
+    additionalGaps: [
+      {
+        kind: "response_path_execution",
+        reason: "The first-class entries are executed through buildFirstClassNotebookEntries and paginateArray; the derived chapter-state, commitment and highlight projections, the filters, the sort and the envelope assembly in the GET route are source-fenced rather than executed by this exporter.",
+      },
+    ],
     pagination:
-      "Optional bookId/chapterId query filters. WS4-004: also accepts ?limit=&cursor=; entries/totalCount are unchanged keys (entries is the current page, totalCount the full filtered count) and items/nextCursor/hasMore are added additively.",
+      "Optional bookId, chapter (integer; never matches a chapterNumber of null) and search filters, and include=captures. WS4-004: also accepts ?limit=&cursor=; entries/totalCount are unchanged keys (entries is the current page, totalCount the full filtered count) and items/nextCursor/hasMore are added additively.",
   }),
   matched({
     id: "notifications.get",

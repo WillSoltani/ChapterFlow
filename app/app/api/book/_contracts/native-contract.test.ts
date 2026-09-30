@@ -6,6 +6,19 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 
 import { buildIosAppConfig } from "../config/ios/config-core";
+import { paginateArray } from "../_lib/list-pagination-core";
+import {
+  buildFirstClassNotebookEntries,
+  buildNotebookEntryItem,
+  notebookEntryItemToNotebookEntry,
+  parseBookmarkCreateInput,
+  parseNoteCreateInput,
+} from "../_lib/notebook-entries-core";
+import {
+  buildChapterReflectionsResponse,
+  buildReflectionItem,
+  reflectionItemToChapterReflection,
+} from "../_lib/reflection-core";
 import {
   assertNativeContractSourceConformance,
   buildNativeContractBundle,
@@ -474,9 +487,10 @@ test("native inventory equals the verified 83-operation / 92-producer iOS source
   // (block-user.post, blocked-user.delete, blocked-users.get,
   // moderation-report.post), moving them from blocked to partial: 61 -> 65
   // partial, 22 -> 18 blocked. Re-pin, never relax: partial may only grow and
-  // blocked may only shrink as backend routes land.
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 65);
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 18);
+  // blocked may only shrink as backend routes land. W1-BE-NOTEBOOK serves
+  // reflections.get (CL-065, OD-11): 65 -> 66 partial, 18 -> 17 blocked.
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 66);
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 17);
 });
 
 test("shared expected-missing route paths form a unique provenance input set", () => {
@@ -726,7 +740,8 @@ test("recent-auth routes that bypass the active-user guard use the precise auth 
 test("every blocker has closed resolution ownership and decision metadata", () => {
   const blocked = buildBundle().operations.filter((operation) => operation.coverage === "blocked");
   // 22 -> 18: the four user-safety operations are implemented (WP-BE-MODERATION-01).
-  assert.equal(blocked.length, 18);
+  // 18 -> 17: reflections.get is served (W1-BE-NOTEBOOK; CL-065, OD-11).
+  assert.equal(blocked.length, 17);
   const validOwners = new Set([
     "ios",
     "backend",
@@ -765,9 +780,10 @@ test("authority metadata separates structural, production-consumer, and blocked 
   };
   // 52 -> 56 structural: the four implemented safety operations now carry
   // success fixtures with required authority pointers instead of blocked-unproven
-  // ones (WP-BE-MODERATION-01). blockedOrUnproven stays 0.
+  // ones (WP-BE-MODERATION-01). blockedOrUnproven stays 0. 56 -> 57: the served
+  // reflections.get carries a /reflections private-data pointer (W1-BE-NOTEBOOK).
   assert.deepEqual(bundle.authorityProofSummary, {
-    structuralFixtureVerifiedOperationCount: 56,
+    structuralFixtureVerifiedOperationCount: 57,
     productionConsumerVerifiedOperationCount: 4,
     blockedOrUnprovenOperationCount: 0,
   });
@@ -1305,4 +1321,284 @@ test("generated bundle contains synthetic/redacted data only", () => {
     assert.ok(["example.invalid", "apps.apple.com"].includes(new URL(value).hostname), value);
   }
   assert.match(serialized, /synthetic/i);
+});
+
+// ── W1-BE-NOTEBOOK (CL-047, CL-065, CR2-…-05): registry truthfulness ───────────
+//
+// Red-team target L. The notebook.post / notebook.get / reflections.get success
+// fixtures are produced by executing the exported pure builders, never written
+// by hand; the CL-065 resolutions are decided; chapter.get and quiz.get state
+// their default-mode side effects and the prefetch guarantee, with the
+// Cache-Control their routes actually set. Every `assert.ok` carries a message:
+// a message-less failing `assert.ok` hangs `tsx --test`.
+
+function operationById(bundle: NativeContractBundle, id: string) {
+  const operation = bundle.operations.find((candidate) => candidate.id === id);
+  assert.ok(operation, `${id} is registered`);
+  return operation;
+}
+
+function jsonSuccess(operation: ReturnType<typeof operationById>): unknown {
+  assert.ok(operation.fixtures?.success.payload.kind === "json", `${operation.id} has a JSON success fixture`);
+  return operation.fixtures.success.payload.value;
+}
+
+function jsonRequestBody(operation: ReturnType<typeof operationById>): Record<string, unknown> {
+  const body = operation.nativeRequestFixtures[0]?.body;
+  assert.ok(body?.kind === "json", `${operation.id} has a JSON request fixture`);
+  return body.value as Record<string, unknown>;
+}
+
+function cacheControlOf(operation: ReturnType<typeof operationById>): string | undefined {
+  const value = operation.fixtures?.success.headers.find(
+    (header) => header.name.toLowerCase() === "cache-control"
+  )?.value;
+  return typeof value === "string" ? value : undefined;
+}
+
+const W1_BUILDER_USER = "user-synthetic";
+const W1_BUILDER_NOW = "2026-10-01T12:00:00.000Z";
+
+test("reflections.get is not blocked and has an executed_pure_builder fixture; event-progress.post resolution is decided; notebook.post success fixture equals the builder output", () => {
+  const bundle = buildBundle();
+
+  // reflections.get: covered by the served GET, fixture produced by the builder.
+  const reflections = operationById(bundle, "reflections.get");
+  assert.equal(reflections.coverage, "partial");
+  assert.equal(reflections.blocker, undefined, "reflections.get carries no blocker");
+  assert.equal(reflections.backend?.exportedMethod, "GET");
+  assert.equal(
+    reflections.backend?.routeSource,
+    "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/route.ts"
+  );
+  assert.deepEqual(reflections.backend?.serializerProof, {
+    kind: "executed_pure_builder",
+    module: "app/app/api/book/_lib/reflection-core.ts",
+    exportedSymbol: "buildChapterReflectionsResponse",
+    fixtureId: "reflections.get:success",
+  });
+  assert.deepEqual(
+    jsonSuccess(reflections),
+    buildChapterReflectionsResponse(
+      [
+        buildReflectionItem(
+          W1_BUILDER_USER,
+          {
+            bookId: "atomic-habits",
+            chapterNumber: 3,
+            exampleId: "ex-cue-2",
+            text: "I stack the cue onto brushing my teeth.",
+          },
+          W1_BUILDER_NOW
+        ),
+      ],
+      []
+    )
+  );
+  assert.equal(cacheControlOf(reflections), "private, no-store");
+  assert.ok(
+    reflections.fixtures?.errors.some((error) => error.status === 400 && error.code === "invalid_chapter"),
+    "reflections.get documents 400 invalid_chapter"
+  );
+  assert.match(reflections.idempotency.notes, /ensureUserBookStarted/);
+
+  // event-progress.post: OD-07, decided and owned by iOS.
+  const eventProgress = operationById(bundle, "event-progress.post");
+  const resolution = eventProgress.blocker?.resolution;
+  assert.ok(resolution, "event-progress.post has a resolution");
+  assert.equal(resolution.owner, "ios");
+  assert.equal(resolution.decisionRequired, false);
+  assert.equal(resolution.unresolvedDecision, null);
+  assert.match(resolution.rationale, /OD-07/);
+  assert.match(resolution.rationale, /recordEventChapter/);
+  assert.match(resolution.rationale, /client POST is deleted/i);
+
+  // notebook.post: the success body is the builder's output for the request fixture.
+  const notebookPost = operationById(bundle, "notebook.post");
+  assert.equal(notebookPost.fixtures?.success.status, 201);
+  assert.deepEqual(notebookPost.backend?.serializerProof, {
+    kind: "executed_pure_builder",
+    module: "app/app/api/book/_lib/notebook-entries-core.ts",
+    exportedSymbol: "notebookEntryItemToNotebookEntry",
+    fixtureId: "notebook.post:success",
+  });
+  const noteRequest = jsonRequestBody(notebookPost);
+  assert.equal(noteRequest.type, "note");
+  const expectedEntry = notebookEntryItemToNotebookEntry(
+    buildNotebookEntryItem(W1_BUILDER_USER, parseNoteCreateInput(noteRequest), {
+      entryId: "6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a",
+      now: W1_BUILDER_NOW,
+    })
+  );
+  assert.deepEqual(jsonSuccess(notebookPost), { entry: expectedEntry });
+  assert.equal(expectedEntry.id, "note:6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a");
+  assert.equal(expectedEntry.mutable, true);
+  assert.deepEqual(notebookPost.authority.expectedRequiredPointers, ["/entry/id"]);
+  assert.match(notebookPost.idempotency.notes, /Idempotency-Key/);
+  assert.doesNotMatch(notebookPost.idempotency.notes, /No stable HTTP mutation ID/i);
+  assert.deepEqual(
+    (notebookPost.fixtures?.errors ?? []).map((error) => `${error.status} ${error.code}`).sort(),
+    [
+      "400 capture_too_large",
+      "400 invalid_anchor",
+      "400 invalid_input",
+      "400 unsupported_type",
+      "401 unauthenticated",
+      "409 idempotency_in_progress",
+      "500 server_error",
+    ]
+  );
+});
+
+test("notebook.get success fixture is the first-class builder output in the served envelope, with mutable on every entry", () => {
+  const bundle = buildBundle();
+  const notebookGet = operationById(bundle, "notebook.get");
+  assert.equal(notebookGet.coverage, "partial");
+  assert.deepEqual(notebookGet.backend?.serializerProof, {
+    kind: "executed_pure_builder",
+    module: "app/app/api/book/_lib/notebook-entries-core.ts",
+    exportedSymbol: "buildFirstClassNotebookEntries",
+    fixtureId: "notebook.get:success",
+  });
+  const entries = buildFirstClassNotebookEntries(
+    [
+      buildNotebookEntryItem(
+        W1_BUILDER_USER,
+        parseNoteCreateInput({
+          bookId: "atomic-habits",
+          chapterNumber: null,
+          content: "Habits are the compound interest of self-improvement.",
+          tags: ["ai-answer"],
+          bookTitle: "Atomic Habits",
+        }),
+        { entryId: "0b7d4c3e-8a91-4f6b-a2d5-3c4e5f6a7b8c", now: "2026-10-02T08:00:00.000Z" }
+      ),
+      buildNotebookEntryItem(
+        W1_BUILDER_USER,
+        parseBookmarkCreateInput({
+          bookId: "atomic-habits",
+          chapterNumber: 3,
+          snippet: "The cue triggers the brain",
+          bookTitle: "Atomic Habits",
+          chapterTitle: "The Habit Loop",
+        }),
+        { entryId: "9e8d7c6b-5a49-4382-b1a0-f9e8d7c6b5a4", now: W1_BUILDER_NOW }
+      ),
+    ],
+    { includeCaptures: false }
+  );
+  const page = paginateArray(entries, { limit: 500, cursor: null });
+  assert.deepEqual(jsonSuccess(notebookGet), {
+    entries: page.items,
+    items: page.items,
+    totalCount: entries.length,
+    nextCursor: page.nextCursor,
+    hasMore: page.hasMore,
+  });
+  const body = jsonSuccess(notebookGet) as { entries: Array<Record<string, unknown>> };
+  assert.ok(body.entries.length === 2, "the fixture carries a book-level note and a bookmark");
+  for (const entry of body.entries) {
+    assert.equal(entry.mutable, true, `${String(entry.id)} is a first-class, mutable entry`);
+  }
+  assert.equal(body.entries[0]?.chapterNumber, null, "a book-level note has chapterNumber null");
+  assert.equal(body.entries[0]?.chapterTitle, null, "a book-level note has chapterTitle null");
+  assert.match(notebookGet.idempotency.notes, /include=captures/);
+});
+
+test("reflection.post success fixture adds the stored reflection next to the award keys", () => {
+  const bundle = buildBundle();
+  const reflectionPost = operationById(bundle, "reflection.post");
+  const request = jsonRequestBody(reflectionPost);
+  assert.deepEqual(Object.keys(request).sort(), ["exampleId", "reflectionText"]);
+  const body = jsonSuccess(reflectionPost) as Record<string, unknown>;
+  assert.deepEqual(Object.keys(body), ["awarded", "amount", "alreadyClaimed", "reason", "balance", "reflection"]);
+  assert.deepEqual(
+    body.reflection,
+    reflectionItemToChapterReflection(
+      buildReflectionItem(
+        W1_BUILDER_USER,
+        {
+          bookId: "atomic-habits",
+          chapterNumber: 3,
+          exampleId: String(request.exampleId),
+          text: String(request.reflectionText),
+        },
+        W1_BUILDER_NOW
+      ),
+      null
+    )
+  );
+  assert.ok(
+    reflectionPost.fixtures?.errors.some((error) => error.status === 400 && error.code === "reflection_too_long"),
+    "reflection.post documents 400 reflection_too_long"
+  );
+  assert.doesNotMatch(reflectionPost.idempotency.notes, /Duplicate reflection creation is possible/i);
+});
+
+test("CL-065 method mismatches are down to three, each with a decided iOS-owned resolution", () => {
+  const bundle = buildBundle();
+  const methodMismatch = bundle.operations
+    .filter((operation) => operation.blocker?.kind === "method_mismatch")
+    .map((operation) => operation.id)
+    .sort();
+  assert.deepEqual(methodMismatch, ["commitment.get", "event-progress.post", "pair.get"]);
+  const derivedFrom: Record<string, string> = {
+    "pair.get": "pairs.get",
+    "commitment.get": "commitments.get",
+  };
+  for (const id of methodMismatch) {
+    const resolution = operationById(bundle, id).blocker?.resolution;
+    assert.ok(resolution, `${id} has a resolution`);
+    assert.equal(resolution.owner, "ios", `${id} is owned by iOS`);
+    assert.equal(resolution.decisionRequired, false, `${id} needs no further decision`);
+    assert.equal(resolution.unresolvedDecision, null, `${id} has no open decision`);
+    const source = derivedFrom[id];
+    if (source) assert.ok(resolution.rationale.includes(source), `${id} derives from ${source}`);
+  }
+});
+
+test("chapter.get and quiz.get state default-mode side effects, the prefetch guarantee and the Cache-Control their routes set", () => {
+  const bundle = buildBundle();
+  const routes: Record<string, string> = {
+    "chapter.get": "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/route.ts",
+    "quiz.get": "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/quiz/route.ts",
+  };
+  for (const [id, routeSource] of Object.entries(routes)) {
+    const operation = operationById(bundle, id);
+    const source = readFileSync(resolve(repoRoot, routeSource), "utf8");
+    const header = cacheControlOf(operation);
+    assert.ok(header, `${id} documents a Cache-Control header`);
+    const routeHeaders = [...source.matchAll(/"Cache-Control",\s*"([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(routeHeaders, [header], `${id} Cache-Control fixture equals the route's header`);
+    assert.doesNotMatch(operation.idempotency.notes, /^Safe authenticated read\.?$/);
+    assert.notEqual(operation.idempotency.class, "safe_read", `${id} default mode writes, so it is not a safe read`);
+    for (const term of [
+      /ensureUserBookStarted/,
+      /currentChapterNumber/,
+      /lastOpenedAt/,
+      /free-book slot/,
+      /flow points/,
+      /referral/,
+      /device-id cookie/,
+      /prefetch=1/,
+      /invalid_input/,
+      /book_not_unlocked/,
+      /never 402/,
+      /resolveReaderProgress/,
+    ]) {
+      assert.match(operation.idempotency.notes, term, `${id} idempotencyNotes mention ${term}`);
+    }
+    assert.ok(
+      operation.nativeRequestFixtures.every((request) =>
+        request.queryItems.every((item) => item.name !== "prefetch")
+      ),
+      `${id} request fixtures do not send prefetch (iOS does not send it yet)`
+    );
+    assert.ok(
+      operation.backend?.sourceFiles.some(
+        (file) => file.path === "app/app/api/book/_lib/ensure-book-started-core.ts"
+      ),
+      `${id} pins the prefetch access decision source`
+    );
+  }
 });
