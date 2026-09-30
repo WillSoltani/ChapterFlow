@@ -473,8 +473,8 @@ test("booksFinished equals the progress summary booksCompleted for the same rows
   const rows = [
     // Sequentially finished 3/3: current moved past the last chapter. Completed.
     progressRow("book-seq", [1, 2, 3], 4),
-    // Finished out of order 3/3. Completed.
-    progressRow("book-ooo", [3, 1, 2], 2),
+    // Finished out of order 3/3, cursor past the end. Completed.
+    progressRow("book-ooo", [3, 1, 2], 4),
     // 2 of 5 with the cursor on chapter 2: the old count-free heuristic
     // (current <= completed) calls it finished. Not completed.
     progressRow("book-partial", [1, 2], 2),
@@ -502,6 +502,13 @@ test("booksFinished equals the progress summary booksCompleted for the same rows
   ]);
   const expected = summarizeProgress(rows, null, counts).booksCompleted;
   assert.equal(expected, 2);
+  // The rows are chosen so the count-free heuristics disagree with the rule:
+  // "cursor within completed" credits 1 book, "any chapter completed" credits 4.
+  assert.equal(
+    rows.filter((row) => row.completedChapters.length > 0 && row.currentChapterNumber <= row.completedChapters.length).length,
+    1
+  );
+  assert.equal(rows.filter((row) => row.completedChapters.length > 0).length, 4);
   assert.equal(body.profile.booksFinished, expected);
   // Same inputs as GET /book/me/progress: the target's rows and their pinned manifests.
   assert.deepEqual(listAllUserProgress.calls[0], [TABLE, "user-2"]);
