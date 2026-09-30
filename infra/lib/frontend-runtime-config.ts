@@ -16,6 +16,23 @@ export const FRONTEND_SSM_RUNTIME_SECRET_NAMES = [
   "AUTH_STATE_SECRET",
 ] as const;
 
+/**
+ * The APNs names the server reads from SSM (app push-service.ts
+ * `loadApnsConfig`; the reminder cron reads the same names under its own
+ * prefix). They are not boot requirements: with any of the four credentials
+ * missing, iOS push is a best-effort no-op. `APNS_HOST` is optional and stays
+ * unset in prod. sync-runtime-secrets.yml writes these alongside
+ * FRONTEND_SSM_RUNTIME_SECRET_NAMES (runtime-secrets-sync.test.ts pins both
+ * the workflow and push-service.ts to this list).
+ */
+export const APNS_SSM_RUNTIME_NAMES = [
+  "APNS_KEY_ID",
+  "APNS_TEAM_ID",
+  "APNS_AUTH_KEY",
+  "APNS_BUNDLE_ID",
+  "APNS_HOST",
+] as const;
+
 export type RuntimeEnvFailure = {
   requirementId: string;
   code: "missing" | "invalid_value" | "too_short";

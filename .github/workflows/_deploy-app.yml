@@ -181,6 +181,11 @@ jobs:
           IOS_STOREKIT_PRODUCT_IDS: ${{ vars.IOS_STOREKIT_PRODUCT_IDS }}
           IOS_APP_STORE_URL: ${{ vars.IOS_APP_STORE_URL }}
           APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED: ${{ vars.APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED || '0' }}
+          # iOS app identity for the AASA file (not secret). Read the environment
+          # variable first, like the Apple values above; OD-04 has the owner
+          # supply the Team ID as a secret, so fall back to a same-named secret.
+          IOS_APP_TEAM_ID: ${{ vars.IOS_APP_TEAM_ID || secrets.IOS_APP_TEAM_ID }}
+          IOS_APP_BUNDLE_ID: ${{ vars.IOS_APP_BUNDLE_ID || secrets.IOS_APP_BUNDLE_ID }}
           # APPLE_IAP_TESTFLIGHT_QA_USER_HASHES is inherited from GITHUB_ENV
           # after the one-way derivation step; raw subjects never cross CDK.
           # Stripe
