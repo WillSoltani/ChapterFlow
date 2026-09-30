@@ -399,6 +399,91 @@ test("createNotification itself gates all three channels on the actor filter", (
   }
 });
 
+// ─── W1-BE-INFRA-IAP invariant 9 — promotional classification ─────────────
+//
+// A PROMOTIONAL notification is commercial: its push channel is sent only when
+// the recipient opted in with `settings.notifications.marketingPush === true`
+// (push-fanout-core.ts; CR2-third-party-extensions-policy-03, App Store
+// Guideline 4.5.4). The classification lives in exactly one place — here, next
+// to the actor classification — and is asserted per discovered call site, so a
+// site cannot become promotional (or stop being so) without this file saying so.
+
+/** Every call site that passes `promotional: true`. The admin segment blast is the only one. */
+const PROMOTIONAL_CALL_SITES: readonly string[] = [
+  "app/app/api/book/admin/segments/[segmentId]/notify/route.ts#0",
+];
+
+/**
+ * Admin-originated call sites that are NOT promotional, each with its reason.
+ * Every OTHER call site under `app/app/api/book/admin/` must pass
+ * `promotional: true`, so a new admin broadcast path that forgets the flag
+ * fails by default rather than reaching every phone.
+ */
+const ADMIN_TRANSACTIONAL_CALL_SITES: Readonly<Record<string, string>> = {
+  "app/app/api/book/admin/scenario-submissions/[submissionId]/route.ts#0":
+    "the moderation decision on the recipient's own submission: transactional, one recipient, not marketing",
+};
+
+const PROMOTIONAL_FLAG = /\bpromotional\s*:\s*true\b/;
+const ANY_PROMOTIONAL_KEY = /\bpromotional\s*:/;
+
+/** Violations of the admin rule for a set of (file, occurrence, args) sites. */
+function adminPromotionalViolations(sites: readonly DiscoveredCallSite[]): string[] {
+  return sites
+    .filter((site) => site.file.startsWith("app/app/api/book/admin/"))
+    .filter((site) => !(siteId(site) in ADMIN_TRANSACTIONAL_CALL_SITES))
+    .filter((site) => !PROMOTIONAL_FLAG.test(site.args))
+    .map(siteId);
+}
+
+test("invariant 9: the admin segment send is the only promotional call site, and it passes promotional: true", () => {
+  assert.deepEqual(
+    [...PROMOTIONAL_CALL_SITES],
+    ["app/app/api/book/admin/segments/[segmentId]/notify/route.ts#0"],
+    "no other notification is classified promotional (invariant 9)",
+  );
+  const discoveredIds = new Set(discovered.map(siteId));
+  for (const id of PROMOTIONAL_CALL_SITES) {
+    assert.ok(discoveredIds.has(id), `${id} was not discovered`);
+  }
+  for (const site of discovered) {
+    const id = siteId(site);
+    if (PROMOTIONAL_CALL_SITES.includes(id)) {
+      assert.match(site.args, PROMOTIONAL_FLAG, `${id} is promotional and must pass promotional: true`);
+    } else {
+      assert.doesNotMatch(
+        site.args,
+        ANY_PROMOTIONAL_KEY,
+        `${id} is not classified promotional; classify it in PROMOTIONAL_CALL_SITES before passing the flag`,
+      );
+    }
+  }
+});
+
+test("invariant 9: every admin-originated call site is promotional unless it is a named transactional message", () => {
+  const adminSites = discovered.filter((site) => site.file.startsWith("app/app/api/book/admin/"));
+  assert.ok(adminSites.length >= 2, "the admin scan found the segment and scenario sites (not vacuous)");
+  for (const id of Object.keys(ADMIN_TRANSACTIONAL_CALL_SITES)) {
+    assert.ok(
+      discovered.some((site) => siteId(site) === id),
+      `${id} is allowlisted as transactional but was not discovered`,
+    );
+  }
+  assert.deepEqual(adminPromotionalViolations(discovered), []);
+});
+
+test("invariant 9: a new admin broadcast path without the promotional flag fails the admin rule", () => {
+  // The rule above, applied to a synthetic unflagged admin broadcast, must
+  // report it — so the rule is not vacuous even though no such file exists.
+  const synthetic: DiscoveredCallSite = {
+    file: "app/app/api/book/admin/broadcasts/route.ts",
+    occurrence: 0,
+    args: "(tableName, { userId: user.userId, type, title, body: message })",
+  };
+  assert.deepEqual(adminPromotionalViolations([synthetic]), ["app/app/api/book/admin/broadcasts/route.ts#0"]);
+  assert.deepEqual(adminPromotionalViolations([{ ...synthetic, args: "(tableName, { userId, promotional: true })" }]), []);
+});
+
 // ─── M6 (executed) — the gate is EFFECTIVE, not just positioned ────────────
 //
 // Everything above this line is static source analysis. From here down, the
