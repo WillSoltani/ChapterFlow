@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "40e5b87e018786ecfdf5334360f48841268a22a514faf9d903a5fc821e80c459",
+    "generatorTreeDigest": "590b0024fc6e51b0d5acbdc5283c38b94fcc24736c0cff1f34f0c279449c7952",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -6643,7 +6643,7 @@
           {
             "path": "app/app/api/book/me/onboarding/complete/route.ts",
             "role": "route",
-            "sourceSha256": "b7fc3bd7157afd830749a15f1ee98013c79498f1ad69920d39cd13038d4a70fd"
+            "sourceSha256": "59ab7f9995cf7f8317553d4dbba66b4c427e130931e1044ecede30e4546e8539"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -6668,7 +6668,7 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "13123b61233d4375f8ec10dc4713fe081105561be9378e5111c3e4b311d534f4"
+            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
           }
         ],
         "serializerProof": {
@@ -9959,17 +9959,17 @@
           "body": {
             "kind": "none"
           },
-          "compatibility": "client_drift",
+          "compatibility": "canonical",
           "notes": "Synthetic request derived from the named native producer."
         }
       ],
       "cache": {
         "class": "private",
-        "notes": "No cache was observed."
+        "notes": "Private no-store response; served only to the owner and their active reading partner (OD-11)."
       },
       "idempotency": {
         "class": "safe_read",
-        "notes": "Safe read if implemented."
+        "notes": "Safe read: never creates a streak, tier, profile or settings row for either user."
       },
       "responseContract": {
         "iosModels": [
@@ -9979,7 +9979,7 @@
         "decoders": [
           "Decodable<PublicProfileResponse|PublicProfile>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "Every profile key is always present. currentStreak and booksFinished are null unless the owner's settings.privacy.publicProfile.showStreak / showBooksFinished is exactly true (absent settings mean hidden), and currentStreak is also null when the owner has no stored streak row. avatarUrl, avatarEmoji, equippedFrame and equippedTheme are always null in v1. displayName and joinedAt are null when not stored. Additive unknown fields are allowed.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -10008,27 +10008,224 @@
         "getPublicProfile@Packages/Networking/Sources/Networking/Endpoint.swift:323",
         "LiveSocialRepository.swift:45"
       ],
-      "coverage": "blocked",
+      "coverage": "partial",
       "gaps": [
         {
-          "kind": "missing_route",
-          "reason": "No backend /book/users/[userId]/profile route exists."
+          "kind": "response_path_execution",
+          "reason": "The response path has no exported hermetic serializer seam."
+        },
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
         }
       ],
-      "blocker": {
-        "kind": "missing_route",
-        "reason": "No backend /book/users/[userId]/profile route exists.",
-        "evidence": [
-          "backend tree at behavior revision 968ff67 contains no users profile route"
-        ],
-        "resolution": {
-          "owner": "product_or_security_decision",
-          "rationale": "A public-profile route cannot be added until field visibility, block enforcement, and privacy defaults are approved.",
-          "dependency": "WP-SAFE-01 and WP-PRIV-01",
-          "decisionRequired": true,
-          "unresolvedDecision": "Approve the public profile field allowlist, privacy defaults, and block/moderation enforcement."
+      "fixtures": {
+        "request": {
+          "operationVariantId": "public-profile.get:getpublicprofile",
+          "producerEvidence": [
+            "getPublicProfile@Packages/Networking/Sources/Networking/Endpoint.swift:323"
+          ],
+          "pathParameters": {
+            "userId": "userId-synthetic"
+          },
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "none"
+          },
+          "compatibility": "canonical",
+          "notes": "Synthetic request derived from the named native producer."
         },
-        "expectedRouteSource": "app/app/api/book/users/[userId]/profile/route.ts"
+        "requestVariants": [
+          {
+            "operationVariantId": "public-profile.get:getpublicprofile",
+            "producerEvidence": [
+              "getPublicProfile@Packages/Networking/Sources/Networking/Endpoint.swift:323"
+            ],
+            "pathParameters": {
+              "userId": "userId-synthetic"
+            },
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "none"
+            },
+            "compatibility": "canonical",
+            "notes": "Synthetic request derived from the named native producer."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Cache-Control",
+              "value": "private, no-store"
+            }
+          ],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "profile": {
+                "userId": "user-partner-synthetic",
+                "displayName": "Synthetic Partner",
+                "avatarUrl": null,
+                "avatarEmoji": null,
+                "tier": "analyst",
+                "currentStreak": null,
+                "booksFinished": null,
+                "equippedFrame": null,
+                "equippedTheme": null,
+                "badgeCount": 3,
+                "joinedAt": "2026-01-01T00:00:00.000Z"
+              }
+            }
+          },
+          "requiredAuthorityFields": []
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_public_profile_get"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_public_profile_get"
+              }
+            }
+          },
+          {
+            "status": 403,
+            "code": "blocked",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "blocked",
+                "message": "This action isn't available between these accounts.",
+                "requestId": "req_synthetic_public_profile_get_blocked"
+              }
+            }
+          },
+          {
+            "status": 404,
+            "code": "not_found",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "not_found",
+                "message": "Profile not found.",
+                "requestId": "req_synthetic_public_profile_get_not_found"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/users/[userId]/profile/route.ts",
+        "exportedMethod": "GET",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/users/[userId]/profile/route.ts",
+            "role": "route",
+            "sourceSha256": "d85b802f6de321546623fa83c080f0f8ddb1b377409d2b108e87bda168d3e237"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/public-profile-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "bb180beb525f644fc6332d22d2f21bad5571fdd30d9f4e0589b153fda97905c5"
+          },
+          {
+            "path": "app/app/api/book/_lib/user-profile-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
+          },
+          {
+            "path": "app/app/api/book/_lib/user-settings-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+          },
+          {
+            "path": "app/app/api/book/_lib/streak-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "6306b93b1d224f4fb554c8c89a58deca7f690abe4705a568b019ab4022976061"
+          },
+          {
+            "path": "app/app/api/book/_lib/tier-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "cd9fa51acaeb25266dc4e87b4997251458a75565b2a3b88bf7493f8610e0ebe2"
+          },
+          {
+            "path": "app/app/api/book/_lib/book-metrics-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "d0dd94f23ce8f1f4199f9b680b8108873e14fbc84fa7123e33e11f43a1a4ace0"
+          },
+          {
+            "path": "app/app/api/book/_lib/progress-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "9444f9a2188e0f4281c605ad1ff3faab1932f5109841f1b8d5a22e779bc426b8"
+          },
+          {
+            "path": "app/app/api/book/_lib/safety-core.ts",
+            "role": "auth_policy",
+            "sourceSha256": "9e1364d21fd55b3d69d6bd46a676d1fe8c237cb8e7fbf1f4b982c14b09cfe259"
+          },
+          {
+            "path": "app/app/api/book/_lib/block-repo.ts",
+            "role": "auth_policy",
+            "sourceSha256": "ee9f3099491fbf763571d4b000a2446328aaf170f37fdc9de5decdfb3ae93e33"
+          },
+          {
+            "path": "app/app/api/book/_lib/pair-repo.ts",
+            "role": "auth_policy",
+            "sourceSha256": "c6a61cdee35bdd8f8eb9e8aa991e462c617a5392035b3648305136a42a97dbb3"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-repo.ts",
+            "role": "auth_policy",
+            "sourceSha256": "c0b205d06919a95cee1339941602b4169834f5124f32e58137afcd1507160380"
+          }
+        ],
+        "serializerProof": {
+          "kind": "source_fenced",
+          "reason": "The response path has no exported hermetic serializer seam."
+        }
       }
     },
     {
@@ -10718,14 +10915,25 @@
             "kind": "json",
             "value": {
               "notifications": {
-                "enabled": true,
-                "reminderHour": 9,
-                "reminderMinute": 0
+                "channels": {
+                  "push": true,
+                  "email": false
+                },
+                "readingReminderEnabled": true,
+                "reminderTimeLocal": "20:00",
+                "reminderTimezone": "America/Toronto",
+                "streakReminderEnabled": true,
+                "badgeCelebrationEnabled": true,
+                "weeklyDigestEnabled": false,
+                "quietHoursEnabled": true,
+                "quietHoursStart": "22:00",
+                "quietHoursEnd": "08:00",
+                "marketingPush": false
               }
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical notifications body the route accepts (server key names plus quietHoursEnabled and marketingPush, OD-14); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends iOS-only key names and adapts to this body in W5-NOTIFY-PUSH."
         },
         {
           "operationVariantId": "settings.patch:updatesettings",
@@ -10738,13 +10946,18 @@
           "body": {
             "kind": "json",
             "value": {
-              "privacy": {
-                "analyticsParticipation": false
+              "settings": {
+                "privacy": {
+                  "publicProfile": {
+                    "showStreak": false,
+                    "showBooksFinished": false
+                  }
+                }
               }
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical social-privacy body the route accepts: only showStreak/showBooksFinished under privacy.publicProfile (OD-30); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends {displayName, avatarEmoji, privacySettings} and adapts to this body in W1-SOCIAL-CONTRACT."
         }
       ],
       "cache": {
@@ -10847,14 +11060,25 @@
             "kind": "json",
             "value": {
               "notifications": {
-                "enabled": true,
-                "reminderHour": 9,
-                "reminderMinute": 0
+                "channels": {
+                  "push": true,
+                  "email": false
+                },
+                "readingReminderEnabled": true,
+                "reminderTimeLocal": "20:00",
+                "reminderTimezone": "America/Toronto",
+                "streakReminderEnabled": true,
+                "badgeCelebrationEnabled": true,
+                "weeklyDigestEnabled": false,
+                "quietHoursEnabled": true,
+                "quietHoursStart": "22:00",
+                "quietHoursEnd": "08:00",
+                "marketingPush": false
               }
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical notifications body the route accepts (server key names plus quietHoursEnabled and marketingPush, OD-14); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends iOS-only key names and adapts to this body in W5-NOTIFY-PUSH."
         },
         "requestVariants": [
           {
@@ -10869,14 +11093,25 @@
               "kind": "json",
               "value": {
                 "notifications": {
-                  "enabled": true,
-                  "reminderHour": 9,
-                  "reminderMinute": 0
+                  "channels": {
+                    "push": true,
+                    "email": false
+                  },
+                  "readingReminderEnabled": true,
+                  "reminderTimeLocal": "20:00",
+                  "reminderTimezone": "America/Toronto",
+                  "streakReminderEnabled": true,
+                  "badgeCelebrationEnabled": true,
+                  "weeklyDigestEnabled": false,
+                  "quietHoursEnabled": true,
+                  "quietHoursStart": "22:00",
+                  "quietHoursEnd": "08:00",
+                  "marketingPush": false
                 }
               }
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical notifications body the route accepts (server key names plus quietHoursEnabled and marketingPush, OD-14); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends iOS-only key names and adapts to this body in W5-NOTIFY-PUSH."
           },
           {
             "operationVariantId": "settings.patch:updatesettings",
@@ -10889,13 +11124,18 @@
             "body": {
               "kind": "json",
               "value": {
-                "privacy": {
-                  "analyticsParticipation": false
+                "settings": {
+                  "privacy": {
+                    "publicProfile": {
+                      "showStreak": false,
+                      "showBooksFinished": false
+                    }
+                  }
                 }
               }
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical social-privacy body the route accepts: only showStreak/showBooksFinished under privacy.publicProfile (OD-30); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends {displayName, avatarEmoji, privacySettings} and adapts to this body in W1-SOCIAL-CONTRACT."
           }
         ],
         "success": {
@@ -10906,12 +11146,26 @@
             "value": {
               "settings": {
                 "notifications": {
-                  "enabled": true,
-                  "reminderHour": 9,
-                  "reminderMinute": 0
+                  "channels": {
+                    "push": true,
+                    "email": false
+                  },
+                  "readingReminderEnabled": true,
+                  "reminderTimeLocal": "20:00",
+                  "reminderTimezone": "America/Toronto",
+                  "streakReminderEnabled": true,
+                  "badgeCelebrationEnabled": true,
+                  "weeklyDigestEnabled": false,
+                  "quietHoursEnabled": true,
+                  "quietHoursStart": "22:00",
+                  "quietHoursEnd": "08:00",
+                  "marketingPush": false
                 },
                 "privacy": {
-                  "analyticsParticipation": false
+                  "publicProfile": {
+                    "showStreak": false,
+                    "showBooksFinished": false
+                  }
                 }
               },
               "updatedAt": "2026-01-01T00:00:00.000Z"
@@ -10957,7 +11211,7 @@
           {
             "path": "app/app/api/book/me/settings/route.ts",
             "role": "route",
-            "sourceSha256": "50def61daa70ac1654629c7fbaf1eb1a55d473bf2dcca24db39601d1997b572c"
+            "sourceSha256": "bbb61c1d3146581cf2f8aa4e72ff3e5f46574233350a9d8ba2cf86d51127833d"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -10978,6 +11232,11 @@
             "path": "app/app/api/book/_lib/http-guards-core.ts",
             "role": "request_validator",
             "sourceSha256": "752be27f539e7302f8219c45b2062fad3f6f3b40ba6c2762f25c7c0e77c039fd"
+          },
+          {
+            "path": "app/app/api/book/_lib/settings-patch-core.ts",
+            "role": "request_validator",
+            "sourceSha256": "c93bbc36662b55f01545644f15b7ff01ef3226aeb5fde7ff0abcbb55689a1009"
           }
         ],
         "serializerProof": {
@@ -12162,7 +12421,7 @@
           {
             "path": "app/app/api/book/me/profile/route.ts",
             "role": "route",
-            "sourceSha256": "45188618df723b93c05b1b32bfa9a67b900aba689267177c4ebd8e9f4105c2af"
+            "sourceSha256": "99e785725e11f5e97e6e8bdcbfa342718f030e5ad9d9034ad44894af515851e3"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -12182,7 +12441,7 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "13123b61233d4375f8ec10dc4713fe081105561be9378e5111c3e4b311d534f4"
+            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
           },
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
@@ -13343,8 +13602,37 @@
           "payload": {
             "kind": "json",
             "value": {
-              "settings": null,
-              "updatedAt": null
+              "settings": {
+                "notifications": {
+                  "channels": {
+                    "push": true,
+                    "email": false
+                  },
+                  "readingReminderEnabled": true,
+                  "reminderTimeLocal": "20:00",
+                  "reminderTimezone": "America/Toronto",
+                  "streakReminderEnabled": true,
+                  "badgeCelebrationEnabled": true,
+                  "weeklyDigestEnabled": false,
+                  "quietHoursEnabled": true,
+                  "quietHoursStart": "22:00",
+                  "quietHoursEnd": "08:00",
+                  "marketingPush": false
+                },
+                "privacy": {
+                  "publicProfile": {
+                    "showStreak": false,
+                    "showBooksFinished": false
+                  }
+                },
+                "reading": {
+                  "defaultDepth": "medium",
+                  "readingTone": "direct",
+                  "fontScale": 1,
+                  "audioSpeed": 1
+                }
+              },
+              "updatedAt": "2026-01-01T00:00:00.000Z"
             }
           },
           "requiredAuthorityFields": [
@@ -13387,7 +13675,7 @@
           {
             "path": "app/app/api/book/me/settings/route.ts",
             "role": "route",
-            "sourceSha256": "50def61daa70ac1654629c7fbaf1eb1a55d473bf2dcca24db39601d1997b572c"
+            "sourceSha256": "bbb61c1d3146581cf2f8aa4e72ff3e5f46574233350a9d8ba2cf86d51127833d"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -13672,7 +13960,7 @@
         "decoders": [
           "Decodable<StreakResponse|StreakState>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. Additive unknown fields are allowed.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -13774,11 +14062,142 @@
           "payload": {
             "kind": "json",
             "value": {
-              "currentStreak": 0,
-              "longestStreak": 0,
-              "lastActiveDate": null,
-              "shieldsHeld": 0,
-              "nextMilestone": null
+              "currentStreak": 3,
+              "longestStreak": 9,
+              "lastActiveDate": "2026-09-26",
+              "shieldsHeld": 1,
+              "consistencyScore": 40,
+              "consistencyLast30": [
+                {
+                  "date": "2026-08-28",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-08-29",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-08-30",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-08-31",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-01",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-02",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-03",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-04",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-05",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-06",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-07",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-08",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-09",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-10",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-11",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-12",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-13",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-14",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-15",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-16",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-17",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-18",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-19",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-20",
+                  "minutesRead": 1
+                },
+                {
+                  "date": "2026-09-21",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-22",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-23",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-24",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-25",
+                  "minutesRead": 0
+                },
+                {
+                  "date": "2026-09-26",
+                  "minutesRead": 12
+                }
+              ],
+              "consistencyTimezone": "UTC",
+              "nextMilestone": {
+                "days": 7,
+                "ip": 50,
+                "daysRemaining": 4
+              },
+              "milestonesReached": [
+                3
+              ]
             }
           },
           "requiredAuthorityFields": [
@@ -13822,7 +14241,7 @@
           {
             "path": "app/app/api/book/me/streak/route.ts",
             "role": "route",
-            "sourceSha256": "cf090a54517bad53479bb646a90acf3127883e8637ec149f05fcf15a68488572"
+            "sourceSha256": "abb925765c31d6665e0730cd1e3185538fca1da56c3884746915694d683d2dd7"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -13837,7 +14256,12 @@
           {
             "path": "app/app/api/book/_lib/streak-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "81082d571398cc16c909c039546eea5de572bcd7a52b269a3118682b7384b20c"
+            "sourceSha256": "6306b93b1d224f4fb554c8c89a58deca7f690abe4705a568b019ab4022976061"
+          },
+          {
+            "path": "app/app/api/book/_lib/streak-history-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "e9e136a45320af9ccb8a51fd6139839137ffeb21ab816d3151923247912b04a2"
           }
         ],
         "serializerProof": {
@@ -14517,7 +14941,7 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "13123b61233d4375f8ec10dc4713fe081105561be9378e5111c3e4b311d534f4"
+            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
           },
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
@@ -14973,7 +15397,7 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "13123b61233d4375f8ec10dc4713fe081105561be9378e5111c3e4b311d534f4"
+            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
           }
         ],
         "serializerProof": {
@@ -18167,7 +18591,7 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "13123b61233d4375f8ec10dc4713fe081105561be9378e5111c3e4b311d534f4"
+            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
           },
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",

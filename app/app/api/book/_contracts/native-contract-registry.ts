@@ -25,6 +25,8 @@ import {
   buildReflectionItem,
   reflectionItemToChapterReflection,
 } from "../_lib/reflection-core";
+import { buildStreakHistory } from "../_lib/streak-history-core";
+import { buildPublicProfile } from "../_lib/public-profile-core";
 
 type RequestSeed = {
   producer: string;
@@ -153,13 +155,6 @@ const BLOCKER_RESOLUTIONS: Record<string, BlockerResolution> = {
     dependency: "WP-ENT-01 and WP-NAV-01",
     decisionRequired: true,
     unresolvedDecision: "Approve who can create gifts, entitlement effects, expiry, abuse controls, and redemption ownership.",
-  },
-  "public-profile.get": {
-    owner: "product_or_security_decision",
-    rationale: "A public-profile route cannot be added until field visibility, block enforcement, and privacy defaults are approved.",
-    dependency: "WP-SAFE-01 and WP-PRIV-01",
-    decisionRequired: true,
-    unresolvedDecision: "Approve the public profile field allowlist, privacy defaults, and block/moderation enforcement.",
   },
   "notebook.patch": {
     owner: "ios",
@@ -2277,7 +2272,7 @@ nativeContractOperationDefinitions.push(
 );
 
 nativeContractOperationDefinitions.push(
-  blocked({
+  matched({
     id: "public-profile.get",
     method: "GET",
     routeTemplate: "/book/users/{userId}/profile",
@@ -2286,18 +2281,71 @@ nativeContractOperationDefinitions.push(
       {
         producer:
           "getPublicProfile@Packages/Networking/Sources/Networking/Endpoint.swift:323",
-        compatibility: "client_drift",
       },
     ],
     callSites: ["LiveSocialRepository.swift:45"],
     iosModels: ["PublicProfileResponse", "PublicProfile"],
-    cacheNotes: "No cache was observed.",
-    idempotencyNotes: "Safe read if implemented.",
-    blocker: {
-      kind: "missing_route",
-      reason: "No backend /book/users/[userId]/profile route exists.",
-      evidence: ["backend tree at behavior revision 968ff67 contains no users profile route"],
-    },
+    cacheNotes:
+      "Private no-store response; served only to the owner and their active reading partner (OD-11).",
+    idempotencyNotes:
+      "Safe read: never creates a streak, tier, profile or settings row for either user.",
+    optionality:
+      "Every profile key is always present. currentStreak and booksFinished are null unless the owner's settings.privacy.publicProfile.showStreak / showBooksFinished is exactly true (absent settings mean hidden), and currentStreak is also null when the owner has no stored streak row. avatarUrl, avatarEmoji, equippedFrame and equippedTheme are always null in v1. displayName and joinedAt are null when not stored. Additive unknown fields are allowed.",
+    // The success body is built by the same pure projection the route calls.
+    responseBody: json(
+      buildPublicProfile({
+        targetId: "user-partner-synthetic",
+        profileItem: {
+          profile: { displayName: "Synthetic Partner" },
+          createdAt: "2026-01-01T00:00:00.000Z",
+        },
+        visibility: { showStreak: false, showBooksFinished: false },
+        tier: "analyst",
+        currentStreak: null,
+        booksCompleted: null,
+        badgeCount: 3,
+      })
+    ),
+    responseHeaders: [{ name: "Cache-Control", value: "private, no-store" }],
+    responseSources: [
+      { path: "app/app/api/book/_lib/public-profile-core.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/user-profile-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/user-settings-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/streak-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/tier-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/book-metrics-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/progress-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/safety-core.ts", role: "auth_policy" },
+      { path: "app/app/api/book/_lib/block-repo.ts", role: "auth_policy" },
+      { path: "app/app/api/book/_lib/pair-repo.ts", role: "auth_policy" },
+      { path: "app/app/api/book/_lib/account-repo.ts", role: "auth_policy" },
+    ],
+    additionalErrorFixtures: [
+      {
+        status: 403,
+        code: "blocked",
+        headers: [],
+        body: {
+          error: {
+            code: "blocked",
+            message: "This action isn't available between these accounts.",
+            requestId: "req_synthetic_public_profile_get_blocked",
+          },
+        },
+      },
+      {
+        status: 404,
+        code: "not_found",
+        headers: [],
+        body: {
+          error: {
+            code: "not_found",
+            message: "Profile not found.",
+            requestId: "req_synthetic_public_profile_get_not_found",
+          },
+        },
+      },
+    ],
   }),
   matched({
     id: "book-state.patch",
@@ -2422,13 +2470,31 @@ nativeContractOperationDefinitions.push(
         producer:
           "patchNotificationSettings@Packages/Networking/Sources/Networking/Endpoint+Notifications.swift:15",
         body: jsonBody({
-          notifications: { enabled: true, reminderHour: 9, reminderMinute: 0 },
+          notifications: {
+            channels: { push: true, email: false },
+            readingReminderEnabled: true,
+            reminderTimeLocal: "20:00",
+            reminderTimezone: "America/Toronto",
+            streakReminderEnabled: true,
+            badgeCelebrationEnabled: true,
+            weeklyDigestEnabled: false,
+            quietHoursEnabled: true,
+            quietHoursStart: "22:00",
+            quietHoursEnd: "08:00",
+            marketingPush: false,
+          },
         }),
+        notes:
+          "Canonical notifications body the route accepts (server key names plus quietHoursEnabled and marketingPush, OD-14); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends iOS-only key names and adapts to this body in W5-NOTIFY-PUSH.",
       },
       {
         producer:
           "updateSettings@Packages/Networking/Sources/Networking/Endpoint.swift:318",
-        body: jsonBody({ privacy: { analyticsParticipation: false } }),
+        body: jsonBody({
+          settings: { privacy: { publicProfile: { showStreak: false, showBooksFinished: false } } },
+        }),
+        notes:
+          "Canonical social-privacy body the route accepts: only showStreak/showBooksFinished under privacy.publicProfile (OD-30); settings-patch-core.test.ts runs it through validateSettingsPatch. The iOS producer at the pinned revision still sends {displayName, avatarEmoji, privacySettings} and adapts to this body in W1-SOCIAL-CONTRACT.",
       },
     ],
     callSites: [
@@ -2441,14 +2507,27 @@ nativeContractOperationDefinitions.push(
     idempotencyNotes: "Repeated identical partial PATCHes are logically idempotent; optimistic concurrency uses updatedAt where supplied.",
     responseBody: json({
       settings: {
-        notifications: { enabled: true, reminderHour: 9, reminderMinute: 0 },
-        privacy: { analyticsParticipation: false },
+        notifications: {
+          channels: { push: true, email: false },
+          readingReminderEnabled: true,
+          reminderTimeLocal: "20:00",
+          reminderTimezone: "America/Toronto",
+          streakReminderEnabled: true,
+          badgeCelebrationEnabled: true,
+          weeklyDigestEnabled: false,
+          quietHoursEnabled: true,
+          quietHoursStart: "22:00",
+          quietHoursEnd: "08:00",
+          marketingPush: false,
+        },
+        privacy: { publicProfile: { showStreak: false, showBooksFinished: false } },
       },
       updatedAt: "2026-01-01T00:00:00.000Z",
     }),
     responseSources: [
       { path: "app/app/api/book/_lib/user-settings-repo.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/http-guards-core.ts", role: "request_validator" },
+      { path: "app/app/api/book/_lib/settings-patch-core.ts", role: "request_validator" },
     ],
     authority: { classification: "private_data", pointers: ["/settings"] },
   }),
@@ -2839,7 +2918,26 @@ nativeContractOperationDefinitions.push(
     iosModels: ["UserSettingsResponse", "ReadingSettingsResponse"],
     cacheNotes: "No client repository cache was observed.",
     idempotencyNotes: "Safe authenticated read.",
-    responseBody: json({ settings: null, updatedAt: null }),
+    responseBody: json({
+      settings: {
+        notifications: {
+          channels: { push: true, email: false },
+          readingReminderEnabled: true,
+          reminderTimeLocal: "20:00",
+          reminderTimezone: "America/Toronto",
+          streakReminderEnabled: true,
+          badgeCelebrationEnabled: true,
+          weeklyDigestEnabled: false,
+          quietHoursEnabled: true,
+          quietHoursStart: "22:00",
+          quietHoursEnd: "08:00",
+          marketingPush: false,
+        },
+        privacy: { publicProfile: { showStreak: false, showBooksFinished: false } },
+        reading: { defaultDepth: "medium", readingTone: "direct", fontScale: 1.0, audioSpeed: 1.0 },
+      },
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    }),
     responseSources: [
       { path: "app/app/api/book/_lib/user-settings-repo.ts", role: "response_builder" },
     ],
@@ -2882,15 +2980,29 @@ nativeContractOperationDefinitions.push(
     iosModels: ["StreakResponse", "StreakState"],
     cacheNotes: "iOS uses memory TTL and account-owned disk cache.",
     idempotencyNotes: "Safe authoritative read.",
+    optionality:
+      "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. Additive unknown fields are allowed.",
+    // The history fields are built by the same pure core the route calls.
     responseBody: json({
-      currentStreak: 0,
-      longestStreak: 0,
-      lastActiveDate: null,
-      shieldsHeld: 0,
-      nextMilestone: null,
+      currentStreak: 3,
+      longestStreak: 9,
+      lastActiveDate: "2026-09-26",
+      shieldsHeld: 1,
+      consistencyScore: 40,
+      ...buildStreakHistory(
+        "2026-09-26",
+        [
+          { dayKey: "2026-09-20", totalActiveMs: 30_000 },
+          { dayKey: "2026-09-26", totalActiveMs: 12 * 60_000 },
+        ],
+        { saveReadingHistory: true }
+      ),
+      nextMilestone: { days: 7, ip: 50, daysRemaining: 4 },
+      milestonesReached: [3],
     }),
     responseSources: [
       { path: "app/app/api/book/_lib/streak-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/streak-history-core.ts", role: "response_builder" },
     ],
     authority: {
       classification: "server_decision",
