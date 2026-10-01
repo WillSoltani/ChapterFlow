@@ -15,6 +15,11 @@ import { fetchBookJson, isReauthResponse, redirectToReauth } from "@/app/book/_l
 import type { NotebookEntry, NotebookEntryType } from "@/app/app/api/book/_lib/types";
 import { TopNav } from "@/app/book/home/components/TopNav";
 import { useBookViewer } from "@/app/book/hooks/useBookViewer";
+import {
+  groupNotebookEntriesByBook,
+  notebookEntryChapterLabel,
+  notebookEntryHref,
+} from "./notebook-entry-display";
 
 type NotebookResponse = { entries: NotebookEntry[]; totalCount: number };
 
@@ -67,27 +72,18 @@ export function NotebookClient() {
       result = result.filter(
         (e) =>
           e.content.toLowerCase().includes(q) ||
-          e.bookTitle.toLowerCase().includes(q) ||
-          e.chapterTitle.toLowerCase().includes(q),
+          // Titles are null for unanchored entries (W1-BE-NOTEBOOK widened
+          // NotebookEntry); search them as "" rather than throwing.
+          (e.bookTitle ?? "").toLowerCase().includes(q) ||
+          (e.chapterTitle ?? "").toLowerCase().includes(q),
       );
     }
     return result;
   }, [entries, typeFilter, searchQuery]);
 
   // Group entries by book so the list reads like a per-book notebook.
-  const groups = useMemo(() => {
-    const map = new Map<
-      string,
-      { bookId: string; bookTitle: string; entries: NotebookEntry[] }
-    >();
-    for (const e of filtered) {
-      const g =
-        map.get(e.bookId) ?? { bookId: e.bookId, bookTitle: e.bookTitle, entries: [] };
-      g.entries.push(e);
-      map.set(e.bookId, g);
-    }
-    return Array.from(map.values());
-  }, [filtered]);
+  // Null-safe for book-level notes and bookless entries (notebook-entry-display.ts).
+  const groups = useMemo(() => groupNotebookEntriesByBook(filtered), [filtered]);
 
   const handleExport = async (format: string) => {
     try {
@@ -214,7 +210,7 @@ export function NotebookClient() {
             </div>
           ) : (
             groups.map((group) => (
-              <div key={group.bookId} className="space-y-3">
+              <div key={group.key} className="space-y-3">
                 <h2 className="flex items-center gap-2 px-1 pt-2 text-xs font-semibold uppercase tracking-wide text-(--cf-text-3)">
                   <span>{group.bookTitle}</span>
                   <span className="font-normal normal-case text-(--cf-text-3)">
@@ -223,11 +219,10 @@ export function NotebookClient() {
                 </h2>
                 {group.entries.map((entry) => {
                   const Icon = TYPE_ICONS[entry.type] ?? FileText;
-                  // Only link when we have a real bookId; a blank one would
-                  // produce /book/library//chapter/N which 404s.
-                  const href = entry.bookId
-                    ? `/book/library/${encodeURIComponent(entry.bookId)}/chapter/${entry.chapterNumber}`
-                    : null;
+                  // Chapter link, book link for a book-level note (never
+                  // /chapter/null), or no link without a book.
+                  const href = notebookEntryHref(entry);
+                  const chapterLabel = notebookEntryChapterLabel(entry);
                   const inner = (
                     <div className="flex items-start gap-3">
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--cf-accent-soft)">
@@ -240,8 +235,12 @@ export function NotebookClient() {
                             : entry.content}
                         </p>
                         <div className="mt-2 flex items-center gap-2 text-xs text-(--cf-text-3)">
-                          <span>Ch. {entry.chapterNumber}</span>
-                          <span>·</span>
+                          {chapterLabel ? (
+                            <>
+                              <span>{chapterLabel}</span>
+                              <span>·</span>
+                            </>
+                          ) : null}
                           <span className="capitalize">{entry.type}</span>
                         </div>
                       </div>

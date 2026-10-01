@@ -21,6 +21,11 @@ import type { NotebookEntry } from "./types";
  * The stored text is a snapshot at the reading depth active when the reader
  * bookmarked, so it can differ from the live in-reader Practice list at another
  * depth — by design, the notebook shows what was bookmarked.
+ *
+ * W1-BE-NOTEBOOK (Invariant 9): these entries are DERIVED from chapter state, so
+ * they carry `mutable: false`. Their ids (`note:<bookId>:<n>`,
+ * `bookmark:<bookId>:<n>:<i>`) are read-only to PATCH/DELETE; first-class notes
+ * and bookmarks (`note:<uuid>`, `bookmark:<uuid>`) live in notebook-entries-core.
  */
 
 export type ChapterStateMeta = {
@@ -54,6 +59,7 @@ export function buildChapterStateNotebookEntries(
       content: notes,
       tags: [],
       createdAt,
+      mutable: false,
     });
   }
 
@@ -73,6 +79,7 @@ export function buildChapterStateNotebookEntries(
         content: text,
         tags: [],
         createdAt,
+        mutable: false,
       });
     }
   }
