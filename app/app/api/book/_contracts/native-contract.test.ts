@@ -20,6 +20,13 @@ import {
   reflectionItemToChapterReflection,
 } from "../_lib/reflection-core";
 import {
+  localDayKey,
+  minutesFromActiveMs,
+  parseReadingSessionBody,
+  readingMinutesOnDay,
+  resolveIanaZone,
+} from "../_lib/reading-day-core";
+import {
   assertNativeContractSourceConformance,
   buildNativeContractBundle,
   nativeContractExpectedMissingInputPaths,
@@ -855,6 +862,7 @@ test("authority metadata separates structural, production-consumer, and blocked 
           selectedChoiceId: "choice-a",
         },
       ],
+      timezone: "America/Toronto",
     },
   });
   assert.equal(submit?.idempotency.class, "unknown");
@@ -1692,4 +1700,156 @@ test("chapter.get and quiz.get state default-mode side effects, the prefetch gua
       `${id} pins the prefetch access decision source`
     );
   }
+});
+
+// W2-BE-READING-DAY (invariant 18, red-team M). The request fixtures must be
+// bodies the route accepts: this calls the same parser the route calls
+// (me/reading-sessions/route.ts -> parseReadingSessionBody), not a copy.
+test("every reading-session.post request fixture passes the route's body validation", () => {
+  const bundle = buildBundle();
+  const operation = operationById(bundle, "reading-session.post");
+  const variants = operation.nativeRequestFixtures.map((fixture) => fixture.operationVariantId).sort();
+  assert.deepEqual(variants, [
+    "reading-session.post:postaudiosessionevent",
+    "reading-session.post:postreadingsessionevent",
+  ]);
+  const now = "2026-10-01T12:00:00.000Z";
+  for (const fixture of operation.nativeRequestFixtures) {
+    assert.ok(fixture.body.kind === "json", `${fixture.operationVariantId} has a JSON body`);
+    const raw = fixture.body.value as Record<string, unknown>;
+    const parsed = parseReadingSessionBody(raw, now);
+    assert.equal(parsed.bookId, raw.bookId, fixture.operationVariantId);
+    assert.equal(parsed.deltaMs, raw.deltaMs, fixture.operationVariantId);
+    // occurredAt is the fixture's own instant, not the server-now default.
+    assert.equal(typeof raw.occurredAt, "string", fixture.operationVariantId);
+    assert.equal(parsed.occurredAt, raw.occurredAt, fixture.operationVariantId);
+    assert.notEqual(parsed.occurredInstant.toISOString(), now, fixture.operationVariantId);
+    // The canonical zone is one the route's resolver accepts.
+    assert.equal(resolveIanaZone(parsed.timezone), "America/Toronto", fixture.operationVariantId);
+  }
+});
+
+test("reading-session.post, dashboard.get and streak.get fixtures carry the zone fields", () => {
+  const bundle = buildBundle();
+
+  // reading-session.post: the real 200 shape (no invented readingDay.date).
+  const session = operationById(bundle, "reading-session.post");
+  const sessionRequest = jsonRequestBody(session);
+  const sessionZone = resolveIanaZone(sessionRequest.timezone);
+  assert.equal(sessionZone, "America/Toronto");
+  const sessionBody = jsonSuccess(session) as {
+    readingDay: Record<string, unknown>;
+    trackedMinutesToday: number;
+    dayKey: string;
+    readingDayTimezone: string;
+  };
+  assert.deepEqual(Object.keys(sessionBody), [
+    "readingDay",
+    "trackedMinutesToday",
+    "dayKey",
+    "readingDayTimezone",
+  ]);
+  assert.deepEqual(Object.keys(sessionBody.readingDay), [
+    "userId",
+    "dayKey",
+    "totalActiveMs",
+    "updatedAt",
+    "lastActivityAt",
+    "timezone",
+  ]);
+  assert.equal("date" in sessionBody.readingDay, false);
+  // 2026-09-27T02:30Z is 22:30 on 2026-09-26 in Toronto: the local date, not UTC's.
+  const sessionDay = localDayKey(new Date(String(sessionRequest.occurredAt)), "America/Toronto");
+  assert.equal(sessionDay, "2026-09-26");
+  assert.equal(sessionBody.dayKey, sessionDay);
+  assert.equal(sessionBody.readingDay.dayKey, sessionDay);
+  assert.equal(sessionBody.readingDayTimezone, sessionZone);
+  assert.equal(sessionBody.readingDay.timezone, sessionZone);
+  assert.equal(
+    sessionBody.trackedMinutesToday,
+    Math.floor(Number(sessionBody.readingDay.totalActiveMs) / 60000)
+  );
+
+  // dashboard.get: the canonical query zone and the three today fields.
+  const dashboard = operationById(bundle, "dashboard.get");
+  assert.deepEqual(dashboard.nativeRequestFixtures.map((fixture) => fixture.queryItems), [
+    [{ name: "timezone", value: "America/Toronto" }],
+  ]);
+  const dashboardBody = jsonSuccess(dashboard) as Record<string, unknown> & {
+    readingDays: Array<Record<string, unknown> & { dayKey: string; totalActiveMs: number }>;
+    readingDayTimezone: string;
+    readingDayToday: string;
+    todayReadingMinutes: number | null;
+  };
+  for (const key of [
+    "catalog",
+    "entitlement",
+    "profile",
+    "settings",
+    "progress",
+    "bookStates",
+    "chapterStates",
+    "saved",
+    "readingDays",
+    "badgeAwards",
+    "insightPointsBalance",
+    "partial",
+    "warnings",
+  ]) {
+    assert.ok(key in dashboardBody, `dashboard.get keeps the base key ${key}`);
+  }
+  assert.equal(dashboardBody.readingDayTimezone, "America/Toronto");
+  assert.equal(dashboardBody.readingDayToday, "2026-09-26");
+  assert.equal(
+    dashboardBody.todayReadingMinutes,
+    readingMinutesOnDay(dashboardBody.readingDayToday, dashboardBody.readingDays)
+  );
+  assert.equal(dashboardBody.todayReadingMinutes, 12);
+  // One legacy UTC row (no timezone) and one row filed in the reader's zone.
+  assert.deepEqual(
+    dashboardBody.readingDays.map((row) => row.timezone ?? null),
+    [null, "America/Toronto"]
+  );
+
+  // streak.get: the canonical query zone, and a window that ends at today in
+  // that zone and names it (never the literal "UTC").
+  const streak = operationById(bundle, "streak.get");
+  assert.deepEqual(streak.nativeRequestFixtures.map((fixture) => fixture.queryItems), [
+    [{ name: "timezone", value: "America/Toronto" }],
+  ]);
+  const streakBody = jsonSuccess(streak) as {
+    consistencyLast30: Array<{ date: string; minutesRead: number }>;
+    consistencyTimezone: string;
+  };
+  assert.equal(streakBody.consistencyTimezone, "America/Toronto");
+  assert.equal(streakBody.consistencyLast30.length, 30);
+  const lastDay = streakBody.consistencyLast30[29];
+  // Cross-route agreement in the fixtures (invariant 15).
+  assert.equal(lastDay?.date, dashboardBody.readingDayToday);
+  assert.equal(lastDay?.minutesRead, dashboardBody.todayReadingMinutes);
+  assert.equal(lastDay?.minutesRead, minutesFromActiveMs(12 * 60_000));
+  assert.match(streak.responseContract.optionality, /resolved zone/);
+  assert.doesNotMatch(streak.responseContract.optionality, /ending today in UTC/);
+
+  // Every request fixture of the three ids carries the canonical zone.
+  for (const fixture of session.nativeRequestFixtures) {
+    assert.ok(fixture.body.kind === "json");
+    assert.equal((fixture.body.value as Record<string, unknown>).timezone, "America/Toronto");
+  }
+});
+
+// V0-03: the quiz-submit.post sample carries the zone iOS sends since
+// W0-ENGAGE02, and that zone is one the reading-day resolver accepts. The
+// route already forwards it (submit/route.ts timezoneInput: body.timezone).
+test("the quiz-submit.post request fixture zone is accepted by reading-day-core's zone resolver", () => {
+  const bundle = buildBundle();
+  const submit = operationById(bundle, "quiz-submit.post");
+  const request = jsonRequestBody(submit);
+  assert.equal(request.timezone, "America/Toronto");
+  assert.equal(resolveIanaZone(request.timezone), "America/Toronto");
+  const route = readFileSync(
+    resolve(repoRoot, "app/app/api/book/me/quiz/[bookId]/[chapterNumber]/submit/route.ts"),
+    "utf8"
+  );
+  assert.match(route, /timezoneInput:\s*body\.timezone/);
 });

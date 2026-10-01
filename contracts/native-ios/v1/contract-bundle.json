@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "c309c513265b188444e7a253ae9f6bea197b1665d2f195459976d494b210d6f3",
+    "generatorTreeDigest": "0413d23aefc3e69749dd4774e9f32a3dbb27ba92e270b918c56b684b491383fe",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -2557,7 +2557,8 @@
                   "questionId": "question-synthetic-1",
                   "selectedChoiceId": "choice-a"
                 }
-              ]
+              ],
+              "timezone": "America/Toronto"
             }
           },
           "compatibility": "canonical",
@@ -2668,7 +2669,8 @@
                   "questionId": "question-synthetic-1",
                   "selectedChoiceId": "choice-a"
                 }
-              ]
+              ],
+              "timezone": "America/Toronto"
             }
           },
           "compatibility": "canonical",
@@ -2695,7 +2697,8 @@
                     "questionId": "question-synthetic-1",
                     "selectedChoiceId": "choice-a"
                   }
-                ]
+                ],
+                "timezone": "America/Toronto"
               }
             },
             "compatibility": "canonical",
@@ -2899,11 +2902,14 @@
               "event": "start",
               "bookId": "book-synthetic",
               "chapterId": "book-synthetic-ch01",
-              "sessionId": "session-synthetic"
+              "sessionId": "session-synthetic",
+              "deltaMs": 60000,
+              "occurredAt": "2026-09-27T02:30:00.000Z",
+              "timezone": "America/Toronto"
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         },
         {
           "operationVariantId": "reading-session.post:postaudiosessionevent",
@@ -2921,11 +2927,14 @@
               "chapterNumber": 1,
               "sessionId": "session-synthetic",
               "listeningSeconds": 60,
+              "deltaMs": 60000,
+              "occurredAt": "2026-09-27T02:30:00.000Z",
+              "timezone": "America/Toronto",
               "source": "audio"
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         }
       ],
       "cache": {
@@ -2944,7 +2953,7 @@
         "decoders": [
           "Decodable<ReadingSessionResponse|SessionEventResponse>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "dayKey and readingDayTimezone are present on every 200. dayKey is the local date of occurredAt (server now when absent) in readingDayTimezone, the resolved zone: the request timezone when it is a valid IANA name, else the reader's stored streak zone, else UTC. readingDayTimezone is the canonical Intl name and can differ from the sent string. readingDay is the row the delivery was filed under ({totalActiveMs: 0} when reading history is off); its timezone is present only on rows incremented after the zone change. trackedMinutesToday is the floor minutes of that row, which names dayKey, not necessarily today.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -3029,11 +3038,14 @@
               "event": "start",
               "bookId": "book-synthetic",
               "chapterId": "book-synthetic-ch01",
-              "sessionId": "session-synthetic"
+              "sessionId": "session-synthetic",
+              "deltaMs": 60000,
+              "occurredAt": "2026-09-27T02:30:00.000Z",
+              "timezone": "America/Toronto"
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         },
         "requestVariants": [
           {
@@ -3050,11 +3062,14 @@
                 "event": "start",
                 "bookId": "book-synthetic",
                 "chapterId": "book-synthetic-ch01",
-                "sessionId": "session-synthetic"
+                "sessionId": "session-synthetic",
+                "deltaMs": 60000,
+                "occurredAt": "2026-09-27T02:30:00.000Z",
+                "timezone": "America/Toronto"
               }
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
           },
           {
             "operationVariantId": "reading-session.post:postaudiosessionevent",
@@ -3072,11 +3087,14 @@
                 "chapterNumber": 1,
                 "sessionId": "session-synthetic",
                 "listeningSeconds": 60,
+                "deltaMs": 60000,
+                "occurredAt": "2026-09-27T02:30:00.000Z",
+                "timezone": "America/Toronto",
                 "source": "audio"
               }
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
           }
         ],
         "success": {
@@ -3086,10 +3104,16 @@
             "kind": "json",
             "value": {
               "readingDay": {
-                "date": "2026-01-01",
-                "totalActiveMs": 60000
+                "userId": "user-synthetic",
+                "dayKey": "2026-09-26",
+                "totalActiveMs": 60000,
+                "updatedAt": "2026-09-27T02:30:00.000Z",
+                "lastActivityAt": "2026-09-27T02:30:00.000Z",
+                "timezone": "America/Toronto"
               },
-              "trackedMinutesToday": 1
+              "trackedMinutesToday": 1,
+              "dayKey": "2026-09-26",
+              "readingDayTimezone": "America/Toronto"
             }
           },
           "requiredAuthorityFields": [
@@ -13945,13 +13969,18 @@
             "getStreak@Packages/Networking/Sources/Networking/Endpoint.swift:208"
           ],
           "pathParameters": {},
-          "queryItems": [],
+          "queryItems": [
+            {
+              "name": "timezone",
+              "value": "America/Toronto"
+            }
+          ],
           "headers": [],
           "body": {
             "kind": "none"
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         }
       ],
       "cache": {
@@ -13970,7 +13999,7 @@
         "decoders": [
           "Decodable<StreakResponse|StreakState>"
         ],
-        "optionality": "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. Additive unknown fields are allowed.",
+        "optionality": "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. consistencyTimezone is the resolved zone, never a fixed value: the timezone query when it is a valid IANA name, else the reader's stored streak zone, else UTC; it is the canonical Intl name and can differ from the sent string. Additive unknown fields are allowed.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -14042,13 +14071,18 @@
             "getStreak@Packages/Networking/Sources/Networking/Endpoint.swift:208"
           ],
           "pathParameters": {},
-          "queryItems": [],
+          "queryItems": [
+            {
+              "name": "timezone",
+              "value": "America/Toronto"
+            }
+          ],
           "headers": [],
           "body": {
             "kind": "none"
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         },
         "requestVariants": [
           {
@@ -14057,13 +14091,18 @@
               "getStreak@Packages/Networking/Sources/Networking/Endpoint.swift:208"
             ],
             "pathParameters": {},
-            "queryItems": [],
+            "queryItems": [
+              {
+                "name": "timezone",
+                "value": "America/Toronto"
+              }
+            ],
             "headers": [],
             "body": {
               "kind": "none"
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
           }
         ],
         "success": {
@@ -14199,7 +14238,7 @@
                   "minutesRead": 12
                 }
               ],
-              "consistencyTimezone": "UTC",
+              "consistencyTimezone": "America/Toronto",
               "nextMilestone": {
                 "days": 7,
                 "ip": 50,
@@ -18398,13 +18437,18 @@
             "getDashboard@Packages/Networking/Sources/Networking/Endpoint.swift:203"
           ],
           "pathParameters": {},
-          "queryItems": [],
+          "queryItems": [
+            {
+              "name": "timezone",
+              "value": "America/Toronto"
+            }
+          ],
           "headers": [],
           "body": {
             "kind": "none"
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         }
       ],
       "cache": {
@@ -18423,7 +18467,7 @@
         "decoders": [
           "Decodable<DashboardResponse|Dashboard>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "readingDayTimezone and readingDayToday are always present: the resolved zone (the timezone query when it is a valid IANA name, else the reader's stored streak zone, else UTC; the canonical Intl name, which can differ from the sent string) and today's date in it. todayReadingMinutes is the minutes on the readingDayToday row (0 when history is on and no row exists, at least 1 for any recorded activity), or null when it is unknown: reading history off, or the readingDays or settings read failed. A failed stored-zone lookup reports UTC with partial true and the storedTimezone warning. readingDays rows carry timezone only when incremented after the zone change. Additive unknown fields are allowed.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -18494,13 +18538,18 @@
             "getDashboard@Packages/Networking/Sources/Networking/Endpoint.swift:203"
           ],
           "pathParameters": {},
-          "queryItems": [],
+          "queryItems": [
+            {
+              "name": "timezone",
+              "value": "America/Toronto"
+            }
+          ],
           "headers": [],
           "body": {
             "kind": "none"
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         },
         "requestVariants": [
           {
@@ -18509,13 +18558,18 @@
               "getDashboard@Packages/Networking/Sources/Networking/Endpoint.swift:203"
             ],
             "pathParameters": {},
-            "queryItems": [],
+            "queryItems": [
+              {
+                "name": "timezone",
+                "value": "America/Toronto"
+              }
+            ],
             "headers": [],
             "body": {
               "kind": "none"
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
           }
         ],
         "success": {
@@ -18529,14 +18583,37 @@
                 "plan": "FREE"
               },
               "profile": null,
-              "settings": null,
+              "settings": {
+                "privacy": {
+                  "saveReadingHistory": true
+                }
+              },
               "progress": [],
               "bookStates": [],
               "chapterStates": [],
               "saved": [],
-              "readingDays": [],
+              "readingDays": [
+                {
+                  "userId": "user-synthetic",
+                  "dayKey": "2026-09-25",
+                  "totalActiveMs": 540000,
+                  "updatedAt": "2026-09-25T13:00:00.000Z",
+                  "lastActivityAt": "2026-09-25T13:00:00.000Z"
+                },
+                {
+                  "userId": "user-synthetic",
+                  "dayKey": "2026-09-26",
+                  "totalActiveMs": 720000,
+                  "updatedAt": "2026-09-27T02:30:00.000Z",
+                  "lastActivityAt": "2026-09-27T02:30:00.000Z",
+                  "timezone": "America/Toronto"
+                }
+              ],
               "badgeAwards": [],
-              "insightPointsBalance": 0,
+              "insightPointsBalance": 140,
+              "readingDayTimezone": "America/Toronto",
+              "readingDayToday": "2026-09-26",
+              "todayReadingMinutes": 12,
               "partial": false,
               "warnings": []
             }

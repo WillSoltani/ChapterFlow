@@ -25,7 +25,12 @@ import {
   buildReflectionItem,
   reflectionItemToChapterReflection,
 } from "../_lib/reflection-core";
-import { buildStreakHistory } from "../_lib/streak-history-core";
+import { buildStreakHistory, consistencyTodayDayKey } from "../_lib/streak-history-core";
+import {
+  localDayKey,
+  planReadingSessionDay,
+  readingMinutesOnDay,
+} from "../_lib/reading-day-core";
 import { buildPublicProfile } from "../_lib/public-profile-core";
 
 type RequestSeed = {
@@ -1166,6 +1171,17 @@ nativeContractOperationDefinitions.push(
   })
 );
 
+// W2-BE-READING-DAY: one synthetic delivery, filed by the same core the
+// reading-sessions route calls (a Toronto reader at 22:30 local on 2026-09-26,
+// which is 2026-09-27 in UTC).
+const readingSessionFixtureOccurredAt = "2026-09-27T02:30:00.000Z";
+const readingSessionFixtureTimezone = "America/Toronto";
+const readingSessionFixtureDay = planReadingSessionDay({
+  occurredInstant: new Date(readingSessionFixtureOccurredAt),
+  requestTimezone: readingSessionFixtureTimezone,
+  storedTimezone: null,
+});
+
 nativeContractOperationDefinitions.push(
   matched({
     id: "quiz-submit.post",
@@ -1184,6 +1200,9 @@ nativeContractOperationDefinitions.push(
               selectedChoiceId: "choice-a",
             },
           ],
+          // V0-03: iOS sends the device IANA zone (W0-ENGAGE02); the route
+          // passes it to the streak update (submit/route.ts timezoneInput).
+          timezone: "America/Toronto",
         }),
       },
     ],
@@ -1287,12 +1306,19 @@ nativeContractOperationDefinitions.push(
       {
         producer:
           "postReadingSessionEvent@Packages/Networking/Sources/Networking/Endpoint.swift:181",
+        // A body the route accepts (parseReadingSessionBody), with the
+        // canonical `timezone` the producer sends (W2-BE-READING-DAY).
         body: jsonBody({
           event: "start",
           bookId: "book-synthetic",
           chapterId: "book-synthetic-ch01",
           sessionId: "session-synthetic",
+          deltaMs: 60000,
+          occurredAt: readingSessionFixtureOccurredAt,
+          timezone: readingSessionFixtureTimezone,
         }),
+        notes:
+          "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent.",
       },
       {
         producer:
@@ -1303,8 +1329,13 @@ nativeContractOperationDefinitions.push(
           chapterNumber: 1,
           sessionId: "session-synthetic",
           listeningSeconds: 60,
+          deltaMs: 60000,
+          occurredAt: readingSessionFixtureOccurredAt,
+          timezone: readingSessionFixtureTimezone,
           source: "audio",
         }),
+        notes:
+          "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent.",
       },
     ],
     callSites: [
@@ -1315,12 +1346,20 @@ nativeContractOperationDefinitions.push(
     iosModels: ["ReadingSessionResponse", "SessionEventResponse"],
     cacheNotes: "Session events belong in an account-scoped durable journal with heartbeat coalescing.",
     idempotencyNotes: "sessionId is available but exact server dedupe semantics are not declared centrally.",
+    optionality:
+      "dayKey and readingDayTimezone are present on every 200. dayKey is the local date of occurredAt (server now when absent) in readingDayTimezone, the resolved zone: the request timezone when it is a valid IANA name, else the reader's stored streak zone, else UTC. readingDayTimezone is the canonical Intl name and can differ from the sent string. readingDay is the row the delivery was filed under ({totalActiveMs: 0} when reading history is off); its timezone is present only on rows incremented after the zone change. trackedMinutesToday is the floor minutes of that row, which names dayKey, not necessarily today.",
     responseBody: json({
       readingDay: {
-        date: "2026-01-01",
+        userId: "user-synthetic",
+        dayKey: readingSessionFixtureDay.dayKey,
         totalActiveMs: 60000,
+        updatedAt: readingSessionFixtureOccurredAt,
+        lastActivityAt: readingSessionFixtureOccurredAt,
+        timezone: readingSessionFixtureDay.readingDayTimezone,
       },
       trackedMinutesToday: 1,
+      dayKey: readingSessionFixtureDay.dayKey,
+      readingDayTimezone: readingSessionFixtureDay.readingDayTimezone,
     }),
     responseSources: [
       { path: "app/app/api/book/_lib/book-metrics-repo.ts", role: "response_builder" },
@@ -2978,15 +3017,22 @@ nativeContractOperationDefinitions.push(
     method: "GET",
     routeTemplate: "/book/me/streak",
     requests: [
-      { producer: "getStreak@Packages/Networking/Sources/Networking/Endpoint.swift:208" },
+      {
+        producer: "getStreak@Packages/Networking/Sources/Networking/Endpoint.swift:208",
+        queryItems: [{ name: "timezone", value: "America/Toronto" }],
+        notes:
+          "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent.",
+      },
     ],
     callSites: ["EngagementRepository.swift:127"],
     iosModels: ["StreakResponse", "StreakState"],
     cacheNotes: "iOS uses memory TTL and account-owned disk cache.",
     idempotencyNotes: "Safe authoritative read.",
     optionality:
-      "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. Additive unknown fields are allowed.",
-    // The history fields are built by the same pure core the route calls.
+      "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. consistencyTimezone is the resolved zone, never a fixed value: the timezone query when it is a valid IANA name, else the reader's stored streak zone, else UTC; it is the canonical Intl name and can differ from the sent string. Additive unknown fields are allowed.",
+    // The history fields are built by the same pure core the route calls, for
+    // a Toronto reader at 22:30 local (2026-09-27T02:30Z), whose today is
+    // 2026-09-26.
     responseBody: json({
       currentStreak: 3,
       longestStreak: 9,
@@ -2994,12 +3040,12 @@ nativeContractOperationDefinitions.push(
       shieldsHeld: 1,
       consistencyScore: 40,
       ...buildStreakHistory(
-        "2026-09-26",
+        consistencyTodayDayKey(new Date("2026-09-27T02:30:00.000Z"), "America/Toronto"),
         [
           { dayKey: "2026-09-20", totalActiveMs: 30_000 },
           { dayKey: "2026-09-26", totalActiveMs: 12 * 60_000 },
         ],
-        { saveReadingHistory: true, timezone: "UTC" }
+        { saveReadingHistory: true, timezone: "America/Toronto" }
       ),
       nextMilestone: { days: 7, ip: 50, daysRemaining: 4 },
       milestonesReached: [3],
@@ -3332,6 +3378,27 @@ nativeContractOperationDefinitions.push(
     authority: { classification: "private_data", pointers: ["/pair"] },
   })
 );
+
+// W2-BE-READING-DAY dashboard.get fixture rows: a legacy UTC row and a row
+// filed in the reader's zone.
+const dashboardFixtureReadingDays = [
+  {
+    userId: "user-synthetic",
+    dayKey: "2026-09-25",
+    totalActiveMs: 540000,
+    updatedAt: "2026-09-25T13:00:00.000Z",
+    lastActivityAt: "2026-09-25T13:00:00.000Z",
+  },
+  {
+    userId: "user-synthetic",
+    dayKey: "2026-09-26",
+    totalActiveMs: 720000,
+    updatedAt: "2026-09-27T02:30:00.000Z",
+    lastActivityAt: "2026-09-27T02:30:00.000Z",
+    timezone: "America/Toronto",
+  },
+];
+const dashboardFixtureToday = localDayKey(new Date("2026-09-27T02:30:00.000Z"), "America/Toronto");
 
 nativeContractOperationDefinitions.push(
   matched({
@@ -3669,24 +3736,37 @@ nativeContractOperationDefinitions.push(
     method: "GET",
     routeTemplate: "/book/me/dashboard",
     requests: [
-      { producer: "getDashboard@Packages/Networking/Sources/Networking/Endpoint.swift:203" },
+      {
+        producer: "getDashboard@Packages/Networking/Sources/Networking/Endpoint.swift:203",
+        queryItems: [{ name: "timezone", value: "America/Toronto" }],
+        notes:
+          "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent.",
+      },
     ],
     callSites: ["EngagementRepository.swift:107"],
     iosModels: ["DashboardResponse", "Dashboard"],
     cacheNotes: "iOS uses a memory TTL and account-owned disk cache.",
     idempotencyNotes: "Safe authenticated aggregate read.",
+    optionality:
+      "readingDayTimezone and readingDayToday are always present: the resolved zone (the timezone query when it is a valid IANA name, else the reader's stored streak zone, else UTC; the canonical Intl name, which can differ from the sent string) and today's date in it. todayReadingMinutes is the minutes on the readingDayToday row (0 when history is on and no row exists, at least 1 for any recorded activity), or null when it is unknown: reading history off, or the readingDays or settings read failed. A failed stored-zone lookup reports UTC with partial true and the storedTimezone warning. readingDays rows carry timezone only when incremented after the zone change. Additive unknown fields are allowed.",
+    // A legacy UTC row (no timezone) and a zoned row; the today fields are
+    // built by the same core the route calls, for a Toronto reader at 22:30
+    // local (2026-09-27T02:30Z).
     responseBody: json({
       catalog: [],
       entitlement: { plan: "FREE" },
       profile: null,
-      settings: null,
+      settings: { privacy: { saveReadingHistory: true } },
       progress: [],
       bookStates: [],
       chapterStates: [],
       saved: [],
-      readingDays: [],
+      readingDays: dashboardFixtureReadingDays,
       badgeAwards: [],
-      insightPointsBalance: 0,
+      insightPointsBalance: 140,
+      readingDayTimezone: "America/Toronto",
+      readingDayToday: dashboardFixtureToday,
+      todayReadingMinutes: readingMinutesOnDay(dashboardFixtureToday, dashboardFixtureReadingDays),
       partial: false,
       warnings: [],
     }),
