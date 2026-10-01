@@ -119,12 +119,70 @@ describe("B. resolveIanaZone", () => {
     }
   });
 
-  test("the 64-character limit is inclusive", () => {
+  test("numeric offsets are rejected by pattern even when the runtime's Intl accepts them (newer ICU)", () => {
+    // Node 20.20.2's ICU throws on "+05:00", so simulate a runtime that
+    // accepts offsets and reports them back as the zone name. Only the
+    // explicit pattern stands between such a runtime and an offset "zone".
+    const RealDateTimeFormat = Intl.DateTimeFormat;
+    const offsets = new Set(["+05:00", "-0400", "UTC+2", "GMT-05:00"]);
+    function OffsetAcceptingDateTimeFormat(locales?: string | string[], options?: Intl.DateTimeFormatOptions) {
+      const zone = options?.timeZone;
+      if (zone !== undefined && offsets.has(zone)) {
+        const real = new RealDateTimeFormat(locales, { ...options, timeZone: "UTC" });
+        return {
+          resolvedOptions: () => ({ ...real.resolvedOptions(), timeZone: zone }),
+          formatToParts: (date?: Date | number) => real.formatToParts(date),
+          format: (date?: Date | number) => real.format(date),
+        };
+      }
+      return new RealDateTimeFormat(locales, options);
+    }
+    const intl = Intl as unknown as { DateTimeFormat: unknown };
+    intl.DateTimeFormat = OffsetAcceptingDateTimeFormat;
+    try {
+      // The simulation is live: Intl now "accepts" the offset.
+      assert.equal(new Intl.DateTimeFormat("en-US", { timeZone: "+05:00" }).resolvedOptions().timeZone, "+05:00");
+      for (const offset of offsets) {
+        assert.equal(resolveIanaZone(offset), null, offset);
+      }
+      assert.deepEqual(resolveReadingDayZone("+05:00", "UTC+2"), { timezone: "UTC", source: "fallback" });
+      // Real names still resolve through the simulated runtime.
+      assert.equal(resolveIanaZone("America/Toronto"), "America/Toronto");
+    } finally {
+      intl.DateTimeFormat = RealDateTimeFormat;
+    }
+  });
+
+  test("the 64-character limit is inclusive, and enforced before Intl is asked", () => {
     assert.equal(READING_DAY_TIMEZONE_MAX_LENGTH, 64);
-    const exactly64 = `America/${"x".repeat(64 - "America/".length)}`;
+    // No real zone name is that long, so simulate a runtime that accepts any
+    // "Region/..." name: only the length rule can then reject one.
+    const RealDateTimeFormat = Intl.DateTimeFormat;
+    function PermissiveDateTimeFormat(locales?: string | string[], options?: Intl.DateTimeFormatOptions) {
+      const zone = options?.timeZone;
+      if (zone !== undefined && zone.startsWith("Region/")) {
+        const real = new RealDateTimeFormat(locales, { ...options, timeZone: "UTC" });
+        return {
+          resolvedOptions: () => ({ ...real.resolvedOptions(), timeZone: zone }),
+          formatToParts: (date?: Date | number) => real.formatToParts(date),
+          format: (date?: Date | number) => real.format(date),
+        };
+      }
+      return new RealDateTimeFormat(locales, options);
+    }
+    const exactly64 = `Region/${"x".repeat(64 - "Region/".length)}`;
+    const length65 = `${exactly64}x`;
     assert.equal(exactly64.length, 64);
-    // 64 characters passes the length rule; it is still not a zone Intl knows.
-    assert.equal(resolveIanaZone(exactly64), null);
+    assert.equal(length65.length, 65);
+    const intl = Intl as unknown as { DateTimeFormat: unknown };
+    intl.DateTimeFormat = PermissiveDateTimeFormat;
+    try {
+      assert.equal(resolveIanaZone(exactly64), exactly64);
+      assert.equal(resolveIanaZone(length65), null);
+      assert.equal(resolveIanaZone(`${exactly64}${"x".repeat(500)}`), null);
+    } finally {
+      intl.DateTimeFormat = RealDateTimeFormat;
+    }
   });
 
   test("the reported zone is the canonical name", () => {

@@ -63,9 +63,6 @@ export function resolveIanaZone(value: unknown): string | null {
     return null;
   }
   if (typeof resolved !== "string" || resolved.length === 0) return null;
-  // Belt and braces: a runtime that canonicalises some input to an offset
-  // name is still not giving us an IANA zone.
-  if (NUMERIC_OFFSET_PATTERN.test(resolved)) return null;
   return resolved;
 }
 
