@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LEGAL_REDIRECTS } from "./lib/legal-urls";
 
 // Book covers are served from the content S3 bucket as
 //   https://<BOOK_CONTENT_BUCKET>.s3.<AWS_REGION>.amazonaws.com/book-content/library/covers/<file>.svg
@@ -96,6 +97,11 @@ const nextConfig: NextConfig = {
         destination: "/dashboard",
         permanent: false,
       },
+      // W2-BE-WEB-LEGAL: the public URL table (/terms, /privacy, /support,
+      // /account/billing, /account) and the iOS Handoff chapter URL. All 307,
+      // none host-conditional; lib/legal-urls.ts owns the entries and
+      // tests/public-web-urls.test.ts pins them.
+      ...LEGAL_REDIRECTS,
     ];
   },
 };
