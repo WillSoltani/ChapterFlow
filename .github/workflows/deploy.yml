@@ -12,14 +12,23 @@ name: Deploy
 # Stripe, AI keys). The reusable internals (_deploy-infra.yml / _deploy-app.yml)
 # do the actual work.
 #
-# There is deliberately NO staging promotion stage: prod deploys a
-# dev-validated commit directly, gated by the prod GitHub Environment's
-# required reviewers plus the blocking health gate and prod-blocking deep
-# readiness smoke in _deploy-app.yml. Re-introducing staging requires
-# standing up the staging GitHub Environment (scoped secrets) and AWS stacks
-# first. `_deploy-infra.yml` / `_deploy-app.yml` and `infra/lib/env-config.ts`
-# keep their dev/staging/prod modeling for later use — only this entry
-# point's dispatch choices are narrowed.
+# Deploys go direct to prod (OD-06): there is deliberately NO staging
+# promotion stage and no pre-prod stack. The owner dispatches each deploy, and
+# a deploy of either environment is gated on:
+#   1. green CI on exactly the commit being deployed — the `ci-gate` job below
+#      runs scripts/ci/require-green-ci.mjs, which requires every check listed
+#      in .github/rulesets/main-branch.json to have concluded `success` on
+#      github.sha (missing, pending, skipped, neutral, failed, cancelled or
+#      timed-out is not green). Both deploy jobs need it; it has no bypass
+#      input and cannot be soft-failed;
+#   2. for prod, the `prod` GitHub Environment's required reviewers;
+#   3. the blocking health gate and the prod-blocking deep readiness smoke in
+#      _deploy-app.yml.
+# Re-introducing staging requires standing up the staging GitHub Environment
+# (scoped secrets) and AWS stacks first. `_deploy-infra.yml` /
+# `_deploy-app.yml` and `infra/lib/env-config.ts` keep their dev/staging/prod
+# modeling for later use — only this entry point's dispatch choices are
+# narrowed.
 
 on:
   workflow_dispatch:
@@ -65,8 +74,35 @@ jobs:
           echo "deploy_app=${{ inputs.deploy_app }}" >> "$GITHUB_OUTPUT"
           echo "seed=${{ inputs.seed }}" >> "$GITHUB_OUTPUT"
 
-  infra:
+  # Deploy CI-green gate (CR1-backend-deployability-06). No `if:`: it runs on
+  # every dispatch, and both deploy jobs below need it.
+  ci-gate:
+    name: Require green CI on this commit
     needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Require every ruleset check green on github.sha
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ github.sha }}
+        run: node scripts/ci/require-green-ci.mjs
+
+  infra:
+    needs: [plan, ci-gate]
     if: needs.plan.outputs.deploy_infra == 'true'
     uses: ./.github/workflows/_deploy-infra.yml
     with:
@@ -75,10 +111,13 @@ jobs:
     secrets: inherit
 
   app:
-    needs: [plan, infra]
-    # Run after infra when present; tolerate infra being skipped (app-only deploy).
+    needs: [plan, ci-gate, infra]
+    # Run after infra when present; tolerate infra being skipped (app-only
+    # deploy). `always()` would also run past a failed gate, so the gate's own
+    # result is required explicitly.
     if: >-
       always() &&
+      needs.ci-gate.result == 'success' &&
       needs.plan.outputs.deploy_app == 'true' &&
       (needs.infra.result == 'success' || needs.infra.result == 'skipped')
     uses: ./.github/workflows/_deploy-app.yml

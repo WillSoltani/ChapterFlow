@@ -8,6 +8,7 @@ import { streakAtRiskEmail } from "./email-templates/streak-at-risk";
 import { sendCompliantEmail, type EmailConfig } from "./email-compliance";
 import { emailChannelConsented } from "./email-consent";
 import { REMINDER_CONCURRENCY, runWithConcurrency } from "./concurrency";
+import type { CronPushSink } from "./cron-push";
 
 type UserSettings = {
   PK: string;
@@ -51,6 +52,7 @@ export async function processStreakAtRisk(
   tableName: string,
   config: EmailConfig,
   userItems: UserSettings[],
+  push?: CronPushSink,
 ): Promise<{ sent: number; skipped: number }> {
   // Per-user streak-at-risk nudge: streak Get → dedup Get → in-app notification →
   // best-effort email → dedup marker. Processed with bounded concurrency below
@@ -120,6 +122,8 @@ export async function processStreakAtRisk(
       // Write in-app notification
       const notifId = crypto.randomUUID();
       const now = new Date().toISOString();
+      const title = `Your ${streak.currentStreak}-day streak is at risk`;
+      const body = `You have ${hoursRemaining} hours to complete a chapter and keep your streak alive.`;
       await ddb.send(
         new PutCommand({
           TableName: tableName,
@@ -130,14 +134,24 @@ export async function processStreakAtRisk(
             userId,
             notificationId: notifId,
             type: "streak_at_risk",
-            title: `Your ${streak.currentStreak}-day streak is at risk`,
-            body: `You have ${hoursRemaining} hours to complete a chapter and keep your streak alive.`,
+            title,
+            body,
             channel: "in_app",
             readAt: null,
             createdAt: now,
           },
         }),
       );
+
+      // Push the same nudge (the in-app row above was written in this pass).
+      // Shared gate + payload builder via cron-push; streak_at_risk is in the
+      // iOS local-type set, so it reaches web rows only. Never throws.
+      await push?.push({
+        pk: item.PK,
+        settings: item.settings,
+        notification: { type: "streak_at_risk", title, body },
+        inAppRowWritten: true,
+      });
 
       // Send email notification
       if (emailChannelConsented(notifications)) {

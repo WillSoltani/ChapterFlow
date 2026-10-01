@@ -18,13 +18,17 @@ import {
   type AppleRenewalInfo,
 } from "@/app/app/api/book/_lib/apple-jws-verify-core";
 import { mapAppleNotificationToEntitlement } from "@/app/app/api/book/_lib/apple-notification-core";
-import { appleNotificationStorageLane } from "@/app/app/api/book/_lib/apple-notification-storage-core";
+import { appleNotificationStorageLaneFor } from "@/app/app/api/book/_lib/apple-notification-storage-core";
 import {
+  resolveAppleNotificationEnvelope,
   validateAppleNotificationAccountBinding,
-  validateAppleNotificationEnvelopePolicy,
   validateAppleNotificationMutationShape,
-  validateApplePurchasePolicy,
+  validateAppleNotificationTransactionPolicy,
 } from "@/app/app/api/book/_lib/apple-purchase-policy-core";
+import {
+  verifyAppleNotificationWithTestFlightFallback,
+  type AppleNotificationVerification,
+} from "@/app/app/api/book/_lib/apple-testflight-verification-core";
 import {
   appleAccountBindingError,
   appleJwsBookApiError,
@@ -52,6 +56,15 @@ export const runtime = "nodejs";
  * `signedTransactionInfo` / `signedRenewalInfo` JWSs → enforce deployment policy
  * and run the state machine → resolve the user from the reverse map → verify the
  * signed account token against that map → apply the entitlement mutation.
+ *
+ * TestFlight lane (CL-119): on a Production deployment with
+ * APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED on, a Sandbox-signed notification is
+ * verified with Apple's Sandbox verifier (same pinned root and bundle id) and
+ * reads and writes only TestFlightSandbox lane keys — and only when a
+ * TestFlightSandbox reverse-map claim exists for its originalTransactionId
+ * (created only by an allowlisted QA user's verify); otherwise it is
+ * acknowledged as unmapped and nothing is written. With the flag off it is
+ * rejected exactly as before.
  * Out-of-order and redelivered events are rejected by the
  * `lastAppleSignedDate` high-water mark inside the write builder (the mirror of
  * Stripe's `lastStripeEventAt`), so this handler needs no separate dedup store.
@@ -69,14 +82,18 @@ export async function POST(req: Request) {
         getBookTableName(),
         getAppleIapConfig(),
       ]);
-      // Reuse one official verifier instance for outer + nested payloads so its
-      // verified-key/OCSP cache applies across this notification delivery.
-      const signedDataVerifier = createAppleSignedDataVerifier(policy);
-
-      // 1) Verify the outer notification envelope.
-      let outer: Record<string, unknown>;
+      // 1) Verify the outer notification envelope. The verifier that
+      //    authenticated it (the deployment's, or on the TestFlight lane the
+      //    Sandbox one) is reused for the nested payloads, so its
+      //    verified-key/OCSP cache applies across this delivery and a nested
+      //    JWS must be signed in the same environment as the envelope.
+      let verification: AppleNotificationVerification;
       try {
-        outer = await signedDataVerifier.notification(signedPayload);
+        verification = await verifyAppleNotificationWithTestFlightFallback({
+          signedPayload,
+          policy,
+          createVerifier: (selected) => createAppleSignedDataVerifier(selected),
+        });
       } catch (err) {
         if (err instanceof AppleJwsVerificationError) {
           throw appleJwsBookApiError({
@@ -94,7 +111,8 @@ export async function POST(req: Request) {
         throw err;
       }
 
-      const notification = parseAppleNotificationPayload(outer);
+      const signedDataVerifier = verification.verifier;
+      const notification = parseAppleNotificationPayload(verification.payload);
 
       // 2) Verify + decode the nested transaction / renewal JWSs. Each is signed
       //    by the same Apple chain and must be re-verified (defense in depth).
@@ -131,15 +149,28 @@ export async function POST(req: Request) {
         throw err;
       }
 
-      // 3) Reject notifications for another deployment environment or app.
-      const envelopeViolation = validateAppleNotificationEnvelopePolicy({
+      // 3) Reject notifications for another deployment environment or app,
+      //    and resolve the storage lane (TestFlightSandbox only for the
+      //    flag-gated Sandbox-on-Production lane; Primary otherwise).
+      const envelope = resolveAppleNotificationEnvelope({
         bundleId: notification.data?.bundleId,
         appAppleId: notification.data?.appAppleId,
         environment: notification.data?.environment,
         policy,
       });
-      if (envelopeViolation) throw applePurchasePolicyError(envelopeViolation);
-      const storageLane = appleNotificationStorageLane(policy.environment);
+      if (envelope.violation !== null) {
+        throw applePurchasePolicyError(envelope.violation);
+      }
+      const storageLane =
+        envelope.environment === verification.environment
+          ? appleNotificationStorageLaneFor({
+              deploymentEnvironment: policy.environment,
+              notificationEnvironment: envelope.environment,
+            })
+          : null;
+      if (storageLane === null) {
+        throw applePurchasePolicyError("transaction_environment_mismatch");
+      }
 
       // 4) Decide the entitlement mutation (pure state machine).
       const decision = mapAppleNotificationToEntitlement({
@@ -166,7 +197,11 @@ export async function POST(req: Request) {
           "The notification is missing required subscription fields.",
         );
       }
-      const policyViolation = validateApplePurchasePolicy(transaction, policy);
+      const policyViolation = validateAppleNotificationTransactionPolicy(
+        transaction,
+        policy,
+        envelope.environment,
+      );
       if (policyViolation) throw applePurchasePolicyError(policyViolation);
       const shapeViolation = validateAppleNotificationMutationShape({
         transaction,
@@ -205,6 +240,7 @@ export async function POST(req: Request) {
       if (!claim) {
         logger.warn("apple_notification_unmapped_transaction", {
           notificationType: notification.notificationType,
+          storageLane,
         });
         return bookOk({ applied: false, reason: "unmapped_transaction" });
       }

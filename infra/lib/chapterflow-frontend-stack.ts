@@ -298,6 +298,13 @@ export class ChapterFlowFrontendStack extends cdk.Stack {
           actions: [
             "dynamodb:BatchGetItem",
             "dynamodb:BatchWriteItem",
+            // TransactWriteItems is authorized per entry: the Apple verify and
+            // App Store notification writes carry a ConditionCheck on the
+            // account-status row (apple-transaction-claim-core.ts,
+            // apple-entitlement-write-core.ts). Without this action DynamoDB
+            // denies the whole transaction. Pinned by
+            // server-role-transact-actions.test.ts (CR1-backend-deployability-01).
+            "dynamodb:ConditionCheckItem",
             "dynamodb:DeleteItem",
             "dynamodb:DescribeTable",
             "dynamodb:GetItem",

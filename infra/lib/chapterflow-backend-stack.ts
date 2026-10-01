@@ -492,6 +492,10 @@ export class ChapterFlowBackendStack extends cdk.Stack {
     //     --target=node20 --outfile=lambda/dist/reading-reminder-cron.js \
     //     --external:@aws-sdk/client-dynamodb --external:@aws-sdk/lib-dynamodb \
     //     --external:@aws-sdk/client-sesv2 --external:@aws-sdk/client-ssm
+    // The bundle also inlines the app push cores the cron imports by relative
+    // path (app/app/api/book/_lib/push-fanout-core, apns-transport,
+    // push-payload-core, device-cap-core, push-endpoint-allowlist) and `web-push`
+    // (an infra/ dependency), so it builds with only infra/ installed.
     //
     // Reminder emails are sent from this address on the env's verified domain.
     // prod resolves to info@chapterflow.ca (props.domainName) and scopes SES
@@ -620,7 +624,9 @@ export class ChapterFlowBackendStack extends cdk.Stack {
         })
       );
     }
-    // Read the owner email config (EMAIL_*) from SSM at runtime.
+    // Read the owner email config (EMAIL_*) and the push config (APNS_*,
+    // VAPID_*: lambda/lib/cron-push.ts) from SSM at runtime, under this env's
+    // prefix only. Pinned against widening by backend-cron-push.test.ts.
     reminderFn.addToRolePolicy(
       new iam.PolicyStatement({
         actions: ["ssm:GetParameter", "ssm:GetParameters"],
@@ -630,8 +636,9 @@ export class ChapterFlowBackendStack extends cdk.Stack {
       })
     );
     // Decrypt SecureString params — only when the call goes through SSM, so this
-    // grant can't be used to decrypt anything else. Lets EMAIL_UNSUBSCRIBE_SECRET
-    // be stored as a SecureString (a plain String also works).
+    // grant can't be used to decrypt anything else. Lets EMAIL_UNSUBSCRIBE_SECRET,
+    // APNS_AUTH_KEY and VAPID_PRIVATE_KEY be stored as SecureStrings (a plain
+    // String also works).
     reminderFn.addToRolePolicy(
       new iam.PolicyStatement({
         actions: ["kms:Decrypt"],

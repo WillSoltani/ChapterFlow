@@ -4,14 +4,17 @@ import {
   normalizeAppleAccountToken,
   buildAppleIapPolicyFromEnv,
   isAppleTestFlightSandboxUserAllowedFromEnv,
+  isAppleTestFlightSandboxNotificationLaneEnabled,
   parseAppleTestFlightSandboxConfig,
   parseAppleProductAllowlist,
+  resolveAppleNotificationEnvelope,
   resolveAppleStorageLane,
   resolveAppleTransactionEnvironment,
   validateAppleAccountBinding,
   validateAppleNotificationAccountBinding,
   validateAppleNotificationEnvelopePolicy,
   validateAppleNotificationMutationShape,
+  validateAppleNotificationTransactionPolicy,
   validateApplePurchasePolicy,
   type ApplePurchasePolicy,
 } from "./apple-purchase-policy-core";
@@ -570,5 +573,154 @@ test("deployment policy fails closed on missing group, products, and environment
         "invalid_deployment_environment",
       ],
     },
+  );
+});
+
+// CL-119 (W1-BE-INFRA-IAP invariants 24-26): the TestFlight Sandbox
+// notification lane opens only on a Production deployment with
+// APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED on. validateAppleNotificationEnvelopePolicy
+// (above) stays the strict deployment-environment check; the lane is a separate,
+// flag-gated resolution.
+const laneOnPolicy: ApplePurchasePolicy = {
+  ...policy,
+  testFlightSandbox: { enabled: true, qaUserHashes: new Set([USER_HASH]) },
+};
+
+test("with the flag off it is rejected with transaction_environment_mismatch", () => {
+  assert.equal(isAppleTestFlightSandboxNotificationLaneEnabled(policy), false);
+  assert.deepEqual(
+    resolveAppleNotificationEnvelope({
+      bundleId: policy.bundleId,
+      appAppleId: undefined,
+      environment: "Sandbox",
+      policy,
+    }),
+    { violation: "transaction_environment_mismatch" },
+  );
+  assert.equal(
+    validateAppleNotificationTransactionPolicy(
+      { ...transaction, environment: "Sandbox" },
+      policy,
+      "Sandbox",
+    ),
+    "transaction_environment_mismatch",
+  );
+});
+
+test("a Sandbox notification on a Production deployment with the flag on resolves to the Sandbox lane", () => {
+  assert.equal(isAppleTestFlightSandboxNotificationLaneEnabled(laneOnPolicy), true);
+  // Apple omits appAppleId in Sandbox; when present it must still match.
+  for (const appAppleId of [undefined, policy.appAppleId]) {
+    assert.deepEqual(
+      resolveAppleNotificationEnvelope({
+        bundleId: policy.bundleId,
+        appAppleId,
+        environment: "Sandbox",
+        policy: laneOnPolicy,
+      }),
+      { violation: null, environment: "Sandbox" },
+    );
+  }
+  assert.deepEqual(
+    resolveAppleNotificationEnvelope({
+      bundleId: policy.bundleId,
+      appAppleId: 999999999,
+      environment: "Sandbox",
+      policy: laneOnPolicy,
+    }),
+    { violation: "app_apple_id_mismatch" },
+  );
+  assert.deepEqual(
+    resolveAppleNotificationEnvelope({
+      bundleId: "com.other.app",
+      appAppleId: undefined,
+      environment: "Sandbox",
+      policy: laneOnPolicy,
+    }),
+    { violation: "bundle_mismatch" },
+  );
+  // The nested transaction must itself be Sandbox and pass every other rule.
+  assert.equal(
+    validateAppleNotificationTransactionPolicy(
+      { ...transaction, environment: "Sandbox" },
+      laneOnPolicy,
+      "Sandbox",
+    ),
+    null,
+  );
+  assert.equal(
+    validateAppleNotificationTransactionPolicy(
+      { ...transaction, environment: "Production" },
+      laneOnPolicy,
+      "Sandbox",
+    ),
+    "transaction_environment_mismatch",
+  );
+  assert.equal(
+    validateAppleNotificationTransactionPolicy(
+      { ...transaction, environment: "Sandbox", productId: "com.other" },
+      laneOnPolicy,
+      "Sandbox",
+    ),
+    "product_not_allowed",
+  );
+});
+
+test("the flag never changes Production-on-Production or staging Sandbox notification policy", () => {
+  for (const candidate of [policy, laneOnPolicy]) {
+    assert.deepEqual(
+      resolveAppleNotificationEnvelope({
+        bundleId: policy.bundleId,
+        appAppleId: policy.appAppleId,
+        environment: "Production",
+        policy: candidate,
+      }),
+      { violation: null, environment: "Production" },
+    );
+    assert.deepEqual(
+      resolveAppleNotificationEnvelope({
+        bundleId: policy.bundleId,
+        appAppleId: 999999999,
+        environment: "Production",
+        policy: candidate,
+      }),
+      { violation: "app_apple_id_mismatch" },
+    );
+    assert.equal(
+      validateAppleNotificationTransactionPolicy(transaction, candidate, "Production"),
+      null,
+    );
+  }
+  // A staging (Sandbox) deployment never opens a lane, even with the flag set.
+  const stagingPolicy: ApplePurchasePolicy = {
+    ...laneOnPolicy,
+    environment: "Sandbox",
+  };
+  assert.equal(isAppleTestFlightSandboxNotificationLaneEnabled(stagingPolicy), false);
+  assert.deepEqual(
+    resolveAppleNotificationEnvelope({
+      bundleId: policy.bundleId,
+      appAppleId: undefined,
+      environment: "Production",
+      policy: stagingPolicy,
+    }),
+    { violation: "transaction_environment_mismatch" },
+  );
+  assert.deepEqual(
+    resolveAppleNotificationEnvelope({
+      bundleId: policy.bundleId,
+      appAppleId: undefined,
+      environment: "Sandbox",
+      policy: stagingPolicy,
+    }),
+    { violation: null, environment: "Sandbox" },
+  );
+  assert.equal(
+    validateAppleNotificationTransactionPolicy(
+      { ...transaction, environment: "Sandbox" },
+      stagingPolicy,
+      "Sandbox",
+    ),
+    null,
   );
 });
