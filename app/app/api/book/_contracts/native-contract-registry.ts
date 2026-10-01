@@ -2999,7 +2999,7 @@ nativeContractOperationDefinitions.push(
           { dayKey: "2026-09-20", totalActiveMs: 30_000 },
           { dayKey: "2026-09-26", totalActiveMs: 12 * 60_000 },
         ],
-        { saveReadingHistory: true }
+        { saveReadingHistory: true, timezone: "UTC" }
       ),
       nextMilestone: { days: 7, ip: 50, daysRemaining: 4 },
       milestonesReached: [3],
@@ -3007,6 +3007,8 @@ nativeContractOperationDefinitions.push(
     responseSources: [
       { path: "app/app/api/book/_lib/streak-repo.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/streak-history-core.ts", role: "response_builder" },
+      // W2-BE-READING-DAY: the zone rule and the window/minutes helpers.
+      { path: "app/app/api/book/_lib/reading-day-core.ts", role: "response_builder" },
     ],
     authority: {
       classification: "server_decision",

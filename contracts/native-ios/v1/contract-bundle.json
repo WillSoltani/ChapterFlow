@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "c2d3388280a80d3a0725e6ca132191a00b71e0b9a89dbb94845433e787782708",
+    "generatorTreeDigest": "ed7fe5f9b6f5e3ea25b594cbdc6cda35f5aac5c01018aebed00dc67e28273167",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -3162,7 +3162,7 @@
           {
             "path": "app/app/api/book/_lib/streak-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "6306b93b1d224f4fb554c8c89a58deca7f690abe4705a568b019ab4022976061"
+            "sourceSha256": "6b356870df598b46f669f4f1f5fac1645dce8b17d3d69b94e6fe4d0769714490"
           },
           {
             "path": "app/app/api/book/_lib/reading-day-core.ts",
@@ -10194,7 +10194,7 @@
           {
             "path": "app/app/api/book/_lib/streak-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "6306b93b1d224f4fb554c8c89a58deca7f690abe4705a568b019ab4022976061"
+            "sourceSha256": "6b356870df598b46f669f4f1f5fac1645dce8b17d3d69b94e6fe4d0769714490"
           },
           {
             "path": "app/app/api/book/_lib/tier-repo.ts",
@@ -14251,7 +14251,7 @@
           {
             "path": "app/app/api/book/me/streak/route.ts",
             "role": "route",
-            "sourceSha256": "abb925765c31d6665e0730cd1e3185538fca1da56c3884746915694d683d2dd7"
+            "sourceSha256": "d7567cce158e6d13bfc3725d67bee771cff0ab1fa31683a3867277fc796ec1e8"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -14266,12 +14266,17 @@
           {
             "path": "app/app/api/book/_lib/streak-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "6306b93b1d224f4fb554c8c89a58deca7f690abe4705a568b019ab4022976061"
+            "sourceSha256": "6b356870df598b46f669f4f1f5fac1645dce8b17d3d69b94e6fe4d0769714490"
           },
           {
             "path": "app/app/api/book/_lib/streak-history-core.ts",
             "role": "response_builder",
-            "sourceSha256": "e9e136a45320af9ccb8a51fd6139839137ffeb21ab816d3151923247912b04a2"
+            "sourceSha256": "d992ba9dbd2ef77703fabd1e2fdf429a1948567bfa63d832f3d38ede09f2b765"
+          },
+          {
+            "path": "app/app/api/book/_lib/reading-day-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "9647ea7c63c8446f99afdcefd9cab7a4f85137e89bea1677fcbc9b24c89fa746"
           }
         ],
         "serializerProof": {

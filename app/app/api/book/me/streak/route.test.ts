@@ -1,4 +1,4 @@
-import { after, before, beforeEach, test } from "node:test";
+import { after, before, beforeEach, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { BookApiError } from "@/app/app/api/book/_lib/errors";
@@ -354,8 +354,8 @@ function seedReadingDay(dayKey: string, totalActiveMs: number, userId = "user-1"
   });
 }
 
-function streakGetRequest(): Request {
-  return new Request("https://app.chapterflow.ca/app/api/book/me/streak", {
+function streakGetRequest(query = ""): Request {
+  return new Request(`https://app.chapterflow.ca/app/api/book/me/streak${query}`, {
     method: "GET",
     headers: { authorization: `Bearer ${FAKE_JWT}` },
   });
@@ -591,4 +591,163 @@ test("listReadingDaysInRange reads only the inclusive key range it is given", as
     /range/,
     "a malformed bound is refused, never an unbounded scan",
   );
+});
+
+// ── W2-BE-READING-DAY stage 2: the window follows the reader's zone (G, J) ───
+//
+// Invariant 14: the request may carry `timezone`; it is resolved by the shared
+// rule (request, then the streak row's stored lastActiveTimezone from the row
+// this route already reads, then "UTC"). consistencyLast30 is the 30 dates
+// ending at today in that zone, and consistencyTimezone names it. The clock is
+// pinned (node:test Date mock) to 2026-09-27T02:30Z: 22:30 on the 26th in
+// Toronto, 11:30 on the 27th in Tokyo, the 27th in UTC.
+
+const PINNED_NOW = "2026-09-27T02:30:00.000Z";
+
+function daysEndingAt(today: string): string[] {
+  return Array.from({ length: 30 }, (_, i) => utcDaysBefore(today, 29 - i));
+}
+
+async function getStreakAt(
+  t: { mock: { timers: { enable: (options: { apis: Array<"Date">; now: number }) => void } } },
+  query: string,
+): Promise<{ status: number; body: StreakGetBody }> {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse(PINNED_NOW) });
+  const response = await GET(streakGetRequest(query));
+  return { status: response.status, body: (await response.json()) as StreakGetBody };
+}
+
+function assertWindow(body: StreakGetBody, today: string, zone: string): void {
+  assert.equal(body.consistencyTimezone, zone);
+  assert.ok(Array.isArray(body.consistencyLast30));
+  assert.deepEqual(
+    body.consistencyLast30.map((day) => day.date),
+    daysEndingAt(today),
+    `30 dates ending at today in ${zone}`,
+  );
+}
+
+function assertBoundedRead(today: string): void {
+  const queries = sentCommands.filter((command) => command.name === "QueryCommand");
+  assert.equal(queries.length, 1, "one bounded reading-day query");
+  assert.deepEqual(queries[0]!.input.ExpressionAttributeValues, {
+    ":pk": bookUserPk("user-1"),
+    ":start": readingDaySk(utcDaysBefore(today, 29)),
+    ":end": readingDaySk(today),
+  });
+}
+
+describe("G. streak window in the resolved zone", () => {
+  test("consistencyLast30 ends at today in the resolved zone and consistencyTimezone names it", async (t) => {
+    seedReadingDay("2026-09-26", 12 * MINUTE_MS);
+    seedReadingDay("2026-09-27", 4 * MINUTE_MS);
+    const { status, body } = await getStreakAt(t, "?timezone=America%2FToronto");
+    assert.equal(status, 200);
+    assertWindow(body, "2026-09-26", "America/Toronto");
+    assert.equal(body.consistencyLast30?.[29]?.minutesRead, 12, "today in Toronto is the 26th");
+    assert.equal(
+      body.consistencyLast30?.some((day) => day.date === "2026-09-27"),
+      false,
+      "the UTC date (tomorrow in Toronto) is not in the window",
+    );
+    assertBoundedRead("2026-09-26");
+  });
+
+  test("the same instant in Asia/Tokyo ends the window on the 27th", async (t) => {
+    seedReadingDay("2026-09-27", 4 * MINUTE_MS);
+    const { body } = await getStreakAt(t, "?timezone=Asia/Tokyo");
+    assertWindow(body, "2026-09-27", "Asia/Tokyo");
+    assert.equal(body.consistencyLast30?.[29]?.minutesRead, 4);
+    assertBoundedRead("2026-09-27");
+  });
+
+  test("absent timezone uses the stored lastActiveTimezone from the row the route already reads, then UTC", async (t) => {
+    streakRow = storedStreakRow({ lastActiveTimezone: "America/Toronto" });
+    const stored = await getStreakAt(t, "");
+    assertWindow(stored.body, "2026-09-26", "America/Toronto");
+    // No extra read: the stored zone comes from getOrCreateStreak's row, so
+    // the only command the fake sees is the reading-day query.
+    assert.deepEqual(getOrCreateStreak.calls, [["book-table-test", "user-1"]]);
+    assert.deepEqual(sentCommands.map((command) => command.name), ["QueryCommand"]);
+
+    sentCommands.length = 0;
+    streakRow = storedStreakRow({ lastActiveTimezone: null });
+    const fallback = await GET(streakGetRequest());
+    const fallbackBody = (await fallback.json()) as StreakGetBody;
+    assertWindow(fallbackBody, "2026-09-27", "UTC");
+  });
+
+  test("a valid request zone wins over the stored zone", async (t) => {
+    streakRow = storedStreakRow({ lastActiveTimezone: "Asia/Tokyo" });
+    const { body } = await getStreakAt(t, "?timezone=America/Toronto");
+    assertWindow(body, "2026-09-26", "America/Toronto");
+  });
+
+  test("an invalid request zone is absent, and so is an invalid stored zone; neither fails the request", async (t) => {
+    streakRow = storedStreakRow({ lastActiveTimezone: "Asia/Tokyo" });
+    const offset = await getStreakAt(t, "?timezone=%2B05%3A00");
+    assert.equal(offset.status, 200);
+    assertWindow(offset.body, "2026-09-27", "Asia/Tokyo");
+
+    for (const query of ["?timezone=Not%2FAZone", `?timezone=${"x".repeat(65)}`, "?timezone="]) {
+      streakRow = storedStreakRow({ lastActiveTimezone: "Mars/Olympus_Mons" });
+      const response = await GET(streakGetRequest(query));
+      assert.equal(response.status, 200, `${query} never fails the request`);
+      assertWindow((await response.json()) as StreakGetBody, "2026-09-27", "UTC");
+    }
+  });
+
+  test("the reported zone is the canonical name", async (t) => {
+    const { body } = await getStreakAt(t, "?timezone=america/toronto");
+    assertWindow(body, "2026-09-26", "America/Toronto");
+  });
+
+  test("history off still reports the resolved zone, and reads no reading day", async (t) => {
+    storedSettings = { privacy: { saveReadingHistory: false } };
+    const { status, body } = await getStreakAt(t, "?timezone=America/Toronto");
+    assert.equal(status, 200);
+    assert.equal(body.consistencyLast30, null);
+    assert.equal(body.consistencyTimezone, "America/Toronto");
+    assert.equal(sentCommands.length, 0);
+  });
+
+  test("the base fields keep their meaning under a request zone", async (t) => {
+    const { body } = await getStreakAt(t, "?timezone=America/Toronto");
+    assert.deepEqual(
+      Object.keys(body).sort(),
+      [...BASE_STREAK_KEYS, "consistencyLast30", "consistencyTimezone"].sort(),
+    );
+    assert.equal(body.currentStreak, 3);
+    assert.equal(body.consistencyScore, 40, "still the stored numeric count (12/30)");
+    assert.notEqual(typeof body.consistencyLast30, "number");
+  });
+});
+
+describe("J. reading-day rows (streak GET)", () => {
+  test("pre-existing UTC rows are byte-identical after a streak GET, and are returned without timezone", async (t) => {
+    // Two legacy rows (UTC dates, no timezone) and one row a W2 writer filed
+    // under a Toronto date with its zone.
+    const legacy = [
+      { PK: bookUserPk("user-1"), SK: readingDaySk("2026-09-24"), entity: "BOOK_USER_READING_DAY", userId: "user-1", dayKey: "2026-09-24", totalActiveMs: 540_000, updatedAt: "2026-09-24T13:00:00.000Z", lastActivityAt: "2026-09-24T13:00:00.000Z" },
+      { PK: bookUserPk("user-1"), SK: readingDaySk("2026-09-25"), entity: "BOOK_USER_READING_DAY", userId: "user-1", dayKey: "2026-09-25", totalActiveMs: 61_000, updatedAt: "2026-09-25T23:30:00.000Z", lastActivityAt: "2026-09-25T23:30:00.000Z" },
+    ];
+    for (const row of legacy) seed(row);
+    seed({ PK: bookUserPk("user-1"), SK: readingDaySk("2026-09-26"), entity: "BOOK_USER_READING_DAY", userId: "user-1", dayKey: "2026-09-26", totalActiveMs: 60_000, updatedAt: PINNED_NOW, lastActivityAt: PINNED_NOW, timezone: "America/Toronto" });
+    const before = JSON.stringify([...table.entries()].sort());
+
+    const { status, body } = await getStreakAt(t, "?timezone=America/Toronto");
+    assert.equal(status, 200);
+    assert.equal(JSON.stringify([...table.entries()].sort()), before, "no row is rewritten, re-keyed or backfilled");
+    assert.ok(sentCommands.every((command) => command.name === "QueryCommand"), "the GET writes nothing");
+
+    assert.ok(Array.isArray(body.consistencyLast30));
+    for (const day of body.consistencyLast30) {
+      assert.deepEqual(Object.keys(day).sort(), ["date", "minutesRead"], "no timezone (or any row field) leaks into an entry");
+    }
+    const byDate = new Map(body.consistencyLast30.map((day) => [day.date, day.minutesRead]));
+    // Legacy rows are reported under the dates they are stored under.
+    assert.equal(byDate.get("2026-09-24"), 9);
+    assert.equal(byDate.get("2026-09-25"), 2);
+    assert.equal(byDate.get("2026-09-26"), 1);
+  });
 });
