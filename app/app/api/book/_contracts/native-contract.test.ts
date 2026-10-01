@@ -298,6 +298,7 @@ const focusedRepositoryProvenance = {
     "app/app/api/book/_lib/entitlement-repo.ts",
     "app/app/api/book/_lib/progress-repo.ts",
     "app/app/api/book/_lib/saved-books-repo.ts",
+    "app/app/api/book/_lib/streak-repo.ts",
     "app/app/api/book/_lib/user-profile-repo.ts",
     "app/app/api/book/_lib/user-settings-repo.ts",
   ],
