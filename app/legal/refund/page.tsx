@@ -36,10 +36,10 @@ export default function RefundPolicyPage() {
 
         <section>
           <h2 className="text-lg font-semibold mb-3" style={{ color: "var(--text-heading)" }}>
-            2. Free Trial
+            2. Free Trial on the Website
           </h2>
           <p className="mb-3">
-            New Pro subscribers start with a {PRICING.trialDays}-day free trial. A valid
+            New Pro subscribers on our website start with a {PRICING.trialDays}-day free trial. A valid
             payment method is required to begin the trial, but{" "}
             <strong style={{ color: "var(--text-heading)" }}>you are not charged during the trial</strong>.
           </p>
@@ -47,7 +47,8 @@ export default function RefundPolicyPage() {
             If you cancel before the trial ends, you will not be charged. If you do not
             cancel, your subscription begins automatically at the end of the trial and your
             payment method is charged for the plan you selected. We send a reminder email
-            before your trial ends.
+            before your trial ends. In the iOS app, the price and any trial offer are shown in
+            the App Store before you buy, and Apple&apos;s terms apply.
           </p>
         </section>
 
@@ -56,7 +57,7 @@ export default function RefundPolicyPage() {
             3. Cancellation
           </h2>
           <p className="mb-3">
-            You can cancel your Pro subscription at any time from{" "}
+            If you subscribed on our website, you can cancel your Pro subscription at any time from{" "}
             <strong style={{ color: "var(--text-heading)" }}>Settings → Subscription</strong>, or
             through the Stripe billing portal linked there. There are no cancellation fees and
             no lock-in.
@@ -79,10 +80,10 @@ export default function RefundPolicyPage() {
             4. Refunds
           </h2>
           <p className="mb-3">
-            Because every subscriber can try ChapterFlow Pro free for {PRICING.trialDays} days
+            Because every website subscriber can try ChapterFlow Pro free for {PRICING.trialDays} days
             before paying, we generally{" "}
             <strong style={{ color: "var(--text-heading)" }}>do not provide refunds</strong> for
-            subscription charges after the trial ends:
+            website subscription charges after the trial ends:
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li>

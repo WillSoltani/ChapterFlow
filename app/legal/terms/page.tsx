@@ -72,11 +72,12 @@ export default function TermsOfServicePage() {
               Standard and Guided learning modes, and core features including quizzes, progress tracking, and Insight Points.
             </li>
             <li>
-              <strong style={{ color: "var(--text-heading)" }}>Pro Plan:</strong>{" "}
+              <strong style={{ color: "var(--text-heading)" }}>Pro Plan:</strong> Unlimited book access, all learning
+              modes including Challenge mode, and enhanced features. On our website, Pro costs{" "}
               {formatAmountWithCurrency(PRICING.monthlyAmount)} per month, {formatAmount(PRICING.annualMonthlyAmount)} CAD/month
-              billed annually ({formatAmount(ANNUAL_TOTAL_AMOUNT)}/year), or {formatAmount(PRICING.annualUpfrontAmount)} CAD/year paid upfront. Includes unlimited book access,
-              all learning modes including Challenge mode, and enhanced features. Pro includes a {PRICING.trialDays}-day free
-              trial for new subscribers.
+              billed annually ({formatAmount(ANNUAL_TOTAL_AMOUNT)}/year), or {formatAmount(PRICING.annualUpfrontAmount)} CAD/year paid upfront,
+              and new website subscribers get a {PRICING.trialDays}-day free trial. In the iOS app, the price and any trial
+              offer are shown in the App Store before you buy (Section 6).
             </li>
           </ul>
         </section>
@@ -88,13 +89,13 @@ export default function TermsOfServicePage() {
           <ul className="list-disc pl-6 space-y-2">
             <li>This section covers Pro subscriptions bought on our website, which are billed through Stripe on a recurring monthly or annual basis. Subscriptions bought in the iOS app are covered by Section 6.</li>
             <li>
-              <strong style={{ color: "var(--text-heading)" }}>Auto-renewal:</strong> A valid payment method is
-              required to begin the {PRICING.trialDays}-day free trial. Your subscription renews automatically — the free trial
+              <strong style={{ color: "var(--text-heading)" }}>Auto-renewal:</strong> For a website subscription, a valid
+              payment method is required to begin the {PRICING.trialDays}-day free trial. Your subscription renews automatically — the free trial
               converts to a paid subscription when it ends, and paid subscriptions renew each billing period — and
               your payment method is charged at the then-current price until you cancel.
             </li>
             <li>You may cancel your subscription at any time through the Billing section in Settings. Cancellation takes effect at the end of your current billing period.</li>
-            <li>If you cancel during the {PRICING.trialDays}-day free trial, you will not be charged.</li>
+            <li>If you cancel a website subscription during the {PRICING.trialDays}-day free trial, you will not be charged.</li>
             <li>
               <strong style={{ color: "var(--text-heading)" }}>No refunds:</strong> Except where required by law or
               in the case of a duplicate charge or billing error, subscription fees are non-refundable, including the

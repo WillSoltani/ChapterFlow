@@ -25,6 +25,7 @@ import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { LEGAL_TERMS_VERSION } from "../lib/legal-entity";
 import { buildCspBaseDirectives } from "../lib/csp";
+import { ANNUAL_TOTAL_AMOUNT, PRICING, formatAmount } from "../lib/pricing";
 import type { PrivacyProcessor, PrivacyProcessorId } from "../lib/privacy-processors";
 
 const ROOT = process.cwd();
@@ -490,6 +491,43 @@ test("terms describe App Store billing, Apple's EULA, and the objectionable-cont
   // SCAN:STYLE guard (e) pins the 13 existing text-[21px] h2 lines by ordinal.
   const source = readFileSync(join(ROOT, "app/legal/terms/page.tsx"), "utf8");
   assert.equal((source.match(/text-\[21px\]/g) ?? []).length, 13, "keep exactly the 13 pinned text-[21px] headings");
+});
+
+// The web prices (Stripe, CAD), the annual-upfront option and the free trial are
+// website terms. The Terms and the Refund policy are linked from the iOS paywall,
+// so any paragraph or list item that states one of them, or names Stripe, must
+// say it applies to website purchases: an App Store buyer sees the App Store
+// price and any trial in the App Store before buying (OD-05, OD-21).
+function webOnlyBillingMarkers(): RegExp[] {
+  const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const amounts = [
+    PRICING.monthlyAmount,
+    PRICING.annualMonthlyAmount,
+    PRICING.annualUpfrontAmount,
+    ANNUAL_TOTAL_AMOUNT,
+  ].map((amount) => new RegExp(escape(formatAmount(amount))));
+  return [
+    ...amounts,
+    // The trial length, not any other 14-day period (the Terms' notice period).
+    new RegExp(`\\b${PRICING.trialDays}-day\\b`),
+    new RegExp(`free for ${PRICING.trialDays} days`, "i"),
+    /free trial/i,
+    /paid upfront/i,
+    /\bCAD\b/,
+    /Stripe/,
+  ];
+}
+
+test("web prices, the free trial and Stripe billing are scoped to website purchases on the Terms and Refund pages", async () => {
+  const markers = webOnlyBillingMarkers();
+  for (const path of ["app/legal/terms/page.tsx", "app/legal/refund/page.tsx"]) {
+    const blocks = toBlocks(await renderPage(path));
+    const scoped = blocks.filter((block) => markers.some((marker) => marker.test(block)));
+    assert.ok(scoped.length > 0, `${path} must still state the website price or trial`);
+    for (const block of scoped) {
+      assert.match(block, /website/i, `${path}: a price, trial or Stripe sentence must be scoped to website purchases: "${block}"`);
+    }
+  }
 });
 
 test("refund policy covers App Store refunds", async () => {
