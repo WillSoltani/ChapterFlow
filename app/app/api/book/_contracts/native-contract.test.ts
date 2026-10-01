@@ -234,6 +234,7 @@ const focusedRepositoryProvenance = {
   "reading-session.post": [
     "app/app/api/book/_lib/book-metrics-repo.ts",
     "app/app/api/book/_lib/progress-repo.ts",
+    "app/app/api/book/_lib/streak-repo.ts",
     "app/app/api/book/_lib/user-settings-repo.ts",
   ],
   "reflection.post": ["app/app/api/book/_lib/flow-points-repo.ts"],

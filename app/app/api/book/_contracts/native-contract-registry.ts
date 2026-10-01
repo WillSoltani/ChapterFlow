@@ -1326,6 +1326,10 @@ nativeContractOperationDefinitions.push(
       { path: "app/app/api/book/_lib/book-metrics-repo.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/progress-repo.ts", role: "response_builder" },
       { path: "app/app/api/book/_lib/user-settings-repo.ts", role: "response_builder" },
+      // W2-BE-READING-DAY: the stored-zone read (readStreakSnapshot, no-create)
+      // and the reading-day rule that picks dayKey / readingDayTimezone.
+      { path: "app/app/api/book/_lib/streak-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/reading-day-core.ts", role: "response_builder" },
     ],
     authority: {
       classification: "server_decision",

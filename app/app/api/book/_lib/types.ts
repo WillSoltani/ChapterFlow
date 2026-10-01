@@ -732,6 +732,12 @@ export type BookUserReadingDayItem = {
   totalActiveMs: number;
   updatedAt: string;
   lastActivityAt?: string | undefined;
+  /**
+   * The IANA zone that bucketed the row's latest increment
+   * (W2-BE-READING-DAY). Absent on rows written before that change, whose
+   * `dayKey` is a UTC date.
+   */
+  timezone?: string | undefined;
 };
 
 export type BookUserBadgeAwardItem = {
