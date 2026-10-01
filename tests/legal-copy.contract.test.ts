@@ -421,8 +421,13 @@ test("privacy policy states IP-derived coarse location, both geolocation provide
   assertBlock(blocks, [/block/i, /report/i, /store/i], "blocks and moderation reports stored");
 
   // Billing: Apple for App Store purchases, Stripe for web.
-  assertBlock(blocks, [/App Store/, /Apple/, /transaction identifiers/i, /subscription status/i], "App Store billing");
-  assertBlock(blocks, [/Stripe/, /website/i], "Stripe billing scoped to the website");
+  assertBlock(
+    blocks,
+    [/^Payment information:/, /App Store/, /Apple shares transaction identifiers and subscription status/i],
+    "App Store billing (Payment information)",
+  );
+  assertBlock(blocks, [/^Payment information:/, /Stripe/, /website/i], "Stripe billing scoped to the website (Payment information)");
+  assertBlock(blocks, [/^Apple \(App Store\):/, /transaction identifiers/i, /subscription status/i], "App Store processor line");
   assert.doesNotMatch(text, /(entirely|only|solely|exclusively)\s+(by|through)\s+Stripe/i);
   assert.doesNotMatch(text, /Payment data is handled\s+entirely/i);
 
@@ -460,7 +465,11 @@ test("terms describe App Store billing, Apple's EULA, and the objectionable-cont
 
   // App Store purchases (OD-05).
   assertBlock(blocks, [/App Store/, /Apple ID/, /charge/i], "Apple bills the Apple ID");
-  assertBlock(blocks, [/renew/i, /24 hours/, /before the end/i], "auto-renew unless turned off 24 hours before period end");
+  assertBlock(
+    blocks,
+    [/renews automatically/i, /unless auto-renew is turned off at least 24 hours before the end of the current period/i],
+    "auto-renew unless turned off 24 hours before period end",
+  );
   assertBlock(blocks, [/(manage|cancel)/i, /Apple ID/, /settings/i], "manage and cancel in Apple ID settings");
   assertBlock(blocks, [/refund/i, /Apple/, /App Store/], "App Store refunds go through Apple");
   assertBlock(blocks, [/Family Sharing/, /not (offered|available)/i], "no Family Sharing");

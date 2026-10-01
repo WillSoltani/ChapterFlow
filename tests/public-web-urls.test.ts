@@ -301,6 +301,9 @@ test("every URL path listed in docs/legal/README.md resolves", async () => {
     }
     assert.match(path, /^\//, `${row.name}: URL cell must be a path or one of our https URLs`);
     await assertResolves(path, row.reaches);
+    const tableRow = PUBLIC_WEB_URLS.find((entry) => entry.path === path);
+    assert.ok(tableRow, `${row.name}: ${path} must be a PUBLIC_WEB_URLS row in lib/legal-urls.ts`);
+    assert.equal(tableRow.redirectTo ?? tableRow.path, row.reaches, `${row.name}: README and PUBLIC_WEB_URLS disagree`);
     const pages = pagesServingPath(row.reaches, ENTRY_FILES).map((file) => `app/${file}`);
     assert.ok(pages.includes(row.renderingFile), `${row.name}: ${row.renderingFile} must be the page serving ${row.reaches}`);
   }
