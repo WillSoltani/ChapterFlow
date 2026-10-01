@@ -21,8 +21,9 @@ import {
 } from "./pair-write-core";
 import { getBookContentBucket } from "./env";
 import { listPublishedLibraryCatalog } from "./library-catalog";
-import { getUserProfileItem, listAllUserProgress } from "./repo";
-import type { BookUserPairItem, BookPairInviteItem, BookUserProgress } from "./types";
+import { getUserProfileItem, getUserSettingsItem, listAllUserProgress } from "./repo";
+import { buildPairPartnerSummary, type PairPartnerSummary } from "./pair-partner-core";
+import type { BookUserPairItem, BookPairInviteItem } from "./types";
 
 function generateInviteCode(): string {
   // CSPRNG-backed (matches the referral-code generator's crypto path). The
@@ -258,18 +259,11 @@ export async function getUserActivePair(
 }
 
 /**
- * A PII-safe summary of a reading partner for the accountability UI. Both users
- * opted into this view by pairing, so coarse activity signals are exposed —
- * never the partner's email, user id, or the titles of the books they're reading.
+ * The partner summary type lives in pair-partner-core.ts (the pure builder).
+ * Its streak and books figures are nullable and carry the partner's
+ * visibility flags (V1-02, V1-03; OD-33).
  */
-export type PairPartnerSummary = {
-  /** The partner's chosen display name only (mirrors the gift-preview pattern); null if they never set one. */
-  displayName: string | null;
-  currentStreak: number;
-  booksInProgress: number;
-  /** Coarse last-active day (YYYY-MM-DD) from the streak record; null if the partner has no recorded activity. */
-  lastActiveDate: string | null;
-};
+export type { PairPartnerSummary } from "./pair-partner-core";
 
 export type ActivePairResult = {
   pair: BookUserPairItem | null;
@@ -316,27 +310,12 @@ async function loadCatalogChapterCounts(tableName: string): Promise<Map<string, 
 }
 
 /**
- * Canonical in-progress predicate: started (completed > 0) AND not yet completed.
- * With the book's real chapterCount, completed === completedChapters.length >=
- * total (matches statusFromCounts / summarizeProgress and handles out-of-order
- * completion). When the count is unknown, fall back to summarizeProgress's
- * currentChapterNumber heuristic.
- */
-function isBookInProgress(p: BookUserProgress, totalChapters: number | undefined): boolean {
-  const completed = p.completedChapters.length;
-  if (completed <= 0) return false;
-  if (totalChapters !== undefined) {
-    return completed < totalChapters;
-  }
-  return p.currentChapterNumber > completed;
-}
-
-/**
  * The viewer's active pair plus a PII-safe summary of the partner so the card
  * can show whether the partner is actually active (the point of an accountability
- * partner) rather than just "paired since {date}". Each partner lookup is
- * best-effort: a missing profile/streak/progress degrades that one field to its
- * neutral default instead of failing the whole request.
+ * partner) rather than just "paired since {date}". The partner's own privacy
+ * toggles decide which figures are read and sent; a hidden figure is null and
+ * unread, and a failed read is null (unknown), never a fabricated 0. See
+ * pair-partner-core.ts for the contract.
  */
 export async function getActivePairWithPartner(
   tableName: string,
@@ -346,47 +325,22 @@ export async function getActivePairWithPartner(
   if (!pair) return { pair: null, partner: null };
 
   const partnerId = pair.partnerId;
-  const [displayName, streak, progress, chapterCounts] = await Promise.all([
-    getUserProfileItem(tableName, partnerId)
-      .then((p) => {
+  const partner = await buildPairPartnerSummary({
+    readSettings: () => getUserSettingsItem(tableName, partnerId).then((item) => item?.settings),
+    readDisplayName: () =>
+      getUserProfileItem(tableName, partnerId).then((p) => {
         const dn = p?.profile?.displayName;
         return typeof dn === "string" && dn.trim() ? dn.trim() : null;
-      })
-      .catch(() => null),
-    getPartnerStreakSnapshot(tableName, partnerId).catch(() => ({
-      currentStreak: 0,
-      lastActiveDate: null,
-    })),
-    listAllUserProgress(tableName, partnerId).catch(() => []),
+      }),
+    readStreak: () => getPartnerStreakSnapshot(tableName, partnerId),
+    listProgress: () => listAllUserProgress(tableName, partnerId),
     // Per-book real chapter counts so completion is exact rather than inferred
-    // from currentChapterNumber. Best-effort: a catalog read failure degrades to
-    // the per-record heuristic below, never failing the whole pair request.
-    loadCatalogChapterCounts(tableName).catch(() => new Map<string, number>()),
-  ]);
+    // from currentChapterNumber. Best-effort: a catalog failure degrades to the
+    // per-record heuristic in the core, never failing the request.
+    loadChapterCounts: () => loadCatalogChapterCounts(tableName),
+  });
 
-  // "In progress" must mean started-with-real-activity AND not yet completed, to
-  // match the app's canonical classifier (useBookAnalytics.statusFromCounts and
-  // repo.summarizeProgress: in_progress === completed > 0 && completed < total).
-  // Counting bare PROGRESS records would inflate the number with books the
-  // partner merely opened but never read a chapter of (createProgressIfMissing
-  // seeds completedChapters: []), which their own dashboard would call
-  // not_started. Completion is keyed off the book's real chapterCount when known
-  // — so a finished book (currentChapterNumber = last + 1) is excluded and a book
-  // the reader jumped back into still counts — falling back to summarizeProgress's
-  // currentChapterNumber heuristic only when the count is unavailable.
-  const booksInProgress = progress.filter((p) =>
-    isBookInProgress(p, chapterCounts.get(p.bookId)),
-  ).length;
-
-  return {
-    pair,
-    partner: {
-      displayName,
-      currentStreak: streak.currentStreak,
-      booksInProgress,
-      lastActiveDate: streak.lastActiveDate,
-    },
-  };
+  return { pair, partner };
 }
 
 export async function deletePair(
