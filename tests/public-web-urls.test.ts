@@ -7,7 +7,7 @@
 // pass here means what Next will do at runtime.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
 import nextConfig from "../next.config";
@@ -248,4 +248,85 @@ test("the Handoff source is exactly four segments with an all-digit chapter (inv
   assert.equal(HANDOFF_CHAPTER_REDIRECT.source, "/book/:bookId/chapter/:n(\\d+)");
   assert.equal(HANDOFF_CHAPTER_REDIRECT.destination, "/book/library/:bookId/chapter/:n");
   assert.equal(HANDOFF_CHAPTER_REDIRECT.permanent, false);
+});
+
+// --- E: CL-147 (docs/legal/README.md URL ownership) --------------------------
+
+const OWN_HOSTS = new Set(["app.chapterflow.ca", "chapterflow.ca", "www.chapterflow.ca"]);
+
+type ReadmeRow = { name: string; url: string; reaches: string; renderingFile: string; owner: string };
+
+function readmeOwnedUrlRows(): ReadmeRow[] {
+  const readme = readFileSync(join(ROOT, "docs/legal/README.md"), "utf8");
+  const section = /^## Owned URLs\n([\s\S]*?)(?=^## )/m.exec(readme);
+  assert.ok(section, "docs/legal/README.md must have an '## Owned URLs' section");
+  const rows = (section[1] ?? "")
+    .split("\n")
+    .filter((line) => line.startsWith("|") && !/^\|\s*(Name|-+)\s*\|/.test(line));
+  const tick = (cell: string | undefined) => /^`([^`]+)`$/.exec((cell ?? "").trim())?.[1] ?? "";
+  return rows.map((line) => {
+    const cells = line.split("|").slice(1, -1);
+    assert.equal(cells.length, 5, `README row must have 5 cells: ${line}`);
+    return {
+      name: (cells[0] ?? "").trim(),
+      url: tick(cells[1]),
+      reaches: tick(cells[2]),
+      renderingFile: tick(cells[3]),
+      owner: (cells[4] ?? "").trim(),
+    };
+  });
+}
+
+test("every URL path listed in docs/legal/README.md resolves", async () => {
+  const rows = readmeOwnedUrlRows();
+  for (const required of [
+    "Terms of Service",
+    "Privacy Policy",
+    "Support",
+    "Billing",
+    "Code of Conduct",
+    "App Store Connect Privacy Policy URL",
+    "App Store Connect Support URL",
+  ]) {
+    assert.ok(rows.some((row) => row.name === required), `README must list ${required}`);
+  }
+  for (const row of rows) {
+    assert.ok(row.owner.length > 0, `${row.name}: owner must be named`);
+    let path = row.url;
+    if (/^https?:\/\//.test(path)) {
+      const url = new URL(path);
+      assert.equal(url.protocol, "https:", `${row.name} must be https`);
+      assert.ok(OWN_HOSTS.has(url.hostname), `${row.name} must be on one of our hosts`);
+      path = url.pathname;
+    }
+    assert.match(path, /^\//, `${row.name}: URL cell must be a path or one of our https URLs`);
+    await assertResolves(path, row.reaches);
+    const pages = pagesServingPath(row.reaches, ENTRY_FILES).map((file) => `app/${file}`);
+    assert.ok(pages.includes(row.renderingFile), `${row.name}: ${row.renderingFile} must be the page serving ${row.reaches}`);
+  }
+});
+
+test("docs/legal/README.md records the approval state and the version bump procedure", async () => {
+  const readme = readFileSync(join(ROOT, "docs/legal/README.md"), "utf8");
+  assert.match(readme, /PENDING OWNER APPROVAL \(OD-21\)/);
+  assert.match(readme, /^## Changing the legal text$/m);
+  const { LEGAL_TERMS_VERSION } = await import("../lib/legal-entity");
+  assert.ok(
+    readme.includes(`LEGAL_TERMS_VERSION = "${LEGAL_TERMS_VERSION}"`),
+    "the README's current-value line must match lib/legal-entity.ts",
+  );
+});
+
+test("docs/ios/POST-LAUNCH-RUNBOOK.md cites only files and pages that exist, and states the Sentry DSN gap", () => {
+  const runbook = readFileSync(join(ROOT, "docs/ios/POST-LAUNCH-RUNBOOK.md"), "utf8");
+  assert.match(runbook, /Sentry DSN is not provisioned \(NL-release-pipeline-08\)/);
+  assert.match(runbook, /^## 7\. Owner-only steps$/m);
+  const cited = [...runbook.matchAll(/`([^`\s]+)`/g)].map((m) => m[1] ?? "");
+  const repoFiles = cited.filter((c) => /^(docs|app|lib|tests|infra)\/\S+\.(md|ts|tsx)$/.test(c));
+  const webPaths = cited.filter((c) => /^\/(book|legal)\/[a-z/-]+$/.test(c));
+  assert.ok(repoFiles.length >= 5 && webPaths.length >= 3, "vacuous: the runbook must cite its sources");
+  for (const file of repoFiles) assert.ok(existsSync(join(ROOT, file)), `runbook cites missing file ${file}`);
+  for (const path of webPaths) {
+    assert.ok(pagesServingPath(path, ENTRY_FILES).length > 0, `runbook cites ${path}, which has no page`);
+  }
 });

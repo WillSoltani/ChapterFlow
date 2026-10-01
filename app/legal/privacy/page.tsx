@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { LEGAL_TERMS_VERSION } from "@/lib/legal-entity";
+import { formatLegalEffectiveDate } from "@/lib/legal-urls";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | ChapterFlow",
@@ -15,7 +17,7 @@ export default function PrivacyPolicyPage() {
         Privacy Policy
       </h1>
       <p className="text-cf-body-sm mb-10" style={{ color: "var(--text-muted)" }}>
-        Effective date: June 10, 2026
+        Effective date: {formatLegalEffectiveDate(LEGAL_TERMS_VERSION)}
       </p>
 
       <div className="space-y-8 text-cf-body leading-[1.75]" style={{ color: "var(--text-secondary)" }}>
@@ -25,23 +27,33 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p className="mb-3">When you use ChapterFlow, we collect the following types of information:</p>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong style={{ color: "var(--text-heading)" }}>Account information:</strong> Your email address and authentication credentials, managed through AWS Cognito.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Account information:</strong> Your email address and authentication credentials, managed through AWS Cognito. If you choose to sign in with Apple or Google instead, that provider shares an account identifier and your email address with us (Sign in with Apple can give us a private relay address instead).</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Reading activity:</strong> Which books and chapters you access, quiz scores, reading time, and chapter completion progress.</li>
-            <li><strong style={{ color: "var(--text-heading)" }}>Notes and bookmarks:</strong> Chapter notes you write and takeaways you bookmark within the reading experience.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Notes, bookmarks, captures and reflections:</strong> Chapter notes you write, passages and takeaways you bookmark, captures you save from other apps, and the reflections you write. These are stored on our servers with your account so they are available on each device you sign in to.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Ask the Book:</strong> The questions you ask about a book. A question asked on its own (not as a follow-up) and its answer may be cached on our servers without your account details, so the same question from another reader can be answered from the cache.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Preferences:</strong> Your display settings, learning mode, reading goals, and notification preferences.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Gamification data:</strong> Insight Points balance, badge progress, streak data, and scenario submissions.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Safety records:</strong> If you block another reader, we store the block with your account. If you report someone, we store your report (the reason, any details you write, and what you reported) so a moderator can review it. Reports are kept for up to 365 days and are not deleted when the reporting account is deleted, so evidence of abuse cannot be erased by the person who filed it.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Device information:</strong> A hashed device identifier and coarse network information used solely for abuse prevention.</li>
-            <li><strong style={{ color: "var(--text-heading)" }}>Payment information:</strong> Billing is handled entirely by Stripe. We store your Stripe customer ID and subscription status but never see or store your credit card number.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Push notifications:</strong> If you allow notifications on your iPhone, iPad or browser, we store that device&apos;s push token so we can deliver them. Promotional notifications need a separate opt-in: we send them only if you turn that setting on.</li>
+            <li>
+              <strong style={{ color: "var(--text-heading)" }}>Payment information:</strong> Purchases made on our website are processed by Stripe. We store your Stripe customer ID and subscription status; your card details go to Stripe and never reach our servers.
+              Purchases made in the iOS app are processed by Apple through the App Store. Apple shares transaction identifiers and subscription status with us so we can unlock Pro; Apple keeps your payment details, and we never see them.
+            </li>
             <li>
               <strong style={{ color: "var(--text-heading)" }}>Optional analytics data:</strong> Usage analytics is off by default. If you turn on &quot;Share Usage Analytics&quot; in Settings, we collect
               technical information such as screen dimensions, browser and device type, operating system, page load performance, and navigation patterns,
               along with how you use the product (reading sessions, quiz activity, badges, and Insight Points).
               This data is used to understand product usage and improve ChapterFlow. It is not sold and is not used for advertising. You can turn it off again at any time.
+              In the iOS app, product analytics are likewise opt-in and off by default: the app sends them only if you choose to share them.
             </li>
             <li>
-              <strong style={{ color: "var(--text-heading)" }}>Approximate location:</strong> When usage analytics is enabled, we record an approximate location (country, region, city, and approximate coordinates) for your reading sessions.
-              This is derived from your IP address and our content-delivery network&apos;s edge data — we do not use GPS or access your device&apos;s precise location.
-              To resolve an approximate location when our network does not already provide it, your IP address may be sent to a third-party IP-geolocation provider (ip-api.com). If usage analytics is off, we do not collect or store location data.
+              <strong style={{ color: "var(--text-heading)" }}>Approximate location:</strong> When the app or website loads your profile, our servers derive an approximate (coarse) location, such as your country, region and city, from your IP address and our content-delivery network&apos;s edge headers, and show it back to you with your profile without storing it.
+              We do not use GPS or access your device&apos;s precise location.
+            </li>
+            <li>
+              <strong style={{ color: "var(--text-heading)" }}>Stored location (analytics only):</strong> We store an approximate location (country, region, city, and approximate coordinates) only while Share Usage Analytics is on, together with your reading sessions and usage analytics. If it is off, we do not store location data.
+              When we store a location and our network has not already provided one, your IP address may be sent to a third-party IP-geolocation provider, ipwho.is or ip-api.com, to resolve it.
             </li>
           </ul>
         </section>
@@ -54,7 +66,9 @@ export default function PrivacyPolicyPage() {
             <li>To provide, maintain, and improve ChapterFlow&apos;s reading and learning features.</li>
             <li>To track your progress, badges, streaks, and Insight Points balance.</li>
             <li>To personalize your experience based on your chosen preferences and learning style.</li>
-            <li>To process payments and manage your subscription through Stripe.</li>
+            <li>To process payments and manage your subscription: through Stripe for purchases on our website, and through Apple for purchases in the iOS app.</li>
+            <li>To answer your Ask the Book questions, give feedback on your reflections, review scenario submissions, and narrate chapters aloud.</li>
+            <li>To deliver the notifications you allowed.</li>
             <li>To detect and prevent abuse, including multi-account exploitation of free book slots.</li>
             <li>To send transactional emails related to your account (e.g., password resets, subscription confirmations).</li>
             <li>To improve product performance and user experience through opt-in analytics data.</li>
@@ -83,10 +97,18 @@ export default function PrivacyPolicyPage() {
           </h2>
           <ul className="list-disc pl-6 space-y-2">
             <li><strong style={{ color: "var(--text-heading)" }}>AWS Cognito:</strong> Authentication and account management.</li>
-            <li><strong style={{ color: "var(--text-heading)" }}>Stripe:</strong> Payment processing and subscription management.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>AWS (DynamoDB, S3, SES):</strong> Secure data storage, content delivery, and transactional email.</li>
-            <li><strong style={{ color: "var(--text-heading)" }}>Anthropic:</strong> When you submit your own scenario, the text you write is sent to Anthropic&apos;s API for automated quality and safety review before it can be published. Don&apos;t include personal or sensitive information in submissions.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Stripe:</strong> Payment processing and subscription management for purchases made on our website.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Apple (App Store):</strong> Processes purchases and subscriptions made in the iOS app, and shares transaction identifiers and subscription status with us.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Anthropic:</strong> When you ask a question in Ask the Book, request feedback on a reflection, or submit your own scenario, the text you write is sent to Anthropic&apos;s API. For Ask the Book, earlier questions in the same conversation and the book content the question is about are sent with it; for reflections, the reflection text is sent to generate feedback; scenario submissions are sent for automated quality and safety review before they can be published. Don&apos;t include personal or sensitive information in what you write.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>ElevenLabs:</strong> When you play audio narration, narration text is sent to ElevenLabs to generate speech. For the personal greeting at the start of a chapter, that text includes your display name.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Apple Push Notification service:</strong> Delivers notifications to the iOS app if you allow them, using your device&apos;s push token.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Web push:</strong> If you allow notifications in your browser, they are delivered through your browser&apos;s push service (for example Google, Mozilla, Apple or Microsoft, depending on your browser).</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Sign in with Apple and Google:</strong> Used only if you choose to sign in with one of them; that provider shares an account identifier and your email address with us.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>ipwho.is:</strong> An IP-geolocation provider used only while Share Usage Analytics is on, to derive an approximate (city-level) location from your IP address.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>ip-api.com:</strong> An IP-geolocation provider used only when you enable usage analytics, to derive an approximate (city-level) location from your IP address.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Cloudflare Turnstile:</strong> When enabled on our public book-request form, checks that a request comes from a person. It receives a verification token and your IP address.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Sentry:</strong> The iOS app can send crash reports and device diagnostics to Sentry so we can fix crashes. These reports are not linked to your account.</li>
           </ul>
           <p className="mt-3">We do not sell your personal information to third parties. We do not use third-party advertising or tracking services.</p>
         </section>
@@ -140,8 +162,8 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p>
             We use industry-standard security measures including encrypted connections (HTTPS), httpOnly secure
-            cookies, hashed device identifiers, and server-enforced access controls. Payment data is handled
-            entirely by Stripe and never touches our servers.
+            cookies, hashed device identifiers, and server-enforced access controls. Card details for website
+            purchases go directly to Stripe, and App Store payments are handled by Apple; neither reaches our servers.
           </p>
         </section>
 

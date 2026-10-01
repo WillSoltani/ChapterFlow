@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SUPPORT_EMAIL, LEGAL_ENTITY_NAME, LEGAL_ENTITY_LOCATION } from "@/lib/legal-entity";
+import { APPLE_MANAGE_SUBSCRIPTIONS_URL } from "@/lib/apple-billing";
 import { PublicMasthead } from "@/components/marketing/PublicMasthead";
 import { PublicSiteShell } from "@/components/marketing/PublicSiteShell";
 
@@ -42,6 +43,9 @@ export default function ContactPage() {
                 For billing questions, see our{" "}
                 <Link href="/legal/refund" className="underline" style={{ color: "var(--accent-cyan)" }}>Refund &amp; Cancellation Policy</Link>{" "}
                 or email us.</p>
+              <p className="mt-2">Subscribed in the iOS app? App Store subscriptions are billed by Apple: manage or cancel yours in your{" "}
+                <a href={APPLE_MANAGE_SUBSCRIPTIONS_URL} className="underline" style={{ color: "var(--accent-cyan)" }}>Apple ID subscription settings</a>,
+                and request App Store refunds from Apple.</p>
             </div>
             <div>
               <h2 className="text-cf-body-lg font-semibold mb-1" style={{ color: "var(--text-heading)" }}>Privacy &amp; your data</h2>

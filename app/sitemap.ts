@@ -12,6 +12,7 @@ export default function sitemap() {
     { url: `${base}/legal/privacy`, lastModified: new Date() },
     { url: `${base}/legal/cookies`, lastModified: new Date() },
     { url: `${base}/legal/refund`, lastModified: new Date() },
+    { url: `${base}/legal/conduct`, lastModified: new Date() },
     { url: `${base}/legal/copyright`, lastModified: new Date() },
     { url: `${base}/legal/data-rights`, lastModified: new Date() },
   ];

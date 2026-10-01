@@ -79,6 +79,12 @@ export const PUBLIC_WEB_URLS: readonly PublicWebUrl[] = [
     requiresSignIn: false,
     callers: "iOS SettingsView.swift:17",
   },
+  {
+    path: "/legal/conduct",
+    redirectTo: null,
+    requiresSignIn: false,
+    callers: "none yet (W6-ONBOARDING-TERMS sign-up agreement)",
+  },
 ];
 
 /**
@@ -320,4 +326,26 @@ export function sampleUrlsForEntryFile(entryFile: string): string[] {
     paths = paths.flatMap((prefix) => options.map((option) => prefix + option));
   }
   return [...new Set(paths.map((p) => p || "/"))];
+}
+
+// ---------------------------------------------------------------------------
+// Effective dates. The Terms, Privacy, Conduct and Refund pages show the date
+// of LEGAL_TERMS_VERSION (lib/legal-entity.ts), so the text a user accepted is
+// identified by the version recorded with their consent. Kept here (pure, no
+// imports) so the pages pass the version in rather than hand-typing a date.
+// ---------------------------------------------------------------------------
+
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+] as const;
+
+/** "2026-10-01" → "October 1, 2026". Throws on anything that is not a real YYYY-MM-DD date. */
+export function formatLegalEffectiveDate(version: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(version);
+  const date = match ? new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))) : null;
+  if (!match || !date || date.toISOString().slice(0, 10) !== version) {
+    throw new Error(`legal version is not a YYYY-MM-DD date: ${version}`);
+  }
+  return `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }

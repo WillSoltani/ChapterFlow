@@ -23,8 +23,9 @@ import {
   parseTermsAcceptance,
   readStoredConsent,
 } from "./terms-consent-core";
+import { LEGAL_TERMS_VERSION } from "@/lib/legal-entity";
 
-const CURRENT = "2026-06-10";
+const CURRENT = LEGAL_TERMS_VERSION;
 const NOW = "2026-09-30T12:00:00.000Z";
 
 const BEARER_ONLY = { authorizationHeader: "Bearer x", cookieHeader: null };

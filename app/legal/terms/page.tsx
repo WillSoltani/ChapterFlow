@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { LEGAL_ENTITY_NAME, SUPPORT_EMAIL } from "@/lib/legal-entity";
+import { LEGAL_ENTITY_NAME, LEGAL_TERMS_VERSION, SUPPORT_EMAIL } from "@/lib/legal-entity";
+import { formatLegalEffectiveDate } from "@/lib/legal-urls";
 import {
   PRICING,
   ANNUAL_TOTAL_AMOUNT,
@@ -22,7 +23,7 @@ export default function TermsOfServicePage() {
         Terms of Service
       </h1>
       <p className="text-cf-body-sm mb-10" style={{ color: "var(--text-muted)" }}>
-        Effective date: June 10, 2026
+        Effective date: {formatLegalEffectiveDate(LEGAL_TERMS_VERSION)}
       </p>
 
       <div className="space-y-8 text-cf-body leading-[1.75]" style={{ color: "var(--text-secondary)" }}>
@@ -38,8 +39,19 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
+          <h2 className="text-lg font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
+            2. The ChapterFlow iOS App
+          </h2>
+          <p>
+            The ChapterFlow iOS app is licensed to you under Apple&apos;s standard{" "}
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" className="underline" style={{ color: "var(--accent-cyan)" }}>Licensed Application End User License Agreement</a>,
+            which applies to your use of the iOS app alongside these Terms.
+          </p>
+        </section>
+
+        <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            2. Account Registration
+            3. Account Registration
           </h2>
           <ul className="list-disc pl-6 space-y-2">
             <li>You must provide a valid email address to create an account.</li>
@@ -51,7 +63,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            3. Free and Pro Plans
+            4. Free and Pro Plans
           </h2>
           <p className="mb-3">ChapterFlow offers two tiers of access:</p>
           <ul className="list-disc pl-6 space-y-2">
@@ -71,10 +83,10 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            4. Billing and Cancellation
+            5. Billing and Cancellation
           </h2>
           <ul className="list-disc pl-6 space-y-2">
-            <li>Pro subscriptions are billed through Stripe on a recurring monthly or annual basis.</li>
+            <li>This section covers Pro subscriptions bought on our website, which are billed through Stripe on a recurring monthly or annual basis. Subscriptions bought in the iOS app are covered by Section 6.</li>
             <li>
               <strong style={{ color: "var(--text-heading)" }}>Auto-renewal:</strong> A valid payment method is
               required to begin the {PRICING.trialDays}-day free trial. Your subscription renews automatically — the free trial
@@ -95,8 +107,29 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
+          <h2 className="text-lg font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
+            6. App Store Purchases
+          </h2>
+          <p className="mb-3">
+            If you buy ChapterFlow Pro in the iOS app, the purchase is made through Apple&apos;s App Store, and Apple&apos;s
+            terms for App Store purchases also apply:
+          </p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li>Payment for an App Store purchase is charged to your Apple ID account when you confirm it. The price is shown in the app before you buy.</li>
+            <li>
+              <strong style={{ color: "var(--text-heading)" }}>Auto-renewal:</strong> The subscription renews automatically
+              for the same period unless auto-renew is turned off at least 24 hours before the end of the current period.
+              Your Apple ID account is charged for the renewal within the 24 hours before the end of the current period.
+            </li>
+            <li>You can manage your subscription or cancel it by turning off auto-renewal in your Apple ID account settings (on iPhone or iPad: Settings, then your name, then Subscriptions). Cancelling stops the next renewal; you keep Pro access until the end of the period you paid for.</li>
+            <li>Refunds for App Store purchases are handled by Apple under its policies, and we cannot issue them. You can request one from Apple at reportaproblem.apple.com.</li>
+            <li>Family Sharing is not offered for ChapterFlow subscriptions.</li>
+          </ul>
+        </section>
+
+        <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            5. License Keys
+            7. License Keys
           </h2>
           <p>
             License keys grant time-limited Pro access. Each key is single-use and non-transferable. Attempting
@@ -106,7 +139,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            6. Insight Points
+            8. Insight Points
           </h2>
           <ul className="list-disc pl-6 space-y-2">
             <li>Insight Points are earned through reading activities, quiz completion, referrals, and other in-app actions.</li>
@@ -118,7 +151,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            7. Acceptable Use
+            9. Acceptable Use
           </h2>
           <p className="mb-3">You agree not to:</p>
           <ul className="list-disc pl-6 space-y-2">
@@ -131,8 +164,26 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
+          <h2 className="text-lg font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
+            10. Objectionable Content and Conduct
+          </h2>
+          <p className="mb-3">
+            We have zero tolerance for objectionable content and abusive behaviour. You agree not to post or send
+            content on ChapterFlow, including your display name, profile, and scenario submissions, that is hateful,
+            harassing, threatening, sexually explicit, violent, or otherwise objectionable, or that infringes someone
+            else&apos;s rights. Our <a href="/legal/conduct" className="underline" style={{ color: "var(--accent-cyan)" }}>Code of Conduct</a> sets out these rules.
+          </p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li>In the ChapterFlow app you can report another reader, and you can block them so they can no longer pair with you, nudge you, or send you gifts. You can also report a concern to{" "}
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="underline" style={{ color: "var(--accent-cyan)" }}>{SUPPORT_EMAIL}</a>.</li>
+            <li>Every report is recorded for review by our moderators. We aim to review reports within 24 hours of when they are filed.</li>
+            <li>If content or behaviour breaks these Terms or the Code of Conduct, we may remove the content and may suspend or terminate the account responsible.</li>
+          </ul>
+        </section>
+
+        <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            8. Content and Intellectual Property
+            11. Content and Intellectual Property
           </h2>
           <p className="mb-3">
             ChapterFlow provides original educational summaries, scenarios, and quizzes inspired by ideas from
@@ -163,7 +214,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            9. Limitation of Liability
+            12. Limitation of Liability
           </h2>
           <p>
             ChapterFlow is provided &quot;as is&quot; without warranties of any kind, either express or implied. {LEGAL_ENTITY_NAME}
@@ -176,7 +227,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            10. Termination
+            13. Termination
           </h2>
           <p>
             We may suspend or terminate your account if you violate these Terms, engage in abusive behavior, or
@@ -193,7 +244,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            11. Changes to These Terms
+            14. Changes to These Terms
           </h2>
           <p>
             We may update these Terms from time to time. Material changes will be communicated through the app
@@ -204,7 +255,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            12. Governing Law
+            15. Governing Law
           </h2>
           <p>
             These Terms are governed by the laws of the Province of Nova Scotia, Canada. Any disputes shall be
@@ -214,7 +265,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-[21px] font-semibold mt-2 mb-3" style={{ color: "var(--text-heading)" }}>
-            13. Contact
+            16. Contact
           </h2>
           <p>
             For questions about these Terms, contact us at{" "}
