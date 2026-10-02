@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "19592ab6486aee1c766f04c5baaa0bbfd1cdee751dab19565cb6c12dd9464c9b",
+    "generatorTreeDigest": "eb4a75ca8dca9306305c9bad257ddbb82ef8f9239c607813a385a308fae3b0d1",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -777,7 +777,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           }
         ],
         "serializerProof": {
@@ -1567,7 +1567,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -2308,7 +2308,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -2557,7 +2557,8 @@
                   "questionId": "question-synthetic-1",
                   "selectedChoiceId": "choice-a"
                 }
-              ]
+              ],
+              "timezone": "America/Toronto"
             }
           },
           "compatibility": "canonical",
@@ -2668,7 +2669,8 @@
                   "questionId": "question-synthetic-1",
                   "selectedChoiceId": "choice-a"
                 }
-              ]
+              ],
+              "timezone": "America/Toronto"
             }
           },
           "compatibility": "canonical",
@@ -2695,7 +2697,8 @@
                     "questionId": "question-synthetic-1",
                     "selectedChoiceId": "choice-a"
                   }
-                ]
+                ],
+                "timezone": "America/Toronto"
               }
             },
             "compatibility": "canonical",
@@ -2861,7 +2864,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           },
           {
             "path": "lib/book-package-types.ts",
@@ -2899,11 +2902,14 @@
               "event": "start",
               "bookId": "book-synthetic",
               "chapterId": "book-synthetic-ch01",
-              "sessionId": "session-synthetic"
+              "sessionId": "session-synthetic",
+              "deltaMs": 60000,
+              "occurredAt": "2026-09-27T02:30:00.000Z",
+              "timezone": "America/Toronto"
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         },
         {
           "operationVariantId": "reading-session.post:postaudiosessionevent",
@@ -2921,11 +2927,14 @@
               "chapterNumber": 1,
               "sessionId": "session-synthetic",
               "listeningSeconds": 60,
+              "deltaMs": 60000,
+              "occurredAt": "2026-09-27T02:30:00.000Z",
+              "timezone": "America/Toronto",
               "source": "audio"
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         }
       ],
       "cache": {
@@ -2944,7 +2953,7 @@
         "decoders": [
           "Decodable<ReadingSessionResponse|SessionEventResponse>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "dayKey and readingDayTimezone are present on every 200. dayKey is the local date of occurredAt (server now when absent) in readingDayTimezone, the resolved zone: the request timezone when it is a valid IANA name, else the reader's stored streak zone, else UTC. readingDayTimezone is the canonical Intl name and can differ from the sent string. readingDay is the row the delivery was filed under ({totalActiveMs: 0} when reading history is off); its timezone is present only on rows incremented after the zone change. trackedMinutesToday is the floor minutes of that row, which names dayKey, not necessarily today.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -3029,11 +3038,14 @@
               "event": "start",
               "bookId": "book-synthetic",
               "chapterId": "book-synthetic-ch01",
-              "sessionId": "session-synthetic"
+              "sessionId": "session-synthetic",
+              "deltaMs": 60000,
+              "occurredAt": "2026-09-27T02:30:00.000Z",
+              "timezone": "America/Toronto"
             }
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         },
         "requestVariants": [
           {
@@ -3050,11 +3062,14 @@
                 "event": "start",
                 "bookId": "book-synthetic",
                 "chapterId": "book-synthetic-ch01",
-                "sessionId": "session-synthetic"
+                "sessionId": "session-synthetic",
+                "deltaMs": 60000,
+                "occurredAt": "2026-09-27T02:30:00.000Z",
+                "timezone": "America/Toronto"
               }
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
           },
           {
             "operationVariantId": "reading-session.post:postaudiosessionevent",
@@ -3072,11 +3087,14 @@
                 "chapterNumber": 1,
                 "sessionId": "session-synthetic",
                 "listeningSeconds": 60,
+                "deltaMs": 60000,
+                "occurredAt": "2026-09-27T02:30:00.000Z",
+                "timezone": "America/Toronto",
                 "source": "audio"
               }
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
           }
         ],
         "success": {
@@ -3086,10 +3104,16 @@
             "kind": "json",
             "value": {
               "readingDay": {
-                "date": "2026-01-01",
-                "totalActiveMs": 60000
+                "userId": "user-synthetic",
+                "dayKey": "2026-09-26",
+                "totalActiveMs": 60000,
+                "updatedAt": "2026-09-27T02:30:00.000Z",
+                "lastActivityAt": "2026-09-27T02:30:00.000Z",
+                "timezone": "America/Toronto"
               },
-              "trackedMinutesToday": 1
+              "trackedMinutesToday": 1,
+              "dayKey": "2026-09-26",
+              "readingDayTimezone": "America/Toronto"
             }
           },
           "requiredAuthorityFields": [
@@ -3132,7 +3156,7 @@
           {
             "path": "app/app/api/book/me/reading-sessions/route.ts",
             "role": "route",
-            "sourceSha256": "e2421e34a353de69a3896993db319a0961494116e84cc1ea3eee4d57d904883f"
+            "sourceSha256": "d06a222acde2d00dc8c342a34af9339ef6c3af79f0a0096379ff4c153173aefd"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -3147,7 +3171,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "d0dd94f23ce8f1f4199f9b680b8108873e14fbc84fa7123e33e11f43a1a4ace0"
+            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
           },
           {
             "path": "app/app/api/book/_lib/progress-repo.ts",
@@ -3158,6 +3182,16 @@
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
             "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+          },
+          {
+            "path": "app/app/api/book/_lib/streak-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "6b356870df598b46f669f4f1f5fac1645dce8b17d3d69b94e6fe4d0769714490"
+          },
+          {
+            "path": "app/app/api/book/_lib/reading-day-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "9647ea7c63c8446f99afdcefd9cab7a4f85137e89bea1677fcbc9b24c89fa746"
           }
         ],
         "serializerProof": {
@@ -3554,7 +3588,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           }
         ],
         "serializerProof": {
@@ -4363,7 +4397,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "d0dd94f23ce8f1f4199f9b680b8108873e14fbc84fa7123e33e11f43a1a4ace0"
+            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
           }
         ],
         "serializerProof": {
@@ -6210,7 +6244,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           }
         ],
         "serializerProof": {
@@ -8331,7 +8365,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "d0dd94f23ce8f1f4199f9b680b8108873e14fbc84fa7123e33e11f43a1a4ace0"
+            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
           }
         ],
         "serializerProof": {
@@ -10184,7 +10218,7 @@
           {
             "path": "app/app/api/book/_lib/streak-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "6306b93b1d224f4fb554c8c89a58deca7f690abe4705a568b019ab4022976061"
+            "sourceSha256": "6b356870df598b46f669f4f1f5fac1645dce8b17d3d69b94e6fe4d0769714490"
           },
           {
             "path": "app/app/api/book/_lib/tier-repo.ts",
@@ -10194,7 +10228,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "d0dd94f23ce8f1f4199f9b680b8108873e14fbc84fa7123e33e11f43a1a4ace0"
+            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
           },
           {
             "path": "app/app/api/book/_lib/progress-repo.ts",
@@ -10519,7 +10553,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           }
         ],
         "serializerProof": {
@@ -13021,7 +13055,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           }
         ],
         "serializerProof": {
@@ -13935,13 +13969,18 @@
             "getStreak@Packages/Networking/Sources/Networking/Endpoint.swift:208"
           ],
           "pathParameters": {},
-          "queryItems": [],
+          "queryItems": [
+            {
+              "name": "timezone",
+              "value": "America/Toronto"
+            }
+          ],
           "headers": [],
           "body": {
             "kind": "none"
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         }
       ],
       "cache": {
@@ -13960,7 +13999,7 @@
         "decoders": [
           "Decodable<StreakResponse|StreakState>"
         ],
-        "optionality": "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. Additive unknown fields are allowed.",
+        "optionality": "consistencyLast30 is an array of exactly 30 {date, minutesRead} days, oldest first, ending today in consistencyTimezone, or null when the server did not record reading days (settings.privacy.saveReadingHistory off); consistencyTimezone is always present. consistencyTimezone is the resolved zone, never a fixed value: the timezone query when it is a valid IANA name, else the reader's stored streak zone, else UTC; it is the canonical Intl name and can differ from the sent string. Additive unknown fields are allowed.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -14032,13 +14071,18 @@
             "getStreak@Packages/Networking/Sources/Networking/Endpoint.swift:208"
           ],
           "pathParameters": {},
-          "queryItems": [],
+          "queryItems": [
+            {
+              "name": "timezone",
+              "value": "America/Toronto"
+            }
+          ],
           "headers": [],
           "body": {
             "kind": "none"
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         },
         "requestVariants": [
           {
@@ -14047,13 +14091,18 @@
               "getStreak@Packages/Networking/Sources/Networking/Endpoint.swift:208"
             ],
             "pathParameters": {},
-            "queryItems": [],
+            "queryItems": [
+              {
+                "name": "timezone",
+                "value": "America/Toronto"
+              }
+            ],
             "headers": [],
             "body": {
               "kind": "none"
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
           }
         ],
         "success": {
@@ -14189,7 +14238,7 @@
                   "minutesRead": 12
                 }
               ],
-              "consistencyTimezone": "UTC",
+              "consistencyTimezone": "America/Toronto",
               "nextMilestone": {
                 "days": 7,
                 "ip": 50,
@@ -14241,7 +14290,7 @@
           {
             "path": "app/app/api/book/me/streak/route.ts",
             "role": "route",
-            "sourceSha256": "abb925765c31d6665e0730cd1e3185538fca1da56c3884746915694d683d2dd7"
+            "sourceSha256": "d7567cce158e6d13bfc3725d67bee771cff0ab1fa31683a3867277fc796ec1e8"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -14256,12 +14305,17 @@
           {
             "path": "app/app/api/book/_lib/streak-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "6306b93b1d224f4fb554c8c89a58deca7f690abe4705a568b019ab4022976061"
+            "sourceSha256": "6b356870df598b46f669f4f1f5fac1645dce8b17d3d69b94e6fe4d0769714490"
           },
           {
             "path": "app/app/api/book/_lib/streak-history-core.ts",
             "role": "response_builder",
-            "sourceSha256": "e9e136a45320af9ccb8a51fd6139839137ffeb21ab816d3151923247912b04a2"
+            "sourceSha256": "d992ba9dbd2ef77703fabd1e2fdf429a1948567bfa63d832f3d38ede09f2b765"
+          },
+          {
+            "path": "app/app/api/book/_lib/reading-day-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "9647ea7c63c8446f99afdcefd9cab7a4f85137e89bea1677fcbc9b24c89fa746"
           }
         ],
         "serializerProof": {
@@ -15823,7 +15877,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           }
         ],
         "serializerProof": {
@@ -17133,7 +17187,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "d0dd94f23ce8f1f4199f9b680b8108873e14fbc84fa7123e33e11f43a1a4ace0"
+            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
           }
         ],
         "serializerProof": {
@@ -17558,7 +17612,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "d0dd94f23ce8f1f4199f9b680b8108873e14fbc84fa7123e33e11f43a1a4ace0"
+            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
           },
           {
             "path": "app/app/api/book/_lib/ai-service.ts",
@@ -18051,7 +18105,7 @@
           {
             "path": "app/app/api/book/_lib/types.ts",
             "role": "schema",
-            "sourceSha256": "474f825d6ae427e3dc9cf87c8d3b9c351f2188e44c147b946da9ecbd14c7a5cb"
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
           }
         ],
         "serializerProof": {
@@ -18404,13 +18458,18 @@
             "getDashboard@Packages/Networking/Sources/Networking/Endpoint.swift:203"
           ],
           "pathParameters": {},
-          "queryItems": [],
+          "queryItems": [
+            {
+              "name": "timezone",
+              "value": "America/Toronto"
+            }
+          ],
           "headers": [],
           "body": {
             "kind": "none"
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         }
       ],
       "cache": {
@@ -18429,7 +18488,7 @@
         "decoders": [
           "Decodable<DashboardResponse|Dashboard>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "readingDayTimezone and readingDayToday are always present: the resolved zone (the timezone query when it is a valid IANA name, else the reader's stored streak zone, else UTC; the canonical Intl name, which can differ from the sent string) and today's date in it. todayReadingMinutes is the minutes on the readingDayToday row (0 when history is on and no row exists, at least 1 for any recorded activity), or null when it is unknown: reading history off, or the readingDays or settings read failed. A failed stored-zone lookup reports UTC with partial true and the storedTimezone warning. readingDays rows carry timezone only when incremented after the zone change. Additive unknown fields are allowed.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -18500,13 +18559,18 @@
             "getDashboard@Packages/Networking/Sources/Networking/Endpoint.swift:203"
           ],
           "pathParameters": {},
-          "queryItems": [],
+          "queryItems": [
+            {
+              "name": "timezone",
+              "value": "America/Toronto"
+            }
+          ],
           "headers": [],
           "body": {
             "kind": "none"
           },
           "compatibility": "canonical",
-          "notes": "Synthetic request derived from the named native producer."
+          "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
         },
         "requestVariants": [
           {
@@ -18515,13 +18579,18 @@
               "getDashboard@Packages/Networking/Sources/Networking/Endpoint.swift:203"
             ],
             "pathParameters": {},
-            "queryItems": [],
+            "queryItems": [
+              {
+                "name": "timezone",
+                "value": "America/Toronto"
+              }
+            ],
             "headers": [],
             "body": {
               "kind": "none"
             },
             "compatibility": "canonical",
-            "notes": "Synthetic request derived from the named native producer."
+            "notes": "Canonical request (W2-BE-READING-DAY): the producer adds the device IANA zone as timezone (W5-SYNC-RESILIENCE); the iOS producer at the wave-2 base does not send it yet, and the route treats an absent or invalid zone as absent."
           }
         ],
         "success": {
@@ -18535,14 +18604,37 @@
                 "plan": "FREE"
               },
               "profile": null,
-              "settings": null,
+              "settings": {
+                "privacy": {
+                  "saveReadingHistory": true
+                }
+              },
               "progress": [],
               "bookStates": [],
               "chapterStates": [],
               "saved": [],
-              "readingDays": [],
+              "readingDays": [
+                {
+                  "userId": "user-synthetic",
+                  "dayKey": "2026-09-25",
+                  "totalActiveMs": 540000,
+                  "updatedAt": "2026-09-25T13:00:00.000Z",
+                  "lastActivityAt": "2026-09-25T13:00:00.000Z"
+                },
+                {
+                  "userId": "user-synthetic",
+                  "dayKey": "2026-09-26",
+                  "totalActiveMs": 720000,
+                  "updatedAt": "2026-09-27T02:30:00.000Z",
+                  "lastActivityAt": "2026-09-27T02:30:00.000Z",
+                  "timezone": "America/Toronto"
+                }
+              ],
               "badgeAwards": [],
-              "insightPointsBalance": 0,
+              "insightPointsBalance": 140,
+              "readingDayTimezone": "America/Toronto",
+              "readingDayToday": "2026-09-26",
+              "todayReadingMinutes": 12,
               "partial": false,
               "warnings": []
             }
@@ -18587,7 +18679,7 @@
           {
             "path": "app/app/api/book/me/dashboard/route.ts",
             "role": "route",
-            "sourceSha256": "0e8aa33fbf5b7dfca7328ec77f87452668d3db9dc9a7fcfe772f3c10d072f369"
+            "sourceSha256": "bf8a012d51ee7bb5719bdf913404d5aa0ca120834847ffde6fe913283db8fb0d"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -18602,7 +18694,7 @@
           {
             "path": "app/app/api/book/me/dashboard/dashboard-partial.ts",
             "role": "response_builder",
-            "sourceSha256": "f8e7a2d73a8fec177b4cc8d11dfd3ee5700f62a70220aeb76fc58ce2947c34ab"
+            "sourceSha256": "0e0138d69f0e28746b03bf89d20bde82a87eef7687e42d4b97ed154c35bc9643"
           },
           {
             "path": "app/app/api/book/_lib/entitlement-repo.ts",
@@ -18632,7 +18724,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "d0dd94f23ce8f1f4199f9b680b8108873e14fbc84fa7123e33e11f43a1a4ace0"
+            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
           },
           {
             "path": "app/app/api/book/_lib/saved-books-repo.ts",
@@ -18643,6 +18735,16 @@
             "path": "app/app/api/book/_lib/library-catalog.ts",
             "role": "response_builder",
             "sourceSha256": "705492c23120e0c4be7bbf25c88d98f395afe6cba50349bd8e7c6c23967aa426"
+          },
+          {
+            "path": "app/app/api/book/_lib/streak-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "6b356870df598b46f669f4f1f5fac1645dce8b17d3d69b94e6fe4d0769714490"
+          },
+          {
+            "path": "app/app/api/book/_lib/reading-day-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "9647ea7c63c8446f99afdcefd9cab7a4f85137e89bea1677fcbc9b24c89fa746"
           }
         ],
         "serializerProof": {

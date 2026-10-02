@@ -30,6 +30,7 @@ import {
 } from "@/app/app/api/book/_lib/streak-mode";
 import { decideStreakOnActiveDay } from "@/app/app/api/book/_lib/streak-policy";
 import { queryAllItems } from "@/app/app/api/book/_lib/repo-shared";
+import { windowBoundsEndingAt } from "@/app/app/api/book/_lib/reading-day-core";
 
 // ── Streak milestone thresholds and IP awards (§2.4) ────────────────────────
 
@@ -261,13 +262,19 @@ async function readStreakConsistent(
 
 // ── Consistency Score computation (§2.3) ────────────────────────────────────
 
+/**
+ * READINGDAY rows inside exactly the 30 dates ending at `today`, the local date
+ * the same streak update computed in the reader's zone (W2-BE-READING-DAY,
+ * invariant 16): a closed window, so the count is at most 30. (Before W2 it
+ * counted from the UTC date 30×24 h back with an open upper bound, and could
+ * reach 31.)
+ */
 async function computeConsistencyLast30(
   tableName: string,
-  userId: string
+  userId: string,
+  today: string
 ): Promise<number> {
-  const now = new Date();
-  const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-  const startDayKey = thirtyDaysAgo.toISOString().slice(0, 10);
+  const { startDayKey, endDayKey } = windowBoundsEndingAt(today);
 
   const res = await ddbDoc.send(
     new QueryCommand({
@@ -276,7 +283,7 @@ async function computeConsistencyLast30(
       ExpressionAttributeValues: {
         ":pk": bookUserPk(userId),
         ":start": readingDaySk(startDayKey),
-        ":end": readingDaySk("9999-99-99"),
+        ":end": readingDaySk(endDayKey),
       },
       Select: "COUNT",
     })
@@ -379,7 +386,7 @@ export async function updateStreakOnLoopComplete(
     // (e.g. 31/30 -> 103% when the beacon already wrote today's READINGDAY).
     // Recomputed on every attempt (it is SET in the write below); cheap and keeps
     // the retry snapshot self-consistent.
-    const consistencyLast30 = await computeConsistencyLast30(tableName, userId);
+    const consistencyLast30 = await computeConsistencyLast30(tableName, userId, today);
 
     // Track consistency above 80% for Steady State achievement.
     const consistencyPercent = Math.round((consistencyLast30 / 30) * 100);

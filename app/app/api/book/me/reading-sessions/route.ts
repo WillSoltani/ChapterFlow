@@ -1,14 +1,7 @@
 import "server-only";
 
 import { requireActiveBookUser } from "@/app/app/api/book/_lib/account-guard";
-import {
-  bookErr,
-  bookOk,
-  requireBodyObject,
-  requireInteger,
-  requireString,
-  withBookApiErrors,
-} from "@/app/app/api/book/_lib/http";
+import { bookErr, bookOk, withBookApiErrors } from "@/app/app/api/book/_lib/http";
 import { IDEMPOTENCY_HEADER, runIdempotent } from "@/app/app/api/book/_lib/idempotency-core";
 import { createDynamoIdempotencyStore } from "@/app/app/api/book/_lib/idempotency-repo";
 import { getBookTableName, getBookAnalyticsTableName } from "@/app/app/api/book/_lib/env";
@@ -25,16 +18,30 @@ import {
 import { getUserAgentFromRequest } from "@/app/app/api/book/_lib/user-agent";
 import { resolveLocation } from "@/app/app/api/book/_lib/location";
 import { nowIso } from "@/app/app/api/book/_lib/keys";
+import { readStreakSnapshot } from "@/app/app/api/book/_lib/streak-repo";
+import {
+  parseReadingSessionBody,
+  planReadingSessionDay,
+  resolveIanaZone,
+} from "@/app/app/api/book/_lib/reading-day-core";
+import { logger } from "@/lib/logging/logger";
 
 export const runtime = "nodejs";
 
-function toDayKey(value: string): string {
-  const date = new Date(value);
-  if (!Number.isFinite(date.getTime())) return "";
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+/**
+ * The reader's stored zone (the streak row's `lastActiveTimezone`, the zone
+ * streak updates use), read with the no-create snapshot read. A failed read
+ * is not an error for this route: the minutes are filed under the fallback
+ * zone and the response reports it (W2-BE-READING-DAY invariant 3).
+ */
+async function readStoredTimezone(tableName: string, userId: string): Promise<string | null> {
+  try {
+    const streak = await readStreakSnapshot(tableName, userId);
+    return streak?.lastActiveTimezone ?? null;
+  } catch (err) {
+    logger.warn("reading_sessions_stored_timezone_read_failed", { err });
+    return null;
+  }
 }
 
 export async function POST(req: Request) {
@@ -49,17 +56,9 @@ export async function POST(req: Request) {
       bodyRaw = {};
     }
 
-    const body = requireBodyObject(bodyRaw);
-    const bookId = requireString(body.bookId, "bookId", { maxLength: 120 });
-    const deltaMs = requireInteger(body.deltaMs, "deltaMs", {
-      min: 1,
-      max: 60 * 60 * 1000,
-    });
-    const occurredAt =
-      typeof body.occurredAt === "string" && body.occurredAt.trim()
-        ? body.occurredAt
-        : nowIso();
-    const dayKey = toDayKey(occurredAt) || toDayKey(nowIso());
+    // Validation errors are the base ones; `timezone` never adds one.
+    const { bookId, deltaMs, occurredAt, occurredInstant, timezone } =
+      parseReadingSessionBody(bodyRaw, nowIso());
 
     // Idempotent write: a retried reading-session POST carrying the same
     // client mutation id (Idempotency-Key) replays the first response instead
@@ -72,6 +71,20 @@ export async function POST(req: Request) {
       accountId: user.sub,
       key: idempotencyKey,
       execute: async () => {
+        // Which day the minutes belong to (OD-29): the local date of
+        // `occurredAt` in the request zone, else the stored streak zone, else
+        // UTC. Resolved inside the idempotent block, so a same-key retry
+        // (even with a different zone) replays the first attempt's day.
+        const storedTimezone =
+          resolveIanaZone(timezone) === null
+            ? await readStoredTimezone(tableName, user.sub)
+            : null;
+        const { dayKey, readingDayTimezone, analyticsDayKey } = planReadingSessionDay({
+          occurredInstant,
+          requestTimezone: timezone,
+          storedTimezone,
+        });
+
         // Check the user's privacy preferences (server-side enforcement).
         // Reading progress (current chapter, lastActiveAt) is always updated since it's
         // essential for "continue reading". Reading-history records are gated behind
@@ -92,6 +105,7 @@ export async function POST(req: Request) {
             dayKey,
             deltaMs,
             occurredAt,
+            timezone: readingDayTimezone,
           });
           readingDay = day;
         }
@@ -124,7 +138,8 @@ export async function POST(req: Request) {
               userId: user.sub,
               bookId,
               deltaMs,
-              dayKey,
+              // The admin analytics key space stays the UTC date (invariant 9).
+              dayKey: analyticsDayKey,
               deviceType: ua.deviceType,
               browserName: ua.browserName,
               osName: ua.osName,
@@ -158,7 +173,11 @@ export async function POST(req: Request) {
           status: 200,
           body: {
             readingDay,
+            // Deployed meaning: floor minutes of the row this delivery was
+            // filed under (`dayKey`), which is not necessarily today.
             trackedMinutesToday: Math.floor(readingDay.totalActiveMs / 60000),
+            dayKey,
+            readingDayTimezone,
           },
         };
       },

@@ -8,8 +8,8 @@
  *   critical read failed the route must fail LOUD with a 503 so the client shows
  *   a retryable error state — it must never collapse a missing entitlement to a
  *   false FREE plan.
- * - **Optional** sources (badges, points, saved, readingDays, settings, profile)
- *   degrade gracefully: the dashboard still renders, but the payload carries
+ * - **Optional** sources (badges, points, saved, readingDays, settings, profile,
+ *   storedTimezone) degrade gracefully: the dashboard still renders, but the payload carries
  *   `partial: true` + a `warnings` list naming which optional sources failed so
  *   the client can surface a "couldn't load everything" banner.
  */
@@ -31,6 +31,9 @@ export const OPTIONAL_DASHBOARD_SOURCES = [
   "readingDays",
   "badgeAwards",
   "insightPoints",
+  // The stored-zone lookup (W2-BE-READING-DAY): when it fails, today is
+  // computed and reported in UTC, so the response must say it is partial.
+  "storedTimezone",
 ] as const;
 
 export type CriticalDashboardSource = (typeof CRITICAL_DASHBOARD_SOURCES)[number];
