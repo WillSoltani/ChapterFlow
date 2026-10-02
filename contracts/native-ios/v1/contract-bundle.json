@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "590b0024fc6e51b0d5acbdc5283c38b94fcc24736c0cff1f34f0c279449c7952",
+    "generatorTreeDigest": "19592ab6486aee1c766f04c5baaa0bbfd1cdee751dab19565cb6c12dd9464c9b",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -5374,7 +5374,7 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c6a61cdee35bdd8f8eb9e8aa991e462c617a5392035b3648305136a42a97dbb3"
+            "sourceSha256": "ed6d01a0c897e337ae1f28d7544a3064d947daace43179d4273a25f9c3df2a70"
           }
         ],
         "serializerProof": {
@@ -7120,7 +7120,7 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c6a61cdee35bdd8f8eb9e8aa991e462c617a5392035b3648305136a42a97dbb3"
+            "sourceSha256": "ed6d01a0c897e337ae1f28d7544a3064d947daace43179d4273a25f9c3df2a70"
           },
           {
             "path": "app/app/api/book/_lib/pair-write-core.ts",
@@ -7340,7 +7340,7 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c6a61cdee35bdd8f8eb9e8aa991e462c617a5392035b3648305136a42a97dbb3"
+            "sourceSha256": "ed6d01a0c897e337ae1f28d7544a3064d947daace43179d4273a25f9c3df2a70"
           }
         ],
         "serializerProof": {
@@ -7557,7 +7557,7 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c6a61cdee35bdd8f8eb9e8aa991e462c617a5392035b3648305136a42a97dbb3"
+            "sourceSha256": "ed6d01a0c897e337ae1f28d7544a3064d947daace43179d4273a25f9c3df2a70"
           },
           {
             "path": "app/app/api/book/_lib/notifications-repo.ts",
@@ -10214,7 +10214,7 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "auth_policy",
-            "sourceSha256": "c6a61cdee35bdd8f8eb9e8aa991e462c617a5392035b3648305136a42a97dbb3"
+            "sourceSha256": "ed6d01a0c897e337ae1f28d7544a3064d947daace43179d4273a25f9c3df2a70"
           },
           {
             "path": "app/app/api/book/_lib/account-repo.ts",
@@ -16297,7 +16297,7 @@
         "decoders": [
           "Decodable<PairsListResponse|ReadingPair>"
         ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "optionality": "pair and partner are both null with no active pair. partner.currentStreak, booksInProgress and lastActiveDate are nullable and follow the partner's settings.privacy.publicProfile toggles in partner.visibility (V1-02, OD-33): a hidden figure is null with its flag false, a failed read is null with its flag true, never 0; lastActiveDate follows showStreak. Older deployed responses omit visibility.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -16398,8 +16398,24 @@
           "payload": {
             "kind": "json",
             "value": {
-              "pair": null,
-              "partner": null
+              "pair": {
+                "userId": "user-1",
+                "partnerId": "partner-1",
+                "pairedAt": "2026-09-01T00:00:00.000Z",
+                "status": "active",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z"
+              },
+              "partner": {
+                "displayName": "Sam",
+                "currentStreak": 12,
+                "booksInProgress": null,
+                "lastActiveDate": "2026-09-30",
+                "visibility": {
+                  "showStreak": true,
+                  "showBooksFinished": false
+                }
+              }
             }
           },
           "requiredAuthorityFields": [
@@ -16457,7 +16473,12 @@
           {
             "path": "app/app/api/book/_lib/pair-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c6a61cdee35bdd8f8eb9e8aa991e462c617a5392035b3648305136a42a97dbb3"
+            "sourceSha256": "ed6d01a0c897e337ae1f28d7544a3064d947daace43179d4273a25f9c3df2a70"
+          },
+          {
+            "path": "app/app/api/book/_lib/pair-partner-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "93665dd0d622d9289a72e5545a7f59f0fd76fa622aa2f78d334467e1e427de5f"
           }
         ],
         "serializerProof": {

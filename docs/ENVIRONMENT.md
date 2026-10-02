@@ -224,27 +224,47 @@ Consumed by the App Site Association route
 [`app/.well-known/apple-app-site-association/route.ts`](../app/.well-known/apple-app-site-association/route.ts)
 (via the pure core
 [`app/_lib/apple-app-site-association.ts`](../app/_lib/apple-app-site-association.ts)),
-which serves `GET /.well-known/apple-app-site-association` as pure
-`application/json` (no redirect, cacheable). Apple fetches it from the prod apex
-to enable **Universal Links** (deep-link `/book/*`, `/pair/accept/*`, `/gift/*`,
-`/ref/*`, `/review` into the app, with the web pages as fallback) and **shared
-web credentials** (password autofill/save for the app).
+which serves `GET /.well-known/apple-app-site-association`. Apple fetches it from
+the prod hosts to enable **Universal Links** and **shared web credentials**
+(password autofill/save for the app). Universal Links open only the claimed paths
+in the app, with the web pages as fallback. The claimed paths are exactly
+`/pair/accept/*` and `/review` (the exported constant `IOS_UNIVERSAL_LINK_PATHS`).
+They are the only paths that the iOS `DeepLink` parser handles and the web also
+serves. `/book/*`, `/gift/*` and `/ref/*` are **not** claimed. Under AASA rules
+`*` crosses `/`, so `/book/*` would also claim web-only pages such as
+`/book/billing`. OD-11 removed gift redemption and cut referrals. The canonical
+table of claimed and unclaimed paths is
+[`docs/ios/UNIVERSAL-LINKS.md`](./ios/UNIVERSAL-LINKS.md), and a test pins it to
+the constant.
 
 The route builds the app identifier `"<Team ID>.<bundle id>"`. Both values are
-read from **raw `process.env` at request time** — injected into the server
-Lambda via a conditional spread in
-[`infra/bin/app.ts`](../infra/bin/app.ts) `serverEnv` (§3.B pattern). Both are
-**optional**: when unset the route still serves a structurally-valid document
-using the placeholder Team ID `TEAMID` and the default bundle id
-`com.chapterflow.ios`, so the shape is testable/deployable before the real Team
-ID is known. iOS only matches a real signed app against the real Team ID, so
-shipping the placeholder is harmless.
+resolved at request time through `getServerEnv`: `process.env` first, then SSM
+`${SSM_PARAMETER_PREFIX}/<KEY>`. The route **fails closed**:
+
+- It serves the document only when `IOS_APP_TEAM_ID` is exactly 10 characters
+  of `[A-Z0-9]` (surrounding whitespace is trimmed) **and** the bundle id is a
+  well-formed reverse-DNS id. Then the response is `200 application/json` with
+  `cache-control: public, max-age=3600, s-maxage=3600` and no redirect. The same
+  `appID` appears in `applinks.details[0].appID`, in `appIDs`, and as the only
+  `webcredentials.apps` entry.
+- Otherwise it returns `404` with `cache-control: no-store`, and the body carries
+  neither `applinks` nor `webcredentials`. That covers an unset or empty Team ID,
+  the old `TEAMID` placeholder, a wrong length, lowercase or other characters,
+  and a set but malformed `IOS_APP_BUNDLE_ID`. No placeholder document is ever
+  served. `no-store` lets Apple pick up the fixed file on its next fetch.
+
+So **until a valid Team ID is provisioned, no universal link opens the app**, and
+every path behaves as a normal web link. No deploy check requires the value
+today: a deploy without it succeeds, and the AASA then answers 404. Confirm the
+value is set before shipping the iOS app. Password AutoFill also needs the iOS
+entitlement `webcredentials:app.chapterflow.ca`, which the iOS app does not carry
+yet.
 
 | Variable | Req | Source | Purpose |
 |---|---|---|---|
-| `IOS_APP_TEAM_ID` | **R (for live Universal Links)** | var (secret fallback) → `serverEnv` | The 10-char Apple Developer **Team ID** / App ID Prefix (e.g. `ABCDE12345`). Until set, the AASA file carries the placeholder `TEAMID` and no device will associate — set it before shipping the iOS app. Not secret. Provisioned per GitHub environment: `_deploy-app.yml`'s CDK step passes `${{ vars.IOS_APP_TEAM_ID \|\| secrets.IOS_APP_TEAM_ID }}`, so set the environment **variable** (preferred), or a same-named secret (OD-04 has the owner supply it as a secret); the passthrough in `infra/lib/frontend-runtime-config.ts` forwards it to the server Lambda. |
-| `IOS_APP_BUNDLE_ID` | O | var (secret fallback) → `serverEnv` | iOS bundle identifier. Defaults to `com.chapterflow.ios`; only set to override (e.g. a beta/enterprise bundle). Provisioned like `IOS_APP_TEAM_ID`: `_deploy-app.yml` passes `${{ vars.IOS_APP_BUNDLE_ID \|\| secrets.IOS_APP_BUNDLE_ID }}`. |
-| `NEXT_PUBLIC_IOS_APP_STORE_URL` | O | local/build | App Store URL rendered as an "Open in the App Store" CTA on the web fallback interstitials (`/pair/accept/*`, `/gift/*`, `/review`). Inlined at build (`NEXT_PUBLIC_*`); when unset the interstitials show a quiet "coming soon" line instead. |
+| `IOS_APP_TEAM_ID` | **R (for live Universal Links)** | var (secret fallback) → `serverEnv` | The 10-char Apple Developer **Team ID** / App ID Prefix (exactly `[A-Z0-9]{10}`, e.g. `ABCDE12345`). While it is unset or invalid, the AASA route answers 404 `no-store` and no device associates. Set it before shipping the iOS app. Not secret. Provisioned per GitHub environment: `_deploy-app.yml`'s CDK step passes `${{ vars.IOS_APP_TEAM_ID \|\| secrets.IOS_APP_TEAM_ID }}`, so set the environment **variable** (preferred), or a same-named secret (OD-04 has the owner supply it as a secret); the passthrough in `infra/lib/frontend-runtime-config.ts` forwards it to the server Lambda. |
+| `IOS_APP_BUNDLE_ID` | O | var (secret fallback) → `serverEnv` | iOS bundle identifier. If unset or empty, it defaults to `com.chapterflow.ios`. Set it only to override, for example for a beta or enterprise bundle. A set value must be a well-formed reverse-DNS id: two or more dot-separated labels of letters, digits and hyphens. Otherwise the AASA route answers 404 instead of falling back to the default. Provisioned like `IOS_APP_TEAM_ID`: `_deploy-app.yml` passes `${{ vars.IOS_APP_BUNDLE_ID \|\| secrets.IOS_APP_BUNDLE_ID }}`. |
+| `NEXT_PUBLIC_IOS_APP_STORE_URL` | O | local/build | App Store URL rendered as an "Open in the App Store" CTA on the app-link interstitial pages (`components/applink/AppLinkInterstitial.tsx`). Two of them are the fallbacks for the claimed paths (`/pair/accept/{code}`, `/review`). `/gift/{code}` also renders it, but it is a plain web page and is not claimed. Inlined at build (`NEXT_PUBLIC_*`). When it is unset, the interstitials show a quiet "coming soon" line instead. |
 
 ---
 

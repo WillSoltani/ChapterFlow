@@ -3319,9 +3319,28 @@ nativeContractOperationDefinitions.push(
     iosModels: ["PairsListResponse", "ReadingPair"],
     cacheNotes: "No client cache was observed.",
     idempotencyNotes: "Safe authenticated read.",
-    responseBody: json({ pair: null, partner: null }),
+    optionality:
+      "pair and partner are both null with no active pair. partner.currentStreak, booksInProgress and lastActiveDate are nullable and follow the partner's settings.privacy.publicProfile toggles in partner.visibility (V1-02, OD-33): a hidden figure is null with its flag false, a failed read is null with its flag true, never 0; lastActiveDate follows showStreak. Older deployed responses omit visibility.",
+    responseBody: json({
+      pair: {
+        userId: "user-1",
+        partnerId: "partner-1",
+        pairedAt: "2026-09-01T00:00:00.000Z",
+        status: "active",
+        createdAt: "2026-09-01T00:00:00.000Z",
+        updatedAt: "2026-09-01T00:00:00.000Z",
+      },
+      partner: {
+        displayName: "Sam",
+        currentStreak: 12,
+        booksInProgress: null,
+        lastActiveDate: "2026-09-30",
+        visibility: { showStreak: true, showBooksFinished: false },
+      },
+    }),
     responseSources: [
       { path: "app/app/api/book/_lib/pair-repo.ts", role: "response_builder" },
+      { path: "app/app/api/book/_lib/pair-partner-core.ts", role: "response_builder" },
     ],
     authority: { classification: "private_data", pointers: ["/pair"] },
   })

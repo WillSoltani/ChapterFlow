@@ -25,7 +25,9 @@
  * The list below is reviewable data. Reserved tokens stop staff or brand
  * impersonation; objectionable tokens are profanity and slurs. Names that are
  * also ordinary given names or surnames are left out on purpose, because the
- * filter cannot tell them apart from the insult.
+ * filter cannot tell them apart from the insult (OWNER_DECISIONS §F removed the
+ * two that were a common surname and a common nickname; moderation reports
+ * handle those cases).
  */
 import { BookApiError } from "./errors";
 
@@ -57,7 +59,6 @@ export const OBJECTIONABLE_DISPLAY_NAME_TOKENS: readonly string[] = [
   "chink",
   "cocksucker",
   "cunt",
-  "dyke",
   "fag",
   "faggot",
   "fuck",
@@ -65,7 +66,6 @@ export const OBJECTIONABLE_DISPLAY_NAME_TOKENS: readonly string[] = [
   "fucking",
   "gook",
   "hitler",
-  "kike",
   "motherfucker",
   "nazi",
   "nigga",

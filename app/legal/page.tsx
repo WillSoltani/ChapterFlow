@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from "@/lib/legal-entity";
 export const metadata: Metadata = {
   title: "Legal & Policies | ChapterFlow",
   description:
-    "ChapterFlow terms, privacy, billing, cookie, copyright, and data-rights policies.",
+    "ChapterFlow terms, privacy, billing, conduct, cookie, copyright, and data-rights policies.",
 };
 
 const POLICY_LINKS = [
@@ -23,6 +23,11 @@ const POLICY_LINKS = [
     href: "/legal/refund",
     title: "Refund & Cancellation Policy",
     description: "How free trials, billing, cancellation, and refunds work.",
+  },
+  {
+    href: "/legal/conduct",
+    title: "Code of Conduct",
+    description: "What is not allowed on ChapterFlow, and how to report or block someone.",
   },
   {
     href: "/legal/cookies",

@@ -7,6 +7,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { BookApiError } from "./errors";
 import {
   BLOCKED_DISPLAY_NAME_TOKENS,
@@ -142,4 +143,33 @@ test("token variants are lowercase letter runs", () => {
     for (const token of tokens) assert.match(token, /^[\p{L}\p{N}]+$/u);
   }
   assert.ok(variants.some((tokens) => tokens.includes("admin")));
+});
+
+// W2-BE-WEB-LEGAL stage 4 (V1-04; OWNER_DECISIONS §F "Display-name block list:
+// ... removed"). The two entries that are also a common surname (Dyke) and a
+// common Spanish nickname for Enrique (Kike) are no longer blocked. The rest of
+// the list is pinned by digest (sorted, newline-joined) so this test never
+// spells the remaining entries out, and any other edit to the list fails here.
+function listDigest(list: readonly string[]): string {
+  return createHash("sha256").update([...list].sort().join("\n")).digest("hex");
+}
+
+test("the surname and nickname removed by the owner decision are accepted as display names", () => {
+  for (const name of ["Dyke", "Greg Dyke", "DYKE", "Kike", "Kike Hernández", "kike_reads"]) {
+    assert.equal(isDisplayNameAllowed(name), true, `${name} is accepted`);
+    assert.doesNotThrow(() => assertDisplayNameAllowed(name));
+  }
+});
+
+test("every other block-list entry is kept: the lists are otherwise unchanged", () => {
+  assert.equal(OBJECTIONABLE_DISPLAY_NAME_TOKENS.length, 34);
+  assert.equal(
+    listDigest(OBJECTIONABLE_DISPLAY_NAME_TOKENS),
+    "6a2b67f5fbf1af9b366737cfa6eec0f2aaa9e922cfc9e2a70aa6454a2b92fb34",
+  );
+  assert.equal(RESERVED_DISPLAY_NAME_TOKENS.length, 10);
+  assert.equal(
+    listDigest(RESERVED_DISPLAY_NAME_TOKENS),
+    "54eacec5eed1e64b6cbf286f5faeb49c036b7eeca4494bb828036e117751b403",
+  );
 });
