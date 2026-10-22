@@ -105,10 +105,11 @@ email and enforced visually, not automatically: `/book/admin/reports` flags a
 `received` report as overdue once it has been open more than 24 hours. Closed
 reports are never flagged overdue. A `received` report whose filing time cannot
 be parsed is neither overdue nor not overdue: its age is unknown
-(`isReportOverdue` returns `null`). The row shows "unknown age", carries no
-Overdue badge, and is not counted in the overdue total. The queue's summary line
-does not yet count such rows, so it can still read "none overdue" while one row
-shows "unknown age"; read the row ages, not only the summary.
+(`isReportOverdue` returns `null`). The row shows "unknown age" and carries no
+Overdue badge. The queue's summary line counts such rows separately
+(`countOverdue` returns the overdue and unknown-age tallies) and says
+"overdue status unknown for N reports with an unreadable filing time"; it
+never reads "none overdue" while a loaded row has an unknown age.
 
 **The admin queue page**, `/book/admin/reports` (inside the existing admin
 shell, gated the same as every other admin route —

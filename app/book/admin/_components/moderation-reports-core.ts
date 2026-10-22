@@ -49,44 +49,77 @@ export function isReportOverdue(
   return nowMs - createdAtMs > OVERDUE_WINDOW_MS;
 }
 
-/** Counts reports KNOWN to be overdue; a report whose age is unknown is not counted. */
+/**
+ * What a page of reports says about the 24-hour target: how many are KNOWN to
+ * be overdue and how many have an age that could not be read. A row in neither
+ * count is definitely not overdue.
+ */
+export type OverdueTally = { readonly overdue: number; readonly unknown: number };
+
+/**
+ * Tallies the loaded reports. A `received` report whose `createdAt` does not
+ * parse is counted under `unknown`, never silently dropped: dropping it is how
+ * a summary line comes to read "none overdue" while a row shows "unknown age"
+ * (V0-09 B, unknown is not empty).
+ */
 export function countOverdue(
   reports: ReadonlyArray<{ status: ModerationReportStatus; createdAt: string }>,
   now: Date | number = Date.now(),
-): number {
-  return reports.reduce((count, report) => (isReportOverdue(report, now) === true ? count + 1 : count), 0);
+): OverdueTally {
+  let overdue = 0;
+  let unknown = 0;
+  for (const report of reports) {
+    const state = isReportOverdue(report, now);
+    if (state === true) overdue += 1;
+    else if (state === null) unknown += 1;
+  }
+  return { overdue, unknown };
 }
 
 /**
  * A one-line, honest summary of the currently loaded page. Deliberately never
  * states a total while more rows remain unloaded (`hasMore`), and never
- * claims "none overdue" for rows it has not seen yet — unknown is not empty
- * (targets G/H, invariant 21).
+ * claims "none overdue" for rows it has not seen yet or whose age it could not
+ * read: unknown is not empty (targets G/H, invariant 21, V0-09 B).
+ *
+ * `overdueCount` is a bare count of known-overdue rows, or the
+ * {@link OverdueTally} from {@link countOverdue}, which also carries the rows
+ * whose age is unknown.
  */
 export function queueSummaryText(params: {
   visibleCount: number;
-  overdueCount: number;
+  overdueCount: number | OverdueTally;
   hasMore: boolean;
 }): string {
-  const { visibleCount, overdueCount, hasMore } = params;
+  const { visibleCount, hasMore } = params;
+  const overdue = typeof params.overdueCount === "number" ? params.overdueCount : params.overdueCount.overdue;
+  const unknown = typeof params.overdueCount === "number" ? 0 : params.overdueCount.unknown;
 
   const countPart = hasMore ? `${visibleCount}+ reports loaded` : `${visibleCount} reports`;
 
-  let overduePart: string;
-  if (overdueCount > 0) {
+  const parts: string[] = [];
+  if (overdue > 0) {
     // A positive count is a floor, never an overclaim, whether or not more
-    // pages remain — at least this many are overdue.
-    overduePart = `${overdueCount} overdue`;
-  } else if (hasMore) {
-    // Zero overdue AMONG WHAT'S LOADED does not mean nothing is overdue —
+    // pages remain: at least this many are overdue.
+    parts.push(`${overdue} overdue`);
+  }
+  if (unknown > 0) {
+    // A row whose filing time cannot be read is neither overdue nor not
+    // overdue, so the line must say so rather than count it as fine.
+    parts.push(
+      `overdue status unknown for ${unknown} ${unknown === 1 ? "report" : "reports"} with an unreadable filing time`,
+    );
+  }
+  if (hasMore) {
+    // Zero overdue AMONG WHAT'S LOADED does not mean nothing is overdue:
     // reports still unloaded are unknown, not empty.
-    overduePart = "overdue status unknown for reports not yet loaded";
-  } else {
-    overduePart = "none overdue";
+    if (overdue === 0 && unknown === 0) parts.push("overdue status unknown for reports not yet loaded");
+  } else if (overdue === 0 && unknown === 0) {
+    parts.push("none overdue");
   }
 
   const tail = hasMore ? " More reports are not loaded." : "";
-  return `${countPart} (${overduePart}).${tail}`;
+  return `${countPart} (${parts.join("; ")}).${tail}`;
 }
 
 /**
