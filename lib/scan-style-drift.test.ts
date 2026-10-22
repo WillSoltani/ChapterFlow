@@ -49,9 +49,9 @@ const SCANNER = join(ROOT, "scripts/ci/scan-style-drift.mjs");
 /** Environment for a child process with every GIT_* override removed, so a git
  *  hook or worktree parent can never redirect a sandbox repo at the real one. */
 function cleanGitEnv(): NodeJS.ProcessEnv {
-  const env: NodeJS.ProcessEnv = {};
-  for (const [key, value] of Object.entries(process.env)) {
-    if (!key.startsWith("GIT_")) env[key] = value;
+  const env: NodeJS.ProcessEnv = { ...process.env };
+  for (const key of Object.keys(env)) {
+    if (key.startsWith("GIT_")) delete env[key];
   }
   return env;
 }
