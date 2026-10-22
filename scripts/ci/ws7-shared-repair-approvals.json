@@ -752,6 +752,22 @@
         "fix/ws6-012-pr2-block-all",
         "docs/architecture/content-bucket-public-access-rollout.md"
       ]
+    },
+    {
+      "recordId": "9a072e9c2487303562b8005425c575a84120aaa0d217b92b64e161e165e70658",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/fsrs.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "b6686bf4a527022c56c813e4a418f59f23818d853b68b0040ae100bcf15cc6e8",
+      "repairedBlobSha256": "b09b6a37069cc02a1dfb7fdbeafd50601becf2a3b13901e037980a8e561478eb",
+      "evidenceRefs": [
+        "ChapterFlow-S-Tier-Plan/state/waves/OWNER_DECISIONS.md section M (2026-10-22): owner approval of the V3-04 relabel of fsrs.ts (comment-only; algorithm unchanged, fsrs.test.ts vectors green)",
+        "ChapterFlow-S-Tier-Plan/state/waves/wave-4/W4-BE-FOLLOWUPS.report.md section 5 finding 1",
+        "w4/be-followups@95e7475e8 fix(copy): label the scheduler FSRS-style, never FSRS-5 (V3-04)"
+      ]
     }
   ]
 }
