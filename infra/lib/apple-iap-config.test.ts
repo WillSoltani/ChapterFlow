@@ -1,8 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import {
   assertAppleIapDeploymentConfig,
   shouldAssertAppleIapDeploymentConfig,
+  validateApplePushConfig,
   validateAppleIapDeploymentConfig,
 } from "./apple-iap-config";
 
@@ -195,4 +200,292 @@ test("backend-only CDK paths skip frontend Apple validation", () => {
   assert.equal(shouldAssertAppleIapDeploymentConfig(undefined), false);
   assert.equal(shouldAssertAppleIapDeploymentConfig("0"), false);
   assert.equal(shouldAssertAppleIapDeploymentConfig("1"), true);
+});
+
+// V1-01: Apple push configuration is prod-blocking behind an explicit opt-in.
+const PUSH_FULL = {
+  APNS_KEY_ID: "ABC123DEFG",
+  APNS_TEAM_ID: "TEAM123456",
+  APNS_AUTH_KEY: "multi-line\\nPUSHSECRETVALUE\\nsentinel",
+  APNS_BUNDLE_ID: "com.chapterflow.ios",
+  IOS_APP_TEAM_ID: "TEAM123456",
+};
+
+/** Capture console.warn output while `fn` runs. */
+function captureWarnings(fn: () => void): string[] {
+  const original = console.warn;
+  const lines: string[] = [];
+  console.warn = (...args: unknown[]) => {
+    lines.push(args.map(String).join(" "));
+  };
+  try {
+    fn();
+  } finally {
+    console.warn = original;
+  }
+  return lines;
+}
+
+test("with the opt-in set and APNS_KEY_ID missing, prod throws", () => {
+  const { APNS_KEY_ID: _omitted, ...withoutKeyId } = PUSH_FULL;
+  assert.throws(
+    () =>
+      assertAppleIapDeploymentConfig("prod", {
+        ...VALID,
+        ...withoutKeyId,
+        APPLE_IAP_ENFORCE_PUSH_CONFIG: "1",
+      }),
+    /E_APNS_KEY_ID_MISSING/,
+  );
+});
+
+test("with the opt-in set, every one of the five names blocks prod on its own", () => {
+  for (const name of Object.keys(PUSH_FULL) as Array<keyof typeof PUSH_FULL>) {
+    const env = { ...VALID, ...PUSH_FULL, APPLE_IAP_ENFORCE_PUSH_CONFIG: "1" };
+    delete (env as Record<string, string>)[name];
+    assert.throws(
+      () => assertAppleIapDeploymentConfig("prod", env),
+      new RegExp(`E_${name}_MISSING`),
+      `${name} missing blocks prod`,
+    );
+  }
+});
+
+test("with the opt-in set and a whitespace-only value, prod throws (blank is missing)", () => {
+  assert.throws(
+    () =>
+      assertAppleIapDeploymentConfig("prod", {
+        ...VALID,
+        ...PUSH_FULL,
+        APNS_AUTH_KEY: "   ",
+        APPLE_IAP_ENFORCE_PUSH_CONFIG: "1",
+      }),
+    /E_APNS_AUTH_KEY_MISSING/,
+  );
+});
+
+test("with the opt-in set and everything present, prod does not throw and does not warn", () => {
+  const warnings = captureWarnings(() =>
+    assertAppleIapDeploymentConfig("prod", {
+      ...VALID,
+      ...PUSH_FULL,
+      APPLE_IAP_ENFORCE_PUSH_CONFIG: "1",
+    }),
+  );
+  assert.deepEqual(warnings, []);
+});
+
+test("without the opt-in, prod does not throw", () => {
+  // D-guard: passes at base (where nothing is checked) and at HEAD.
+  for (const flag of [undefined, "", "0"]) {
+    assert.doesNotThrow(() =>
+      assertAppleIapDeploymentConfig("prod", {
+        ...VALID,
+        ...(flag === undefined ? {} : { APPLE_IAP_ENFORCE_PUSH_CONFIG: flag }),
+      }),
+    );
+  }
+});
+
+test("without the opt-in, prod warns with issue codes and never prints a value", () => {
+  const warnings = captureWarnings(() =>
+    assertAppleIapDeploymentConfig("prod", {
+      ...VALID,
+      APNS_KEY_ID: "ABC123DEFG",
+      APNS_AUTH_KEY: PUSH_FULL.APNS_AUTH_KEY,
+    }),
+  );
+  assert.equal(warnings.length, 1);
+  const warning = warnings[0]!;
+  for (const code of [
+    "E_APNS_TEAM_ID_MISSING",
+    "E_APNS_BUNDLE_ID_MISSING",
+    "E_IOS_APP_TEAM_ID_MISSING",
+  ]) {
+    assert.match(warning, new RegExp(code));
+  }
+  assert.doesNotMatch(warning, /E_APNS_KEY_ID_MISSING|E_APNS_AUTH_KEY_MISSING/);
+  assert.doesNotMatch(warning, /ABC123DEFG|PUSHSECRETVALUE/);
+  assert.match(warning, /APPLE_IAP_ENFORCE_PUSH_CONFIG=1/);
+});
+
+test("without the opt-in and a complete push config, prod is silent", () => {
+  const warnings = captureWarnings(() =>
+    assertAppleIapDeploymentConfig("prod", { ...VALID, ...PUSH_FULL }),
+  );
+  assert.deepEqual(warnings, []);
+});
+
+test("dev and staging never block on push config, even with the opt-in", () => {
+  for (const deploymentEnvironment of ["dev", "staging"]) {
+    for (const flag of [undefined, "1", "bogus"]) {
+      assert.doesNotThrow(() =>
+        assertAppleIapDeploymentConfig(deploymentEnvironment, {
+          ...VALID,
+          ...(flag === undefined ? {} : { APPLE_IAP_ENFORCE_PUSH_CONFIG: flag }),
+        }),
+      );
+    }
+  }
+});
+
+test("a misspelled opt-in value fails closed in prod, not silently off", () => {
+  assert.throws(
+    () =>
+      assertAppleIapDeploymentConfig("prod", {
+        ...VALID,
+        ...PUSH_FULL,
+        APPLE_IAP_ENFORCE_PUSH_CONFIG: "true",
+      }),
+    /E_APPLE_IAP_ENFORCE_PUSH_CONFIG_INVALID/,
+  );
+});
+
+test("an invalid IAP config still throws first and reports the IAP codes with the opt-in set", () => {
+  assert.throws(
+    () =>
+      assertAppleIapDeploymentConfig("prod", {
+        APPLE_IAP_ENFORCE_PUSH_CONFIG: "1",
+      }),
+    /E_APPLE_IAP_BUNDLE_ID_INVALID.*E_APNS_KEY_ID_MISSING/,
+  );
+});
+
+test("the workflow presence report is the source of truth when it is defined", () => {
+  // The CDK process never holds APNS_*; the pre-CDK step reports names only.
+  assert.deepEqual(
+    validateApplePushConfig({ IOS_APP_TEAM_ID: "TEAM123456", APPLE_PUSH_CONFIG_MISSING: "" }),
+    [],
+  );
+  assert.deepEqual(
+    validateApplePushConfig({
+      IOS_APP_TEAM_ID: "TEAM123456",
+      APPLE_PUSH_CONFIG_MISSING: "APNS_AUTH_KEY, APNS_KEY_ID",
+    }),
+    ["E_APNS_KEY_ID_MISSING", "E_APNS_AUTH_KEY_MISSING"],
+  );
+  assert.throws(
+    () =>
+      assertAppleIapDeploymentConfig("prod", {
+        ...VALID,
+        IOS_APP_TEAM_ID: "TEAM123456",
+        APPLE_IAP_ENFORCE_PUSH_CONFIG: "1",
+        APPLE_PUSH_CONFIG_MISSING: "APNS_KEY_ID",
+      }),
+    /E_APNS_KEY_ID_MISSING/,
+  );
+  assert.doesNotThrow(() =>
+    assertAppleIapDeploymentConfig("prod", {
+      ...VALID,
+      IOS_APP_TEAM_ID: "TEAM123456",
+      APPLE_IAP_ENFORCE_PUSH_CONFIG: "1",
+      APPLE_PUSH_CONFIG_MISSING: "",
+    }),
+  );
+});
+
+test("an unrecognised name in the presence report is an issue, never treated as present", () => {
+  assert.deepEqual(
+    validateApplePushConfig({
+      IOS_APP_TEAM_ID: "TEAM123456",
+      APPLE_PUSH_CONFIG_MISSING: "APNS_NOPE",
+    }),
+    ["E_APPLE_PUSH_CONFIG_PRESENCE_UNRECOGNISED"],
+  );
+});
+
+test("validateAppleIapDeploymentConfig itself is unchanged by push config", () => {
+  assert.deepEqual(validateAppleIapDeploymentConfig(VALID), []);
+});
+
+// The deploy workflow half of V1-01. The CDK step cannot hold the APNs secrets
+// (runtime-secrets-sync.test.ts), so a pre-CDK step reports presence by name.
+const DEPLOY_APP = fs.readFileSync(
+  path.resolve(__dirname, "../../.github/workflows/_deploy-app.yml"),
+  "utf8",
+);
+
+function stepBody(workflow: string, name: string): string {
+  const lines = workflow.split("\n");
+  const start = lines.findIndex((line) => line.trim() === `- name: ${name}`);
+  assert.ok(start >= 0, `_deploy-app.yml has the step "${name}"`);
+  const stepIndent = lines[start]!.indexOf("-");
+  const body: string[] = [];
+  for (const line of lines.slice(start + 1)) {
+    if (line.trim() !== "" && line.search(/\S/) <= stepIndent) break;
+    body.push(line);
+  }
+  return body.join("\n");
+}
+
+test("_deploy-app reports push config presence in its own step, before CDK, by name only", () => {
+  const presence = stepBody(DEPLOY_APP, "Report Apple push configuration presence");
+  for (const name of ["APNS_KEY_ID", "APNS_TEAM_ID", "APNS_AUTH_KEY", "APNS_BUNDLE_ID"]) {
+    assert.match(presence, new RegExp(`^\\s+${name}: \\$\\{\\{ secrets\\.${name} \\}\\}$`, "m"));
+  }
+  assert.match(presence, /APPLE_PUSH_CONFIG_MISSING=\$MISSING" >> "\$GITHUB_ENV"/);
+  assert.ok(
+    DEPLOY_APP.indexOf("- name: Report Apple push configuration presence") <
+      DEPLOY_APP.indexOf("- name: CDK deploy frontend stack"),
+    "the presence step runs before CDK",
+  );
+});
+
+test("the CDK step gets the opt-in from vars and still holds no APNS_ secret", () => {
+  const cdk = stepBody(DEPLOY_APP, "CDK deploy frontend stack");
+  assert.match(
+    cdk,
+    /^\s+APPLE_IAP_ENFORCE_PUSH_CONFIG: \$\{\{ vars\.APPLE_IAP_ENFORCE_PUSH_CONFIG \|\| '' \}\}$/m,
+  );
+  assert.doesNotMatch(cdk, /\bAPNS_[A-Z_]+\b/);
+  assert.doesNotMatch(cdk, /APPLE_PUSH_CONFIG_MISSING:/, "the presence value arrives via GITHUB_ENV only");
+});
+
+test("the presence step script writes names, never values, and treats blank as missing", () => {
+  const presence = stepBody(DEPLOY_APP, "Report Apple push configuration presence");
+  const runIndex = presence.split("\n").findIndex((line) => /^\s+run: \|\s*$/.test(line));
+  assert.ok(runIndex >= 0);
+  const script = presence
+    .split("\n")
+    .slice(runIndex + 1)
+    .map((line) => line.replace(/^ {10}/, ""))
+    .join("\n");
+  const run = (values: Record<string, string>) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cf-push-presence-"));
+    try {
+      const githubEnv = path.join(dir, "github-env");
+      fs.writeFileSync(githubEnv, "");
+      const result = spawnSync("bash", ["-c", script], {
+        env: { PATH: process.env.PATH ?? "", GITHUB_ENV: githubEnv, ...values },
+        encoding: "utf8",
+      });
+      assert.equal(result.status, 0, result.stderr);
+      return {
+        githubEnv: fs.readFileSync(githubEnv, "utf8"),
+        output: `${result.stdout}${result.stderr}`,
+      };
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  };
+
+  const none = run({});
+  assert.equal(none.githubEnv, "APPLE_PUSH_CONFIG_MISSING=APNS_KEY_ID,APNS_TEAM_ID,APNS_AUTH_KEY,APNS_BUNDLE_ID\n");
+
+  const partial = run({
+    APNS_KEY_ID: "ABC123DEFG",
+    APNS_TEAM_ID: "   ",
+    APNS_AUTH_KEY: "multi-line\nPUSHSECRETVALUE\nsentinel",
+    APNS_BUNDLE_ID: "com.chapterflow.ios",
+  });
+  assert.equal(partial.githubEnv, "APPLE_PUSH_CONFIG_MISSING=APNS_TEAM_ID\n");
+  assert.doesNotMatch(partial.githubEnv + partial.output, /ABC123DEFG|PUSHSECRETVALUE|com\.chapterflow\.ios/);
+
+  const all = run({
+    APNS_KEY_ID: "k",
+    APNS_TEAM_ID: "t",
+    APNS_AUTH_KEY: "a",
+    APNS_BUNDLE_ID: "b",
+  });
+  assert.equal(all.githubEnv, "APPLE_PUSH_CONFIG_MISSING=\n", "defined-but-empty means all present");
 });
