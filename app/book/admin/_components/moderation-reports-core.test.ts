@@ -33,6 +33,21 @@ test("RED-TEAM (G): a received report older than 24 hours is overdue, closed rep
   }
 });
 
+test("an unparseable createdAt is unknown", () => {
+  // Unknown is not "not overdue" (V0-09 B): the answer is null, so a caller can
+  // tell it apart from a definite false.
+  const bad = { status: "received" as const, createdAt: "not-a-date" };
+  assert.equal(isReportOverdue(bad, NOW), null);
+  assert.equal(isReportOverdue({ ...bad, createdAt: "" }, NOW), null);
+  // A closed report is definitely not overdue whatever its timestamp says.
+  assert.equal(isReportOverdue({ status: "actioned", createdAt: "not-a-date" }, NOW), false);
+  // Known answers stay booleans.
+  assert.equal(isReportOverdue({ status: "received", createdAt: "2026-09-27T00:00:00.000Z" }, NOW), false);
+  // An unknown row is never counted as overdue.
+  assert.equal(countOverdue([bad, { status: "received", createdAt: "2026-09-01T00:00:00.000Z" }], NOW), 1);
+  assert.equal(countOverdue([bad], NOW), 0);
+});
+
 test("countOverdue sums only the received-and-stale rows", () => {
   const reports = [
     { status: "received" as const, createdAt: "2026-09-26T00:00:00.000Z" }, // overdue

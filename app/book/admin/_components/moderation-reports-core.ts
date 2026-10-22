@@ -32,23 +32,29 @@ const OVERDUE_WINDOW_MS = 24 * 60 * 60 * 1000;
  * A `received` report older than 24 hours is overdue. Every closed status
  * (`reviewed`/`dismissed`/`actioned`) is never overdue — it has already been
  * acted on, however late (target G).
+ *
+ * Returns `null` when a `received` report's `createdAt` does not parse: its age
+ * is unknown, and unknown is not "not overdue" (V0-09 B). Callers that only
+ * need a flag may treat `null` as falsy (the Overdue badge stays hidden and
+ * {@link reportAgeText} shows "unknown age"); they must not read it as `false`.
  */
 export function isReportOverdue(
   report: { status: ModerationReportStatus; createdAt: string },
   now: Date | number = Date.now(),
-): boolean {
+): boolean | null {
   if (report.status !== "received") return false;
   const nowMs = typeof now === "number" ? now : now.getTime();
   const createdAtMs = Date.parse(report.createdAt);
-  if (!Number.isFinite(createdAtMs)) return false;
+  if (!Number.isFinite(createdAtMs)) return null;
   return nowMs - createdAtMs > OVERDUE_WINDOW_MS;
 }
 
+/** Counts reports KNOWN to be overdue; a report whose age is unknown is not counted. */
 export function countOverdue(
   reports: ReadonlyArray<{ status: ModerationReportStatus; createdAt: string }>,
   now: Date | number = Date.now(),
 ): number {
-  return reports.reduce((count, report) => (isReportOverdue(report, now) ? count + 1 : count), 0);
+  return reports.reduce((count, report) => (isReportOverdue(report, now) === true ? count + 1 : count), 0);
 }
 
 /**
