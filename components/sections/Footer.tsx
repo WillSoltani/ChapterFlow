@@ -25,7 +25,7 @@ const LEGAL_LINKS = [
 ] as const;
 
 const RESEARCH_FOUNDATIONS =
-  "Ebbinghaus 1885 · Karpicke & Roediger, Science 2008 · Cepeda et al. 2006 · FSRS-5 spaced repetition";
+  "Ebbinghaus 1885 · Karpicke & Roediger, Science 2008 · Cepeda et al. 2006 · FSRS-style spaced repetition";
 
 const linkStyle = {
   color: "var(--cf-recall-ink-soft)",

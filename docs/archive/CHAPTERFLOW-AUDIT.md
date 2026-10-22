@@ -15,7 +15,7 @@
 
 ## 1. What ChapterFlow is
 
-ChapterFlow is a consumer guided-reading / learning product: a catalog of ~70 nonfiction books rendered as a multi-phase **reader** (Summary → Examples → Quiz → Practice) with depth tiers (easy/medium/hard), per-chapter quizzes, spaced-repetition review (FSRS-5), an "Ask the Book" AI chat, audio narration, and a gamified engagement economy (**Insight Points**, streaks, tiers, achievements, referrals, gift codes, reading-partner pairing). It is a **standalone Next.js 15 / React 19 App Router** app, deployed via **OpenNext to AWS Lambda behind CloudFront**, authenticated with **AWS Cognito** (Hosted UI, OAuth2 + PKCE), persisted in a **single-table DynamoDB** store plus an analytics table, with book prose in **S3**, monetized via **Stripe** (Free vs Pro) and AI features on **Anthropic Claude** + **ElevenLabs TTS**.
+ChapterFlow is a consumer guided-reading / learning product: a catalog of ~70 nonfiction books rendered as a multi-phase **reader** (Summary → Examples → Quiz → Practice) with depth tiers (easy/medium/hard), per-chapter quizzes, spaced-repetition review (FSRS-style), an "Ask the Book" AI chat, audio narration, and a gamified engagement economy (**Insight Points**, streaks, tiers, achievements, referrals, gift codes, reading-partner pairing). It is a **standalone Next.js 15 / React 19 App Router** app, deployed via **OpenNext to AWS Lambda behind CloudFront**, authenticated with **AWS Cognito** (Hosted UI, OAuth2 + PKCE), persisted in a **single-table DynamoDB** store plus an analytics table, with book prose in **S3**, monetized via **Stripe** (Free vs Pro) and AI features on **Anthropic Claude** + **ElevenLabs TTS**.
 
 ---
 

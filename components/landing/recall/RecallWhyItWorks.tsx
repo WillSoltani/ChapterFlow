@@ -41,7 +41,7 @@ const RECEIPTS: { finding: string; source: string; year: string; href?: string }
     finding:
       "A modern scheduling algorithm predicts the moment you're about to forget and brings each idea back right then, so you never review more than you need.",
     source: "FSRS · open-source spaced-repetition scheduler",
-    year: "FSRS-5",
+    year: "FSRS-style",
     href: "https://github.com/open-spaced-repetition/fsrs4anki",
   },
 ];

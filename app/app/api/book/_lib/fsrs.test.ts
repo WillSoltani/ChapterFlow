@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
 
 import {
   DEFAULT_DESIRED_RETENTION,
@@ -97,7 +99,7 @@ test("scheduleCard: omitting the target keeps the proven 0.9 default (backward-c
 
 // ── C4: a lapse must never INCREASE stability (post-lapse clamp) ───────────────
 //
-// The raw FSRS-5 forget-stability formula can return S_forget > S_prior for a
+// The raw FSRS-style forget-stability formula can return S_forget > S_prior for a
 // low-difficulty, low-stability card reviewed well overdue (low retrievability).
 // Without the `min(S_forget, S_prior)` clamp, pressing "Again" (rating 1) would
 // schedule the just-failed card FURTHER out than it was before the failure —
@@ -164,4 +166,68 @@ test("scheduleCard: lapse stability is floored at 0.1 — C4", () => {
     lapsed.stability >= 0.1,
     `lapse stability (${lapsed.stability}) must be floored at 0.1`
   );
+});
+
+// ── V3-04: the scheduler is FSRS-style, never labelled with a reference version ─
+//
+// The difficulty update has no linear damping and there is no same-day stability,
+// so labelling it with the reference revision number would be a claim the code
+// does not meet (OD-40: the faithful port is post-launch).
+//
+// SCOPE, stated exactly: this scans the text files (.ts .tsx .js .jsx .mjs .cjs
+// .md .json .css .html .txt .mdx) under app/, components/, lib/ and docs/ of this
+// checkout, case-insensitively, skipping directories named node_modules, .next
+// and any dot-directory, and skipping THIS file (it holds the detector's own
+// claim samples). It does NOT scan tests/, scripts/ (including the scripts/book
+// state), infra/, public/ assets, binary files, or the PLAN repo.
+// Separators it catches between "fsrs" and the digit: whitespace, hyphen, the
+// Unicode hyphens U+2010..U+2015 and U+2212, "&nbsp;", and the HTML entities
+// "&#8209;" / "&#x2011;" that JSX copy uses for a non-breaking hyphen.
+const REFERENCE_VERSION_CLAIM =
+  /fsrs(?:[\s\-\u2010-\u2015\u2212]|&nbsp;|&#8209;|&#x2011;)*5/i;
+const THIS_FILE = "app/app/api/book/_lib/fsrs.test.ts";
+const SCANNED_ROOTS = ["app", "components", "lib", "docs"];
+const SCANNED_EXTENSIONS = /\.(?:tsx?|jsx?|mjs|cjs|mdx?|json|css|html|txt)$/;
+
+function listScannedFiles(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    if (name === "node_modules" || name.startsWith(".")) continue;
+    const full = join(dir, name);
+    const info = statSync(full);
+    if (info.isDirectory()) listScannedFiles(full, out);
+    else if (SCANNED_EXTENSIONS.test(name)) out.push(full);
+  }
+  return out;
+}
+
+test("the claim detector catches every spelling it is scoped to and passes the honest label", () => {
+  for (const claim of [
+    "FSRS-5", "fsrs-5", "FSRS 5", "FSRS5", "FSRS\u20115", "FSRS\u20135 model",
+    "FSRS&#8209;5 model", "FSRS&#x2011;5", "FSRS&nbsp;5",
+  ]) {
+    assert.match(claim, REFERENCE_VERSION_CLAIM, claim);
+  }
+  for (const honest of ["FSRS-style spaced repetition", "FSRS", "fsrs-repo", "FSRS-style model"]) {
+    assert.doesNotMatch(honest, REFERENCE_VERSION_CLAIM, honest);
+  }
+});
+
+test("no source or doc claims FSRS-5 (scope: app/ components/ lib/ docs/ text files, see the comment above)", () => {
+  const root = process.cwd();
+  const files = SCANNED_ROOTS.flatMap((dir) => listScannedFiles(join(root, dir)));
+  // Not vacuous: the scan must have read a real tree, including the scheduler.
+  assert.ok(files.length > 200, `scanned only ${files.length} files`);
+  assert.ok(
+    files.some((f) => relative(root, f) === "app/app/api/book/_lib/fsrs.ts"),
+    "the scan must include the scheduler itself",
+  );
+  const offenders: string[] = [];
+  for (const file of files) {
+    if (relative(root, file) === THIS_FILE) continue;
+    const lines = readFileSync(file, "utf8").split("\n");
+    lines.forEach((line, index) => {
+      if (REFERENCE_VERSION_CLAIM.test(line)) offenders.push(`${relative(root, file)}:${index + 1}`);
+    });
+  }
+  assert.deepEqual(offenders, [], "these lines label the scheduler with a reference version number");
 });

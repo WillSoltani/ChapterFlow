@@ -56,7 +56,7 @@ test("the canonical footer uses Recall links, legal hub coverage, and mobile tou
   assert.match(html, /Ebbinghaus 1885/);
   assert.match(html, /Karpicke &amp; Roediger, Science 2008/);
   assert.match(html, /Cepeda et al\. 2006/);
-  assert.match(html, /FSRS-5 spaced repetition/);
+  assert.match(html, /FSRS-style spaced repetition/);
   assert.doesNotMatch(html, /accent-cyan|SPEC v1\.0|§\d|>Manual</);
 });
 
