@@ -13,7 +13,7 @@ import { CHAPTERFLOW_NAME } from "@/app/_lib/chapterflow-brand";
 export default function LegalLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="min-h-screen"
+      className="cf-legal-scope min-h-screen"
       style={{ background: "var(--cf-page-bg)", color: "var(--cf-text-2)" }}
     >
       <header className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
