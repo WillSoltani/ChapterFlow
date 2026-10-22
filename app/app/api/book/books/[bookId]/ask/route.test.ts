@@ -104,7 +104,7 @@ function freezeClock(iso: string): void {
 }
 
 /** The envelope's code and message; requestId is per-request and not compared. */
-async function envelope(res: Response): Promise<{ code?: string; message?: string }> {
+async function envelope(res: Response): Promise<{ code: string | undefined; message: string | undefined }> {
   const { code, message } = ((await res.json()) as { error?: { code?: string; message?: string } }).error ?? {};
   return { code, message };
 }
