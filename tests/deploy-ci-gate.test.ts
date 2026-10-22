@@ -161,6 +161,54 @@ test("deploy.yml and docs/CI_CD.md no longer claim a dev-validated commit", () =
   assert.match(ciDoc, /require-green-ci\.mjs/, "docs/CI_CD.md names the gate script");
 });
 
+// V1-07. docs/CI_CD.md may claim exactly what scripts/ci/require-green-ci.mjs
+// enforces and no more. At the wave-4 base the ruleset file is NOT applied on
+// GitHub (rulesets = [], main unprotected), applying it is the owner's step, and
+// the gate reads only the file's contexts: the golden-journey integration job,
+// both Playwright smokes and the advisory lint job never gate a deploy.
+function ciJobNames(): string[] {
+  const ciYml = readFileSync(path.join(REPO_ROOT, ".github/workflows/ci.yml"), "utf8");
+  return [...ciYml.matchAll(/^ {4}name: (.+?)\s*$/gm)].map((m) => m[1]!);
+}
+
+test("docs/CI_CD.md claims exactly what require-green-ci.mjs enforces", () => {
+  const ciDoc = readFileSync(path.join(REPO_ROOT, "docs/CI_CD.md"), "utf8");
+  const flat = ciDoc.replace(/\s+/g, " ");
+  const required = readRequiredContexts(RULESET);
+  const jobNames = ciJobNames();
+
+  // Non-vacuous: every required context is a real ci.yml job, and the excluded
+  // set (every other ci.yml job) is derived, not hand-listed.
+  assert.ok(jobNames.length >= required.length, "ci.yml job names were read");
+  for (const context of required) {
+    assert.ok(jobNames.includes(context), `ruleset context "${context}" is a ci.yml job name`);
+  }
+  const excluded = jobNames.filter((name) => !required.includes(name));
+  assert.ok(excluded.length >= 4, `the gate excludes lanes (found ${excluded.join(", ")})`);
+  for (const name of excluded) {
+    assert.ok(flat.includes(name), `docs/CI_CD.md names the excluded lane "${name}"`);
+  }
+
+  // It names the script and the file the script reads.
+  assert.match(flat, /require-green-ci\.mjs/);
+  assert.match(flat, /\.github\/rulesets\/main-branch\.json/);
+
+  // It does not claim branch protection uses the file, that main is protected,
+  // or that a prod deploy ships only a fully CI-green commit.
+  assert.doesNotMatch(flat, /branch protection uses/i);
+  assert.doesNotMatch(flat, /protection must gate/i);
+  assert.doesNotMatch(flat, /ships only a commit that is green in CI/i);
+  assert.doesNotMatch(flat, /there is no second copy/i);
+  assert.doesNotMatch(flat, /\bHard gate\b/i);
+  assert.doesNotMatch(flat, /\b9 required\b/i);
+
+  // It says the ruleset is the owner's step to apply and that the repo cannot
+  // check it, and that the gate does not read the excluded lanes.
+  assert.match(flat, /owner/i);
+  assert.match(flat, /cannot (?:verify|check)[^.]*applied/i);
+  assert.match(flat, /does not read/i);
+});
+
 test("required contexts come from the ruleset file, not a second list", () => {
   const fromRuleset =
     RULESET.rules
