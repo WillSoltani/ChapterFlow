@@ -25,6 +25,8 @@ const CLAIMED_DAY_KEY = "2026-09-28";
 /** When true, createNotification resolves as refused by the actor filter. */
 let actorFilterBlocked = false;
 let releaseShouldFail = false;
+/** When true, createNotification rejects (a genuine delivery error, not a block). */
+let notificationShouldThrow = false;
 
 const getUserActivePair = makeSpy(async (_table: string, _userId: string) =>
   activePartnerId ? { userId: "sender-1", partnerId: activePartnerId, status: "active" } : null,
@@ -39,11 +41,12 @@ const releaseNudgeSent = makeSpy(async (_t: string, _u: string, _p: string, _day
 const isBlockedEitherWay = makeSpy(async (_table: string, a: string, b: string) =>
   blockedPairs.some(([x, y]) => (x === a && y === b) || (x === b && y === a)),
 );
-const createNotification = makeSpy(async (_table: string, _params: Record<string, unknown>) =>
-  actorFilterBlocked
+const createNotification = makeSpy(async (_table: string, _params: Record<string, unknown>) => {
+  if (notificationShouldThrow) throw new Error("dynamo unavailable");
+  return actorFilterBlocked
     ? { created: false, emailSent: false, pushSent: false, blockedByActorFilter: true }
-    : { created: true },
-);
+    : { created: true };
+});
 
 const harness = installRouteHarness({
   "@/app/app/api/book/_lib/account-guard": {
@@ -71,6 +74,7 @@ beforeEach(() => {
   nudgeClaimed = true;
   actorFilterBlocked = false;
   releaseShouldFail = false;
+  notificationShouldThrow = false;
   getUserActivePair.calls.length = 0;
   recordNudgeSent.calls.length = 0;
   releaseNudgeSent.calls.length = 0;
@@ -201,4 +205,32 @@ test("a nudge that IS delivered still answers sent:true and never releases the s
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { sent: true });
   assert.equal(releaseNudgeSent.calls.length, 0);
+});
+
+// ─── V0-09 (C): a failed notification is never reported as sent ─────────────────
+
+test("createNotification throwing answers sent:false", async () => {
+  notificationShouldThrow = true;
+  const response = await nudge();
+  assert.equal(response.status, 503);
+  const body = (await response.json()) as { sent?: unknown; error?: { code?: string } };
+  assert.notEqual(body.sent, true, "a failed delivery must never answer sent:true");
+  assert.equal(body.sent, undefined, "the failure uses the route's error envelope, not a success body");
+  assert.equal(body.error?.code, "nudge_unavailable");
+  assert.equal(createNotification.calls.length, 1);
+  assert.equal(releaseNudgeSent.calls.length, 1, "the slot this request claimed is released");
+  assert.deepEqual(
+    releaseNudgeSent.calls[0],
+    ["book-table-test", "sender-1", "partner-1", CLAIMED_DAY_KEY],
+    "exactly the (partner, dayKey) marker THIS request claimed",
+  );
+});
+
+test("a notification failure whose slot release also fails still answers the error, never sent:true", async () => {
+  notificationShouldThrow = true;
+  releaseShouldFail = true;
+  const response = await nudge();
+  assert.equal(response.status, 503);
+  assert.equal((await envelope(response)).code, "nudge_unavailable");
+  assert.equal(releaseNudgeSent.calls.length, 1, "the release was attempted even though it failed");
 });

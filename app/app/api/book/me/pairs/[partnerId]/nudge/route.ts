@@ -60,11 +60,15 @@ export async function POST(req: Request, ctx: Params) {
     // `actorUserId` is the SECOND, independent half of block enforcement:
     // createNotification refuses to fan out to (or from) a blocked party across
     // all three channels even if a nudge ever reached this line without the
-    // check above (e.g. a block placed between that check and here). A genuine
-    // delivery error (not a block refusal) is best-effort — it must not fail the
-    // nudge, since the sender already spent their slot on an attempt that really
-    // happened (CR1-ungated-branch-review-11 covers ONLY the block-refusal case
-    // below, not this pre-existing best-effort catch).
+    // check above (e.g. a block placed between that check and here).
+    //
+    // A genuine delivery error (not a block refusal) is NOT a sent nudge
+    // (V0-09 C): the partner was never notified, so answering `{ sent: true }`
+    // would be a success signal for work that did not happen, and keeping the
+    // slot would burn the sender's one nudge for the day on it. Answer the
+    // route's existing error envelope (the same `bookErr` shape as the
+    // `pair_not_found` 404 above) with a stable code, and release exactly the
+    // slot THIS request claimed, as the block-refusal path below does.
     let result: Awaited<ReturnType<typeof createNotification>>;
     try {
       result = await createNotification(tableName, {
@@ -76,7 +80,17 @@ export async function POST(req: Request, ctx: Params) {
       });
     } catch (err) {
       logger.error("partner_nudge_notification_failed", { partnerId, err });
-      return bookOk({ sent: true });
+      try {
+        await releaseNudgeSent(tableName, user.sub, partnerId, dayKey);
+      } catch (releaseErr) {
+        logger.error("partner_nudge_slot_release_failed", { partnerId, dayKey, err: releaseErr });
+      }
+      return bookErr(
+        req,
+        503,
+        "nudge_unavailable",
+        "The nudge could not be delivered. Please try again.",
+      );
     }
 
     // The actor filter refused delivery (a block landed after the check above
