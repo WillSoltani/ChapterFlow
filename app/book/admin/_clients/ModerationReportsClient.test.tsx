@@ -364,3 +364,45 @@ test("invariant 21: a failed tab-switch load never shows the previous tab's stal
     assert.doesNotMatch(issuedUrl, /cursor=/);
   }
 });
+
+// ─── V0-09 B5: the production call site of the queue summary ───────────────
+
+const UNKNOWN_AGE_SUMMARY = /overdue status unknown for 1 report with an unreadable filing time/;
+
+test("V0-09 B5: the rendered summary names a received row whose filing time is unreadable, never 'none overdue'", async () => {
+  handler = async () =>
+    envelope(200, {
+      status: "received",
+      reports: [{ ...REPORT_A, reportId: "report-bad-time", createdAt: "not-a-date" }],
+      nextCursor: null,
+    });
+  stubFetch();
+
+  render(<ModerationReportsClient />);
+  await waitFor(() => assert.ok(screen.getByText("report-bad-time")));
+
+  const summary = screen.getByText(/^1 reports? \(/);
+  assert.match(summary.textContent ?? "", UNKNOWN_AGE_SUMMARY);
+  assert.doesNotMatch(summary.textContent ?? "", /none overdue/i);
+});
+
+test("V0-09 B5: a readable, not-overdue row next to an unreadable one does not turn the summary into 'none overdue'", async () => {
+  handler = async () =>
+    envelope(200, {
+      status: "received",
+      reports: [
+        { ...REPORT_A, reportId: "report-fresh", createdAt: new Date().toISOString() },
+        { ...REPORT_A, reportId: "report-bad-time", createdAt: "not-a-date" },
+      ],
+      nextCursor: null,
+    });
+  stubFetch();
+
+  render(<ModerationReportsClient />);
+  await waitFor(() => assert.ok(screen.getByText("report-bad-time")));
+  assert.ok(screen.getByText("report-fresh"));
+
+  const summary = screen.getByText(/^2 reports \(/);
+  assert.match(summary.textContent ?? "", UNKNOWN_AGE_SUMMARY);
+  assert.doesNotMatch(summary.textContent ?? "", /none overdue/i);
+});
