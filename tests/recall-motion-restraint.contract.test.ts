@@ -54,8 +54,10 @@ test("Recall decorative motion is one-shot, pointer-driven, or static", () => {
   assert.match(sheen[1]!, /animation\s*:\s*rl-sheen\b/);
   assert.doesNotMatch(sheen[1]!, /\binfinite\b/);
 
-  assert.match(hero, /FSRS(?:&#8209;|-)5 model/);
-  assert.doesNotMatch(hero, /FSRS(?:&#8209;|-)5 live/);
+  // V3-04: the static HUD label names the scheduler FSRS-style, never FSRS-5,
+  // and still never says "live".
+  assert.match(hero, /FSRS(?:&#8209;|-)style model/);
+  assert.doesNotMatch(hero, /FSRS(?:&#8209;|-)style live/);
   assert.match(hero, /onPointerMove/);
   assert.match(hero, /onPointerLeave/);
 });

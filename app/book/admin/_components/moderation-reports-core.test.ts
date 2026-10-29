@@ -33,6 +33,24 @@ test("RED-TEAM (G): a received report older than 24 hours is overdue, closed rep
   }
 });
 
+test("an unparseable createdAt is unknown", () => {
+  // Unknown is not "not overdue" (V0-09 B): the answer is null, so a caller can
+  // tell it apart from a definite false.
+  const bad = { status: "received" as const, createdAt: "not-a-date" };
+  assert.equal(isReportOverdue(bad, NOW), null);
+  assert.equal(isReportOverdue({ ...bad, createdAt: "" }, NOW), null);
+  // A closed report is definitely not overdue whatever its timestamp says.
+  assert.equal(isReportOverdue({ status: "actioned", createdAt: "not-a-date" }, NOW), false);
+  // Known answers stay booleans.
+  assert.equal(isReportOverdue({ status: "received", createdAt: "2026-09-27T00:00:00.000Z" }, NOW), false);
+  // An unknown row is never counted as overdue.
+  assert.deepEqual(countOverdue([bad, { status: "received", createdAt: "2026-09-01T00:00:00.000Z" }], NOW), {
+    overdue: 1,
+    unknown: 1,
+  });
+  assert.deepEqual(countOverdue([bad], NOW), { overdue: 0, unknown: 1 });
+});
+
 test("countOverdue sums only the received-and-stale rows", () => {
   const reports = [
     { status: "received" as const, createdAt: "2026-09-26T00:00:00.000Z" }, // overdue
@@ -40,7 +58,53 @@ test("countOverdue sums only the received-and-stale rows", () => {
     { status: "actioned" as const, createdAt: "2000-01-01T00:00:00.000Z" }, // never overdue
     { status: "received" as const, createdAt: "2026-09-01T00:00:00.000Z" }, // overdue
   ];
-  assert.equal(countOverdue(reports, NOW), 2);
+  assert.deepEqual(countOverdue(reports, NOW), { overdue: 2, unknown: 0 });
+});
+
+// ─── V0-09 B: a loaded row of unknown age is never summarised as "none overdue" ──
+
+test("V0-09 B: an unknown-age-only page with nothing left to load never says 'none overdue'", () => {
+  const reports = [{ status: "received" as const, createdAt: "not-a-date" }];
+  const summary = queueSummaryText({
+    visibleCount: reports.length,
+    overdueCount: countOverdue(reports, NOW),
+    hasMore: false,
+  });
+  assert.ok(!/none overdue/i.test(summary), `unknown age must not read as none overdue: ${summary}`);
+  assert.match(summary, /overdue status unknown for 1 report with an unreadable filing time/);
+  assert.match(summary, /^1 reports \(/);
+});
+
+test("V0-09 B: a mixed page states the overdue floor AND the unknown-age rows", () => {
+  const reports = [
+    { status: "received" as const, createdAt: "2026-09-01T00:00:00.000Z" }, // overdue
+    { status: "received" as const, createdAt: "" }, // unknown
+    { status: "received" as const, createdAt: "nope" }, // unknown
+    { status: "received" as const, createdAt: "2026-09-27T11:00:00.000Z" }, // not overdue
+  ];
+  const summary = queueSummaryText({
+    visibleCount: reports.length,
+    overdueCount: countOverdue(reports, NOW),
+    hasMore: true,
+  });
+  assert.ok(!/none overdue/i.test(summary));
+  assert.match(summary, /1 overdue/);
+  assert.match(summary, /overdue status unknown for 2 reports with an unreadable filing time/);
+  assert.match(summary, /4\+ reports loaded/);
+  assert.match(summary, /More reports are not loaded/);
+});
+
+test("V0-09 B: a page of only closed or in-window rows still states a real zero", () => {
+  const reports = [
+    { status: "actioned" as const, createdAt: "not-a-date" }, // closed: definitely not overdue
+    { status: "received" as const, createdAt: "2026-09-27T11:00:00.000Z" },
+  ];
+  const summary = queueSummaryText({
+    visibleCount: reports.length,
+    overdueCount: countOverdue(reports, NOW),
+    hasMore: false,
+  });
+  assert.match(summary, /^2 reports \(none overdue\)\.$/);
 });
 
 // ─── RED-TEAM (H): honest summary ──────────────────────────────────────────

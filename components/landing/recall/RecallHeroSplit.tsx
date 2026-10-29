@@ -20,7 +20,7 @@
  *     DAY chip, a dot riding each line, and live % readouts
  *
  * Materiality: the plate carries a top-left specular sheen, an edge vignette, a
- * whisper of film grain, a static HUD ("FIG.01 · RETENTION" + "FSRS-5 model"),
+ * whisper of film grain, a static HUD ("FIG.01 · RETENTION" + "FSRS-style model"),
  * corner ticks, a one-time scan sweep, and a reflection. The
  * whole hero responds to the pointer with a subtle 3D tilt + parallax (driven by
  * --rl-px/--rl-py CSS vars set on a ref).
@@ -273,7 +273,7 @@ export function RecallHeroSplit() {
               <span>FIG.01 · RETENTION</span>
               <span className="rl-plate-hud-live">
                 <i />
-                FSRS&#8209;5 model
+                FSRS&#8209;style model
               </span>
             </div>
 

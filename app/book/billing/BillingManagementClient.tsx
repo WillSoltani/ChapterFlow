@@ -19,7 +19,9 @@ import {
  * Billing management (/book/billing, reached from /account/billing and
  * /account). Every decision comes from billing-view-core.ts; this component
  * only renders it and performs the two side effects: opening the Stripe portal
- * and retrying the entitlements load. It never offers a purchase.
+ * and retrying the entitlements load. It never offers a purchase, and it has no
+ * back-link to /book/settings, whose upgrade control starts the web checkout
+ * (V2-11, OD-11).
  */
 export function BillingManagementClient() {
   const { billingState, refetch } = useBookEntitlements(true);
@@ -65,14 +67,7 @@ export function BillingManagementClient() {
       style={{ background: "var(--cf-page-bg)", color: "var(--cf-text-2)" }}
     >
       <div className="mx-auto w-full max-w-xl px-4 py-10 sm:py-16">
-        <Link
-          href="/book/settings"
-          className="text-cf-body-sm font-medium underline-offset-4 hover:underline"
-          style={{ color: "var(--cf-text-soft)" }}
-        >
-          ← Settings
-        </Link>
-        <h1 className="mt-6 text-cf-body-lg font-semibold" style={{ color: "var(--cf-text-1)" }}>
+        <h1 className="text-cf-body-lg font-semibold" style={{ color: "var(--cf-text-1)" }}>
           Billing
         </h1>
 

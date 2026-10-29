@@ -86,8 +86,15 @@ respond-by time (both UTC), and a link to `/book/admin/reports` when
 365-day TTL and the reporter's erasure, so it must hold nothing personal — see
 [DATA-RETENTION.md](DATA-RETENTION.md)). A replayed idempotent retry, a 400, a
 429, an auth failure and a 409 `idempotency_in_progress` each send no alert —
-only a genuinely NEW report does. Sending is best-effort and isolated from the
-report: a skipped or failed send never changes the 201 response, and is never
+only a genuinely NEW report does. The alert is sent even when the idempotency
+outcome cannot be stored: if `store.complete` fails twice, `runIdempotent`
+logs `idempotency_complete_failed`, still answers the applied 201, and the
+route still sends the alert for the report it just filed (pinned by the
+"a store.complete throw after a durable report still sends or logs the alert"
+test in `moderation/reports/route.test.ts`); a same-key retry then answers 409
+`idempotency_in_progress` until the reservation goes stale, so it neither files
+nor alerts twice inside that window. Sending is best-effort and isolated from
+the report: a skipped or failed send never changes the 201 response, and is never
 silent — it logs `moderation_report_alert_skipped` (no sender configured) or
 `moderation_report_alert_failed` (the send itself failed or threw), each
 carrying the `reportId` and a reason code, never an email address or a user id
@@ -96,7 +103,13 @@ carrying the `reportId` and a reason code, never an email address or a user id
 **Target response time: 24 hours from the filing time**, stated in the alert
 email and enforced visually, not automatically: `/book/admin/reports` flags a
 `received` report as overdue once it has been open more than 24 hours. Closed
-reports are never flagged overdue.
+reports are never flagged overdue. A `received` report whose filing time cannot
+be parsed is neither overdue nor not overdue: its age is unknown
+(`isReportOverdue` returns `null`). The row shows "unknown age" and carries no
+Overdue badge. The queue's summary line counts such rows separately
+(`countOverdue` returns the overdue and unknown-age tallies) and says
+"overdue status unknown for N reports with an unreadable filing time"; it
+never reads "none overdue" while a loaded row has an unknown age.
 
 **The admin queue page**, `/book/admin/reports` (inside the existing admin
 shell, gated the same as every other admin route —

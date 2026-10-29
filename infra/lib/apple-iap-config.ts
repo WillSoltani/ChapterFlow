@@ -7,7 +7,30 @@ export type AppleIapDeploymentEnv = {
   CHAPTERFLOW_ENV?: string;
   APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED?: string;
   APPLE_IAP_TESTFLIGHT_QA_USER_HASHES?: string;
+  /** Opt-in: exact "1" makes missing push config block a prod deploy. */
+  APPLE_IAP_ENFORCE_PUSH_CONFIG?: string;
+  /** Needed for the AASA file; read directly, it is already in the CDK step env. */
+  IOS_APP_TEAM_ID?: string;
+  /**
+   * Comma-separated APNS_* names the deploy workflow found empty. The CDK
+   * process never receives the APNs secrets (runtime-secrets-sync.test.ts pins
+   * that), so the workflow's pre-CDK step reports presence by name only. When
+   * this is defined (even as ""), it is the source of truth for the APNs set.
+   */
+  APPLE_PUSH_CONFIG_MISSING?: string;
+  APNS_KEY_ID?: string;
+  APNS_TEAM_ID?: string;
+  APNS_AUTH_KEY?: string;
+  APNS_BUNDLE_ID?: string;
 };
+
+/** The APNs credential names whose presence the push config check reports. */
+export const APPLE_PUSH_CONFIG_NAMES = [
+  "APNS_KEY_ID",
+  "APNS_TEAM_ID",
+  "APNS_AUTH_KEY",
+  "APNS_BUNDLE_ID",
+] as const;
 
 const SUBJECT_HASH_PATTERN = /^[0-9a-f]{64}$/;
 
@@ -115,7 +138,48 @@ export function validateAppleIapDeploymentConfig(
   return issues;
 }
 
-/** Fail before CDK creates or updates any resource, in every deployment env. */
+/**
+ * Nonsecret issue codes for the iOS push configuration: the four APNS_*
+ * credentials and the Team ID. Presence only; it never reads a value into a
+ * message. The set is reported whether or not it is enforced, so a caller can
+ * warn on it. An unrecognised name in the workflow's presence report is
+ * reported too, never ignored (unknown is not "present").
+ */
+export function validateApplePushConfig(env: AppleIapDeploymentEnv): string[] {
+  const issues: string[] = [];
+  const missing = new Set<string>();
+  if (env.APPLE_PUSH_CONFIG_MISSING !== undefined) {
+    for (const token of env.APPLE_PUSH_CONFIG_MISSING.split(",")) {
+      const name = token.trim();
+      if (name === "") continue;
+      if ((APPLE_PUSH_CONFIG_NAMES as readonly string[]).includes(name)) {
+        missing.add(name);
+      } else {
+        issues.push("E_APPLE_PUSH_CONFIG_PRESENCE_UNRECOGNISED");
+      }
+    }
+  } else {
+    for (const name of APPLE_PUSH_CONFIG_NAMES) {
+      if ((env[name]?.trim() ?? "") === "") missing.add(name);
+    }
+  }
+  for (const name of APPLE_PUSH_CONFIG_NAMES) {
+    if (missing.has(name)) issues.push(`E_${name}_MISSING`);
+  }
+  if ((env.IOS_APP_TEAM_ID?.trim() ?? "") === "") {
+    issues.push("E_IOS_APP_TEAM_ID_MISSING");
+  }
+  return issues;
+}
+
+/**
+ * Fail before CDK creates or updates any resource, in every deployment env.
+ *
+ * Push config (APNS_* and IOS_APP_TEAM_ID) is prod-blocking only behind the
+ * explicit opt-in APPLE_IAP_ENFORCE_PUSH_CONFIG=1, so a prod deploy before the
+ * owner has supplied the keys still works. Without the opt-in a prod deploy
+ * warns with issue codes only. Dev and staging never block on it.
+ */
 export function assertAppleIapDeploymentConfig(
   deploymentEnvironment: string,
   env: AppleIapDeploymentEnv,
@@ -124,6 +188,20 @@ export function assertAppleIapDeploymentConfig(
     ...env,
     CHAPTERFLOW_ENV: deploymentEnvironment,
   });
+  if (deploymentEnvironment === "prod") {
+    const flag = env.APPLE_IAP_ENFORCE_PUSH_CONFIG?.trim() ?? "";
+    const pushIssues = validateApplePushConfig(env);
+    if (flag !== "" && flag !== "0" && flag !== "1") {
+      issues.push("E_APPLE_IAP_ENFORCE_PUSH_CONFIG_INVALID");
+    } else if (flag === "1") {
+      issues.push(...pushIssues);
+    } else if (pushIssues.length > 0) {
+      console.warn(
+        "Apple push configuration is incomplete and is NOT blocking this prod " +
+          `deploy (set APPLE_IAP_ENFORCE_PUSH_CONFIG=1 to block): ${pushIssues.join(", ")}.`,
+      );
+    }
+  }
   if (issues.length > 0) {
     throw new Error(
       `Refusing to synth the ${deploymentEnvironment} ChapterFlowFrontend stack — ` +

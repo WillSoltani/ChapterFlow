@@ -1052,6 +1052,23 @@ html.transitioning *::after {
   outline-color: var(--cf-recall-accent-ink);
 }
 
+/* Plain legal chrome (V2-01). app/legal/layout.tsx renders neither .landing-dark
+   nor .cf-public-site, so the paper folio's `--accent-cyan: var(--cf-recall-accent-ink)`
+   (above) pointed at a token nothing defined there: the property went invalid at
+   computed-value time and legal links lost their accent and the focus ring fell
+   back to the page text colour. Give the legal scope the same periwinkle-on-paper
+   ink (AA on --cf-paper-field, see tests/public-surface-tokens.contract.test.ts)
+   plus its own 2px focus ring. Scoped to .cf-legal-scope only; no other surface
+   reads it. */
+.cf-legal-scope {
+  --cf-recall-accent-ink: #5265C2;
+}
+
+.cf-legal-scope :focus-visible {
+  outline: 2px solid var(--cf-recall-accent-ink);
+  outline-offset: 2px;
+}
+
 /* Tailwind v4 registers --tw-ring-offset-color via @property with inherits:false,
    so the declaration on the .landing-dark ancestor above does NOT cascade to the
    ring-bearing controls. Set it directly on every descendant (+ pseudo-elements)

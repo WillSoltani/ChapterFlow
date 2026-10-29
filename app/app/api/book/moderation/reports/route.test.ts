@@ -356,3 +356,38 @@ test("RED-TEAM (C): a rejecting alert Promise still answers 201 (belt-and-suspen
   const response = await POST(reportRequest(VALID_BODY, "mutation-isolation-3"));
   assert.equal(response.status, 201);
 });
+
+// ─── V0-09 (A): the alert survives an idempotency store that cannot record ─────
+
+/**
+ * A store whose `complete` always rejects: the report is already durable (the
+ * repo wrote it inside `execute`), but the outcome cannot be stored.
+ * `runIdempotent` retries, logs `idempotency_complete_failed` and still answers
+ * `applied`, so `filedReport` is set and the alert goes out. Before commit
+ * 12c8fad10 the bare `await store.complete` rethrew here, the route answered 5xx
+ * and the alert was skipped silently.
+ */
+class CompleteThrowsStore extends InMemoryIdempotencyStore {
+  completeAttempts = 0;
+
+  override async complete(): Promise<void> {
+    this.completeAttempts += 1;
+    throw new Error("idempotency table unavailable");
+  }
+}
+
+test("a store.complete throw after a durable report still sends or logs the alert", async () => {
+  const store = new CompleteThrowsStore();
+  idempotencyStore = store;
+
+  const response = await POST(reportRequest(VALID_BODY, "mutation-complete-throws-1"));
+
+  assert.equal(response.status, 201, "a report that is durably filed is never answered 5xx");
+  assert.ok(store.completeAttempts >= 1, "the store's complete really was attempted and threw");
+  assert.equal(createModerationReport.calls.length, 1, "exactly one report is filed");
+  assert.equal(sendModerationReportAlert.calls.length, 1, "exactly one alert attempt");
+
+  const filedReportId = ((await response.json()) as { reportId: string }).reportId;
+  const [alertInput] = sendModerationReportAlert.calls[0] as [Record<string, unknown>];
+  assert.equal(alertInput.reportId, filedReportId, "the alert names the report that was filed");
+});
