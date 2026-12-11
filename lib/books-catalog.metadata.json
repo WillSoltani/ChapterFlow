@@ -164,26 +164,24 @@
   },
   {
     "id": "you-cant-hurt-me",
-    "title": "Can't Hurt Me: Master Your Mind and Defy the Odds",
+    "title": "Can't Hurt Me",
     "author": "David Goggins",
     "categories": [
       "Memoir",
-      "Self-Help",
       "Mental Toughness",
-      "Sports"
+      "Self Improvement"
     ],
     "category": "Memoir",
     "tags": [
       "resilience",
-      "self-discipline",
-      "accountability",
+      "discipline",
       "endurance",
-      "military training",
-      "trauma",
-      "identity"
+      "navy seals",
+      "self-accountability",
+      "mindset"
     ],
     "chapterCount": 11,
-    "estimatedMinutes": 132,
+    "estimatedMinutes": 23,
     "icon": "🏃",
     "coverImage": "/book-covers/you-can't-hurt-me.webp",
     "difficulty": "Hard",
@@ -563,17 +561,21 @@
     "title": "Extreme Ownership",
     "author": "Jocko Willink, Leif Babin",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Leadership",
+      "Management",
+      "Mental Toughness"
     ],
-    "category": "Productivity",
+    "category": "Leadership",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "ownership",
+      "teamwork",
+      "accountability",
+      "navy seals",
+      "decision making",
+      "discipline"
     ],
-    "chapterCount": 13,
-    "estimatedMinutes": 156,
+    "chapterCount": 12,
+    "estimatedMinutes": 29,
     "icon": "🪖",
     "coverImage": "/book-covers/extreme-ownership.webp",
     "difficulty": "Hard",
@@ -721,17 +723,22 @@
     "title": "Good to Great",
     "author": "Jim Collins",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Business",
+      "Leadership",
+      "Management",
+      "Strategy"
     ],
-    "category": "Productivity",
+    "category": "Business",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "level 5 leadership",
+      "hedgehog concept",
+      "flywheel",
+      "company culture",
+      "discipline",
+      "strategy"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 108,
+    "estimatedMinutes": 24,
     "icon": "📈",
     "coverImage": "/book-covers/good-to-great.webp",
     "difficulty": "Hard",
@@ -813,20 +820,24 @@
   },
   {
     "id": "how-to-talk-to-anyone",
-    "title": "How to Talk to Anyone: 92 Little Tricks for Big Success in Relationships",
+    "title": "How to Talk to Anyone",
     "author": "Leil Lowndes",
     "categories": [
-      "Productivity",
+      "Communication",
+      "Relationships",
       "Self Improvement"
     ],
-    "category": "Productivity",
+    "category": "Communication",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "small talk",
+      "first impressions",
+      "conversation",
+      "body language",
+      "networking",
+      "rapport"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 141,
+    "estimatedMinutes": 20,
     "icon": "🗣️",
     "coverImage": "/book-covers/how-to-talk-to-anyone.webp",
     "difficulty": "Medium",
@@ -886,16 +897,20 @@
     "author": "Nir Eyal",
     "categories": [
       "Productivity",
+      "Psychology",
       "Self Improvement"
     ],
     "category": "Productivity",
     "tags": [
-      "attention",
       "focus",
-      "habits"
+      "attention",
+      "distraction",
+      "time management",
+      "habits",
+      "technology"
     ],
-    "chapterCount": 30,
-    "estimatedMinutes": 360,
+    "chapterCount": 35,
+    "estimatedMinutes": 75,
     "icon": "🎯",
     "coverImage": "/book-covers/indistractable.webp",
     "difficulty": "Medium",
@@ -903,22 +918,25 @@
   },
   {
     "id": "influence",
-    "title": "Influence, New and Expanded: The Psychology of Persuasion",
-    "author": "Robert B. Cialdini, PhD",
+    "title": "Influence",
+    "author": "Robert Cialdini",
     "categories": [
       "Psychology",
-      "Business",
-      "Self-Help"
+      "Communication",
+      "Business"
     ],
     "category": "Psychology",
     "tags": [
       "persuasion",
-      "influence",
-      "social-psychology",
-      "decision-making"
+      "reciprocity",
+      "social proof",
+      "authority",
+      "scarcity",
+      "commitment",
+      "unity"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 118,
+    "estimatedMinutes": 27,
     "icon": "🧠",
     "coverImage": "/book-covers/influence.webp",
     "difficulty": "Medium",
@@ -1211,25 +1229,25 @@
   },
   {
     "id": "never-split-the-difference",
-    "title": "Never Split the Difference: Negotiating as if Your Life Depended on It",
-    "author": "Chris Voss, Tahl Raz",
+    "title": "Never Split the Difference",
+    "author": "Chris Voss",
     "categories": [
       "Negotiation",
       "Communication",
-      "Business",
-      "Psychology"
+      "Psychology",
+      "Business"
     ],
     "category": "Negotiation",
     "tags": [
       "negotiation",
-      "tactical-empathy",
-      "communication",
-      "bargaining",
-      "conflict",
-      "listening"
+      "tactical empathy",
+      "listening",
+      "persuasion",
+      "calibrated questions",
+      "bargaining"
     ],
     "chapterCount": 10,
-    "estimatedMinutes": 120,
+    "estimatedMinutes": 27,
     "icon": "🤝",
     "coverImage": "/book-covers/never-split-the-difference.webp",
     "difficulty": "Medium",
@@ -1330,20 +1348,25 @@
   },
   {
     "id": "pitch-anything",
-    "title": "Pitch-Anything",
+    "title": "Pitch Anything",
     "author": "Oren Klaff",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Business",
+      "Communication",
+      "Negotiation",
+      "Entrepreneurship"
     ],
-    "category": "Productivity",
+    "category": "Business",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "pitching",
+      "sales",
+      "frame control",
+      "status",
+      "persuasion",
+      "fundraising"
     ],
-    "chapterCount": 11,
-    "estimatedMinutes": 132,
+    "chapterCount": 8,
+    "estimatedMinutes": 21,
     "icon": "🎤",
     "coverImage": "/book-covers/pitch-anything.webp",
     "difficulty": "Medium",
@@ -1380,17 +1403,21 @@
     "title": "Pre-Suasion",
     "author": "Robert Cialdini",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Communication",
+      "Business"
     ],
-    "category": "Productivity",
+    "category": "Psychology",
     "tags": [
+      "persuasion",
       "attention",
-      "focus",
-      "habits"
+      "priming",
+      "framing",
+      "associations",
+      "unity"
     ],
     "chapterCount": 14,
-    "estimatedMinutes": 168,
+    "estimatedMinutes": 36,
     "icon": "🎯",
     "coverImage": "/book-covers/pre-suasion.webp",
     "difficulty": "Medium",
@@ -1401,17 +1428,22 @@
     "title": "Predictably Irrational",
     "author": "Dan Ariely",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Behavioral Economics",
+      "Psychology",
+      "Decision Making"
     ],
-    "category": "Productivity",
+    "category": "Behavioral Economics",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "irrationality",
+      "pricing",
+      "choice",
+      "social norms",
+      "procrastination",
+      "expectations",
+      "honesty"
     ],
-    "chapterCount": 13,
-    "estimatedMinutes": 156,
+    "chapterCount": 15,
+    "estimatedMinutes": 37,
     "icon": "🧪",
     "coverImage": "/book-covers/predictably-irrational.webp",
     "difficulty": "Medium",
@@ -2785,22 +2817,25 @@
   {
     "id": "the-prince",
     "title": "The Prince",
-    "author": "Niccolo Machiavelli",
+    "author": "Niccolò Machiavelli",
     "categories": [
       "Classics",
-      "Political Philosophy",
-      "Leadership"
+      "Leadership",
+      "Strategy",
+      "Philosophy"
     ],
     "category": "Classics",
     "tags": [
-      "statecraft",
       "power",
-      "political realism",
+      "statecraft",
       "leadership",
-      "fortune"
+      "political philosophy",
+      "realism",
+      "fortune",
+      "reputation"
     ],
     "chapterCount": 26,
-    "estimatedMinutes": 312,
+    "estimatedMinutes": 75,
     "icon": "👑",
     "coverImage": "/book-covers/the-prince.webp",
     "difficulty": "Hard",
