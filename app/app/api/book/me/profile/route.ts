@@ -10,7 +10,7 @@ import {
 import { getBookTableName, getBookAnalyticsTableName } from "@/app/app/api/book/_lib/env";
 import {
   getUserProfileItem,
-  putUserProfileItem,
+  updateUserProfileItem,
   getUserSettingsItem,
 } from "@/app/app/api/book/_lib/repo";
 import {
@@ -128,7 +128,7 @@ function cleanUsername(value: unknown): string | undefined {
 
 function cleanMinutes(value: unknown): number | undefined {
   if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
-  return Math.min(240, Math.max(10, Math.round(value)));
+  return Math.min(240, Math.max(5, Math.round(value)));
 }
 
 function cleanReminderTime(value: unknown): string | undefined {
@@ -312,7 +312,6 @@ export async function PATCH(req: Request) {
   return withBookApiErrors(req, async () => {
     const user = await requireActiveBookUser();
     const tableName = await getBookTableName();
-    const existing = await getUserProfileItem(tableName, user.sub);
 
     let bodyRaw: unknown;
     try {
@@ -351,7 +350,6 @@ export async function PATCH(req: Request) {
       );
     }
 
-    const previousProfile = sanitizeProfile(existing?.profile ?? null);
     const sanitizedIncoming = sanitizeProfile(incomingProfile);
 
     // OD-20: every display name written here passes the server-side filter
@@ -361,39 +359,41 @@ export async function PATCH(req: Request) {
       assertDisplayNameAllowed(sanitizedIncoming.displayName);
     }
 
-    // Terms / Code of Conduct acceptance is server-authoritative.
-    // sanitizeProfile drops unknown stored keys (conduct included) and client
-    // input for these fields, so all four are carried forward explicitly from
-    // the stored profile; client-supplied values are ignored.
-    const storedProfile = existing?.profile ?? null;
-    const profile: Record<string, unknown> = carryForwardConsent(
-      { ...previousProfile, ...sanitizedIncoming },
-      storedProfile
-    );
+    // The merge re-runs on a concurrent write, so it only computes; the side
+    // effects below use the values from the attempt that was saved.
+    let completedOnboardingNow = false;
+    const saved = await updateUserProfileItem(tableName, user.sub, (stored) => {
+      const previousProfile = sanitizeProfile(stored);
 
-    const completedOnboardingNow =
-      previousProfile.onboardingCompleted !== true && profile.onboardingCompleted === true;
+      // Terms / Code of Conduct acceptance is server-authoritative.
+      // sanitizeProfile drops unknown stored keys (conduct included) and client
+      // input for these fields, so all four are carried forward explicitly from
+      // the stored profile; client-supplied values are ignored.
+      const profile: Record<string, unknown> = carryForwardConsent(
+        { ...previousProfile, ...sanitizedIncoming },
+        stored
+      );
 
-    // The first onboarding completion stamps Terms acceptance only for a cookie
-    // (web) session, whose sign-up page shows the Terms, and only when none is
-    // recorded. A Bearer-only (native) request never stamps; it records
-    // acceptance through POST /book/me/terms. Conduct is never stamped here.
-    if (completedOnboardingNow) {
-      const stamp = onboardingTermsStamp({
-        authorizationHeader: req.headers.get("authorization"),
-        cookieHeader: req.headers.get("cookie"),
-        storedProfile,
-        now: nowIso(),
-        currentVersion: LEGAL_TERMS_VERSION,
-      });
-      if (stamp) Object.assign(profile, stamp);
-    }
+      completedOnboardingNow =
+        previousProfile.onboardingCompleted !== true && profile.onboardingCompleted === true;
 
-    const saved = await putUserProfileItem(tableName, {
-      userId: user.sub,
-      profile,
-      createdAt: existing?.createdAt,
+      // The first onboarding completion stamps Terms acceptance only for a cookie
+      // (web) session, whose sign-up page shows the Terms, and only when none is
+      // recorded. A Bearer-only (native) request never stamps; it records
+      // acceptance through POST /book/me/terms. Conduct is never stamped here.
+      if (completedOnboardingNow) {
+        const stamp = onboardingTermsStamp({
+          authorizationHeader: req.headers.get("authorization"),
+          cookieHeader: req.headers.get("cookie"),
+          storedProfile: stored,
+          now: nowIso(),
+          currentVersion: LEGAL_TERMS_VERSION,
+        });
+        if (stamp) Object.assign(profile, stamp);
+      }
+      return profile;
     });
+    const profile = saved.profile;
     let riskDevice: Awaited<ReturnType<typeof recordRiskSignals>> | null = null;
     let clearReferralCookie = false;
 

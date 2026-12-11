@@ -18,8 +18,11 @@ const guards = guardStub({ sub: "user-1", email: "user@test" });
 let plan: "PRO" | "FREE" = "FREE";
 let currentCount = 0;
 let reserved = true;
+// main #630: the route refuses books the reader cannot open (403 book_not_accessible)
+// before the cap, so a FREE reader must hold the book in unlockedBookIds to reach it.
+let unlockedBookIds: string[] = ["book-1"];
 
-const getUserEntitlement = makeSpy(async (_t: string, _u: string) => ({ plan }));
+const getUserEntitlement = makeSpy(async (_t: string, _u: string) => ({ plan, unlockedBookIds }));
 const getAiQuestionCount = makeSpy(async (_t: string, _u: string, _day: string) => currentCount);
 const reserveDailyAiQuestionSlot = makeSpy(
   async (_t: string, _u: string, _day: string, _limit: number, _ttl: number) => reserved,
@@ -80,6 +83,7 @@ beforeEach(() => {
   plan = "FREE";
   currentCount = 0;
   reserved = true;
+  unlockedBookIds = ["book-1"];
   for (const spy of [getUserEntitlement, getAiQuestionCount, reserveDailyAiQuestionSlot, getServerEnv, getServerBookPackage, modelStream]) {
     spy.calls.length = 0;
   }
@@ -109,7 +113,11 @@ async function envelope(res: Response): Promise<{ code: string | undefined; mess
   return { code, message };
 }
 
-const QUESTION_LIMIT_5 = { code: "question_limit", message: "Daily question limit reached (5/day)" };
+// The reader wording main #639 gave the 429 (codes and statuses unchanged).
+const QUESTION_LIMIT_5 = {
+  code: "question_limit",
+  message: "You've asked all 5 of today's questions. You can ask more tomorrow.",
+};
 
 test("question_limit carries Retry-After in seconds (fast-path site: the count is already at the cap)", async () => {
   freezeClock("2026-10-22T20:00:00.000Z"); // 4 h before the next UTC midnight
@@ -150,11 +158,28 @@ test("the Pro limit appears in the message and the header still follows the UTC 
   const res = await ask();
   assert.equal(res.status, 429);
   assert.equal(res.headers.get("Retry-After"), String(12 * 3600));
-  assert.equal((await envelope(res)).message, "Daily question limit reached (20/day)");
+  assert.equal(
+    (await envelope(res)).message,
+    "You've asked all 20 of today's questions. You can ask more tomorrow.",
+  );
 });
 
 test("other refusals do not carry Retry-After (the header is question_limit only)", async () => {
   const res = await ask("");
   assert.equal(res.status, 400);
   assert.equal(res.headers.get("Retry-After"), null);
+});
+
+test("a FREE reader asking about a book they have not unlocked gets 403 book_not_accessible, no Retry-After, before any count or content read", async () => {
+  // W8-BE-MAIN-SYNC: pins main #630's access gate next to the campaign's Retry-After.
+  plan = "FREE";
+  unlockedBookIds = [];
+  currentCount = 5; // would be a question_limit if the access gate did not run first
+  const res = await ask();
+  assert.equal(res.status, 403);
+  assert.equal(res.headers.get("Retry-After"), null);
+  assert.equal((await envelope(res)).code, "book_not_accessible");
+  assert.equal(getAiQuestionCount.calls.length, 0, "the question count was not read");
+  assert.equal(getServerBookPackage.calls.length, 0, "no content was loaded");
+  assert.equal(modelStream.calls.length, 0, "Anthropic was not invoked");
 });

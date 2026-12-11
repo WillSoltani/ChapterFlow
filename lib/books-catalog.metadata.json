@@ -51,12 +51,14 @@
     ],
     "category": "Productivity",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "habits",
+      "behavior change",
+      "habit formation",
+      "identity",
+      "systems"
     ],
     "chapterCount": 20,
-    "estimatedMinutes": 259,
+    "estimatedMinutes": 52,
     "icon": "⚛️",
     "coverImage": "/book-covers/atomic-habits.webp",
     "difficulty": "Medium",
@@ -250,20 +252,23 @@
   },
   {
     "id": "crucial-conversations",
-    "title": "Crucial Conversations: Tools for Talking When Stakes Are High",
-    "author": "Joseph Grenny, Kerry Patterson, Ron McMillan, Al Switzler, Emily Gregory",
+    "title": "Crucial Conversations",
+    "author": "Kerry Patterson, Joseph Grenny, Ron McMillan, Al Switzler",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Communication",
+      "Relationships",
+      "Leadership"
     ],
-    "category": "Productivity",
+    "category": "Communication",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "dialogue",
+      "difficult conversations",
+      "conflict",
+      "feedback",
+      "listening"
     ],
     "chapterCount": 10,
-    "estimatedMinutes": 120,
+    "estimatedMinutes": 28,
     "icon": "💬",
     "coverImage": "/book-covers/crucial-conversations.webp",
     "difficulty": "Medium",
@@ -332,10 +337,12 @@
     "tags": [
       "attention",
       "focus",
+      "deep work",
+      "distraction",
       "habits"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 91,
+    "estimatedMinutes": 24,
     "icon": "🧠",
     "coverImage": "/book-covers/deep-work.webp",
     "difficulty": "Medium",
@@ -506,18 +513,19 @@
     "categories": [
       "Productivity",
       "Self Improvement",
-      "Focus"
+      "Decision Making"
     ],
     "category": "Productivity",
     "tags": [
       "essentialism",
       "focus",
       "prioritization",
-      "decision making",
-      "productivity"
+      "saying no",
+      "trade-offs",
+      "decision making"
     ],
     "chapterCount": 20,
-    "estimatedMinutes": 241,
+    "estimatedMinutes": 47,
     "icon": "🎯",
     "coverImage": "/book-covers/essentialism.webp",
     "difficulty": "Medium",
@@ -829,22 +837,19 @@
     "title": "How to Win Friends and Influence People",
     "author": "Dale Carnegie",
     "categories": [
-      "Psychology",
-      "Self-Help",
       "Communication",
-      "Leadership"
+      "Relationships"
     ],
-    "category": "Psychology",
+    "category": "Communication",
     "tags": [
-      "persuasion",
-      "social-skills",
-      "listening",
+      "people skills",
       "influence",
-      "conflict",
-      "criticism"
+      "conversation",
+      "leadership",
+      "persuasion"
     ],
-    "chapterCount": 25,
-    "estimatedMinutes": 312,
+    "chapterCount": 30,
+    "estimatedMinutes": 96,
     "icon": "🤝",
     "coverImage": "/book-covers/how-to-win-friends-and-influence-people.webp",
     "difficulty": "Medium",
@@ -924,17 +929,19 @@
     "title": "Leaders Eat Last",
     "author": "Simon Sinek",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Leadership",
+      "Management"
     ],
-    "category": "Productivity",
+    "category": "Leadership",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "circle of safety",
+      "trust",
+      "company culture",
+      "teamwork",
+      "leadership"
     ],
     "chapterCount": 27,
-    "estimatedMinutes": 324,
+    "estimatedMinutes": 63,
     "icon": "🛡️",
     "coverImage": "/book-covers/leaders-eat-last.webp",
     "difficulty": "Medium",
@@ -1020,10 +1027,12 @@
     "tags": [
       "attention",
       "focus",
-      "habits"
+      "distraction",
+      "energy",
+      "time management"
     ],
-    "chapterCount": 5,
-    "estimatedMinutes": 40,
+    "chapterCount": 7,
+    "estimatedMinutes": 18,
     "icon": "⏳",
     "coverImage": "/book-covers/make-time.webp",
     "difficulty": "Medium",
@@ -1818,21 +1827,22 @@
     "title": "The 48 Laws of Power",
     "author": "Robert Greene",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Strategy",
+      "Psychology"
     ],
-    "category": "Productivity",
+    "category": "Strategy",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "power",
+      "strategy",
+      "influence",
+      "persuasion"
     ],
     "chapterCount": 48,
-    "estimatedMinutes": 576,
-    "icon": "✅",
+    "estimatedMinutes": 189,
+    "icon": "🎯",
     "coverImage": "/book-covers/the-48-laws-of-power.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of power, strategy, influence, persuasion, and psychology with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-5-am-club",
@@ -1892,16 +1902,21 @@
     "title": "The Almanack of Naval Ravikant",
     "author": "Eric Jorgenson",
     "categories": [
-      "Productivity",
+      "Entrepreneurship",
+      "Philosophy",
       "Self Improvement"
     ],
-    "category": "Productivity",
+    "category": "Entrepreneurship",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "wealth",
+      "specific knowledge",
+      "leverage",
+      "judgment",
+      "decision making",
+      "happiness",
+      "peace of mind"
     ],
-    "chapterCount": 6,
+    "chapterCount": 32,
     "estimatedMinutes": 72,
     "icon": "🧭",
     "coverImage": "/book-covers/the-almanack-of-naval-ravikant.webp",
@@ -1955,17 +1970,19 @@
     "title": "The Charisma Myth",
     "author": "Olivia Fox Cabane",
     "categories": [
-      "Productivity",
+      "Communication",
+      "Psychology",
       "Self Improvement"
     ],
-    "category": "Productivity",
+    "category": "Communication",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "charisma",
+      "presence",
+      "body language",
+      "influence"
     ],
     "chapterCount": 13,
-    "estimatedMinutes": 156,
+    "estimatedMinutes": 34,
     "icon": "✨",
     "coverImage": "/book-covers/the-charisma-myth.webp",
     "difficulty": "Medium",
@@ -2319,17 +2336,22 @@
     "title": "The Hard Thing About Hard Things",
     "author": "Ben Horowitz",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Business",
+      "Entrepreneurship",
+      "Leadership",
+      "Management"
     ],
-    "category": "Productivity",
+    "category": "Business",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "startups",
+      "CEO",
+      "management",
+      "leadership",
+      "hard decisions",
+      "company culture"
     ],
-    "chapterCount": 10,
-    "estimatedMinutes": 120,
+    "chapterCount": 9,
+    "estimatedMinutes": 21,
     "icon": "🏢",
     "coverImage": "/book-covers/the-hard-thing-about-hard-things.webp",
     "difficulty": "Hard",
@@ -2391,17 +2413,22 @@
     "title": "The Laws of Human Nature",
     "author": "Robert Greene",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Self Improvement",
+      "Relationships"
     ],
-    "category": "Productivity",
+    "category": "Psychology",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "human nature",
+      "psychology",
+      "empathy",
+      "self-awareness",
+      "emotional intelligence",
+      "character",
+      "influence"
     ],
-    "chapterCount": 19,
-    "estimatedMinutes": 228,
+    "chapterCount": 18,
+    "estimatedMinutes": 45,
     "icon": "🧠",
     "coverImage": "/book-covers/laws-of-human-nature.webp",
     "difficulty": "Hard",
@@ -2722,7 +2749,7 @@
       "organizational habits"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 108,
+    "estimatedMinutes": 23,
     "icon": "🧭",
     "coverImage": "/book-covers/the-power-of-habit.webp",
     "difficulty": "Medium",
@@ -2784,17 +2811,23 @@
     "title": "The Psychology of Money",
     "author": "Morgan Housel",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Personal Finance",
+      "Investing",
+      "Behavioral Economics",
+      "Psychology"
     ],
-    "category": "Productivity",
+    "category": "Personal Finance",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "money",
+      "wealth",
+      "saving",
+      "investing",
+      "risk",
+      "compounding",
+      "behavior"
     ],
-    "chapterCount": 22,
-    "estimatedMinutes": 264,
+    "chapterCount": 21,
+    "estimatedMinutes": 48,
     "icon": "💸",
     "coverImage": "/book-covers/the-psychology-of-money.webp",
     "difficulty": "Medium",
@@ -3055,17 +3088,22 @@
     "title": "Thinking, Fast and Slow",
     "author": "Daniel Kahneman",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Decision Making",
+      "Behavioral Economics"
     ],
-    "category": "Productivity",
+    "category": "Psychology",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "cognitive biases",
+      "intuition",
+      "heuristics",
+      "judgment",
+      "prospect theory",
+      "overconfidence",
+      "risk"
     ],
     "chapterCount": 38,
-    "estimatedMinutes": 458,
+    "estimatedMinutes": 103,
     "icon": "🧠",
     "coverImage": "/book-covers/thinking-fast-and-slow.webp",
     "difficulty": "Hard",
@@ -3076,21 +3114,19 @@
     "title": "Tiny Habits",
     "author": "BJ Fogg",
     "categories": [
+      "Self Improvement",
       "Psychology",
-      "Self-Help",
       "Productivity"
     ],
-    "category": "Psychology",
+    "category": "Self Improvement",
     "tags": [
       "habits",
-      "behavior-change",
+      "behavior design",
       "motivation",
-      "celebration",
-      "anchoring",
-      "prompts"
+      "change"
     ],
     "chapterCount": 8,
-    "estimatedMinutes": 113,
+    "estimatedMinutes": 22,
     "icon": "🌱",
     "coverImage": "/book-covers/tiny-habits.webp",
     "difficulty": "Medium",
@@ -3162,10 +3198,10 @@
       "discomfort",
       "context",
       "baseline",
-      "deception restraint"
+      "limbic system"
     ],
-    "chapterCount": 10,
-    "estimatedMinutes": 120,
+    "chapterCount": 8,
+    "estimatedMinutes": 21,
     "icon": "👁️",
     "coverImage": "/book-covers/what-every-body-is-saying.webp",
     "difficulty": "Medium",

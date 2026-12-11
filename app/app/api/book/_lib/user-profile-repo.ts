@@ -1,4 +1,6 @@
 // This module was split out of repo.ts (WS3-004). Code moved verbatim.
+// Shared with the book pipeline's TypeScript build. A change to this file needs an approval
+// record in scripts/ci/ws7-shared-repair-approvals.json, added in the same pull request.
 
 import {
   GetCommand,
@@ -6,13 +8,13 @@ import {
   UpdateCommand,
 } from "@aws-sdk/lib-dynamodb";
 import { ddbDoc } from "@/app/app/api/_lib/aws";
+import { BookApiError } from "./errors";
 import {
   bookUserPk,
   nowIso,
   profileSk,
 } from "./keys";
 import type { BookUserProfileItem } from "./types";
-import { BookApiError } from "./errors";
 import {
   isConditionalCheckFailed,
   parseRecord,
@@ -22,7 +24,8 @@ import { CONSENT_PROFILE_KEYS, type StoredConsent } from "./terms-consent-core";
 
 export async function getUserProfileItem(
   tableName: string,
-  userId: string
+  userId: string,
+  options?: { consistentRead?: boolean }
 ): Promise<BookUserProfileItem | null> {
   const res = await ddbDoc.send(
     new GetCommand({
@@ -31,6 +34,7 @@ export async function getUserProfileItem(
         PK: bookUserPk(userId),
         SK: profileSk(),
       },
+      ...(options?.consistentRead ? { ConsistentRead: true } : {}),
     })
   );
   const item = res.Item;
@@ -49,24 +53,37 @@ export async function putUserProfileItem(
     userId: string;
     profile: Record<string, unknown>;
     createdAt?: string | undefined;
+    /**
+     * Optimistic-concurrency guard (same rule as putUserSettingsItem): when
+     * provided, the write succeeds only if the stored `updatedAt` still equals
+     * it, or, for `""`, only if no profile row exists yet.
+     */
+    expectedUpdatedAt?: string | undefined;
   }
 ): Promise<BookUserProfileItem> {
   const now = nowIso();
   const createdAt = params.createdAt || now;
-  await ddbDoc.send(
-    new PutCommand({
-      TableName: tableName,
-      Item: {
-        PK: bookUserPk(params.userId),
-        SK: profileSk(),
-        entity: "BOOK_USER_PROFILE",
-        userId: params.userId,
-        profile: params.profile,
-        createdAt,
-        updatedAt: now,
-      },
-    })
-  );
+  const put = new PutCommand({
+    TableName: tableName,
+    Item: {
+      PK: bookUserPk(params.userId),
+      SK: profileSk(),
+      entity: "BOOK_USER_PROFILE",
+      userId: params.userId,
+      profile: params.profile,
+      createdAt,
+      updatedAt: now,
+    },
+  });
+  if (params.expectedUpdatedAt !== undefined) {
+    if (params.expectedUpdatedAt === "") {
+      put.input.ConditionExpression = "attribute_not_exists(PK)";
+    } else {
+      put.input.ConditionExpression = "updatedAt = :expected";
+      put.input.ExpressionAttributeValues = { ":expected": params.expectedUpdatedAt };
+    }
+  }
+  await ddbDoc.send(put);
   return {
     userId: params.userId,
     profile: params.profile,
@@ -76,12 +93,62 @@ export async function putUserProfileItem(
 }
 
 /**
+ * Read-modify-write a user's profile under optimistic concurrency, mirroring
+ * updateUserSettingsItem. `apply` receives the latest stored profile (`{}`
+ * when none exists) and returns the next full profile, or `null` to leave the
+ * row untouched. It runs again after a concurrent write, so callers must keep
+ * it free of side effects; the last call is the one that was saved.
+ */
+export async function updateUserProfileItem(
+  tableName: string,
+  userId: string,
+  apply: (current: Record<string, unknown>) => Record<string, unknown>,
+  maxAttempts?: number
+): Promise<BookUserProfileItem>;
+export async function updateUserProfileItem(
+  tableName: string,
+  userId: string,
+  apply: (current: Record<string, unknown>) => Record<string, unknown> | null,
+  maxAttempts?: number
+): Promise<BookUserProfileItem | null>;
+export async function updateUserProfileItem(
+  tableName: string,
+  userId: string,
+  apply: (current: Record<string, unknown>) => Record<string, unknown> | null,
+  maxAttempts = 4
+): Promise<BookUserProfileItem | null> {
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    // Read the latest row, so a save right after this reader's own previous
+    // save is not mistaken for a conflict.
+    const existing = await getUserProfileItem(tableName, userId, { consistentRead: true });
+    const nextProfile = apply(existing?.profile ?? {});
+    if (nextProfile === null) return existing;
+    try {
+      return await putUserProfileItem(tableName, {
+        userId,
+        profile: nextProfile,
+        createdAt: existing?.createdAt,
+        expectedUpdatedAt: existing?.updatedAt ?? "",
+      });
+    } catch (error: unknown) {
+      if (!isConditionalCheckFailed(error)) throw error;
+      // A concurrent writer won the race; loop to re-read and re-apply.
+    }
+  }
+  throw new BookApiError(
+    409,
+    "profile_write_conflict",
+    "Your profile changed somewhere else at the same time. Please try again."
+  );
+}
+
+/**
  * Records Terms / Code of Conduct consent by writing ONLY the consent
  * attributes inside the `profile` map (plus the item's `updatedAt`), never the
  * rest of the profile, so a consent write cannot clobber a concurrent edit of
- * other profile fields. (The reverse race, a profile PATCH's blind put that read
- * the profile before this write, is the PATCH's; it carries consent forward
- * from what it read.)
+ * other profile fields. (The profile PATCH saves through updateUserProfileItem,
+ * a whole-profile write conditional on the same updatedAt that carries consent
+ * forward from the row it read, so neither writer clobbers the other.)
  *
  * `decide` receives the stored profile (`{}` when there is no item) and returns
  * the consent attributes to set, or `null` for no write. Only the four consent
@@ -170,6 +237,6 @@ export async function updateUserProfileConsent(
   throw new BookApiError(
     409,
     "profile_write_conflict",
-    "Your profile was updated at the same time. Please retry."
+    "Your profile changed somewhere else at the same time. Please try again."
   );
 }

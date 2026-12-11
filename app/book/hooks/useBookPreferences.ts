@@ -801,11 +801,84 @@ function applyOnboardingDefaults(settings: Record<string, unknown>): Record<stri
   return { ...settings, extended: ext, reading };
 }
 
+export type PreferencesSaveStatus = "idle" | "saving" | "saved" | "error";
+
+// Browsers cap keepalive request bodies at 64 KB; stay under it.
+const KEEPALIVE_MAX_BODY_CHARS = 60_000;
+
+/**
+ * SHELL-06 / DATA-11: the header theme switch and other tabs write the theme
+ * fields of the shared preferences key directly. Returns `prev` with those
+ * fields taken from the stored copy, or `prev` itself when nothing differs.
+ */
+function mergeStoredThemeSubset(prev: BookPreferencesState, raw: string | null): BookPreferencesState {
+  const isObject = (v: unknown): v is Record<string, unknown> =>
+    typeof v === "object" && v !== null && !Array.isArray(v);
+  let stored: unknown;
+  try {
+    stored = raw ? JSON.parse(raw) : null;
+  } catch {
+    return prev;
+  }
+  if (!isObject(stored)) return prev;
+  const appearance = isObject(stored.appearance) ? stored.appearance : {};
+  const accessibility = isObject(stored.accessibility) ? stored.accessibility : {};
+  const extended = isObject(stored.extended) ? stored.extended : {};
+
+  const theme =
+    appearance.theme === "light" || appearance.theme === "dark" || appearance.theme === "system"
+      ? appearance.theme
+      : prev.appearance.theme;
+  const reducedMotion =
+    typeof appearance.reducedMotion === "boolean" ? appearance.reducedMotion : prev.appearance.reducedMotion;
+  const highContrastMode =
+    typeof accessibility.highContrastMode === "boolean"
+      ? accessibility.highContrastMode
+      : prev.accessibility.highContrastMode;
+  const colorBlindMode =
+    extended.colorBlindMode === "off" ||
+    extended.colorBlindMode === "protanopia" ||
+    extended.colorBlindMode === "deuteranopia" ||
+    extended.colorBlindMode === "tritanopia"
+      ? extended.colorBlindMode
+      : prev.extended.colorBlindMode;
+  const scheduledDarkMode =
+    typeof extended.scheduledDarkMode === "boolean"
+      ? extended.scheduledDarkMode
+      : prev.extended.scheduledDarkMode;
+
+  if (
+    theme === prev.appearance.theme &&
+    reducedMotion === prev.appearance.reducedMotion &&
+    highContrastMode === prev.accessibility.highContrastMode &&
+    colorBlindMode === prev.extended.colorBlindMode &&
+    scheduledDarkMode === prev.extended.scheduledDarkMode
+  ) {
+    return prev;
+  }
+  return {
+    ...prev,
+    appearance: { ...prev.appearance, theme, reducedMotion },
+    accessibility: { ...prev.accessibility, highContrastMode },
+    extended: { ...prev.extended, colorBlindMode, scheduledDarkMode },
+  };
+}
+
+type PreferencesSectionKey = keyof BookPreferencesState;
+
 export function useBookPreferences() {
   const [hydrated, setHydrated] = useState(false);
   const [state, setState] = useState<BookPreferencesState>(defaultBookPreferencesState);
-  // Prevents write-back on the state change caused by loading server settings.
-  const skipNextServerSave = useRef(false);
+  // DATA-02: loading local or server settings is not a user change. Only
+  // patch / patchSection / reset mark sections dirty, and only dirty sections
+  // are ever sent, so a mount (Settings, reader) writes nothing and a stale
+  // device cannot overwrite sections it did not touch.
+  const dirtySections = useRef<Set<PreferencesSectionKey>>(new Set());
+  const [dirtyVersion, setDirtyVersion] = useState(0);
+  // The save waits for the server read so a change cannot race the read.
+  const [serverSettled, setServerSettled] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<PreferencesSaveStatus>("idle");
+  const stateRef = useRef(state);
   // Tracks whether localStorage had saved preferences on mount.
   // If true, server data is applied only when it is strictly newer than the
   // snapshot this device last reconciled with (see lastSyncedAt / H27).
@@ -917,24 +990,55 @@ export function useBookPreferences() {
         }
 
         if (shouldApplyServer) {
-          skipNextServerSave.current = true;
           // Hydrate the reader's tone / chapter-start order / daily goal from the
           // onboarding picks the server persisted (settings.onboarding + hoisted
           // copies) so a fresh device honors them instead of falling back to
           // defaults — the localStorage seed above only covers the same device.
-          setState(
+          const serverState =
             parseStored(JSON.stringify(applyOnboardingDefaults(payload.settings))) ??
-              defaultBookPreferencesState
-          );
+            defaultBookPreferencesState;
+          const keepLocal = [...dirtySections.current];
+          setState((prev) => {
+            // Sections the user changed while the read was in flight win.
+            const next: Record<string, unknown> = { ...serverState };
+            for (const key of keepLocal) next[key] = prev[key];
+            return next as BookPreferencesState;
+          });
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setServerSettled(true));
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }, [hydrated, state]);
+
+  // Theme changes made outside this hook (header switch, another tab) are
+  // taken in without marking a section dirty: they were saved by whoever made
+  // them, and this hook's own writes then carry them instead of reverting them.
+  useEffect(() => {
+    if (!hydrated) return;
+    const takeInStoredTheme = () => {
+      let raw: string | null = null;
+      try {
+        raw = window.localStorage.getItem(STORAGE_KEY);
+      } catch {
+        return;
+      }
+      setState((prev) => mergeStoredThemeSubset(prev, raw));
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === STORAGE_KEY) takeInStoredTheme();
+    };
+    window.addEventListener("book-theme-change", takeInStoredTheme);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("book-theme-change", takeInStoredTheme);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [hydrated]);
 
   // Single source of truth for the document theme. The scheduled-dark-mode
   // evaluation is folded INTO this effect (instead of a second, independent
@@ -959,6 +1063,8 @@ export function useBookPreferences() {
         reducedMotion: state.appearance.reducedMotion,
         highContrastMode: state.accessibility.highContrastMode,
         focusRingStrength: state.accessibility.focusRingStrength,
+        // SHELL-08: applyDocumentTheme defaults a missing value to "off".
+        colorBlindMode: state.extended.colorBlindMode,
       });
     };
 
@@ -1000,6 +1106,7 @@ export function useBookPreferences() {
     state.appearance.reducedMotion,
     state.accessibility.highContrastMode,
     state.accessibility.focusRingStrength,
+    state.extended.colorBlindMode,
     state.extended.scheduledDarkMode,
     state.extended.darkModeFrom,
     state.extended.darkModeTo,
@@ -1054,39 +1161,81 @@ export function useBookPreferences() {
   // race. See M44.
 
   useEffect(() => {
-    if (!hydrated) return;
-    if (skipNextServerSave.current) {
-      skipNextServerSave.current = false;
-      return;
-    }
-    const timeout = window.setTimeout(() => {
-      fetchBookJson<{ settings: Record<string, unknown>; updatedAt: string | null }>(
-        "/app/api/book/me/settings",
-        {
-          method: "PATCH",
-          body: JSON.stringify({ settings: state }),
+    stateRef.current = state;
+  }, [state]);
+
+  // Sends the dirty sections (only those) from the latest state. On failure the
+  // sections stay dirty, so a retry or the next change sends them again.
+  const flushSave = useCallback((options?: { keepalive?: boolean }) => {
+    const sections = [...dirtySections.current];
+    if (sections.length === 0) return;
+    dirtySections.current.clear();
+    const current = stateRef.current;
+    const settings: Record<string, unknown> = {};
+    for (const key of sections) settings[key] = current[key];
+    setSaveStatus("saving");
+    const body = JSON.stringify({ settings });
+    // DATA-06: a save sent as the page goes away must outlive it.
+    const keepalive = options?.keepalive === true && body.length <= KEEPALIVE_MAX_BODY_CHARS;
+    fetchBookJson<{ settings: Record<string, unknown>; updatedAt: string | null }>(
+      "/app/api/book/me/settings",
+      {
+        method: "PATCH",
+        body,
+        ...(keepalive ? { keepalive: true } : {}),
+      }
+    )
+      .then((payload) => {
+        // Remember the server timestamp this save produced so the next load
+        // recognizes the server echoing our own write (and does not re-apply
+        // it as if it were a remote change). See H27.
+        if (typeof payload.updatedAt === "string") {
+          lastSyncedAt.current = payload.updatedAt;
+          window.localStorage.setItem(LAST_SYNCED_KEY, payload.updatedAt);
         }
-      )
-        .then((payload) => {
-          // Remember the server timestamp this save produced so the next load
-          // recognizes the server echoing our own write (and does not re-apply
-          // it as if it were a remote change). See H27.
-          if (typeof payload.updatedAt === "string") {
-            lastSyncedAt.current = payload.updatedAt;
-            window.localStorage.setItem(LAST_SYNCED_KEY, payload.updatedAt);
-          }
-          // Refetch subscribed settings readers from the server echo of our own
-          // write. Ordered AFTER recording lastSyncedAt so the refetch is
-          // recognized as our own save (H27) and not re-applied as remote.
-          invalidateBookCache(SETTINGS_KEY);
-        })
-        .catch((err) => console.error("[settings] server save failed:", err));
-    }, 500);
+        // Refetch subscribed settings readers from the server echo of our own
+        // write. Ordered AFTER recording lastSyncedAt so the refetch is
+        // recognized as our own save (H27) and not re-applied as remote.
+        invalidateBookCache(SETTINGS_KEY);
+        setSaveStatus("saved");
+      })
+      .catch((err) => {
+        console.error("[settings] server save failed:", err);
+        for (const key of sections) dirtySections.current.add(key);
+        setSaveStatus("error");
+      });
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated || !serverSettled || dirtySections.current.size === 0) return;
+    const timeout = window.setTimeout(flushSave, 500);
     return () => window.clearTimeout(timeout);
-  }, [hydrated, state]);
+  }, [hydrated, serverSettled, state, dirtyVersion, flushSave]);
+
+  // A change made just before leaving the page is sent now, not dropped with
+  // the debounce timer; a failed save is retried when the browser reconnects.
+  useEffect(() => {
+    const onOnline = () => flushSave();
+    const onPageHide = () => flushSave({ keepalive: true });
+    window.addEventListener("online", onOnline);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("pagehide", onPageHide);
+      flushSave();
+    };
+  }, [flushSave]);
+
+  const retrySave = useCallback(() => flushSave(), [flushSave]);
+
+  const markDirty = useCallback((sections: PreferencesSectionKey[]) => {
+    for (const key of sections) dirtySections.current.add(key);
+    setDirtyVersion((v) => v + 1);
+  }, []);
 
   const patchSection = useCallback(
     <K extends keyof BookPreferencesState>(section: K, values: Partial<BookPreferencesState[K]>) => {
+      markDirty([section]);
       setState((prev) => {
         const currentSection = prev[section];
         if (typeof currentSection !== "object" || currentSection === null || Array.isArray(currentSection)) {
@@ -1117,20 +1266,28 @@ export function useBookPreferences() {
         return { ...prev, [section]: nextSection };
       });
     },
-    []
+    [markDirty]
   );
 
   const patch = useCallback((values: Partial<BookPreferencesState>) => {
+    markDirty(Object.keys(values) as PreferencesSectionKey[]);
     setState((prev) => ({ ...prev, ...values }));
-  }, []);
+  }, [markDirty]);
 
-  const reset = useCallback(() => setState(defaultBookPreferencesState), []);
+  const reset = useCallback(() => {
+    markDirty(Object.keys(defaultBookPreferencesState) as PreferencesSectionKey[]);
+    setState(defaultBookPreferencesState);
+  }, [markDirty]);
 
   return {
     hydrated,
+    /** The account's saved settings have been read (or that read failed). */
+    serverSettled,
     state,
     patch,
     patchSection,
     reset,
+    saveStatus,
+    retrySave,
   };
 }

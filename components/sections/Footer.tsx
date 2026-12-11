@@ -4,6 +4,8 @@ import {
   AUTH_LOGIN_BOOK_URL,
   CHAPTERFLOW_NAME,
 } from "@/app/_lib/chapterflow-brand";
+import { gatedRoutePrefetchProps } from "@/components/landing/recall/RecallNavModel";
+import { FREE_OFFER_LABEL } from "@/lib/pricing";
 import { CurrentYear } from "./CurrentYear";
 
 const EXPLORE_LINKS = [
@@ -64,7 +66,7 @@ export function Footer() {
         borderTop: "1px solid var(--cf-recall-frame)",
       }}
     >
-      <div className="mx-auto max-w-[72rem] px-6 py-12 sm:px-10 sm:py-14 lg:px-16">
+      <div className="rl-public-footer-inner mx-auto max-w-[72rem] px-6 py-12 sm:px-10 sm:py-14 lg:px-16">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)] md:gap-16">
           <div className="max-w-md">
             <Link
@@ -88,16 +90,33 @@ export function Footer() {
               <ul>
                 {EXPLORE_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      data-public-sticky-cta-suppress={
-                        link.href === AUTH_LOGIN_BOOK_URL ? true : undefined
-                      }
-                      className={linkClass}
-                      style={linkStyle}
-                    >
-                      {link.label}
-                    </Link>
+                    {link.href === AUTH_LOGIN_BOOK_URL ? (
+                      // The auth route redirects to Cognito (another origin). A
+                      // Next <Link> would prefetch it and the browser blocks that
+                      // under CSP connect-src 'self' — a console error on every
+                      // page view. Plain <a>, like the other auth CTAs.
+                      <a
+                        href={link.href}
+                        data-public-sticky-cta-suppress
+                        className={linkClass}
+                        style={linkStyle}
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      // Protected surfaces would not prefetch (the footer cannot
+                      // know the login state, and an anonymous prefetch follows
+                      // the login redirect into a CSP error); every link here is
+                      // public, the catalog /books included.
+                      <Link
+                        href={link.href}
+                        {...gatedRoutePrefetchProps(link.href)}
+                        className={linkClass}
+                        style={linkStyle}
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -155,7 +174,7 @@ export function Footer() {
           <span>
             &copy; <CurrentYear /> {CHAPTERFLOW_NAME}. All rights reserved.
           </span>
-          <span>Two free books · no card required · cancel anytime</span>
+          <span>{FREE_OFFER_LABEL} · no card required · cancel anytime</span>
         </div>
       </div>
     </footer>

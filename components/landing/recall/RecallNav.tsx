@@ -6,24 +6,33 @@ import {
   useId,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
+  type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { AUTH_LOGIN_BOOK_URL } from "@/app/_lib/chapterflow-brand";
 import { useAuthStatus } from "@/components/auth/useAuthStatus";
 import { Dialog } from "@/components/ui/Dialog";
+import { useLoadMotionFeatures } from "@/components/MotionFeatureProvider";
 import { track } from "@/lib/analytics";
 import { performLogout } from "@/lib/logout";
 import {
+  CTA_OFF_ATTR,
   PUBLIC_NAV_DESKTOP_QUERY,
   PUBLIC_NAV_LINKS,
+  publicNavPrefetchProps,
   PUBLIC_NAV_MENU_ID,
   isPublicNavCurrent,
+  parseNavLook,
   publicNavHref,
+  shouldRenderPersistentCta,
   shouldShowPersistentCta,
 } from "./RecallNavModel";
+import { SKIP_LINK_CLASS, SKIP_LINK_STYLE } from "./skip-link";
 
 const accentRingStyle = {
   "--tw-ring-color": "var(--cf-recall-accent)",
@@ -78,6 +87,7 @@ function PrimaryAction({
   return (
     <a
       href={href}
+      data-nav-primary={location === "header" ? "" : undefined}
       onClick={() => {
         track("cta_click", { source: `public_nav_${location}_primary` });
         onActivate?.();
@@ -94,11 +104,22 @@ function PrimaryAction({
   );
 }
 
-export function RecallNav() {
+const noopSubscribe = () => () => {};
+const readNavLook = () => parseNavLook(window.location.search);
+const serverNavLook = () => 1 as const;
+
+/**
+ * `skipLinks`: a page's own skip links, right after "Skip to main content"
+ * (the landing's "Skip the film"), so they are among the first tab stops.
+ */
+export function RecallNav({ skipLinks }: { skipLinks?: ReactNode } = {}) {
   const pathname = usePathname() || "/";
   const { loggedIn, loading } = useAuthStatus();
   const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null);
-  const [showPersistentCta, setShowPersistentCta] = useState(false);
+  // The persistent start button: hidden, or shown on a page whose hero has
+  // its own start button ([data-public-hero-cta], "hero") or not ("page").
+  const [persistentCta, setPersistentCta] = useState<false | "page" | "hero">(false);
+  const loadMotionFeatures = useLoadMotionFeatures();
   const headerRef = useRef<HTMLElement>(null);
   const brandLinkRef = useRef<HTMLAnchorElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -109,6 +130,9 @@ export function RecallNav() {
   const mobileOpenRef = useRef(mobileOpen);
 
   const closeMobile = useCallback(() => setMobileMenuPath(null), []);
+  // Touch nav look over the film (?nav=1…5, read once; globals.css). Server
+  // snapshot 1, so SSR and hydration agree.
+  const navLook = useSyncExternalStore(noopSubscribe, readNavLook, serverNavLook);
 
   useEffect(() => {
     mobileOpenRef.current = mobileOpen;
@@ -133,56 +157,159 @@ export function RecallNav() {
     };
   }, []);
 
+  // Persistent CTA: shown once the hero-end sentinel has crossed the header
+  // line (or at once on a page whose hero has its own start button,
+  // [data-public-hero-cta]), hidden while a suppression zone (an equivalent
+  // signup link) is in view below the header and shown (a zone marked
+  // data-cta-off, a faded film pin, does not count). Observers only: nothing
+  // in the scroll path reads layout (IntersectionObserver for the boxes, a
+  // MutationObserver for data-cta-off). The header line is re-read only when
+  // the header's own size changes (a ResizeObserver; the 1024px
+  // breakpoint), which rebuilds them.
   useEffect(() => {
     const sentinel = document.querySelector<HTMLElement>("[data-public-hero-end]");
     const suppressionZones = Array.from(
       document.querySelectorAll<HTMLElement>("[data-public-sticky-cta-suppress]"),
     );
-
-    let frame = 0;
-    const update = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
-        const suppressionVisible = suppressionZones.some((zone) => {
-          const bounds = zone.getBoundingClientRect();
-          return bounds.bottom > headerBottom && bounds.top < window.innerHeight;
+    const hasHeroCta = document.querySelector("[data-public-hero-cta]") != null;
+    const shownAs = hasHeroCta ? "hero" : "page";
+    const zoneOff = (zone: Element) => zone.hasAttribute(CTA_OFF_ATTR);
+    const header = headerRef.current;
+    if (!header || typeof window.IntersectionObserver === "undefined") {
+      // Fallback for engines without IntersectionObserver (and jsdom): a
+      // rAF-throttled scroll/resize read. Every engine the landing targets
+      // has observers, so this path never runs under the film.
+      let frame = 0;
+      const update = () => {
+        window.cancelAnimationFrame(frame);
+        frame = window.requestAnimationFrame(() => {
+          const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
+          const suppressionVisible = suppressionZones.some((zone) => {
+            if (zoneOff(zone)) return false;
+            const bounds = zone.getBoundingClientRect();
+            return bounds.bottom > headerBottom && bounds.top < window.innerHeight;
+          });
+          setPersistentCta(
+            shouldShowPersistentCta({
+              hasSentinel: sentinel != null,
+              sentinelTop: sentinel?.getBoundingClientRect().top ?? null,
+              headerBottom,
+              suppressionVisible,
+              hasHeroCta,
+            })
+              ? shownAs
+              : false,
+          );
         });
-        setShowPersistentCta(
-          shouldShowPersistentCta({
-            hasSentinel: sentinel != null,
-            sentinelTop: sentinel?.getBoundingClientRect().top ?? null,
-            headerBottom,
-            suppressionVisible,
-          }),
+      };
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      return () => {
+        window.cancelAnimationFrame(frame);
+        window.removeEventListener("scroll", update);
+        window.removeEventListener("resize", update);
+      };
+    }
+
+    let headerBottom = 0;
+    // null while the sentinel is below the header line (or not yet observed).
+    let sentinelTop: number | null = null;
+    const zoneVisible = new Map<Element, boolean>();
+    const publish = () => {
+      let suppressionVisible = false;
+      for (const [zone, v] of zoneVisible) suppressionVisible ||= v && !zoneOff(zone);
+      setPersistentCta(
+        shouldShowPersistentCta({
+          hasSentinel: sentinel != null,
+          sentinelTop,
+          headerBottom,
+          suppressionVisible,
+          hasHeroCta,
+        })
+          ? shownAs
+          : false,
+      );
+    };
+    // A zone's start link fading in or out (data-cta-off) re-decides, and
+    // commits at once: the attribute flips in the film's scrub tick, and this
+    // observer runs in that tick's microtasks, before the browser paints. A
+    // render left to React's scheduler lands a frame later, and that frame
+    // showed both start buttons (or none).
+    const offWatch =
+      typeof window.MutationObserver === "undefined"
+        ? null
+        : new window.MutationObserver(() => flushSync(publish));
+    for (const zone of suppressionZones)
+      offWatch?.observe(zone, { attributes: true, attributeFilter: [CTA_OFF_ATTR] });
+
+    let observers: IntersectionObserver[] = [];
+    const build = () => {
+      for (const o of observers) o.disconnect();
+      headerBottom = Math.ceil(header.getBoundingClientRect().bottom);
+      // A zone counts while it is in view between the header line and the
+      // viewport bottom. Committed at once too (flushSync): the observer
+      // reports in a task after the frame in which the zone crossed the
+      // line, so a start pin that scrolls into view already fully on (the
+      // Home chapter's, met scrolling back up) shares at most that one
+      // frame with the nav's button, not the further frame React's scheduler
+      // would add.
+      const zones = new window.IntersectionObserver(
+        (entries) => {
+          for (const e of entries) zoneVisible.set(e.target, e.isIntersecting);
+          flushSync(publish);
+        },
+        { threshold: 0, rootMargin: `-${headerBottom}px 0px 0px 0px` },
+      );
+      for (const zone of suppressionZones) zones.observe(zone);
+      observers = [zones];
+      if (sentinel) {
+        // The sentinel's root is everything from the header line DOWN (the
+        // bottom margin reaches far below the viewport), so it intersects
+        // exactly while it is below the line. A jump across the line in one
+        // step (an anchor into a later section, a restored scroll position,
+        // the film reel's tall hero) still flips that state and reports.
+        const line = new window.IntersectionObserver(
+          (entries) => {
+            const e = entries[entries.length - 1];
+            if (!e) return;
+            sentinelTop = e.isIntersecting ? null : e.boundingClientRect.top;
+            publish();
+          },
+          { threshold: 0, rootMargin: `-${headerBottom}px 0px 1000000px 0px` },
         );
-      });
+        line.observe(sentinel);
+        observers.push(line);
+      }
     };
 
-    update();
-    const headerBottom = Math.ceil(
-      headerRef.current?.getBoundingClientRect().bottom ?? 0,
-    );
-    let observer: IntersectionObserver | null = null;
-    const supportsObserver = typeof window.IntersectionObserver !== "undefined";
-
-    if (supportsObserver) {
-      observer = new window.IntersectionObserver(update, {
-        threshold: 0,
-        rootMargin: `-${headerBottom}px 0px 0px 0px`,
-      });
-      if (sentinel) observer.observe(sentinel);
-      suppressionZones.forEach((zone) => observer?.observe(zone));
-    } else {
-      window.addEventListener("scroll", update, { passive: true });
+    // Without ResizeObserver (Safari 12.2-13.0): build once and rebuild on
+    // window resize (not a scroll-path read).
+    if (typeof window.ResizeObserver === "undefined") {
+      build();
+      window.addEventListener("resize", build);
+      return () => {
+        window.removeEventListener("resize", build);
+        for (const o of observers) o.disconnect();
+        offWatch?.disconnect();
+      };
     }
-    window.addEventListener("resize", update, { passive: true });
+
+    // Delivers once on observe (the first build), then on header size changes.
+    let lastSize = "";
+    const sized = new window.ResizeObserver((entries) => {
+      const box = entries[entries.length - 1]?.borderBoxSize?.[0];
+      const size = box ? `${box.inlineSize}x${box.blockSize}` : "";
+      if (size && size === lastSize) return;
+      lastSize = size;
+      build();
+    });
+    sized.observe(header);
 
     return () => {
-      window.cancelAnimationFrame(frame);
-      observer?.disconnect();
-      if (!supportsObserver) window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      sized.disconnect();
+      for (const o of observers) o.disconnect();
+      offWatch?.disconnect();
     };
   }, [pathname]);
 
@@ -194,20 +321,13 @@ export function RecallNav() {
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:px-4 focus:font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-        style={{
-          background: "var(--cf-recall-accent)",
-          color: "var(--cf-recall-bg)",
-          ...accentRingStyle,
-        }}
-      >
+      <a href="#main" className={SKIP_LINK_CLASS} style={SKIP_LINK_STYLE}>
         Skip to main content
       </a>
+      {skipLinks}
 
-      <div className="rl-nav-scrim" aria-hidden="true" />
-      <header ref={headerRef} className="rl-nav">
+      <div className="rl-nav-scrim" data-nav-look={navLook} aria-hidden="true" />
+      <header ref={headerRef} className="rl-nav" data-nav-look={navLook}>
         <Link
           ref={brandLinkRef}
           href="/"
@@ -236,6 +356,7 @@ export function RecallNav() {
               <Link
                 key={link.id}
                 href={href}
+                {...publicNavPrefetchProps(link, isLoggedIn)}
                 aria-current={current ? "page" : undefined}
                 className={navLinkClass}
                 style={{
@@ -284,13 +405,23 @@ export function RecallNav() {
             )
           ) : null}
 
-          {showPersistentCta && authResolved && !mobileOpen ? (
+          {shouldRenderPersistentCta({
+            show: persistentCta !== false,
+            authResolved,
+            hasHeroCta: persistentCta === "hero",
+            mobileOpen,
+          }) ? (
             <PrimaryAction loggedIn={isLoggedIn} location="header" />
           ) : null}
 
           <button
             type="button"
             onClick={() => setMobileMenuPath(pathname)}
+            // Intent: start loading the menu's animation features before the
+            // tap lands (no-op outside the landing's MotionFeatureGate).
+            onPointerEnter={loadMotionFeatures}
+            onTouchStart={loadMotionFeatures}
+            onFocus={loadMotionFeatures}
             aria-label="Open navigation menu"
             aria-haspopup="dialog"
             aria-expanded={mobileOpen}
@@ -313,7 +444,7 @@ export function RecallNav() {
       >
         <div
           id={PUBLIC_NAV_MENU_ID}
-          className="flex min-h-[100dvh] flex-col px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10"
+          className="rl-public-menu-body flex min-h-[100dvh] flex-col px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10"
         >
           <div className="flex min-h-11 items-center justify-between gap-4">
             <h2
@@ -346,6 +477,7 @@ export function RecallNav() {
                   <li key={link.id}>
                     <Link
                       href={href}
+                      {...publicNavPrefetchProps(link, isLoggedIn)}
                       onClick={closeMobile}
                       aria-current={current ? "page" : undefined}
                       className={menuLinkClass}

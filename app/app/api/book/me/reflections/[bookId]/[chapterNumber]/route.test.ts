@@ -367,3 +367,21 @@ test("POST keeps calling ensureUserBookStarted with the interaction chapter", as
   assert.equal(args.interactionChapterNumber, 3);
   assert.ok(events.indexOf("ensure-started") < events.indexOf("persist"), "access is decided before persisting");
 });
+
+// W8-BE-MAIN-SYNC: main #639 gave this route's invalid_json the reader wording.
+test("POST with a malformed body answers 400 invalid_json with the reader message", async () => {
+  const response = await handler("POST")(
+    new Request(url(), {
+      method: "POST",
+      headers: { authorization: `Bearer ${FAKE_JWT}`, "content-type": "application/json" },
+      body: "not json {",
+    }),
+    ctx(),
+  );
+  const body = (await response.json()) as { error?: { code?: string; message?: string } };
+  assert.equal(response.status, 400);
+  assert.equal(body.error?.code, "invalid_json");
+  assert.equal(body.error?.message, "We couldn't read that request. Please try again.");
+  assert.equal(upsertReflection.calls.length, 0, "nothing persisted");
+  assert.equal(awardFlowPoints.calls.length, 0, "nothing awarded");
+});

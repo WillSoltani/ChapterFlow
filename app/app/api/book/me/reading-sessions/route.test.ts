@@ -156,6 +156,15 @@ const getUserSettingsItem = makeSpy(async (_tableName: string, userId: string) =
   updatedAt: "",
 }));
 
+// Progress row for the main #630 tests (section M). The campaign tests keep no
+// row, and then any progress write throws, exactly as before the main sync.
+type ProgressWrite = { lastActiveAt: string; updatedAt: string };
+let progressRow: Record<string, unknown> | null = null;
+const upsertUserProgress = makeSpy(async (_tableName: string, _item: ProgressWrite) => {
+  if (!progressRow) throw new Error("no progress row exists in these tests");
+  return undefined;
+});
+
 const analyticsTrackReadingSession = makeSpy(async (_tableName: string, _params: { dayKey: string }) => {});
 
 let idempotencyStore = new InMemoryIdempotencyStore();
@@ -178,10 +187,8 @@ const stubs: Record<string, unknown> = {
   },
   "@/app/app/api/book/_lib/repo": {
     addReadingDayActivity,
-    getUserProgress: async () => null,
-    upsertUserProgress: async () => {
-      throw new Error("no progress row exists in these tests");
-    },
+    getUserProgress: async () => clone(progressRow),
+    upsertUserProgress,
     getUserSettingsItem,
   },
   "@/app/app/api/book/_lib/analytics-repo": {
@@ -222,6 +229,8 @@ beforeEach(() => {
   updateStreakOnLoopComplete.calls.length = 0;
   getUserSettingsItem.calls.length = 0;
   analyticsTrackReadingSession.calls.length = 0;
+  progressRow = null;
+  upsertUserProgress.calls.length = 0;
 });
 
 function seedStreakZone(lastActiveTimezone: unknown): void {
@@ -639,5 +648,194 @@ describe("L. analytics", () => {
     );
     // No zone: 12:00Z is 2026-09-27 for a Kiritimati process, 2026-09-26 in UTC.
     assert.equal(await analyticsDayKeyFor({ bookId: "b", deltaMs: 60000, occurredAt: "2026-09-26T12:00:00.000Z" }), "2026-09-26");
+  });
+});
+
+// ── M. The web client's localDay (main #630) ─────────────────────────────────
+//
+// main's seam tests for the optional `localDay` (titles and assertions kept
+// verbatim from main's route.test.ts; only the stubs are this file's harness:
+// a progress row and the upsertUserProgress spy, and `guards` for main's
+// `guard`). They run on the real route with the in-memory DynamoDB above.
+
+describe("M. web localDay (main #630)", () => {
+  const FAKE_JWT = "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0.sig";
+
+  function sessionRequest(body: Record<string, unknown>): Request {
+    return new Request("https://app.chapterflow.ca/app/api/book/me/reading-sessions", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${FAKE_JWT}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+  }
+
+  function utcDay(offsetDays = 0): string {
+    return new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
+  }
+
+  beforeEach(() => {
+    progressRow = { userId: USER, bookId: "book-1" };
+  });
+
+  test("a plausible localDay is the day the reading is filed under", async () => {
+    // Pick a neighbouring UTC day that differs from the server-clock key, so the
+    // assertion can only pass if localDay was used.
+    const now = new Date();
+    const legacy = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const localDay = utcDay(-1) !== legacy ? utcDay(-1) : utcDay(1);
+    const res = await POST(sessionRequest({ bookId: "book-1", deltaMs: 5000, localDay }));
+    assert.equal(res.status, 200);
+    assert.equal(guards.requireActiveBookUser.calls.length, 1);
+    assert.equal(addReadingDayActivity.calls.length, 1);
+    assert.equal(addReadingDayActivity.calls[0]?.[1].dayKey, localDay);
+  });
+
+  test("without localDay the day comes from occurredAt, as before", async () => {
+    // Midday UTC two days ago: the same date in any zone from UTC-11 to UTC+11.
+    const day = utcDay(-2);
+    const occurredAt = `${day}T12:00:00.000Z`;
+    const res = await POST(sessionRequest({ bookId: "book-1", deltaMs: 5000, occurredAt }));
+    assert.equal(res.status, 200);
+    assert.equal(addReadingDayActivity.calls[0]?.[1].dayKey, day);
+    assert.equal(upsertUserProgress.calls[0]?.[1].lastActiveAt, occurredAt);
+  });
+
+  test("an unparseable or future occurredAt is replaced by the server time", async () => {
+    for (const occurredAt of ["not-a-date", "2999-01-01T00:00:00.000Z"]) {
+      upsertUserProgress.calls.length = 0;
+      const before = Date.now();
+      const res = await POST(sessionRequest({ bookId: "book-1", deltaMs: 5000, occurredAt }));
+      assert.equal(res.status, 200);
+      const stored = upsertUserProgress.calls[0]?.[1].lastActiveAt ?? "";
+      const storedMs = new Date(stored).getTime();
+      assert.ok(storedMs >= before - 1000 && storedMs <= Date.now() + 1000, `${occurredAt} -> ${stored}`);
+    }
+  });
+});
+
+// ── N. One precedence chain for both clients (W8-BE-MAIN-SYNC) ───────────────
+//
+// The merge keeps both intents: a valid request `timezone` (iOS) first, then an
+// accepted `localDay` (web), then the stored zone, then UTC. These pin the
+// resolution itself.
+
+describe("N. timezone and localDay together (main sync)", () => {
+  function utcDay(offsetDays = 0): string {
+    return new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
+  }
+
+  function localDateIn(zone: string, instant: Date): string {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: zone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(instant);
+  }
+
+  function webPost(body: Record<string, unknown>): Promise<Response> {
+    return POST(
+      new Request("http://localhost/app/api/book/me/reading-sessions", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          cookie: "id_token=x",
+          origin: "http://localhost",
+          "sec-fetch-site": "same-origin",
+        },
+        body: JSON.stringify(body),
+      }),
+    );
+  }
+
+  test("an accepted web localDay files under that day with no zone reported or stored, and analytics keeps that day", async () => {
+    seedStreakZone("Asia/Tokyo"); // a stored zone that must not be consulted
+    settings = { privacy: { saveReadingHistory: true, analyticsParticipation: true } };
+    const localDay = utcDay(-1);
+    const body = await okBody(
+      await webPost({
+        bookId: "book-1",
+        chapterId: "book-1-ch01",
+        deltaMs: 15000,
+        occurredAt: new Date(Date.now() - 60_000).toISOString(),
+        localDay,
+      }),
+    );
+    assert.equal(body.dayKey, localDay);
+    assert.equal(body.readingDay.dayKey, localDay);
+    assert.equal(Object.prototype.hasOwnProperty.call(body, "readingDayTimezone"), false);
+    assert.deepEqual(repoDayKeys(), [localDay]);
+    const row = rowFor(localDay);
+    assert.ok(row, "the row is filed under localDay");
+    assert.equal(Object.prototype.hasOwnProperty.call(row, "timezone"), false, "no zone is stored");
+    assert.equal(streakReads(), 0, "the stored zone is not read");
+    for (let i = 0; i < 100 && analyticsTrackReadingSession.calls.length === 0; i += 1) {
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+    assert.equal(analyticsTrackReadingSession.calls.length, 1);
+    assert.equal(analyticsTrackReadingSession.calls[0]![1].dayKey, localDay);
+  });
+
+  test("a valid timezone wins over localDay when a request sends both", async () => {
+    const localDay = utcDay(-1);
+    const occurredAt = new Date(Date.now() - 60_000).toISOString();
+    // UTC+14: the local date is today or tomorrow in UTC, never yesterday.
+    const expected = localDateIn("Pacific/Kiritimati", new Date(occurredAt));
+    const body = await okBody(
+      await nativePost({ bookId: "b", deltaMs: 60000, occurredAt, timezone: "Pacific/Kiritimati", localDay }),
+    );
+    assert.notEqual(expected, localDay);
+    assert.equal(body.dayKey, expected);
+    assert.equal(body.readingDayTimezone, "Pacific/Kiritimati");
+    assert.equal(rowFor(expected)!.timezone, "Pacific/Kiritimati");
+  });
+
+  test("an out-of-range or malformed localDay falls back to the stored zone, then UTC", async () => {
+    for (const localDay of [utcDay(-5), utcDay(5), "2026-02-30", "26-09-26"]) {
+      table.clear();
+      addReadingDayActivity.calls.length = 0;
+      seedStreakZone("Asia/Tokyo");
+      const stored = await okBody(
+        await nativePost({ bookId: "b", deltaMs: 60000, occurredAt: "2026-09-26T16:00:00.000Z", localDay }),
+      );
+      assert.equal(stored.dayKey, "2026-09-27", `${localDay}: stored zone`);
+      assert.equal(stored.readingDayTimezone, "Asia/Tokyo", `${localDay}: stored zone reported`);
+
+      table.clear();
+      const none = await okBody(
+        await nativePost({ bookId: "b", deltaMs: 60000, occurredAt: "2026-09-26T16:00:00.000Z", localDay }),
+      );
+      assert.equal(none.dayKey, "2026-09-26", `${localDay}: UTC`);
+      assert.equal(none.readingDayTimezone, "UTC", `${localDay}: UTC reported`);
+    }
+  });
+
+  test("a body that is not a JSON object answers 400 invalid_json with the reader wording", async () => {
+    for (const raw of [null, [], "a string", 42]) {
+      const res = await nativePost(raw);
+      assert.equal(res.status, 400, JSON.stringify(raw));
+      const body = (await res.json()) as { error: { code: string; message: string } };
+      assert.equal(body.error.code, "invalid_json");
+      assert.equal(body.error.message, "We couldn't read that request. Please try again.");
+    }
+    assert.equal(addReadingDayActivity.calls.length, 0);
+  });
+
+  test("a future occurredAt with a timezone files under the server's now in that zone", async () => {
+    const before = new Date();
+    const body = await okBody(
+      await nativePost({ bookId: "b", deltaMs: 60000, occurredAt: "2999-01-01T00:00:00.000Z", timezone: "Asia/Tokyo" }),
+    );
+    const after = new Date();
+    const filedAt = new Date(addReadingDayActivity.calls[0]![1].occurredAt ?? "").getTime();
+    assert.ok(filedAt >= before.getTime() - 1000 && filedAt <= after.getTime() + 1000, "filed at server now");
+    assert.ok(
+      [localDateIn("Asia/Tokyo", before), localDateIn("Asia/Tokyo", after)].includes(body.dayKey),
+      `dayKey ${body.dayKey} is today in Asia/Tokyo`,
+    );
+    assert.equal(body.readingDayTimezone, "Asia/Tokyo");
   });
 });

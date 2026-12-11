@@ -6,12 +6,7 @@ import {
   getChapterFlowSiteUrl,
 } from "@/app/_lib/chapterflow-brand";
 import { AuthErrorBanner } from "@/components/auth/AuthErrorBanner";
-import { RecallAmbient } from "@/components/landing/recall/RecallAmbient";
 import { RecallReveal } from "@/components/landing/recall/RecallReveal";
-import { RecallHeroSplit } from "@/components/landing/recall/RecallHeroSplit";
-import { RecallHowItWorks } from "@/components/landing/recall/RecallHowItWorks";
-import { RecallWhyItWorks } from "@/components/landing/recall/RecallWhyItWorks";
-import { RecallLibrary } from "@/components/landing/recall/RecallLibrary";
 import { RecallRequestSection } from "@/components/landing/recall/RecallRequestSection";
 import { RecallFaq } from "@/components/landing/recall/RecallFaq";
 import { recallFaqJsonLd } from "@/components/landing/recall/recall-faq-data";
@@ -19,6 +14,11 @@ import { RecallPricing } from "@/components/landing/recall/RecallPricing";
 import { RecallClose } from "@/components/landing/recall/RecallClose";
 import { LandingMotionProvider } from "@/components/landing/LandingMotionProvider";
 import { PublicSiteShell } from "@/components/marketing/PublicSiteShell";
+import { BookReelLanding } from "@/components/film/BookReelLanding";
+import { SkipFilmLink } from "@/components/film/SkipFilmLink";
+import { chapterMinutes } from "@/app/_lib/chapter-minutes";
+import { SKIP_LINK_CLASS, SKIP_LINK_STYLE } from "@/components/landing/recall/skip-link";
+import { landingFontVariables } from "./_fonts/landing";
 
 export const metadata: Metadata = {
   title: `${CHAPTERFLOW_NAME} | Stop forgetting what you read`,
@@ -51,10 +51,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * RECALL landing — the hero is the canonical "Editorial Split" (RecallHeroSplit):
- * an oversized headline left, the FSRS retention curve as a framed product plate
- * right. The earlier ?v=a|b|c variant switcher and its alternate heroes are gone.
- * Server Component.
+ * MEMORY PALACE landing — one continuous scroll-scrubbed film (components/film)
+ * carries hero → summary → examples → quiz → spaced review → library → close;
+ * request / FAQ / pricing follow as ordinary flowing content, then the shared
+ * footer. The film is the backdrop. Server Component.
  */
 export default async function Home() {
   // Per-request nonce from middleware.ts (WS8-001). The JSON-LD below is a
@@ -69,7 +69,8 @@ export default async function Home() {
       "@type": "Organization",
       name: CHAPTERFLOW_NAME,
       url: siteUrl,
-      logo: `${siteUrl}/og`,
+      // The brand mark this site serves (app/icon.svg), not the share image.
+      logo: `${siteUrl}/icon.svg`,
       description:
         "ChapterFlow turns every non-fiction book into a guided learning loop with summaries, examples, quizzes, and spaced-repetition review.",
     },
@@ -90,7 +91,9 @@ export default async function Home() {
 
   return (
     <LandingMotionProvider>
-      <PublicSiteShell>
+      {/* "Skip the film": the second tab stop, after "Skip to main content"
+          (#main holds the film, so that one does not skip it). */}
+      <PublicSiteShell skipLinks={<SkipFilmLink className={SKIP_LINK_CLASS} style={SKIP_LINK_STYLE} />}>
         <script
           type="application/ld+json"
           nonce={nonce}
@@ -102,10 +105,6 @@ export default async function Home() {
           }}
         />
 
-        {/* The page's depth field — a fixed, parallaxing ambient layer the
-            transparent sections read through. Sits behind all content. */}
-        <RecallAmbient />
-
         {/* Failed Cognito sign-ins bounce back to /?auth=… — surface a dismissible
             retry banner. Reads useSearchParams, so it needs its own Suspense
             boundary to keep the page statically renderable. */}
@@ -113,35 +112,42 @@ export default async function Home() {
           <AuthErrorBanner />
         </Suspense>
 
-        {/* Hero animates on first paint (above the fold); every section below it
-            reveals on scroll-in (RecallReveal) so the page stays alive as you go.
-            RecallLibrary owns its sticky choreography and stays unwrapped. */}
-        <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
-          <RecallHeroSplit />
-          <div
-            data-public-hero-end
-            aria-hidden="true"
-            className="pointer-events-none h-px w-full"
+        {/* The film reel IS the page: a fixed canvas behind seven scroll-scrubbed
+            chapters. The post-hero sentinel (data-public-hero-end) sits between
+            the hero chapter and the next, so RecallNav's persistent CTA appears
+            once the hero has scrolled past — same contract as every other public
+            route. Body content mounts after the last chapter as normal flow
+            (RecallReveal is fine there — nothing below is sticky-pinned). */}
+        <main id="main" tabIndex={-1} className={`relative z-10 focus:outline-none ${landingFontVariables}`}>
+          <BookReelLanding
+            // The Summary chapter names Atomic Habits, chapter one: its own
+            // reading time, read here on the server (the metadata stays out of
+            // the client bundle).
+            hallMinutes={chapterMinutes("atomic-habits", 1)}
+            afterHero={
+              <div
+                data-public-hero-end
+                aria-hidden="true"
+                className="pointer-events-none h-px w-full"
+              />
+            }
+            body={
+              <>
+                <RecallReveal>
+                  <RecallRequestSection />
+                </RecallReveal>
+                <RecallReveal>
+                  <RecallFaq />
+                </RecallReveal>
+                <RecallReveal>
+                  <RecallPricing />
+                </RecallReveal>
+                <RecallReveal>
+                  <RecallClose />
+                </RecallReveal>
+              </>
+            }
           />
-          <RecallReveal>
-            <RecallHowItWorks />
-          </RecallReveal>
-          <RecallReveal>
-            <RecallWhyItWorks />
-          </RecallReveal>
-          <RecallLibrary />
-          <RecallReveal>
-            <RecallRequestSection />
-          </RecallReveal>
-          <RecallReveal>
-            <RecallFaq />
-          </RecallReveal>
-          <RecallReveal>
-            <RecallPricing />
-          </RecallReveal>
-          <RecallReveal>
-            <RecallClose />
-          </RecallReveal>
         </main>
       </PublicSiteShell>
     </LandingMotionProvider>

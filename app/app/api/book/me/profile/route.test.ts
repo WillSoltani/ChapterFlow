@@ -57,6 +57,42 @@ const putUserProfileItem = makeSpy(
     return clone(profileItem);
   },
 );
+// W8-BE-MAIN-SYNC: the PATCH saves through updateUserProfileItem (main #639).
+// This stub reproduces its loop over the fake row: read, apply, then a write
+// conditional on the updatedAt it read (a lost race re-reads and re-applies),
+// writing through the putUserProfileItem spy so every write stays observable.
+// concurrentWrite, when set, runs once between the first read and its write,
+// as another device saving at the same moment would.
+let concurrentWrite: (() => void) | null = null;
+const updateUserProfileItem = makeSpy(
+  async (
+    table: string,
+    userId: string,
+    apply: (current: Record<string, unknown>) => Record<string, unknown> | null,
+  ) => {
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const read = clone(profileItem);
+      const next = apply(clone(read?.profile ?? {}));
+      if (next === null) return read;
+      if (concurrentWrite) {
+        const write = concurrentWrite;
+        concurrentWrite = null;
+        write();
+      }
+      if ((profileItem?.updatedAt ?? "") !== (read?.updatedAt ?? "")) continue;
+      return putUserProfileItem(table, {
+        userId,
+        profile: next,
+        ...(read?.createdAt ? { createdAt: read.createdAt } : {}),
+      });
+    }
+    throw new BookApiError(
+      409,
+      "profile_write_conflict",
+      "Your profile changed somewhere else at the same time. Please try again.",
+    );
+  },
+);
 const getUserSettingsItem = makeSpy(async () => null);
 const awardFlowPoints = makeSpy(async () => ({ awarded: true, state: { points: 120 } }));
 
@@ -76,6 +112,7 @@ const harness = installRouteHarness({
   "@/app/app/api/book/_lib/repo": {
     getUserProfileItem,
     putUserProfileItem,
+    updateUserProfileItem,
     getUserSettingsItem,
   },
   "@/app/app/api/book/_lib/analytics-repo": {
@@ -116,6 +153,8 @@ beforeEach(() => {
   profileItem = null;
   getUserProfileItem.calls.length = 0;
   putUserProfileItem.calls.length = 0;
+  updateUserProfileItem.calls.length = 0;
+  concurrentWrite = null;
   awardFlowPoints.calls.length = 0;
 });
 
@@ -296,4 +335,33 @@ test("a guard BookApiError maps to its envelope and nothing is written", async (
   const payload = (await res.json()) as ErrorResponse;
   assert.equal(payload.error?.code, "unauthorized");
   assert.equal(putUserProfileItem.calls.length, 0);
+});
+
+// ─── main #639: concurrency-safe save and the 5-minute daily goal ───────────
+
+test("profile PATCH saves through updateUserProfileItem and keeps a consent recorded during a lost race", async () => {
+  seedProfile({ displayName: "Reader One" });
+  // Another device records Code of Conduct acceptance between this save's read
+  // and its write, so the first conditional write loses and the save re-applies.
+  concurrentWrite = () => {
+    assert.ok(profileItem);
+    profileItem.profile.conductAcceptedAt = STORED_CONSENT.conductAcceptedAt;
+    profileItem.profile.conductVersion = STORED_CONSENT.conductVersion;
+    profileItem.updatedAt = "2026-09-29T08:00:00.000Z";
+  };
+  const res = await PATCH(bearerOnly({ profile: { displayName: "Reader Two" } }));
+  assert.equal(res.status, 200);
+  assert.equal(updateUserProfileItem.calls.length, 1, "the save goes through the conditional loop");
+  assert.equal(putUserProfileItem.calls.length, 1, "only the re-applied attempt is written");
+  const written = putUserProfileItem.calls[0]![1].profile;
+  assert.equal(written.displayName, "Reader Two");
+  assert.equal(written.conductAcceptedAt, STORED_CONSENT.conductAcceptedAt, "the concurrent consent is kept");
+  assert.equal(written.conductVersion, STORED_CONSENT.conductVersion);
+});
+
+test("a 5-minute daily goal is stored as 5", async () => {
+  seedProfile({});
+  const res = await PATCH(bearerOnly({ profile: { dailyGoalMinutes: 5 } }));
+  assert.equal(res.status, 200);
+  assert.equal(putUserProfileItem.calls[0]![1].profile.dailyGoalMinutes, 5);
 });

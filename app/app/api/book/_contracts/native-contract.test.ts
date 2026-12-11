@@ -1853,3 +1853,22 @@ test("the quiz-submit.post request fixture zone is accepted by reading-day-core'
   );
   assert.match(route, /timezoneInput:\s*body\.timezone/);
 });
+
+// W8-BE-MAIN-SYNC (R5 union). reading-session.post documents both request
+// fields the route accepts: the web client's localDay (main #630) and the
+// native timezone (W2-BE-READING-DAY), in the route's order of precedence, and
+// that readingDayTimezone is absent only on the localDay path. Removing either
+// side's statement from the registry fails here, even after a regenerate.
+test("reading-session.post optionality states both request fields (main #630 localDay, W2-BE-READING-DAY timezone)", () => {
+  const session = operationById(buildBundle(), "reading-session.post");
+  const optionality = session.responseContract.optionality;
+  assert.match(optionality, /localDay \(YYYY-MM-DD/);
+  assert.match(optionality, /within one day of the server's UTC date/);
+  assert.match(optionality, /no valid timezone/);
+  assert.match(optionality, /readingDayTimezone is then absent/);
+  assert.match(
+    optionality,
+    /the request timezone when it is a valid IANA name, else the reader's stored streak zone, else UTC/
+  );
+  assert.match(optionality, /dayKey is present on every 200/);
+});

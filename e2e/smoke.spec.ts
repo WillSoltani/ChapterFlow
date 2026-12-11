@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page } from "@playwright/test";
+import { test, expect, type BrowserContext, type Locator, type Page } from "@playwright/test";
 import {
   ORPHAN_BOOK_SLUGS,
   CANONICAL_BOOK_SLUGS,
@@ -22,12 +22,44 @@ async function expectNotBlank(page: Page): Promise<void> {
   expect(text.length).toBeGreaterThan(20);
 }
 
+// Touch targets are a property of the RESTING layout. Entrance reveals
+// (SectionReveal's translateY settle) leave a fractional transform on an
+// ancestor for a few frames, and a transformed rect is computed in float
+// precision: a 44px button then reads 43.99997px. Wait until the element's
+// rect is unchanged across an animation frame before measuring it.
+async function settledBox(
+  target: Locator,
+): Promise<{ width: number; height: number } | null> {
+  return target.evaluate(async (element) => {
+    const frame = () =>
+      new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    let previous = element.getBoundingClientRect();
+    for (let i = 0; i < 180; i += 1) {
+      await frame();
+      const next = element.getBoundingClientRect();
+      if (
+        next.top === previous.top &&
+        next.left === previous.left &&
+        next.width === previous.width &&
+        next.height === previous.height
+      ) {
+        break;
+      }
+      previous = next;
+    }
+    const rect = element.getBoundingClientRect();
+    return rect.width > 0 || rect.height > 0
+      ? { width: rect.width, height: rect.height }
+      : null;
+  });
+}
+
 async function expectMinimumTouchTarget(
   target: Locator,
   label: string,
 ): Promise<void> {
   await expect(target, `${label} should be visible`).toBeVisible();
-  const box = await target.boundingBox();
+  const box = await settledBox(target);
   expect(box, `${label} should have a layout box`).toBeTruthy();
   expect(box!.height, `${label} height`).toBeGreaterThanOrEqual(44);
   expect(box!.width, `${label} width`).toBeGreaterThanOrEqual(44);
@@ -44,18 +76,27 @@ async function scrollToViewportCenter(target: Locator): Promise<void> {
   });
 }
 
+// Under reduced motion (OS media query or the in-app toggle) the film reel is
+// quantised to a handful of discrete frames and FramePin skips its transform
+// (WCAG 2.3.3); the copy must still read in its final, fully-arrived state and
+// nothing may loop forever.
 async function expectReducedMotionFinalState(page: Page): Promise<void> {
   await expect(page.getByRole("heading", { name: /stop forgetting/i })).toBeVisible();
-  await expect(page.locator(".rl-plate-wrap")).toHaveCSS("transform", "none");
-  await expect(page.locator(".rl-plate-scan")).toBeHidden();
-  await expect(page.locator(".recall-reader-demo")).toBeVisible();
-  await expect(page.locator(".recall-reader-demo")).toHaveCSS("opacity", "1");
 
   const library = page.locator("#library");
-  await library.scrollIntoViewIfNeeded();
-  await expect(library.locator(".rl-lib-stage")).toHaveCSS("position", "static");
+  await expect(library).toHaveCount(1);
+  // Scroll to the END of the chapter so its "hold" pins are up.
+  await library.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    window.scrollTo({
+      top: r.top + window.scrollY + r.height - window.innerHeight - 2,
+      behavior: "instant" as ScrollBehavior,
+    });
+  });
+  await page.waitForTimeout(400);
+  await expect(library.locator("[data-frame-pin]").first()).toHaveCSS("transform", "none");
   await expect(
-    library.getByRole("heading", { name: /books, all real/i }),
+    library.getByRole("heading", { name: /books\. every one a building/i }),
   ).toBeVisible();
 
   const continuousAnimations = await page.evaluate(() =>
@@ -70,6 +111,48 @@ async function expectReducedMotionFinalState(page: Page): Promise<void> {
       }),
   );
   expect(continuousAnimations).toEqual([]);
+}
+
+// The film reel loads each film from one pack through a worker
+// (components/film/film-worker.ts). On the landing page the worker must
+// start, a missing pack must fall back to the per-frame path without an
+// unhandled error, and nothing may trip the Content-Security-Policy or throw
+// from the film code. CI has no pack or frame files (every film request
+// 404s); locally the packs exist, so the pack is answered 404 here.
+async function expectFilmWorkerFallsBackCleanly(page: Page, context: BrowserContext): Promise<void> {
+  await context.route(/\/films\/[^/?#]+\/pack\.bin/, (route) =>
+    route.fulfill({ status: 404, contentType: "text/plain", body: "missing" }),
+  );
+  const problems: string[] = [];
+  page.on("pageerror", (error) => problems.push(`uncaught: ${error.message}`));
+  page.on("console", (message) => {
+    const text = message.text();
+    if (/Content[ -]Security[ -]Policy|Refused to (load|execute|create|connect|run)/i.test(text)) problems.push(`csp: ${text}`);
+    if (/Uncaught|Unhandled/i.test(text)) problems.push(`uncaught (${message.type()}): ${text}`);
+  });
+  const workerStarted = page.waitForEvent("worker", { timeout: 20_000 });
+  const res = await page.goto("/");
+  expect(res?.status()).toBeLessThan(400);
+  const worker = await workerStarted;
+  let workerClosed = false;
+  worker.on("close", () => {
+    workerClosed = true;
+  });
+  await page.waitForFunction(
+    () => ((window as unknown as { __filmStats?: { packFallbacks: number } }).__filmStats?.packFallbacks ?? 0) >= 1,
+    null,
+    { timeout: 20_000 },
+  );
+  // Let the per-frame path run for a moment (in CI its frames 404 too).
+  await page.waitForTimeout(1500);
+  const stats = await page.evaluate(() => {
+    const s = (window as unknown as { __filmStats: { mode: string; packRequests: number; packFallbacks: number } }).__filmStats;
+    return { mode: s.mode, packRequests: s.packRequests, packFallbacks: s.packFallbacks };
+  });
+  expect(stats.packRequests, "the worker asked for the first film's pack").toBeGreaterThan(0);
+  expect(stats.mode, "the film fell back to frames").toBe("frames");
+  expect(workerClosed, "the worker is still running (a missing pack is not a crash)").toBe(false);
+  expect(problems, problems.join("\n")).toEqual([]);
 }
 
 // Public marketing / funnel pages — server-rendered, no auth or DB needed.
@@ -96,48 +179,45 @@ test.describe("public funnel", () => {
   });
 });
 
-// Landing redesign (RECALL) regressions — the three behaviours most at risk of
-// silent breakage: the mobile hero order (a conversion bug if it flips), the
-// scroll-pinned library section's reduced-motion fallback (WCAG 2.3.3), and a
-// present/clickable primary CTA. Run in dev mode (DEV_AUTH_BYPASS, no data
-// plane). The landing reveals on scroll/in-view, so the section is scrolled into
-// view before asserting.
+// Landing (MEMORY PALACE film reel) regressions — the three behaviours most at
+// risk of silent breakage: the mobile hero above the fold (a conversion bug if
+// the headline/CTA land below it), the scrub's reduced-motion fallback (WCAG
+// 2.3.3), and a present/clickable primary CTA. Run in dev mode (DEV_AUTH_BYPASS,
+// no data plane).
 test.describe("landing redesign", () => {
-  test("at 390px the headline precedes the hero showcase", async ({ page }) => {
+  test("at 390px the headline and CTA are above the fold on first paint", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
 
     const h1 = page.locator("main h1").first();
     await expect(h1).toBeVisible();
-
-    // The hero's framed visual (the FSRS retention-curve plate) renders inside
-    // the .rl-hero-showcase wrapper, below the headline on phones.
-    const showcase = page.locator(".rl-hero-showcase").first();
+    const cta = page.locator("#hero").getByRole("link", { name: /^start free/i });
+    await expect(cta).toBeVisible();
 
     const h1Box = await h1.boundingBox();
-    const showcaseBox = await showcase.boundingBox();
+    const ctaBox = await cta.boundingBox();
     expect(h1Box, "headline must have a layout box").toBeTruthy();
-    expect(showcaseBox, "hero showcase must have a layout box").toBeTruthy();
-
-    // Headline is ABOVE the showcase (DOM-first, no order-* flip) ...
-    expect(h1Box!.y).toBeLessThan(showcaseBox!.y);
-    // ... and is the first thing in view above the fold.
-    expect(h1Box!.y).toBeLessThan(844);
+    expect(ctaBox, "CTA must have a layout box").toBeTruthy();
+    // Headline precedes the CTA, both inside the first viewport (no scroll).
+    expect(h1Box!.y).toBeLessThan(ctaBox!.y);
+    expect(ctaBox!.y + ctaBox!.height).toBeLessThanOrEqual(844);
   });
 
-  test("primary 'Start reading free' CTA is present and clickable", async ({
+  test("film worker starts and a missing pack falls back cleanly", async ({ page, context }) => {
+    await expectFilmWorkerFallsBackCleanly(page, context);
+  });
+
+  test("primary 'Start free' CTA is present and clickable", async ({
     page,
   }) => {
     await page.goto("/");
-    const cta = page
-      .getByRole("link", { name: /start reading free/i })
-      .first();
+    const cta = page.locator("#hero").getByRole("link", { name: /^start free/i });
     await expect(cta).toBeVisible();
     await expect(cta).toBeEnabled();
     expect(await cta.getAttribute("href")).toBeTruthy();
   });
 
-  test("with reduced motion, the scroll-pinned library section is static and legible", async ({
+  test("with reduced motion, the library chapter is legible and the scrub is stepped", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -146,20 +226,20 @@ test.describe("landing redesign", () => {
 
     const section = page.locator("#library");
     await expect(section).toHaveCount(1);
-    await section.scrollIntoViewIfNeeded();
+    // Scroll to the END of the chapter so its "hold" pins are up.
+    await section.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      window.scrollTo({ top: r.top + window.scrollY + r.height - window.innerHeight - 2, behavior: "instant" as ScrollBehavior });
+    });
+    await page.waitForTimeout(400);
 
-    // Reduced motion drops the scroll-pin: the inner stage is no longer sticky,
-    // so nothing pins to the viewport (WCAG 2.3.3) and the choreography is
-    // snapped to its final, fully-arrived state.
-    await expect(section.locator(".rl-lib-stage")).toHaveCSS(
-      "position",
-      "static",
-    );
+    // Under reduced motion the film is quantised to a handful of discrete
+    // frames (no continuous scrub, WCAG 2.3.3); FramePin skips its transform.
+    const pin = section.locator("[data-frame-pin]").first();
+    await expect(pin).toHaveCSS("transform", "none");
 
-    // ... and the section heading is rendered and legible at rest.
-    await expect(
-      section.getByRole("heading", { name: /books, all real/i }),
-    ).toBeVisible();
+    // ... and the chapter heading is rendered and legible at rest.
+    await expect(section.getByRole("heading", { name: /books\. every one a building/i })).toBeVisible();
   });
 });
 
@@ -293,9 +373,7 @@ test.describe("shared Recall public chrome", () => {
     const headerAction = page.locator("header.rl-nav").getByRole("link", {
       name: /start free|dashboard/i,
     });
-    const heroAction = page
-      .getByRole("link", { name: "Start reading free" })
-      .first();
+    const heroAction = page.locator("#hero").getByRole("link", { name: /^start free/i });
     await expect(heroAction).toBeVisible();
     const heroActionBox = await heroAction.boundingBox();
     expect(heroActionBox?.height).toBeGreaterThanOrEqual(44);
@@ -447,8 +525,26 @@ test.describe("shared Recall public chrome", () => {
       const actions = page.locator(
         'main a[href^="/auth/login"], main button[type="submit"], footer a[href^="/auth/login"]',
       );
-      const boxes = await actions.evaluateAll((elements) =>
-        elements.flatMap((element) => {
+      const boxes = await actions.evaluateAll(async (elements) => {
+        // Same resting-layout rule as settledBox(): let entrance reveals finish
+        // (every rect unchanged across a frame) before measuring.
+        const frame = () =>
+          new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        const snapshot = () =>
+          elements
+            .map((element) => {
+              const r = element.getBoundingClientRect();
+              return `${r.top},${r.left},${r.width},${r.height}`;
+            })
+            .join("|");
+        let previous = snapshot();
+        for (let i = 0; i < 180; i += 1) {
+          await frame();
+          const next = snapshot();
+          if (next === previous) break;
+          previous = next;
+        }
+        return elements.flatMap((element) => {
           const rect = element.getBoundingClientRect();
           const style = window.getComputedStyle(element);
           return rect.width > 0 &&
@@ -457,8 +553,8 @@ test.describe("shared Recall public chrome", () => {
             style.visibility !== "hidden"
             ? [{ width: rect.width, height: rect.height }]
             : [];
-        }),
-      );
+        });
+      });
       expect(boxes.length, `${path} should expose at least one primary action`).toBeGreaterThan(0);
 
       for (const [index, box] of boxes.entries()) {
@@ -687,6 +783,10 @@ test.describe("prod-build smoke (@prod)", () => {
     await expect(page).toHaveTitle(/ChapterFlow/i);
     await expectNoErrorOverlay(page);
     await expectNotBlank(page);
+  });
+
+  test("film worker starts and a missing pack falls back cleanly on the prod bundle @prod", async ({ page, context }) => {
+    await expectFilmWorkerFallsBackCleanly(page, context);
   });
 
   for (const path of ["/dashboard", "/book", "/book/library"]) {

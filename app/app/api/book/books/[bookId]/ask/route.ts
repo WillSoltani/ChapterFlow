@@ -17,6 +17,7 @@ import {
 import { createHash } from "crypto";
 import { getUserEntitlement } from "@/app/app/api/book/_lib/repo";
 import { getServerBookPackage } from "@/app/app/api/book/_lib/book-package-source";
+import { runAuthorizedChapterHydration } from "@/app/app/api/book/_lib/initial-chapter-content-core";
 import { logger } from "@/lib/logging/logger";
 
 export const runtime = "nodejs";
@@ -32,7 +33,7 @@ function secondsUntilNextUtcMidnight(nowMs: number): number {
 // The daily counter is keyed by the UTC day (`today` below) and the request
 // carries no time zone, so the next UTC midnight is the only honest reset time.
 function questionLimitResponse(req: Request, limit: number) {
-  const res = bookErr(req, 429, "question_limit", `Daily question limit reached (${limit}/day)`);
+  const res = bookErr(req, 429, "question_limit", `You've asked all ${limit} of today's questions. You can ask more tomorrow.`);
   res.headers.set("Retry-After", String(secondsUntilNextUtcMidnight(Date.now())));
   return res;
 }
@@ -54,7 +55,7 @@ export async function POST(req: Request, ctx: Params) {
     try {
       body = (await req.json()) as Record<string, unknown>;
     } catch {
-      return bookErr(req, 400, "invalid_json", "Request body must be valid JSON.");
+      return bookErr(req, 400, "invalid_json", "We couldn't read that request. Please try again.");
     }
 
     const question = typeof body.question === "string" ? body.question.trim() : "";
@@ -106,6 +107,22 @@ export async function POST(req: Request, ctx: Params) {
     const entitlement = await getUserEntitlement(tableName, user.sub);
     const isPro = entitlement?.plan === "PRO";
     const limit = isPro ? 20 : 5;
+
+    // Same entitlement rule the reader uses: Pro, or one of the reader's
+    // unlocked books. Checked before any content is loaded or question counted.
+    const canOpenBook = await runAuthorizedChapterHydration({
+      entitlement,
+      bookId,
+      load: async () => true,
+    });
+    if (!canOpenBook) {
+      return bookErr(
+        req,
+        403,
+        "book_not_accessible",
+        "Start this book from your library to ask questions about it.",
+      );
+    }
 
     // Cheap fast-path: reject callers already over the cap before doing any
     // content work. This read is NOT the authoritative gate — a stale read
@@ -412,7 +429,7 @@ ${bookContext}`,
     // uses plain requireActiveBookUser, no step-up auth.)
     if (err instanceof AuthError) {
       if (err.message === "VERIFIER_UNAVAILABLE") {
-        return bookErr(req, 503, "verifier_unavailable", "Authentication is temporarily unavailable. Please retry.");
+        return bookErr(req, 503, "verifier_unavailable", "We couldn't check your sign-in just now. Please try again.");
       }
       return bookErr(req, 401, "unauthenticated", "Authentication is required.");
     }

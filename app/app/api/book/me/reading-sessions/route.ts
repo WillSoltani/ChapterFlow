@@ -1,7 +1,12 @@
 import "server-only";
 
 import { requireActiveBookUser } from "@/app/app/api/book/_lib/account-guard";
-import { bookErr, bookOk, withBookApiErrors } from "@/app/app/api/book/_lib/http";
+import {
+  bookErr,
+  bookOk,
+  requireBodyObject,
+  withBookApiErrors,
+} from "@/app/app/api/book/_lib/http";
 import { IDEMPOTENCY_HEADER, runIdempotent } from "@/app/app/api/book/_lib/idempotency-core";
 import { createDynamoIdempotencyStore } from "@/app/app/api/book/_lib/idempotency-repo";
 import { getBookTableName, getBookAnalyticsTableName } from "@/app/app/api/book/_lib/env";
@@ -19,6 +24,8 @@ import { getUserAgentFromRequest } from "@/app/app/api/book/_lib/user-agent";
 import { resolveLocation } from "@/app/app/api/book/_lib/location";
 import { nowIso } from "@/app/app/api/book/_lib/keys";
 import { readStreakSnapshot } from "@/app/app/api/book/_lib/streak-repo";
+import { isValidDayKey, resolveReadingDayKey } from "@/app/app/api/book/_lib/day-key-core";
+import { sanitizeLastOpenedAt } from "@/app/app/api/book/_lib/progress-write-core";
 import {
   parseReadingSessionBody,
   planReadingSessionDay,
@@ -56,9 +63,17 @@ export async function POST(req: Request) {
       bodyRaw = {};
     }
 
-    // Validation errors are the base ones; `timezone` never adds one.
-    const { bookId, deltaMs, occurredAt, occurredInstant, timezone } =
-      parseReadingSessionBody(bodyRaw, nowIso());
+    const serverNow = nowIso();
+    // A body that is not a JSON object is 400 invalid_json with the reader
+    // wording (main #639). The other validation errors are the base ones;
+    // `timezone` and `localDay` never add one.
+    const body = requireBodyObject(bodyRaw);
+    const { bookId, deltaMs, timezone } = parseReadingSessionBody(body, serverNow);
+    // Unparseable or future timestamps fall back to the server time, so they
+    // can't land raw in lastActiveAt or file reading under an arbitrary day (main #630).
+    const occurredAt = sanitizeLastOpenedAt(body.occurredAt, serverNow);
+    const occurredInstant = new Date(occurredAt);
+    const localDay = body.localDay;
 
     // Idempotent write: a retried reading-session POST carrying the same
     // client mutation id (Idempotency-Key) replays the first response instead
@@ -71,19 +86,38 @@ export async function POST(req: Request) {
       accountId: user.sub,
       key: idempotencyKey,
       execute: async () => {
-        // Which day the minutes belong to (OD-29): the local date of
-        // `occurredAt` in the request zone, else the stored streak zone, else
-        // UTC. Resolved inside the idempotent block, so a same-key retry
-        // (even with a different zone) replays the first attempt's day.
-        const storedTimezone =
-          resolveIanaZone(timezone) === null
-            ? await readStoredTimezone(tableName, user.sub)
-            : null;
-        const { dayKey, readingDayTimezone, analyticsDayKey } = planReadingSessionDay({
-          occurredInstant,
-          requestTimezone: timezone,
-          storedTimezone,
-        });
+        // Which day the minutes belong to (OD-29), in this order:
+        //   1. a valid IANA request `timezone` (the iOS app): the local date of
+        //      `occurredAt` there;
+        //   2. else an accepted `localDay` (YYYY-MM-DD within one day of the
+        //      server's UTC date; the web client, main #630): that day, with no
+        //      zone reported or stored, and the same day for analytics;
+        //   3. else the local date of `occurredAt` in the stored streak zone,
+        //      else UTC.
+        // Resolved inside the idempotent block, so a same-key retry (even with a
+        // different zone) replays the first attempt's day.
+        const requestZoneValid = resolveIanaZone(timezone) !== null;
+        let dayKey: string;
+        let readingDayTimezone: string | null;
+        let analyticsDayKey: string;
+        if (
+          !requestZoneValid &&
+          isValidDayKey(localDay) &&
+          resolveReadingDayKey({ clientLocalDay: localDay, occurredAt, serverNow }) === localDay
+        ) {
+          dayKey = localDay;
+          readingDayTimezone = null;
+          analyticsDayKey = localDay;
+        } else {
+          const storedTimezone = requestZoneValid
+            ? null
+            : await readStoredTimezone(tableName, user.sub);
+          ({ dayKey, readingDayTimezone, analyticsDayKey } = planReadingSessionDay({
+            occurredInstant,
+            requestTimezone: timezone,
+            storedTimezone,
+          }));
+        }
 
         // Check the user's privacy preferences (server-side enforcement).
         // Reading progress (current chapter, lastActiveAt) is always updated since it's
@@ -105,7 +139,7 @@ export async function POST(req: Request) {
             dayKey,
             deltaMs,
             occurredAt,
-            timezone: readingDayTimezone,
+            ...(readingDayTimezone !== null ? { timezone: readingDayTimezone } : {}),
           });
           readingDay = day;
         }
@@ -138,7 +172,8 @@ export async function POST(req: Request) {
               userId: user.sub,
               bookId,
               deltaMs,
-              // The admin analytics key space stays the UTC date (invariant 9).
+              // The admin analytics key space stays the UTC date (invariant 9),
+              // except an accepted web localDay, which keeps its day (main #630).
               dayKey: analyticsDayKey,
               deviceType: ua.deviceType,
               browserName: ua.browserName,
@@ -177,7 +212,8 @@ export async function POST(req: Request) {
             // filed under (`dayKey`), which is not necessarily today.
             trackedMinutesToday: Math.floor(readingDay.totalActiveMs / 60000),
             dayKey,
-            readingDayTimezone,
+            // Absent when the session was filed under an accepted localDay.
+            ...(readingDayTimezone !== null ? { readingDayTimezone } : {}),
           },
         };
       },

@@ -101,6 +101,23 @@ test("simpleHash is the feedback route's original hash, so existing cache rows s
   assert.notEqual(simpleHash(TEXT_A), simpleHash(TEXT_B), "different texts hash differently");
 });
 
+// W8-BE-MAIN-SYNC: the feedback route writes the cache rows this join reads, so
+// it must hash with this one shared simpleHash, never a second local copy.
+test("the feedback route imports simpleHash from reflection-core and defines no local copy", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const src = readFileSync(
+    join(process.cwd(), "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/feedback/route.ts"),
+    "utf8",
+  );
+  assert.match(
+    src,
+    /import\s*\{[^}]*\bsimpleHash\b[^}]*\}\s*from\s*"@\/app\/app\/api\/book\/_lib\/reflection-core"/,
+    "feedback/route.ts imports simpleHash from reflection-core",
+  );
+  assert.equal(/function\s+simpleHash\b/.test(src), false, "feedback/route.ts defines no local simpleHash");
+});
+
 // ── Keys ──────────────────────────────────────────────────────────────────────
 
 test("reflection and feedback SKs sit under their per-chapter prefixes and never cross chapters", () => {
