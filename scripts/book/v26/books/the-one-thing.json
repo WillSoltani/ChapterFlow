@@ -1,0 +1,141 @@
+{
+  "bookId": "the-one-thing",
+  "title": "The One Thing",
+  "author": "Gary Keller, Jay Papasan",
+  "bookType": "how-to",
+  "categories": [
+    "Productivity",
+    "Self Improvement",
+    "Focus"
+  ],
+  "tags": [
+    "focus",
+    "priorities",
+    "goal setting",
+    "time blocking",
+    "productivity",
+    "habits"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The ONE Thing"
+    },
+    {
+      "number": 2,
+      "title": "The Domino Effect"
+    },
+    {
+      "number": 3,
+      "title": "Success Leaves Clues"
+    },
+    {
+      "number": 4,
+      "title": "Everything Matters Equally"
+    },
+    {
+      "number": 5,
+      "title": "Multitasking"
+    },
+    {
+      "number": 6,
+      "title": "A Disciplined Life"
+    },
+    {
+      "number": 7,
+      "title": "Willpower Is Always on Will-Call"
+    },
+    {
+      "number": 8,
+      "title": "A Balanced Life"
+    },
+    {
+      "number": 9,
+      "title": "Big Is Bad"
+    },
+    {
+      "number": 10,
+      "title": "The Focusing Question"
+    },
+    {
+      "number": 11,
+      "title": "The Success Habit"
+    },
+    {
+      "number": 12,
+      "title": "The Path to Great Answers"
+    },
+    {
+      "number": 13,
+      "title": "Live with Purpose"
+    },
+    {
+      "number": 14,
+      "title": "Live by Priority"
+    },
+    {
+      "number": 15,
+      "title": "Live for Productivity"
+    },
+    {
+      "number": 16,
+      "title": "The Three Commitments"
+    },
+    {
+      "number": 17,
+      "title": "The Four Thieves"
+    },
+    {
+      "number": 18,
+      "title": "The Journey"
+    }
+  ],
+  "briefPath": "../briefs/the-one-thing.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 90,
+  "runDir": "~/cf-wt/v26-plan/runs/the-one-thing",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "bookId": "the-great-mental-models-vol-1",
+  "title": "The Great Mental Models, Volume 1",
+  "author": "Shane Parrish, Rhiannon Beaubien",
+  "bookType": "argument",
+  "categories": [
+    "Decision Making",
+    "Learning",
+    "Philosophy"
+  ],
+  "tags": [
+    "mental models",
+    "first principles",
+    "inversion",
+    "second-order thinking",
+    "probability",
+    "judgment"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Map Is Not the Territory"
+    },
+    {
+      "number": 2,
+      "title": "Circle of Competence"
+    },
+    {
+      "number": 3,
+      "title": "First Principles Thinking"
+    },
+    {
+      "number": 4,
+      "title": "Thought Experiment"
+    },
+    {
+      "number": 5,
+      "title": "Second-Order Thinking"
+    },
+    {
+      "number": 6,
+      "title": "Probabilistic Thinking"
+    },
+    {
+      "number": 7,
+      "title": "Inversion"
+    },
+    {
+      "number": 8,
+      "title": "Occam's Razor"
+    },
+    {
+      "number": 9,
+      "title": "Hanlon's Razor"
+    }
+  ],
+  "briefPath": "../briefs/the-great-mental-models-vol-1.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/the-great-mental-models-vol-1",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

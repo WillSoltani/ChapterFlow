@@ -1,0 +1,5 @@
+THE BOOK: Talk Like TED: The 9 Public-Speaking Secrets of the World's Top Minds by Carmine Gallo (2014), a how-to book from a communication coach. Each chapter teaches one secret of the best-received TED talks, grouped as emotional, novel and memorable, and shows it in talks Gallo analysed and speakers he interviewed.
+- The lesson is the chapter's secret, put as one concrete move a reader can use in the next talk, pitch or meeting presentation, with Gallo's reason for it.
+- The evidence is the talks and speakers he describes and the research on attention and memory he cites. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a speaker, number, study or outcome the chapter does not give; if no example is recalled with confidence, show the move in one everyday presentation.
+- There is no source text here, so no quotations: put his terms (unleash the master within, the eighteen-minute rule, jaw-dropping moments, the rule of three) in your own words and explain each in the sentence where it first appears.
+- Tell Gallo's advice as he gives it. Add no limit of your own.

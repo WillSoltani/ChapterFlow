@@ -1,0 +1,173 @@
+{
+  "bookId": "seeking-wisdom",
+  "title": "Seeking Wisdom",
+  "author": "Peter Bevelin",
+  "bookType": "argument",
+  "categories": [
+    "Decision Making",
+    "Psychology",
+    "Investing"
+  ],
+  "tags": [
+    "judgment",
+    "mental models",
+    "bias",
+    "probability",
+    "incentives",
+    "munger"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Our Anatomy Sets the Limits for Our Behavior"
+    },
+    {
+      "number": 2,
+      "title": "Evolution Selected the Connections That Produce Useful Behavior for Survival and Reproduction"
+    },
+    {
+      "number": 3,
+      "title": "Adaptive Behavior for Survival and Reproduction"
+    },
+    {
+      "number": 4,
+      "title": "Misjudgments Explained by Psychology"
+    },
+    {
+      "number": 5,
+      "title": "Psychological Reasons for Mistakes"
+    },
+    {
+      "number": 6,
+      "title": "Systems Thinking"
+    },
+    {
+      "number": 7,
+      "title": "Scale and Limits"
+    },
+    {
+      "number": 8,
+      "title": "Causes"
+    },
+    {
+      "number": 9,
+      "title": "Numbers and Their Meaning"
+    },
+    {
+      "number": 10,
+      "title": "Probabilities and Number of Possible Outcomes"
+    },
+    {
+      "number": 11,
+      "title": "Scenarios"
+    },
+    {
+      "number": 12,
+      "title": "Coincidences and Miracles"
+    },
+    {
+      "number": 13,
+      "title": "Reliability of Case Evidence"
+    },
+    {
+      "number": 14,
+      "title": "Misrepresentative Evidence"
+    },
+    {
+      "number": 15,
+      "title": "Models of Reality"
+    },
+    {
+      "number": 16,
+      "title": "Meaning"
+    },
+    {
+      "number": 17,
+      "title": "Simplification"
+    },
+    {
+      "number": 18,
+      "title": "Rules and Filters"
+    },
+    {
+      "number": 19,
+      "title": "Goals"
+    },
+    {
+      "number": 20,
+      "title": "Alternatives"
+    },
+    {
+      "number": 21,
+      "title": "Consequences"
+    },
+    {
+      "number": 22,
+      "title": "Quantification"
+    },
+    {
+      "number": 23,
+      "title": "Evidence"
+    },
+    {
+      "number": 24,
+      "title": "Backward Thinking"
+    },
+    {
+      "number": 25,
+      "title": "Risk"
+    },
+    {
+      "number": 26,
+      "title": "Attitudes"
+    }
+  ],
+  "briefPath": "../briefs/seeking-wisdom.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 120,
+  "runDir": "~/cf-wt/v26-plan/runs/seeking-wisdom",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

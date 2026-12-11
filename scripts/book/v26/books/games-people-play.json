@@ -1,0 +1,141 @@
+{
+  "bookId": "games-people-play",
+  "title": "Games People Play",
+  "author": "Eric Berne",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Relationships",
+    "Communication"
+  ],
+  "tags": [
+    "transactional analysis",
+    "ego states",
+    "relationships",
+    "games",
+    "autonomy",
+    "intimacy"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Structural Analysis"
+    },
+    {
+      "number": 2,
+      "title": "Transactional Analysis"
+    },
+    {
+      "number": 3,
+      "title": "Procedures and Rituals"
+    },
+    {
+      "number": 4,
+      "title": "Pastimes"
+    },
+    {
+      "number": 5,
+      "title": "Games"
+    },
+    {
+      "number": 6,
+      "title": "Life Games"
+    },
+    {
+      "number": 7,
+      "title": "Marital Games"
+    },
+    {
+      "number": 8,
+      "title": "Party Games"
+    },
+    {
+      "number": 9,
+      "title": "Sexual Games"
+    },
+    {
+      "number": 10,
+      "title": "Underworld Games"
+    },
+    {
+      "number": 11,
+      "title": "Consulting Room Games"
+    },
+    {
+      "number": 12,
+      "title": "Good Games"
+    },
+    {
+      "number": 13,
+      "title": "The Significance of Games"
+    },
+    {
+      "number": 14,
+      "title": "The Players"
+    },
+    {
+      "number": 15,
+      "title": "A Paradigm"
+    },
+    {
+      "number": 16,
+      "title": "Autonomy"
+    },
+    {
+      "number": 17,
+      "title": "The Attainment of Autonomy"
+    },
+    {
+      "number": 18,
+      "title": "After Games, What?"
+    }
+  ],
+  "briefPath": "../briefs/games-people-play.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 90,
+  "runDir": "~/cf-wt/v26-plan/runs/games-people-play",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

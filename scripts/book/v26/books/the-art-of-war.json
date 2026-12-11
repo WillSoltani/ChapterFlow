@@ -1,0 +1,121 @@
+{
+  "bookId": "the-art-of-war",
+  "title": "The Art of War",
+  "author": "Sun Tzu",
+  "bookType": "argument",
+  "categories": [
+    "Classics",
+    "Strategy",
+    "Leadership"
+  ],
+  "tags": [
+    "strategy",
+    "competition",
+    "leadership",
+    "conflict",
+    "planning",
+    "deception"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Laying Plans"
+    },
+    {
+      "number": 2,
+      "title": "Waging War"
+    },
+    {
+      "number": 3,
+      "title": "Attack by Stratagem"
+    },
+    {
+      "number": 4,
+      "title": "Tactical Dispositions"
+    },
+    {
+      "number": 5,
+      "title": "Energy"
+    },
+    {
+      "number": 6,
+      "title": "Weak Points and Strong"
+    },
+    {
+      "number": 7,
+      "title": "Manoeuvring"
+    },
+    {
+      "number": 8,
+      "title": "Variation of Tactics"
+    },
+    {
+      "number": 9,
+      "title": "The Army on the March"
+    },
+    {
+      "number": 10,
+      "title": "Terrain"
+    },
+    {
+      "number": 11,
+      "title": "The Nine Situations"
+    },
+    {
+      "number": 12,
+      "title": "The Attack by Fire"
+    },
+    {
+      "number": 13,
+      "title": "The Use of Spies"
+    }
+  ],
+  "briefPath": "../briefs/the-art-of-war.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/the-art-of-war",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}
