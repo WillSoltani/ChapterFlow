@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "eb4a75ca8dca9306305c9bad257ddbb82ef8f9239c607813a385a308fae3b0d1",
+    "generatorTreeDigest": "8dce92b61cf193beb0baa70eb497c166ff22396ab40b2b242084c532a78d8ecd",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -437,12 +437,12 @@
             {
               "path": "app/app/api/book/me/analytics/track/route.ts",
               "role": "route",
-              "sourceSha256": "86c88eae551908e3b736ad318a0f5670ef6094221fa244d7e98e1212f1f6bd7d"
+              "sourceSha256": "6b746ec655fa48f9fb7ae7e1d20a51a8699daab31a90e50d8663c6ff3199edf0"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -562,12 +562,12 @@
             {
               "path": "app/app/api/book/me/analytics/beacon/route.ts",
               "role": "route",
-              "sourceSha256": "dad6a16074e9b7eebebe4a9626fe4832f64dc4dac7f3ee39af783780b5ba37ce"
+              "sourceSha256": "67540a8cfa043e3e61ee14ec80f94eff43dc963197aaf743cec742badda2377f"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -767,7 +767,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/library-catalog.ts",
@@ -1209,7 +1209,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/library-catalog.ts",
@@ -1552,7 +1552,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -1916,7 +1916,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -2084,12 +2084,12 @@
             {
               "path": "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts",
               "role": "route",
-              "sourceSha256": "8606442d7ec3e0893c67c4f19d74151f8927970eed5f591bc54973dd76e6d717"
+              "sourceSha256": "8092b2de9487eea99f18a465a23f015548a75c80c52710a691175439da23e815"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -2298,7 +2298,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -2503,7 +2503,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -2513,7 +2513,7 @@
           {
             "path": "app/app/api/book/_lib/journey-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "08186766efd04814571d7037f063ead290208642211fcbda5acd07ba632856fe"
+            "sourceSha256": "9fcc8d7ae725b804944c8c2c73fbcbc37d71a280dc39922377efcc1c6b0c9581"
           },
           {
             "path": "content/journeys/journeys.json",
@@ -2834,12 +2834,12 @@
           {
             "path": "app/app/api/book/me/quiz/[bookId]/[chapterNumber]/submit/route.ts",
             "role": "route",
-            "sourceSha256": "0a8d212960237680bd95deac0900c73d68cecc26d45df408ae10b2b18dd6b2f5"
+            "sourceSha256": "f8037bd69402abe02fffbfd92bed17fb018d1fd83bb91709dfd334d53ab09efd"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -2849,12 +2849,12 @@
           {
             "path": "app/app/api/book/_lib/quiz-submit-service.ts",
             "role": "response_builder",
-            "sourceSha256": "635ebc014d8c67195a474fe37270b2adead265dc6576bc1e6e7cd64101fef20d"
+            "sourceSha256": "842b2f70bf2c67abfef2edb3bf4ee4be84965ae6fd97dbaf3892d5cce494ca3f"
           },
           {
             "path": "app/app/api/book/_lib/quiz-submit-core.ts",
             "role": "response_builder",
-            "sourceSha256": "d8fddbfe1401e69b8ea4044edfa9f0bab523b01a01c17a0f34b78b059066d29f"
+            "sourceSha256": "b87de24f037efc4a0b9e3905781665ca4883e3ae89c87c7e61d37526a0091f6b"
           },
           {
             "path": "app/app/api/book/_lib/quiz-session.ts",
@@ -2953,7 +2953,7 @@
         "decoders": [
           "Decodable<ReadingSessionResponse|SessionEventResponse>"
         ],
-        "optionality": "dayKey and readingDayTimezone are present on every 200. dayKey is the local date of occurredAt (server now when absent) in readingDayTimezone, the resolved zone: the request timezone when it is a valid IANA name, else the reader's stored streak zone, else UTC. readingDayTimezone is the canonical Intl name and can differ from the sent string. readingDay is the row the delivery was filed under ({totalActiveMs: 0} when reading history is off); its timezone is present only on rows incremented after the zone change. trackedMinutesToday is the floor minutes of that row, which names dayKey, not necessarily today.",
+        "optionality": "Optional request field localDay (YYYY-MM-DD, the reader's local calendar day; the web client sends it) files the session under that day when it is within one day of the server's UTC date and the request carries no valid timezone; readingDayTimezone is then absent. Otherwise the zone rule below applies. Additive unknown fields are allowed. dayKey is present on every 200, and readingDayTimezone on every 200 not filed under an accepted localDay. dayKey is the local date of occurredAt (server now when it is absent, unparseable or in the future) in readingDayTimezone, the resolved zone: the request timezone when it is a valid IANA name, else the reader's stored streak zone, else UTC. readingDayTimezone is the canonical Intl name and can differ from the sent string. readingDay is the row the delivery was filed under ({totalActiveMs: 0} when reading history is off); its timezone is present only on rows incremented after the zone change. trackedMinutesToday is the floor minutes of that row, which names dayKey, not necessarily today.",
         "pagination": "none",
         "versionSemantics": "No explicit API contract version is emitted.",
         "assetSemantics": "No external asset semantics."
@@ -3156,12 +3156,12 @@
           {
             "path": "app/app/api/book/me/reading-sessions/route.ts",
             "role": "route",
-            "sourceSha256": "d06a222acde2d00dc8c342a34af9339ef6c3af79f0a0096379ff4c153173aefd"
+            "sourceSha256": "ce667eb4ca521f632fd99b49ed022049fa6ac676b8262ad436d3dcdd1fd54d75"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -3171,17 +3171,17 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
+            "sourceSha256": "8908ba3d8f3b5bbbc97b6e1803c3e307573c6f48257be3e7633459445a173e69"
           },
           {
             "path": "app/app/api/book/_lib/progress-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9444f9a2188e0f4281c605ad1ff3faab1932f5109841f1b8d5a22e779bc426b8"
+            "sourceSha256": "a8cb26d15892c0a1eb7cb1b1dc71b1e29fd4aa49ccdd06ad2bf3e773c6b68154"
           },
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           },
           {
             "path": "app/app/api/book/_lib/streak-repo.ts",
@@ -3563,12 +3563,12 @@
           {
             "path": "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/route.ts",
             "role": "route",
-            "sourceSha256": "bfaaf05b404fc8d64f5e16e3a2f1c463a9c37d75ea8f17f6d2cb85451d38f159"
+            "sourceSha256": "aa620bfbf037b7ddd4cca04905e7c68c06e03ad59d1c22ed6087b62799b46315"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -3578,7 +3578,7 @@
           {
             "path": "app/app/api/book/_lib/flow-points-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "37ae273183e0018f01ea2c15733569f8202492bb84898a31e69e1f474a28dee1"
+            "sourceSha256": "aad686ef7908513e9e7aebf1d27a3c09d32edc6f46e55d18333e9cafaa0613f4"
           },
           {
             "path": "app/app/api/book/_lib/reflection-core.ts",
@@ -3702,12 +3702,12 @@
             {
               "path": "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/feedback/route.ts",
               "role": "route",
-              "sourceSha256": "bb228e47e1039718792932dc9480be6599f01724072be00d867da2a91b6467bd"
+              "sourceSha256": "2bf3f12e78577b16a42286e723df43319b80a23ca56b2e259e7b50e666f82960"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -3927,12 +3927,12 @@
           {
             "path": "app/app/api/book/me/reviews/[cardId]/route.ts",
             "role": "route",
-            "sourceSha256": "12b97ccf28627b24314a7bf647447f8df21d16be429e91205f0417b221f41ea7"
+            "sourceSha256": "f263a67c82cab90f9c75e1c07aff9738539955025a17b340558a1544591f4d9d"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -3942,7 +3942,7 @@
           {
             "path": "app/app/api/book/_lib/fsrs-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "ad912d5d091712961afc05b3be56c32b26a4cca5f1c7f32a152f37953e89d904"
+            "sourceSha256": "3466125bde9b96f50131dcd18ee8451752fd572c8828290e7bd311a41ccb8a06"
           },
           {
             "path": "app/app/api/book/_lib/fsrs.ts",
@@ -4166,7 +4166,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -4387,7 +4387,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -4397,7 +4397,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
+            "sourceSha256": "8908ba3d8f3b5bbbc97b6e1803c3e307573c6f48257be3e7633459445a173e69"
           }
         ],
         "serializerProof": {
@@ -4600,7 +4600,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -4844,7 +4844,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -5063,7 +5063,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -5192,7 +5192,7 @@
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -5398,7 +5398,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -5622,7 +5622,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -5846,12 +5846,12 @@
           {
             "path": "app/app/api/book/me/journeys/[journeyId]/start/route.ts",
             "role": "route",
-            "sourceSha256": "2593292d4cc01b05796116f5aeeb39681b9291dd078a1e70fad094cc8ccf3e59"
+            "sourceSha256": "34e81e41943f51f4d3b6722d18659841720adc42056e83ccd2c7d27fb6c21903"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -5861,7 +5861,7 @@
           {
             "path": "app/app/api/book/_lib/journey-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "08186766efd04814571d7037f063ead290208642211fcbda5acd07ba632856fe"
+            "sourceSha256": "9fcc8d7ae725b804944c8c2c73fbcbc37d71a280dc39922377efcc1c6b0c9581"
           }
         ],
         "serializerProof": {
@@ -6209,7 +6209,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -6444,7 +6444,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -6677,12 +6677,12 @@
           {
             "path": "app/app/api/book/me/onboarding/complete/route.ts",
             "role": "route",
-            "sourceSha256": "59ab7f9995cf7f8317553d4dbba66b4c427e130931e1044ecede30e4546e8539"
+            "sourceSha256": "847a28b5d3d1073ef9c6f65d0f5240f01511ef523cd6799bf11f17d94225d067"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -6697,12 +6697,12 @@
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           },
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
+            "sourceSha256": "8fbc0286ec2ad44bef59aff7cc1f96e4c2b064bd28c3f2d648052ba1059a9d93"
           }
         ],
         "serializerProof": {
@@ -6916,12 +6916,12 @@
           {
             "path": "app/app/api/book/me/onboarding/progress/route.ts",
             "role": "route",
-            "sourceSha256": "345656a6d5d617ca70a6be97ae7ad55a4bd12c07ca608b77521fb1f76f2f366d"
+            "sourceSha256": "1147c55fd99e23b815d1c51df8ef9907c84582551fae12ca5feb0438bba14244"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -6931,7 +6931,7 @@
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           }
         ],
         "serializerProof": {
@@ -7144,7 +7144,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -7364,7 +7364,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -7581,7 +7581,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -7815,7 +7815,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -8032,7 +8032,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -8335,12 +8335,12 @@
           {
             "path": "app/app/api/book/me/books/[bookId]/chapters/[chapterNumber]/scenarios/route.ts",
             "role": "route",
-            "sourceSha256": "46790549c9d2ab263c3f971cf9d67d27136b7f10ef1c3f2f21396947b81a6573"
+            "sourceSha256": "1f2b964e0e3c37ad1f1792ffb5749ca9efae7658d58e3c51861d01f1dfaa343a"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -8365,7 +8365,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
+            "sourceSha256": "8908ba3d8f3b5bbbc97b6e1803c3e307573c6f48257be3e7633459445a173e69"
           }
         ],
         "serializerProof": {
@@ -8585,7 +8585,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -8826,12 +8826,12 @@
           {
             "path": "app/app/api/book/me/commitments/route.ts",
             "role": "route",
-            "sourceSha256": "46593f09e1049c50d5bfbbf01d5d2b4805a1b85aab9aac546cd9b5cf6dd48a5c"
+            "sourceSha256": "7bb8ef009b7ad7ca5713e180f97cce6af8e5d2e9253223e284f961fa4c3b6563"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -9055,12 +9055,12 @@
           {
             "path": "app/app/api/book/me/devices/register/route.ts",
             "role": "route",
-            "sourceSha256": "d7add04d253abfde8044b09a9ae1249f104a46c6e3562fc2d49609d60820bac8"
+            "sourceSha256": "bc8b70e5dcd25de8d78ac59f6d4fa4973e2e0ea392ebbd7381d5f5a1161ef495"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -9277,12 +9277,12 @@
           {
             "path": "app/app/api/book/me/devices/unregister/route.ts",
             "role": "route",
-            "sourceSha256": "72f49ae0c19f84dc5ef56f30d4df51a0b11dc78016a055f933fef7f84d7be597"
+            "sourceSha256": "bc8baa6a76f587fc0a049ba1b458aead57dbf94036ea92886ed0f576e1b0f03d"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -9508,7 +9508,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -9639,7 +9639,7 @@
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -9855,7 +9855,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -9865,7 +9865,7 @@
           {
             "path": "app/app/api/book/_lib/flow-points-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "37ae273183e0018f01ea2c15733569f8202492bb84898a31e69e1f474a28dee1"
+            "sourceSha256": "aad686ef7908513e9e7aebf1d27a3c09d32edc6f46e55d18333e9cafaa0613f4"
           }
         ],
         "serializerProof": {
@@ -10193,7 +10193,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -10208,12 +10208,12 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
+            "sourceSha256": "8fbc0286ec2ad44bef59aff7cc1f96e4c2b064bd28c3f2d648052ba1059a9d93"
           },
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           },
           {
             "path": "app/app/api/book/_lib/streak-repo.ts",
@@ -10228,12 +10228,12 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
+            "sourceSha256": "8908ba3d8f3b5bbbc97b6e1803c3e307573c6f48257be3e7633459445a173e69"
           },
           {
             "path": "app/app/api/book/_lib/progress-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9444f9a2188e0f4281c605ad1ff3faab1932f5109841f1b8d5a22e779bc426b8"
+            "sourceSha256": "a8cb26d15892c0a1eb7cb1b1dc71b1e29fd4aa49ccdd06ad2bf3e773c6b68154"
           },
           {
             "path": "app/app/api/book/_lib/safety-core.ts",
@@ -10523,12 +10523,12 @@
           {
             "path": "app/app/api/book/me/books/[bookId]/state/route.ts",
             "role": "route",
-            "sourceSha256": "f73bfaec1e7ec74dffeae5025543569964eb3aecc92f7e018caa8cd7d6abb0f5"
+            "sourceSha256": "3f2137447bf7888271f5202913e392a9ef44be5d0ce3496f4e1e4e5c57329a74"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -10543,12 +10543,12 @@
           {
             "path": "app/app/api/book/_lib/progress-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9444f9a2188e0f4281c605ad1ff3faab1932f5109841f1b8d5a22e779bc426b8"
+            "sourceSha256": "a8cb26d15892c0a1eb7cb1b1dc71b1e29fd4aa49ccdd06ad2bf3e773c6b68154"
           },
           {
             "path": "app/app/api/book/_lib/book-state-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "e7b6ec89cb14cd6b730e198ed29acbc38b5e21750d6ffebc2d15daf8c2a4383a"
+            "sourceSha256": "56e71ab9797cb633fe07e66e381337071a5dd724a41d4acfa06dc2733d6bf10f"
           },
           {
             "path": "app/app/api/book/_lib/types.ts",
@@ -10771,12 +10771,12 @@
           {
             "path": "app/app/api/book/me/commitments/[commitmentId]/route.ts",
             "role": "route",
-            "sourceSha256": "207476b79eb31f1cbf750b1e727835b7142c026e27b9914d12c1dd3916a7844a"
+            "sourceSha256": "0d6c22ac100dc5fcc2fca604b2015c1573e2b991a8e418d638d7824ff8c9a2a9"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -10791,7 +10791,7 @@
           {
             "path": "app/app/api/book/_lib/flow-points-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "37ae273183e0018f01ea2c15733569f8202492bb84898a31e69e1f474a28dee1"
+            "sourceSha256": "aad686ef7908513e9e7aebf1d27a3c09d32edc6f46e55d18333e9cafaa0613f4"
           }
         ],
         "serializerProof": {
@@ -10916,7 +10916,7 @@
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -11250,7 +11250,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -11260,7 +11260,7 @@
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           },
           {
             "path": "app/app/api/book/_lib/http-guards-core.ts",
@@ -11386,12 +11386,12 @@
             {
               "path": "app/app/api/book/books/[bookId]/ask/route.ts",
               "role": "route",
-              "sourceSha256": "6eadd0cef99b92c38bbe30c55a85afbec252aae5dcc68452325b1eb3036bfe89"
+              "sourceSha256": "dff59b58cd3e9df3a041f954366069798b19263fe510d9d3e955e5eb9077e3d0"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -11510,12 +11510,12 @@
             {
               "path": "app/app/api/book/me/quiz/[bookId]/[chapterNumber]/check/route.ts",
               "role": "route",
-              "sourceSha256": "8f16866c63e7588bd77c371f69d0b55ad234bbabe29dbc36077893f155b2df9e"
+              "sourceSha256": "d170eff226772eef34fbb5b3e475bdb868e45f7489e7b64453a5d439f6029d17"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -11719,7 +11719,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/_lib/auth.ts",
@@ -11850,12 +11850,12 @@
             {
               "path": "app/app/api/book/me/account/delete/route.ts",
               "role": "route",
-              "sourceSha256": "96d6046ca9d521713fd5d1a3a80aecd9f8a84804098bdbee06715a9e7e8e2ff7"
+              "sourceSha256": "86200a625c1a6e166795a115fd724a534c908b40f0ad0f10fc19c32571264684"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/_lib/auth.ts",
@@ -12121,7 +12121,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -12256,7 +12256,7 @@
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -12455,12 +12455,12 @@
           {
             "path": "app/app/api/book/me/profile/route.ts",
             "role": "route",
-            "sourceSha256": "99e785725e11f5e97e6e8bdcbfa342718f030e5ad9d9034ad44894af515851e3"
+            "sourceSha256": "3e0febc4cc6835942afb1f2b8b38bd08549ac13bad364554e6436e91c26a6ae4"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -12475,12 +12475,12 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
+            "sourceSha256": "8fbc0286ec2ad44bef59aff7cc1f96e4c2b064bd28c3f2d648052ba1059a9d93"
           },
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           }
         ],
         "serializerProof": {
@@ -12686,7 +12686,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -12701,7 +12701,7 @@
           {
             "path": "app/app/api/book/_lib/progress-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9444f9a2188e0f4281c605ad1ff3faab1932f5109841f1b8d5a22e779bc426b8"
+            "sourceSha256": "a8cb26d15892c0a1eb7cb1b1dc71b1e29fd4aa49ccdd06ad2bf3e773c6b68154"
           },
           {
             "path": "app/app/api/book/_lib/book-completion-core.ts",
@@ -13030,12 +13030,12 @@
           {
             "path": "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/route.ts",
             "role": "route",
-            "sourceSha256": "bfaaf05b404fc8d64f5e16e3a2f1c463a9c37d75ea8f17f6d2cb85451d38f159"
+            "sourceSha256": "aa620bfbf037b7ddd4cca04905e7c68c06e03ad59d1c22ed6087b62799b46315"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -13257,7 +13257,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -13267,7 +13267,7 @@
           {
             "path": "app/app/api/book/_lib/fsrs-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "ad912d5d091712961afc05b3be56c32b26a4cca5f1c7f32a152f37953e89d904"
+            "sourceSha256": "3466125bde9b96f50131dcd18ee8451752fd572c8828290e7bd311a41ccb8a06"
           },
           {
             "path": "app/app/api/book/_lib/fsrs.ts",
@@ -13473,7 +13473,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -13714,7 +13714,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -13724,7 +13724,7 @@
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           }
         ],
         "serializerProof": {
@@ -13924,12 +13924,12 @@
           {
             "path": "app/app/api/book/me/shop/route.ts",
             "role": "route",
-            "sourceSha256": "097802b1f4860bb59bc01f56017e5a8f2db5700bbeb032ac7f0b5a692daf6e29"
+            "sourceSha256": "158d6482859875798696443e9f15b507d0d7e9ab272d1f4957b52ae213bdcc59"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -13944,7 +13944,7 @@
           {
             "path": "app/app/api/book/_lib/flow-points-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "37ae273183e0018f01ea2c15733569f8202492bb84898a31e69e1f474a28dee1"
+            "sourceSha256": "aad686ef7908513e9e7aebf1d27a3c09d32edc6f46e55d18333e9cafaa0613f4"
           }
         ],
         "serializerProof": {
@@ -14295,7 +14295,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -14538,7 +14538,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/_lib/auth.ts",
@@ -14553,7 +14553,7 @@
           {
             "path": "lib/pricing.ts",
             "role": "schema",
-            "sourceSha256": "2eca354b960e1d7356153f84faf8263506f08d602af51913443fac4b9c3ae4cd"
+            "sourceSha256": "a9ce9deac40cacafd5db08cc013a21a7c0ba3cacb156dde9e6a00843fb873d91"
           }
         ],
         "serializerProof": {
@@ -14763,7 +14763,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -14965,7 +14965,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/_lib/auth.ts",
@@ -14995,12 +14995,12 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
+            "sourceSha256": "8fbc0286ec2ad44bef59aff7cc1f96e4c2b064bd28c3f2d648052ba1059a9d93"
           },
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           }
         ],
         "serializerProof": {
@@ -15218,7 +15218,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -15228,7 +15228,7 @@
           {
             "path": "app/app/api/book/_lib/flow-points-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "37ae273183e0018f01ea2c15733569f8202492bb84898a31e69e1f474a28dee1"
+            "sourceSha256": "aad686ef7908513e9e7aebf1d27a3c09d32edc6f46e55d18333e9cafaa0613f4"
           }
         ],
         "serializerProof": {
@@ -15436,7 +15436,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -15451,7 +15451,7 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
+            "sourceSha256": "8fbc0286ec2ad44bef59aff7cc1f96e4c2b064bd28c3f2d648052ba1059a9d93"
           }
         ],
         "serializerProof": {
@@ -15567,7 +15567,7 @@
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -15832,7 +15832,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -15872,7 +15872,7 @@
           {
             "path": "app/app/api/book/_lib/list-pagination-core.ts",
             "role": "response_builder",
-            "sourceSha256": "ba9610f30ccb6f52a22599ac75fc8f4ed1746e43191f0f1b5e9256618ba52ecb"
+            "sourceSha256": "4b6fbe79d51dd8baf65266bc1952ccb7f4bedefe8df8f4e91bccdae91c61cbb3"
           },
           {
             "path": "app/app/api/book/_lib/types.ts",
@@ -16076,12 +16076,12 @@
           {
             "path": "app/app/api/book/me/notifications/route.ts",
             "role": "route",
-            "sourceSha256": "b558d46c92800ba5d82cd289cdb90a001e4208c71978a5b094e6a05e11374f4c"
+            "sourceSha256": "d7e09c2ec7a7d739ace13a6dae7eb850d937f0d85da9ef16983902bd5734b4db"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -16286,12 +16286,12 @@
           {
             "path": "app/app/api/book/me/onboarding/progress/route.ts",
             "role": "route",
-            "sourceSha256": "345656a6d5d617ca70a6be97ae7ad55a4bd12c07ca608b77521fb1f76f2f366d"
+            "sourceSha256": "1147c55fd99e23b815d1c51df8ef9907c84582551fae12ca5feb0438bba14244"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -16301,7 +16301,7 @@
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           }
         ],
         "serializerProof": {
@@ -16517,7 +16517,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -16764,7 +16764,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/config/ios/config-core.ts",
@@ -16961,7 +16961,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -17177,7 +17177,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -17187,7 +17187,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
+            "sourceSha256": "8908ba3d8f3b5bbbc97b6e1803c3e307573c6f48257be3e7633459445a173e69"
           }
         ],
         "serializerProof": {
@@ -17390,7 +17390,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -17592,12 +17592,12 @@
           {
             "path": "app/app/api/book/me/books/[bookId]/chapters/[chapterNumber]/scenarios/route.ts",
             "role": "route",
-            "sourceSha256": "46790549c9d2ab263c3f971cf9d67d27136b7f10ef1c3f2f21396947b81a6573"
+            "sourceSha256": "1f2b964e0e3c37ad1f1792ffb5749ca9efae7658d58e3c51861d01f1dfaa343a"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -17612,7 +17612,7 @@
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
+            "sourceSha256": "8908ba3d8f3b5bbbc97b6e1803c3e307573c6f48257be3e7633459445a173e69"
           },
           {
             "path": "app/app/api/book/_lib/ai-service.ts",
@@ -17810,7 +17810,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -18065,12 +18065,12 @@
           {
             "path": "app/app/api/book/me/books/[bookId]/state/route.ts",
             "role": "route",
-            "sourceSha256": "f73bfaec1e7ec74dffeae5025543569964eb3aecc92f7e018caa8cd7d6abb0f5"
+            "sourceSha256": "3f2137447bf7888271f5202913e392a9ef44be5d0ce3496f4e1e4e5c57329a74"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -18090,12 +18090,12 @@
           {
             "path": "app/app/api/book/_lib/progress-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9444f9a2188e0f4281c605ad1ff3faab1932f5109841f1b8d5a22e779bc426b8"
+            "sourceSha256": "a8cb26d15892c0a1eb7cb1b1dc71b1e29fd4aa49ccdd06ad2bf3e773c6b68154"
           },
           {
             "path": "app/app/api/book/_lib/book-state-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "e7b6ec89cb14cd6b730e198ed29acbc38b5e21750d6ffebc2d15daf8c2a4383a"
+            "sourceSha256": "56e71ab9797cb633fe07e66e381337071a5dd724a41d4acfa06dc2733d6bf10f"
           },
           {
             "path": "app/app/api/book/_lib/progress-write-core.ts",
@@ -18301,12 +18301,12 @@
           {
             "path": "app/app/api/book/me/commitments/route.ts",
             "role": "route",
-            "sourceSha256": "46593f09e1049c50d5bfbbf01d5d2b4805a1b85aab9aac546cd9b5cf6dd48a5c"
+            "sourceSha256": "7bb8ef009b7ad7ca5713e180f97cce6af8e5d2e9253223e284f961fa4c3b6563"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -18426,12 +18426,12 @@
             {
               "path": "app/app/api/book/me/commitments/[commitmentId]/route.ts",
               "role": "route",
-              "sourceSha256": "207476b79eb31f1cbf750b1e727835b7142c026e27b9914d12c1dd3916a7844a"
+              "sourceSha256": "0d6c22ac100dc5fcc2fca604b2015c1573e2b991a8e418d638d7824ff8c9a2a9"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
               "role": "error_envelope",
-              "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
             },
             {
               "path": "app/app/api/book/_lib/account-guard.ts",
@@ -18684,7 +18684,7 @@
           {
             "path": "app/app/api/book/_lib/http.ts",
             "role": "error_envelope",
-            "sourceSha256": "2c83a8d90dec1bd032b03025231492d78654251f85dce839e84f59eda6b9d322"
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
           },
           {
             "path": "app/app/api/book/_lib/account-guard.ts",
@@ -18704,27 +18704,27 @@
           {
             "path": "app/app/api/book/_lib/user-profile-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "b2ffbf7c5c2acca7d9fc1737ecedbc1e5d415d676995b7f3233db4cbfe83692e"
+            "sourceSha256": "8fbc0286ec2ad44bef59aff7cc1f96e4c2b064bd28c3f2d648052ba1059a9d93"
           },
           {
             "path": "app/app/api/book/_lib/user-settings-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "c655e203467e11a114e3873d8851cf2c77a3b0a50909b4edfeed892e3759c36c"
+            "sourceSha256": "421973bc89f0c0b573a1c6113060eef9dfff3ad59a44d99b56eaf3f60e8b179a"
           },
           {
             "path": "app/app/api/book/_lib/book-state-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "e7b6ec89cb14cd6b730e198ed29acbc38b5e21750d6ffebc2d15daf8c2a4383a"
+            "sourceSha256": "56e71ab9797cb633fe07e66e381337071a5dd724a41d4acfa06dc2733d6bf10f"
           },
           {
             "path": "app/app/api/book/_lib/progress-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "9444f9a2188e0f4281c605ad1ff3faab1932f5109841f1b8d5a22e779bc426b8"
+            "sourceSha256": "a8cb26d15892c0a1eb7cb1b1dc71b1e29fd4aa49ccdd06ad2bf3e773c6b68154"
           },
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "73f0cc8800ed06c8ae94e66b3ae490c7a9d2f67c26d8dea772144376af9df0fe"
+            "sourceSha256": "8908ba3d8f3b5bbbc97b6e1803c3e307573c6f48257be3e7633459445a173e69"
           },
           {
             "path": "app/app/api/book/_lib/saved-books-repo.ts",
