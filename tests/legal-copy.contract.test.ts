@@ -236,6 +236,7 @@ const NON_PROCESSOR_HOSTS: Record<string, string> = {
   localhost: "local development",
   "127.0.0.1": "local development",
   "example.invalid": "placeholder host in a comment or example",
+  "refresh.invalid": "placeholder base for parsing a relative returnTo path (app/auth/refresh/refresh-core.ts), never fetched",
   "evil.com": "placeholder host in a comment or example",
   evil: "placeholder host in a comment or example",
 };
@@ -273,7 +274,15 @@ const SERVER_FETCH_SITES: Record<string, PrivacyProcessorId[]> = {
   "app/app/api/book/_lib/location.ts": ["ipwho", "ip-api"],
   "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts": ["elevenlabs"],
   "app/auth/callback/route.ts": ["aws"],
-  "app/auth/refresh/route.ts": ["aws"],
+  // main #629 moved the refresh token exchange (Cognito /oauth2/token) out of
+  // app/auth/refresh/route.ts into this module.
+  "app/auth/refresh/refresh-exchange.ts": ["aws"],
+  // main #640: a "use client" module whose fetch() posts to our own
+  // /app/api/book/me/analytics/beacon (same origin); it reaches no processor.
+  "app/_lib/analytics-beacon.ts": [],
+  // main #594: "fetch()" appears only in a comment about the browser frame
+  // cache; csp.ts builds header strings and calls nothing.
+  "lib/csp.ts": [],
 };
 
 /** Server-side files that open raw sockets (node:http, https, http2, net, tls, undici). */

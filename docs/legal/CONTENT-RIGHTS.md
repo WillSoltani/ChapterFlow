@@ -150,7 +150,7 @@ swap are deferred to the owner (OD-22).
 | `the-hard-thing-about-hard-things` | The Hard Thing About Hard Things (Ben Horowitz) | `UNRESOLVED` | none | `public/book-covers/the-hard-thing-about-hard-things.avif`, `public/book-covers/the-hard-thing-about-hard-things.webp` |
 | `the-innovators-dilemma` | The Innovator's Dilemma: When New Technologies Cause Great Firms to Fail (Clayton M. Christensen) | `UNRESOLVED` | none | `public/book-covers/the-innovators-dilemma.avif`, `public/book-covers/the-innovators-dilemma.webp` |
 | `the-intelligent-investor` | The Intelligent Investor (Benjamin Graham) | `UNRESOLVED` | none | `public/book-covers/the-intelligent-investor.avif`, `public/book-covers/the-intelligent-investor.webp` |
-| `the-laws-of-human-nature` | The Laws of Human Nature (Robert Greene) | `UNRESOLVED` | none | `public/book-covers/laws-of-human-nature.avif`, `public/book-covers/laws-of-human-nature.webp` |
+| `the-laws-of-human-nature` | The Laws of Human Nature (Robert Greene) | `UNRESOLVED` | none | `public/book-covers/laws-of-human-nature.avif`, `public/book-covers/laws-of-human-nature.webp`, `public/book-covers/the-laws-of-human-nature.avif`, `public/book-covers/the-laws-of-human-nature.webp` |
 | `the-lean-startup` | The Lean Startup (Eric Ries) | `UNRESOLVED` | none | `public/book-covers/the-lean-startup.avif`, `public/book-covers/the-lean-startup.webp` |
 | `the-let-them-theory` | The Let Them Theory (Mel Robbins) | `UNRESOLVED` | none | `public/book-covers/the-let-them-theory.avif`, `public/book-covers/the-let-them-theory.webp` |
 | `the-like-switch` | The Like Switch (Jack Schafer, Marvin Karlins) | `UNRESOLVED` | none | `public/book-covers/the-like-switch.avif`, `public/book-covers/the-like-switch.webp` |

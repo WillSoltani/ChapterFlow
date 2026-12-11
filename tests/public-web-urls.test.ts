@@ -22,6 +22,7 @@ import {
   resolvePublicPath,
   sampleUrlsForEntryFile,
 } from "../lib/legal-urls";
+import { PROTECTED_SURFACE_ROOTS, isProtectedSurfacePath } from "../lib/protected-surface";
 
 const ROOT = process.cwd();
 const APP_DIR = join(ROOT, "app");
@@ -50,20 +51,33 @@ async function configRedirects(): Promise<ConfigRedirect[]> {
   return (await nextConfig.redirects()) as ConfigRedirect[];
 }
 
-/** The middleware's protected prefixes, read from its source (middleware.ts is not importable under tsx). */
+/**
+ * The middleware's protected roots. middleware.ts is not importable under tsx,
+ * so its source is read to prove it gates on lib/protected-surface.ts
+ * (main #618 replaced the inline `protectedSurface` prefixes with this
+ * whole-segment check), and the roots come from that module.
+ */
 function middlewareProtectedPrefixes(): string[] {
   const source = readFileSync(join(ROOT, "middleware.ts"), "utf8");
-  const block = /const protectedSurface =([\s\S]*?);/.exec(source);
-  assert.ok(block, "middleware.ts must declare `const protectedSurface = ...;`");
-  const prefixes = [...(block[1] ?? "").matchAll(/pathname\.startsWith\("([^"]+)"\)/g)].flatMap((m) =>
-    m[1] ? [m[1]] : [],
+  assert.match(
+    source,
+    /import \{ isProtectedSurfacePath \} from "@\/lib\/protected-surface";/,
+    "middleware.ts must import isProtectedSurfacePath from lib/protected-surface",
   );
+  assert.match(
+    source,
+    /if \(!isProtectedSurfacePath\(pathname\)\)/,
+    "middleware.ts must gate on isProtectedSurfacePath(pathname)",
+  );
+  const prefixes = PROTECTED_SURFACE_ROOTS.map((root) => `/${root}`);
   assert.ok(prefixes.length > 0, "protectedSurface must list at least one prefix");
   return prefixes;
 }
 
+/** The middleware's own decision (lib/protected-surface.ts), not a re-implementation of it. */
 function isProtected(pathname: string, prefixes: string[]): boolean {
-  return prefixes.some((prefix) => pathname.startsWith(prefix));
+  assert.ok(prefixes.length > 0, "protected roots were read");
+  return isProtectedSurfacePath(pathname);
 }
 
 /**
