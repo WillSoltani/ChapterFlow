@@ -82,6 +82,9 @@ function runSync(values: Record<string, string>): SyncRun {
     const env: Record<string, string> = {
       PATH: `${dir}:${process.env.PATH ?? ""}`,
       HOME: dir,
+      // W8-BE-MAIN-SYNC: the merged script (main #648) defaults to "missing";
+      // this test pins the overwrite semantics the campaign script always had.
+      SYNC_MODE: "overwrite",
       ...values,
     };
     const result = spawnSync("bash", [SYNC_SCRIPT, "/chapterflow/test"], {
