@@ -117,7 +117,7 @@
   {
     "id": "blue-ocean-strategy",
     "title": "Blue Ocean Strategy",
-    "author": "W. Chan Kim; Renée Mauborgne",
+    "author": "W. Chan Kim, Renée Mauborgne",
     "categories": [
       "Business",
       "Strategy",
@@ -126,15 +126,15 @@
     ],
     "category": "Business",
     "tags": [
-      "blue-ocean-strategy",
-      "value-innovation",
-      "market-creation",
-      "strategy-canvas",
+      "blue ocean strategy",
+      "value innovation",
+      "market creation",
+      "strategy canvas",
       "noncustomers",
       "execution"
     ],
     "chapterCount": 11,
-    "estimatedMinutes": 154,
+    "estimatedMinutes": 32,
     "icon": "🌊",
     "coverImage": "/book-covers/blue-ocean-strategy.webp",
     "difficulty": "Hard",
@@ -660,17 +660,21 @@
     "title": "Games People Play",
     "author": "Eric Berne",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Relationships",
+      "Communication"
     ],
-    "category": "Productivity",
+    "category": "Psychology",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "transactional analysis",
+      "ego states",
+      "relationships",
+      "games",
+      "autonomy",
+      "intimacy"
     ],
-    "chapterCount": 10,
-    "estimatedMinutes": 120,
+    "chapterCount": 18,
+    "estimatedMinutes": 47,
     "icon": "🎭",
     "coverImage": "/book-covers/games-people-play.webp",
     "difficulty": "Medium",
@@ -1531,25 +1535,24 @@
   },
   {
     "id": "seeking-wisdom",
-    "title": "Seeking Wisdom: From Darwin to Munger",
+    "title": "Seeking Wisdom",
     "author": "Peter Bevelin",
     "categories": [
       "Decision Making",
       "Psychology",
-      "Philosophy",
-      "Self-Help"
+      "Investing"
     ],
     "category": "Decision Making",
     "tags": [
       "judgment",
-      "mental-models",
+      "mental models",
       "bias",
       "probability",
       "incentives",
-      "temperament"
+      "munger"
     ],
-    "chapterCount": 6,
-    "estimatedMinutes": 72,
+    "chapterCount": 26,
+    "estimatedMinutes": 62,
     "icon": "🧠",
     "coverImage": "/book-covers/seeking-wisdom.webp",
     "difficulty": "Medium",
@@ -1725,19 +1728,23 @@
   {
     "id": "super-thinking",
     "title": "Super Thinking",
-    "author": "Gabriel Weinberg; Lauren McCann",
+    "author": "Gabriel Weinberg, Lauren McCann",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Decision Making",
+      "Psychology",
+      "Learning"
     ],
-    "category": "Productivity",
+    "category": "Decision Making",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "mental models",
+      "reasoning",
+      "decision making",
+      "statistics",
+      "strategy",
+      "bias"
     ],
-    "chapterCount": 7,
-    "estimatedMinutes": 55,
+    "chapterCount": 9,
+    "estimatedMinutes": 22,
     "icon": "🧠",
     "coverImage": "/book-covers/super-thinking.webp",
     "difficulty": "Medium",
@@ -1766,20 +1773,23 @@
   },
   {
     "id": "talk-like-ted",
-    "title": "Talk Like TED: The 9 Public-Speaking Secrets of the World's Top Minds",
+    "title": "Talk Like TED",
     "author": "Carmine Gallo",
     "categories": [
       "Communication",
-      "Public Speaking"
+      "Public Speaking",
+      "Business"
     ],
     "category": "Communication",
     "tags": [
-      "public-speaking",
+      "public speaking",
       "presentations",
+      "storytelling",
+      "persuasion",
       "communication"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 108,
+    "estimatedMinutes": 21,
     "icon": "🎤",
     "coverImage": "/book-covers/talk-like-ted.webp",
     "difficulty": "Medium",
@@ -1958,19 +1968,23 @@
   {
     "id": "the-art-of-war",
     "title": "The Art of War",
-    "author": "Sunzi",
+    "author": "Sun Tzu",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Classics",
+      "Strategy",
+      "Leadership"
     ],
-    "category": "Productivity",
+    "category": "Classics",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "strategy",
+      "competition",
+      "leadership",
+      "conflict",
+      "planning",
+      "deception"
     ],
     "chapterCount": 13,
-    "estimatedMinutes": 156,
+    "estimatedMinutes": 38,
     "icon": "⚔️",
     "coverImage": "/book-covers/the-art-of-war.webp",
     "difficulty": "Hard",
@@ -2296,20 +2310,24 @@
   },
   {
     "id": "the-great-mental-models-vol-1",
-    "title": "The Great Mental Models, Volume 1: General Thinking Concepts",
-    "author": "Shane Parrish",
+    "title": "The Great Mental Models, Volume 1",
+    "author": "Shane Parrish, Rhiannon Beaubien",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Decision Making",
+      "Learning",
+      "Philosophy"
     ],
-    "category": "Productivity",
+    "category": "Decision Making",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "mental models",
+      "first principles",
+      "inversion",
+      "second-order thinking",
+      "probability",
+      "judgment"
     ],
-    "chapterCount": 12,
-    "estimatedMinutes": 144,
+    "chapterCount": 9,
+    "estimatedMinutes": 23,
     "icon": "🧩",
     "coverImage": "/book-covers/the-great-mental-models-v-1.webp",
     "difficulty": "Medium",
@@ -2317,24 +2335,28 @@
   },
   {
     "id": "the-great-mental-models-vol-2",
-    "title": "The Great Mental Models, Volume 2: Physics, Chemistry, and Biology",
-    "author": "Shane Parrish",
+    "title": "The Great Mental Models, Volume 2",
+    "author": "Shane Parrish, Rhiannon Beaubien",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Decision Making",
+      "Learning",
+      "Philosophy"
     ],
-    "category": "Productivity",
+    "category": "Decision Making",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "mental models",
+      "physics",
+      "chemistry",
+      "biology",
+      "systems thinking",
+      "incentives"
     ],
     "chapterCount": 20,
-    "estimatedMinutes": 240,
+    "estimatedMinutes": 47,
     "icon": "🧩",
     "coverImage": "/book-covers/the-great-mental-models-vol-2.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of mental models, physics, chemistry, biology, and systems thinking with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-happiness-hypothesis",
@@ -2471,17 +2493,22 @@
     "title": "The Lean Startup",
     "author": "Eric Ries",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Business",
+      "Entrepreneurship",
+      "Innovation",
+      "Management"
     ],
-    "category": "Productivity",
+    "category": "Business",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "startups",
+      "minimum viable product",
+      "validated learning",
+      "pivot",
+      "experimentation",
+      "innovation accounting"
     ],
-    "chapterCount": 14,
-    "estimatedMinutes": 168,
+    "chapterCount": 12,
+    "estimatedMinutes": 32,
     "icon": "🚀",
     "coverImage": "/book-covers/the-lean-startup.webp",
     "difficulty": "Medium",
@@ -2520,21 +2547,20 @@
     "author": "Jack Schafer, Marvin Karlins",
     "categories": [
       "Psychology",
-      "Interpersonal Relations",
-      "Body Language",
-      "Self-Help"
+      "Communication",
+      "Relationships"
     ],
     "category": "Psychology",
     "tags": [
       "likability",
       "rapport",
-      "friendship",
       "body language",
       "trust",
-      "relationships"
+      "friendship",
+      "fbi"
     ],
     "chapterCount": 8,
-    "estimatedMinutes": 96,
+    "estimatedMinutes": 18,
     "icon": "🕵️",
     "coverImage": "/book-covers/the-like-switch.webp",
     "difficulty": "Medium",
@@ -2643,16 +2669,20 @@
     "author": "Gary Keller, Jay Papasan",
     "categories": [
       "Productivity",
-      "Self Improvement"
+      "Self Improvement",
+      "Focus"
     ],
     "category": "Productivity",
     "tags": [
-      "attention",
       "focus",
+      "priorities",
+      "goal setting",
+      "time blocking",
+      "productivity",
       "habits"
     ],
     "chapterCount": 18,
-    "estimatedMinutes": 216,
+    "estimatedMinutes": 45,
     "icon": "🎯",
     "coverImage": "/book-covers/the-one-thing.webp",
     "difficulty": "Medium",
@@ -3270,22 +3300,27 @@
   {
     "id": "zero-to-one",
     "title": "Zero to One",
-    "author": "Peter Thiel",
+    "author": "Peter Thiel, Blake Masters",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Business",
+      "Entrepreneurship",
+      "Innovation",
+      "Strategy"
     ],
-    "category": "Productivity",
+    "category": "Business",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "startups",
+      "monopoly",
+      "innovation",
+      "technology",
+      "founders",
+      "venture capital"
     ],
     "chapterCount": 14,
-    "estimatedMinutes": 168,
-    "icon": "✅",
+    "estimatedMinutes": 36,
+    "icon": "💡",
     "coverImage": "/book-covers/zero-to-one.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of startups, monopoly, innovation, technology, and founders with concise summaries, scenarios, quizzes, and gated chapter progression."
   }
 ]
