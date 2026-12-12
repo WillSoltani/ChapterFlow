@@ -1,0 +1,129 @@
+{
+  "bookId": "getting-things-done",
+  "title": "Getting Things Done",
+  "author": "David Allen",
+  "bookType": "how-to",
+  "categories": [
+    "Productivity",
+    "Self Improvement",
+    "Focus"
+  ],
+  "tags": [
+    "productivity",
+    "workflow",
+    "next actions",
+    "weekly review",
+    "organization",
+    "focus"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "A New Practice for a New Reality"
+    },
+    {
+      "number": 2,
+      "title": "Getting Control of Your Life: The Five Steps of Mastering Workflow"
+    },
+    {
+      "number": 3,
+      "title": "Getting Projects Creatively Under Way: The Five Phases of Project Planning"
+    },
+    {
+      "number": 4,
+      "title": "Getting Started: Setting Up the Time, Space, and Tools"
+    },
+    {
+      "number": 5,
+      "title": "Capturing: Corralling Your “Stuff”"
+    },
+    {
+      "number": 6,
+      "title": "Clarifying: Getting “In” to Empty"
+    },
+    {
+      "number": 7,
+      "title": "Organizing: Setting Up the Right Buckets"
+    },
+    {
+      "number": 8,
+      "title": "Reflecting: Keeping It All Fresh and Functional"
+    },
+    {
+      "number": 9,
+      "title": "Engaging: Making the Best Action Choices"
+    },
+    {
+      "number": 10,
+      "title": "Getting Projects Under Control"
+    },
+    {
+      "number": 11,
+      "title": "The Power of the Capturing Habit"
+    },
+    {
+      "number": 12,
+      "title": "The Power of the Next-Action Decision"
+    },
+    {
+      "number": 13,
+      "title": "The Power of Outcome Focusing"
+    },
+    {
+      "number": 14,
+      "title": "GTD and Cognitive Science"
+    },
+    {
+      "number": 15,
+      "title": "The Path of GTD Mastery"
+    }
+  ],
+  "briefPath": "../briefs/getting-things-done.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/getting-things-done",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

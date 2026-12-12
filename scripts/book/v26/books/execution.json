@@ -1,0 +1,105 @@
+{
+  "bookId": "execution",
+  "title": "Execution: The Discipline of Getting Things Done",
+  "author": "Larry Bossidy and Ram Charan",
+  "bookType": "how-to",
+  "categories": [
+    "Management",
+    "Leadership",
+    "Strategy"
+  ],
+  "tags": [
+    "execution",
+    "leadership",
+    "management",
+    "strategy",
+    "operations",
+    "culture"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Gap Nobody Knows"
+    },
+    {
+      "number": 2,
+      "title": "The Execution Difference"
+    },
+    {
+      "number": 3,
+      "title": "Building Block One: The Leader's Seven Essential Behaviors"
+    },
+    {
+      "number": 4,
+      "title": "Building Block Two: Creating the Framework for Cultural Change"
+    },
+    {
+      "number": 5,
+      "title": "Building Block Three: The Job No Leader Should Delegate—Having the Right People in the Right Place"
+    },
+    {
+      "number": 6,
+      "title": "The People Process: Making the Link with Strategy and Operations"
+    },
+    {
+      "number": 7,
+      "title": "The Strategy Process: Making the Link with People and Operations"
+    },
+    {
+      "number": 8,
+      "title": "How to Conduct a Strategy Review"
+    },
+    {
+      "number": 9,
+      "title": "The Operations Process: Making the Link with Strategy and People"
+    }
+  ],
+  "briefPath": "../briefs/execution.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/execution",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "bookId": "the-33-strategies-of-war",
+  "title": "The 33 Strategies of War",
+  "author": "Robert Greene",
+  "bookType": "argument",
+  "categories": [
+    "Strategy",
+    "Power",
+    "Psychology"
+  ],
+  "tags": [
+    "strategy",
+    "conflict",
+    "military history",
+    "competition",
+    "persuasion",
+    "leadership"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Declare War on Your Enemies: The Polarity Strategy"
+    },
+    {
+      "number": 2,
+      "title": "Do Not Fight the Last War: The Guerrilla-War-of-the-Mind Strategy"
+    },
+    {
+      "number": 3,
+      "title": "Amidst the Turmoil of Events, Do Not Lose Your Presence of Mind: The Counterbalance Strategy"
+    },
+    {
+      "number": 4,
+      "title": "Create a Sense of Urgency and Desperation: The Death-Ground Strategy"
+    },
+    {
+      "number": 5,
+      "title": "Avoid the Snares of Groupthink: The Command-and-Control Strategy"
+    },
+    {
+      "number": 6,
+      "title": "Segment Your Forces: The Controlled-Chaos Strategy"
+    },
+    {
+      "number": 7,
+      "title": "Transform Your War into a Crusade: Morale Strategies"
+    },
+    {
+      "number": 8,
+      "title": "Pick Your Battles Carefully: The Perfect-Economy Strategy"
+    },
+    {
+      "number": 9,
+      "title": "Turn the Tables: The Counterattack Strategy"
+    },
+    {
+      "number": 10,
+      "title": "Create a Threatening Presence: Deterrence Strategies"
+    },
+    {
+      "number": 11,
+      "title": "Trade Space for Time: The Nonengagement Strategy"
+    },
+    {
+      "number": 12,
+      "title": "Lose Battles but Win the War: Grand Strategy"
+    },
+    {
+      "number": 13,
+      "title": "Know Your Enemy: The Intelligence Strategy"
+    },
+    {
+      "number": 14,
+      "title": "Overwhelm Resistance with Speed and Suddenness: The Blitzkrieg Strategy"
+    },
+    {
+      "number": 15,
+      "title": "Control the Dynamic: Forcing Strategies"
+    },
+    {
+      "number": 16,
+      "title": "Hit Them Where It Hurts: The Center-of-Gravity Strategy"
+    },
+    {
+      "number": 17,
+      "title": "Defeat Them in Detail: The Divide-and-Conquer Strategy"
+    },
+    {
+      "number": 18,
+      "title": "Expose and Attack Your Opponent's Soft Flank: The Turning Strategy"
+    },
+    {
+      "number": 19,
+      "title": "Envelop the Enemy: The Annihilation Strategy"
+    },
+    {
+      "number": 20,
+      "title": "Maneuver Them into Weakness: The Ripening-for-the-Sickle Strategy"
+    },
+    {
+      "number": 21,
+      "title": "Negotiate While Advancing: The Diplomatic-War Strategy"
+    },
+    {
+      "number": 22,
+      "title": "Know How to End Things: The Exit Strategy"
+    },
+    {
+      "number": 23,
+      "title": "Weave a Seamless Blend of Fact and Fiction: Misperception Strategies"
+    },
+    {
+      "number": 24,
+      "title": "Take the Line of Least Expectation: The Ordinary-Extraordinary Strategy"
+    },
+    {
+      "number": 25,
+      "title": "Occupy the Moral High Ground: The Righteous Strategy"
+    },
+    {
+      "number": 26,
+      "title": "Deny Them Targets: The Strategy of the Void"
+    },
+    {
+      "number": 27,
+      "title": "Seem to Work for the Interests of Others While Furthering Your Own: The Alliance Strategy"
+    },
+    {
+      "number": 28,
+      "title": "Give Your Rivals Enough Rope to Hang Themselves: The One-Upmanship Strategy"
+    },
+    {
+      "number": 29,
+      "title": "Take Small Bites: The Fait Accompli Strategy"
+    },
+    {
+      "number": 30,
+      "title": "Penetrate Their Minds: Communication Strategies"
+    },
+    {
+      "number": 31,
+      "title": "Destroy from Within: The Inner-Front Strategy"
+    },
+    {
+      "number": 32,
+      "title": "Dominate While Seeming to Submit: The Passive-Aggression Strategy"
+    },
+    {
+      "number": 33,
+      "title": "Sow Uncertainty and Panic Through Acts of Terror: The Chain-Reaction Strategy"
+    }
+  ],
+  "briefPath": "../briefs/the-33-strategies-of-war.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 140,
+  "runDir": "~/cf-wt/v26-plan/runs/the-33-strategies-of-war",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

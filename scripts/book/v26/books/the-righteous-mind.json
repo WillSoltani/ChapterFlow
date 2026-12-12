@@ -1,0 +1,117 @@
+{
+  "bookId": "the-righteous-mind",
+  "title": "The Righteous Mind",
+  "author": "Jonathan Haidt",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Society",
+    "Politics"
+  ],
+  "tags": [
+    "morality",
+    "moral psychology",
+    "politics",
+    "religion",
+    "intuition",
+    "group behavior"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Where Does Morality Come From?"
+    },
+    {
+      "number": 2,
+      "title": "The Intuitive Dog and Its Rational Tail"
+    },
+    {
+      "number": 3,
+      "title": "Elephants Rule"
+    },
+    {
+      "number": 4,
+      "title": "Vote for Me (Here’s Why)"
+    },
+    {
+      "number": 5,
+      "title": "Beyond WEIRD Morality"
+    },
+    {
+      "number": 6,
+      "title": "Taste Buds of the Righteous Mind"
+    },
+    {
+      "number": 7,
+      "title": "The Moral Foundations of Politics"
+    },
+    {
+      "number": 8,
+      "title": "The Conservative Advantage"
+    },
+    {
+      "number": 9,
+      "title": "Why Are We So Groupish?"
+    },
+    {
+      "number": 10,
+      "title": "The Hive Switch"
+    },
+    {
+      "number": 11,
+      "title": "Religion Is a Team Sport"
+    },
+    {
+      "number": 12,
+      "title": "Can’t We All Disagree More Constructively?"
+    }
+  ],
+  "briefPath": "../briefs/the-righteous-mind.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/the-righteous-mind",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "bookId": "good-strategy-bad-strategy",
+  "title": "Good Strategy / Bad Strategy",
+  "author": "Richard Rumelt",
+  "bookType": "argument",
+  "categories": [
+    "Strategy",
+    "Business",
+    "Leadership"
+  ],
+  "tags": [
+    "strategy",
+    "diagnosis",
+    "guiding policy",
+    "focus",
+    "leverage",
+    "competitive advantage"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Good Strategy Is Unexpected"
+    },
+    {
+      "number": 2,
+      "title": "Discovering Power"
+    },
+    {
+      "number": 3,
+      "title": "Bad Strategy"
+    },
+    {
+      "number": 4,
+      "title": "Why So Much Bad Strategy?"
+    },
+    {
+      "number": 5,
+      "title": "The Kernel of Good Strategy"
+    },
+    {
+      "number": 6,
+      "title": "Using Leverage"
+    },
+    {
+      "number": 7,
+      "title": "Proximate Objectives"
+    },
+    {
+      "number": 8,
+      "title": "Chain-Link Systems"
+    },
+    {
+      "number": 9,
+      "title": "Using Design"
+    },
+    {
+      "number": 10,
+      "title": "Focus"
+    },
+    {
+      "number": 11,
+      "title": "Growth"
+    },
+    {
+      "number": 12,
+      "title": "Using Advantage"
+    },
+    {
+      "number": 13,
+      "title": "Using Dynamics"
+    },
+    {
+      "number": 14,
+      "title": "Inertia and Entropy"
+    },
+    {
+      "number": 15,
+      "title": "Putting It Together"
+    },
+    {
+      "number": 16,
+      "title": "The Science of Strategy"
+    },
+    {
+      "number": 17,
+      "title": "Using Your Head"
+    },
+    {
+      "number": 18,
+      "title": "Keeping Your Head"
+    }
+  ],
+  "briefPath": "../briefs/good-strategy-bad-strategy.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 90,
+  "runDir": "~/cf-wt/v26-plan/runs/good-strategy-bad-strategy",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

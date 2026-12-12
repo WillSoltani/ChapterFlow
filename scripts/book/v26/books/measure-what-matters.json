@@ -1,0 +1,153 @@
+{
+  "bookId": "measure-what-matters",
+  "title": "Measure What Matters",
+  "author": "John Doerr",
+  "bookType": "how-to",
+  "categories": [
+    "Management",
+    "Leadership",
+    "Productivity"
+  ],
+  "tags": [
+    "okrs",
+    "goal setting",
+    "alignment",
+    "accountability",
+    "feedback",
+    "culture"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Google, Meet OKRs"
+    },
+    {
+      "number": 2,
+      "title": "The Father of OKRs"
+    },
+    {
+      "number": 3,
+      "title": "Operation Crush: An Intel Story"
+    },
+    {
+      "number": 4,
+      "title": "Superpower #1: Focus and Commit to Priorities"
+    },
+    {
+      "number": 5,
+      "title": "Focus: The Remind Story"
+    },
+    {
+      "number": 6,
+      "title": "Commit: The Nuna Story"
+    },
+    {
+      "number": 7,
+      "title": "Superpower #2: Align and Connect for Teamwork"
+    },
+    {
+      "number": 8,
+      "title": "Align: The MyFitnessPal Story"
+    },
+    {
+      "number": 9,
+      "title": "Connect: The Intuit Story"
+    },
+    {
+      "number": 10,
+      "title": "Superpower #3: Track for Accountability"
+    },
+    {
+      "number": 11,
+      "title": "Track: The Gates Foundation Story"
+    },
+    {
+      "number": 12,
+      "title": "Superpower #4: Stretch for Amazing"
+    },
+    {
+      "number": 13,
+      "title": "Stretch: The Google Chrome Story"
+    },
+    {
+      "number": 14,
+      "title": "Stretch: The YouTube Story"
+    },
+    {
+      "number": 15,
+      "title": "Continuous Performance Management: OKRs and CFRs"
+    },
+    {
+      "number": 16,
+      "title": "Ditching Annual Performance Reviews: The Adobe Story"
+    },
+    {
+      "number": 17,
+      "title": "Baking Better Every Day: The Zume Pizza Story"
+    },
+    {
+      "number": 18,
+      "title": "Culture"
+    },
+    {
+      "number": 19,
+      "title": "Culture Change: The Lumeris Story"
+    },
+    {
+      "number": 20,
+      "title": "Culture Change: Bono's ONE Campaign Story"
+    },
+    {
+      "number": 21,
+      "title": "The Goals to Come"
+    }
+  ],
+  "briefPath": "../briefs/measure-what-matters.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 100,
+  "runDir": "~/cf-wt/v26-plan/runs/measure-what-matters",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

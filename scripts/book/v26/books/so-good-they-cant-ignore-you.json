@@ -1,0 +1,129 @@
+{
+  "bookId": "so-good-they-cant-ignore-you",
+  "title": "So Good They Can't Ignore You: Why Skills Trump Passion in the Quest for Work You Love",
+  "author": "Cal Newport",
+  "bookType": "argument",
+  "categories": [
+    "Career",
+    "Productivity",
+    "Self Improvement"
+  ],
+  "tags": [
+    "career capital",
+    "craftsman mindset",
+    "deliberate practice",
+    "passion",
+    "mission",
+    "skills"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The \"Passion\" of Steve Jobs"
+    },
+    {
+      "number": 2,
+      "title": "Passion Is Rare"
+    },
+    {
+      "number": 3,
+      "title": "Passion Is Dangerous"
+    },
+    {
+      "number": 4,
+      "title": "The Clarity of the Craftsman"
+    },
+    {
+      "number": 5,
+      "title": "The Power of Career Capital"
+    },
+    {
+      "number": 6,
+      "title": "The Career Capitalists"
+    },
+    {
+      "number": 7,
+      "title": "Becoming a Craftsman"
+    },
+    {
+      "number": 8,
+      "title": "The Dream-Job Elixir"
+    },
+    {
+      "number": 9,
+      "title": "The First Control Trap"
+    },
+    {
+      "number": 10,
+      "title": "The Second Control Trap"
+    },
+    {
+      "number": 11,
+      "title": "Avoiding the Control Traps"
+    },
+    {
+      "number": 12,
+      "title": "The Meaningful Life of Pardis Sabeti"
+    },
+    {
+      "number": 13,
+      "title": "Missions Require Capital"
+    },
+    {
+      "number": 14,
+      "title": "Missions Require Little Bets"
+    },
+    {
+      "number": 15,
+      "title": "Missions Require Marketing"
+    }
+  ],
+  "briefPath": "../briefs/so-good-they-cant-ignore-you.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/so-good-they-cant-ignore-you",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}
