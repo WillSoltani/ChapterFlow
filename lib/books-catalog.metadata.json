@@ -192,17 +192,21 @@
     "title": "Clear Thinking",
     "author": "Shane Parrish",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Decision Making",
+      "Self Improvement",
+      "Psychology"
     ],
-    "category": "Productivity",
+    "category": "Decision Making",
     "tags": [
-      "attention",
-      "focus",
+      "decision making",
+      "judgment",
+      "self-control",
+      "emotions",
+      "ego",
       "habits"
     ],
     "chapterCount": 26,
-    "estimatedMinutes": 312,
+    "estimatedMinutes": 57,
     "icon": "🧭",
     "coverImage": "/book-covers/clear-thinking.webp",
     "difficulty": "Medium",
@@ -1086,23 +1090,21 @@
     "title": "Measure What Matters",
     "author": "John Doerr",
     "categories": [
-      "Business",
       "Management",
-      "Productivity",
-      "Leadership"
+      "Leadership",
+      "Productivity"
     ],
-    "category": "Business",
+    "category": "Management",
     "tags": [
       "okrs",
-      "goal-setting",
-      "execution",
-      "accountability",
+      "goal setting",
       "alignment",
-      "performance-management",
-      "measurement"
+      "accountability",
+      "feedback",
+      "culture"
     ],
     "chapterCount": 21,
-    "estimatedMinutes": 252,
+    "estimatedMinutes": 53,
     "icon": "🎯",
     "coverImage": "/book-covers/measure-what-matters.webp",
     "difficulty": "Medium",
@@ -1605,17 +1607,21 @@
     "title": "So Good They Can't Ignore You: Why Skills Trump Passion in the Quest for Work You Love",
     "author": "Cal Newport",
     "categories": [
+      "Career",
       "Productivity",
       "Self Improvement"
     ],
-    "category": "Productivity",
+    "category": "Career",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "career capital",
+      "craftsman mindset",
+      "deliberate practice",
+      "passion",
+      "mission",
+      "skills"
     ],
-    "chapterCount": 16,
-    "estimatedMinutes": 192,
+    "chapterCount": 15,
+    "estimatedMinutes": 38,
     "icon": "🛠️",
     "coverImage": "/book-covers/so-good-they-cant-ignore-you.webp",
     "difficulty": "Medium",
@@ -1801,20 +1807,24 @@
     "author": "Brian Moran and Michael Lennington",
     "categories": [
       "Productivity",
+      "Business",
       "Self Improvement"
     ],
     "category": "Productivity",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "goal setting",
+      "execution",
+      "planning",
+      "accountability",
+      "time blocking",
+      "measurement"
     ],
     "chapterCount": 21,
-    "estimatedMinutes": 252,
+    "estimatedMinutes": 45,
     "icon": "⏱️",
     "coverImage": "/book-covers/the-12-week-year.webp",
     "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "synopsis": "A modern reading of goal setting, execution, planning, accountability, and time blocking with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-33-strategies-of-war",
