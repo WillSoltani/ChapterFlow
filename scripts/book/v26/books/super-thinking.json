@@ -1,0 +1,105 @@
+{
+  "bookId": "super-thinking",
+  "title": "Super Thinking",
+  "author": "Gabriel Weinberg, Lauren McCann",
+  "bookType": "argument",
+  "categories": [
+    "Decision Making",
+    "Psychology",
+    "Learning"
+  ],
+  "tags": [
+    "mental models",
+    "reasoning",
+    "decision making",
+    "statistics",
+    "strategy",
+    "bias"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Being Wrong Less"
+    },
+    {
+      "number": 2,
+      "title": "Anything That Can Go Wrong, Will"
+    },
+    {
+      "number": 3,
+      "title": "Spend Your Time Wisely"
+    },
+    {
+      "number": 4,
+      "title": "Becoming One with Nature"
+    },
+    {
+      "number": 5,
+      "title": "Lies, Damned Lies, and Statistics"
+    },
+    {
+      "number": 6,
+      "title": "Decisions, Decisions"
+    },
+    {
+      "number": 7,
+      "title": "Dealing with Conflict"
+    },
+    {
+      "number": 8,
+      "title": "Unlocking People’s Potential"
+    },
+    {
+      "number": 9,
+      "title": "Flex Your Market Power"
+    }
+  ],
+  "briefPath": "../briefs/super-thinking.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/super-thinking",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

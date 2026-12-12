@@ -1,0 +1,126 @@
+{
+  "bookId": "zero-to-one",
+  "title": "Zero to One",
+  "author": "Peter Thiel, Blake Masters",
+  "bookType": "argument",
+  "categories": [
+    "Business",
+    "Entrepreneurship",
+    "Innovation",
+    "Strategy"
+  ],
+  "tags": [
+    "startups",
+    "monopoly",
+    "innovation",
+    "technology",
+    "founders",
+    "venture capital"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Challenge of the Future"
+    },
+    {
+      "number": 2,
+      "title": "Party Like It’s 1999"
+    },
+    {
+      "number": 3,
+      "title": "All Happy Companies Are Different"
+    },
+    {
+      "number": 4,
+      "title": "The Ideology of Competition"
+    },
+    {
+      "number": 5,
+      "title": "Last Mover Advantage"
+    },
+    {
+      "number": 6,
+      "title": "You Are Not a Lottery Ticket"
+    },
+    {
+      "number": 7,
+      "title": "Follow the Money"
+    },
+    {
+      "number": 8,
+      "title": "Secrets"
+    },
+    {
+      "number": 9,
+      "title": "Foundations"
+    },
+    {
+      "number": 10,
+      "title": "The Mechanics of Mafia"
+    },
+    {
+      "number": 11,
+      "title": "If You Build It, Will They Come?"
+    },
+    {
+      "number": 12,
+      "title": "Man and Machine"
+    },
+    {
+      "number": 13,
+      "title": "Seeing Green"
+    },
+    {
+      "number": 14,
+      "title": "The Founder’s Paradox"
+    }
+  ],
+  "briefPath": "../briefs/zero-to-one.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/zero-to-one",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}
