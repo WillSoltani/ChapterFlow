@@ -20,51 +20,63 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Start"
+      "title": "Start",
+      "keys": "Ries says entrepreneurship is a kind of management, and a startup needs a management method built for extreme uncertainty. The method made for stable businesses does not fit, and neither does simply throwing out process. He takes the method from lean manufacturing at Toyota. He tells founders to steer the way a driver steers a car, making constant corrections with the build-measure-learn loop, instead of plotting one fixed launch like a rocket. His reason is that a long plan rests on many assumptions, and only quick feedback from real customers shows which of them are wrong. Reversal: none. Story the author tells: none recalled with confidence."
     },
     {
       "number": 2,
-      "title": "Define"
+      "title": "Define",
+      "keys": "Ries defines a startup as a human institution designed to create a new product or service under conditions of extreme uncertainty. Under that definition, a team inside a big company or a government office counts as a startup just as much as a garage company does. He tells leaders to spot the entrepreneurs already working for them, often under other job titles, and to manage those teams as startups. That means giving them a method and room to run experiments, not just money. Reversal: none. Story the author tells: At Intuit, a small team built SnapTax, a mobile app that lets people file a tax return by taking a phone photo of their W-2 form. Ries uses it to show that a team inside a large, established company can be a startup."
     },
     {
       "number": 3,
-      "title": "Learn"
+      "title": "Learn",
+      "keys": "Ries tells teams to measure progress by validated learning, meaning proof from real customer behavior that they have discovered something true about their business. Features shipped, hours worked and money raised do not count as progress. For every piece of work, ask whether it was needed to learn what customers want. Any effort that does not lead to that learning is waste. His reason comes from lean thinking: value is whatever benefits the customer, and everything else is waste. Reversal: none. Story the author tells: At IMVU, Ries's team spent months building an add-on that worked with existing instant-messaging networks, and customers rejected it because they did not want to bring their existing friends and wanted to meet new people instead. The team threw the work out, and Ries saw they could have learned the same thing with far less work."
     },
     {
       "number": 4,
-      "title": "Experiment"
+      "title": "Experiment",
+      "keys": "Ries says to treat your vision as an experiment. Break the vision into its parts and test each part against real customer behavior rather than asking people in surveys or focus groups. The two most important parts are the value hypothesis, which asks whether the product actually delivers value once people use it, and the growth hypothesis, which asks how new customers will find it. Think big but start small. The first experiment is already a product. His reason is that a test of what people actually do gives true data, where asking them what they would do does not. Reversal: none. Story the author tells: Nick Swinmurn, the founder of Zappos, tested whether people would buy shoes online by photographing shoes in local stores and posting the photos, and when someone ordered a pair, he bought it at full price. Amazon later bought Zappos in a deal valued at about $1.2 billion."
     },
     {
       "number": 5,
-      "title": "Leap"
+      "title": "Leap",
+      "keys": "Ries tells founders to name their leap-of-faith assumptions first, meaning the riskiest guesses the whole plan depends on, chiefly the value and growth hypotheses. Test those before anything else. He uses analogs, which are past successes that support a guess, and antilogs, which are past cases that warn against it. His example pairs the iPod with the Sony Walkman as its analog and Napster as its antilog. Then get out of the building and see customers yourself, which Toyota calls genchi gembutsu, go and see. From those visits, write a customer archetype, a plain sketch of the person you are building for. Do not stall in analysis paralysis. Reversal: none. Story the author tells: To redesign the Toyota Sienna minivan, chief engineer Yuji Yokoya drove a Sienna across North America to see firsthand how families used their vehicles."
     },
     {
       "number": 6,
-      "title": "Test"
+      "title": "Test",
+      "keys": "Ries tells teams to build a minimum viable product, the version that lets them complete one full build-measure-learn loop with the least effort and time. Cut any feature, process or effort that does not directly help the team learn. He names several kinds. A video MVP shows a demo of the product. A concierge MVP serves the first customers by hand. A Wizard of Oz MVP has people quietly doing the work behind a product that looks automated. He lists the speed bumps that hold teams back, which are legal worries, fear of competitors, risk to the brand and team morale. His answer to the brand worry is to launch under a different name. Then commit to iterating on whatever the MVP shows. His reason is that you cannot know what customers value until they react to something real. Reversal: none. Story the author tells: Drew Houston of Dropbox made a short video demo aimed at technical early adopters, and the beta waiting list jumped overnight from 5,000 to 75,000 people."
     },
     {
       "number": 7,
-      "title": "Measure"
+      "title": "Measure",
+      "keys": "Ries tells teams to run innovation accounting in three steps, in this order. First, use the MVP to set a baseline of real numbers. Second, tune the engine, meaning improve the product to move those numbers toward the ideal. Third, decide whether to pivot or persevere. Track cohorts, meaning groups of customers who joined in the same period, each measured separately. Use split tests, meaning trying two versions on different customers at the same time. Drop vanity metrics, which are totals that grow and look good but guide no decision. Make metrics actionable, accessible and auditable. His reason is that only actionable metrics show cause and effect, so the team can tell whether its work is changing what customers do. Reversal: none. Story the author tells: At IMVU, the team kept improving the product for months, but its cohort charts showed that the share of new customers who went on to pay barely moved. That told them their improvements were not working."
     },
     {
       "number": 8,
-      "title": "Pivot (or Persevere)"
+      "title": "Pivot (or Persevere)",
+      "keys": "Ries tells teams to hold regular pivot-or-persevere meetings on a set schedule. A pivot is a structured change of course that tests a new basic hypothesis. He names the kinds of pivot: zoom-in, zoom-out, customer segment, customer need, platform, business architecture, value capture, engine of growth, channel and technology. Measure runway as the number of pivots you can still make, not as months of cash left. His reason is that vanity metrics, vague hypotheses and fear of a clear failure keep companies drifting in a state that is neither growing nor dead, and a pivot takes courage. Reversal: none. Story the author tells: Votizen, led by David Binetti, began as a social network for verified voters. After several pivots, it became @2gov, a service for sending messages to elected representatives. Wealthfront began as kaChing, an investing game for amateurs, and pivoted to managing real money with professional managers."
     },
     {
       "number": 9,
-      "title": "Batch"
+      "title": "Batch",
+      "keys": "Ries tells teams to work in small batches so that each piece of work reaches the customer, and comes back as feedback, as fast as possible. He names continuous deployment, which means pushing each small code change live as soon as it passes automatic tests. He names the andon cord, from Toyota, which lets any worker stop the line when something goes wrong. He also says to pull work from the hypotheses you need to test rather than push work out by plan. His reason is that small batches expose problems sooner and shorten the loop, while large batches grow in a death spiral. Reversal: none. Story the author tells: Ries retells a lean case in which a father and his two daughters stuffed newsletters into envelopes. Doing one envelope at a time all the way through beat folding all the newsletters first. IMVU used continuous deployment to ship changes many times a day."
     },
     {
       "number": 10,
-      "title": "Grow"
+      "title": "Grow",
+      "keys": "Ries defines sustainable growth as new customers coming from the actions of past customers, and he tells teams to pick one engine of growth and focus on it. The sticky engine runs on keeping customers, and it grows when you add new customers faster than you lose old ones. The viral engine runs on customers bringing in others, and it grows when the viral coefficient, the number of new users each user brings, is above one. The paid engine runs on buying customers, and it grows when a customer's lifetime value exceeds the cost to acquire that customer. Measure the metric that drives your chosen engine. Product/market fit is reached when that engine is running. Reversal: none. Story the author tells: Hotmail added a line at the bottom of every email inviting the reader to get a free account, and its signups shot up as users spread it with every message they sent."
     },
     {
       "number": 11,
-      "title": "Adapt"
+      "title": "Adapt",
+      "keys": "Ries tells teams to build an adaptive organization that adjusts its process to its real problems. His tool is the five whys: when something breaks, ask why five times until you reach the human cause under the technical one. Then make a proportional investment at each of the five levels, small when the problem is small and larger as it recurs. His rules: get everyone affected in the room, go easy on a first mistake, never allow the same mistake twice, and appoint a five whys master to run the process. Watch that the process does not turn into five blames. His reason is that problems that look technical usually trace back to human and process causes, and proportional fixes keep a team fast without overbuilding. Reversal: none. Story the author tells: In Ries's example, a new release turned off a feature for customers. The five whys traced the failure from a broken server, to a subsystem used wrongly, to an engineer who had never been trained, to a manager who believed the team was too busy for training."
     },
     {
       "number": 12,
-      "title": "Innovate"
+      "title": "Innovate",
+      "keys": "Ries tells large companies to give internal startup teams three things: scarce but secure resources, independent authority to build and launch, and a personal stake in the outcome. To protect the parent company, he sets up an innovation sandbox with rules. Any team can run a true split test on the sandboxed part of the product. One team sees each experiment through from start to finish. Each test runs for a limited time and reaches a limited number of customers. Every experiment is judged on the same small set of actionable metrics, and a test is stopped if something goes badly wrong. He also tells leaders to manage a portfolio of work, from new innovation to running mature products, and to treat entrepreneur as a real career inside the company. His reason is that the sandbox lets internal teams experiment without the parent organization fearing harm to its business. Reversal: none. Story the author tells: none recalled with confidence."
     }
   ],
   "briefPath": "../briefs/the-lean-startup.md",
