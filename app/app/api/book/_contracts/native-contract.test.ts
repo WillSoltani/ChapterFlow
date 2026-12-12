@@ -50,7 +50,6 @@ const expectedOperationKeys = `
 account-deactivate.post|POST|/book/me/account/deactivate
 account-delete.post|POST|/book/me/account/delete
 analytics-beacon.post|POST|/book/me/analytics/beacon
-analytics-track.post|POST|/book/me/analytics/track
 apple-verify.post|POST|/book/me/billing/apple/verify
 ask-book.post|POST|/book/books/{bookId}/ask
 audio-plan.get|GET|/book/books/{bookId}/chapters/{chapterNumber}/audio
@@ -63,7 +62,6 @@ book-state.get|GET|/book/me/books/{bookId}/state
 book-state.patch|PATCH|/book/me/books/{bookId}/state
 catalog.get|GET|/book/books
 chapter.get|GET|/book/books/{bookId}/chapters/{chapterNumber}
-commitment.get|GET|/book/me/commitments/{commitmentId}
 commitment.patch|PATCH|/book/me/commitments/{commitmentId}
 commitment.post|POST|/book/me/commitments
 commitments.get|GET|/book/me/commitments
@@ -75,7 +73,6 @@ device-unregister.post|POST|/book/me/devices/unregister
 entitlements.get|GET|/book/me/entitlements
 event-join.post|POST|/book/me/events/{eventId}/join
 event-progress.get|GET|/book/me/events/{eventId}/progress
-event-progress.post|POST|/book/me/events/{eventId}/progress
 export.get|GET|/book/me/export
 flow-points-redeem.post|POST|/book/me/flow-points/redeem
 flow-points.get|GET|/book/me/flow-points
@@ -86,9 +83,9 @@ journey-start.post|POST|/book/me/journeys/{journeyId}/start
 journeys.get|GET|/book/books/journeys
 mobile-config.get|GET|/book/config/ios
 moderation-report.post|POST|/book/moderation/reports
-notebook.delete|DELETE|/book/me/notebook/{entryId}
+notebook.delete|DELETE|/book/me/notebook
 notebook.get|GET|/book/me/notebook
-notebook.patch|PATCH|/book/me/notebook/{entryId}
+notebook.patch|PATCH|/book/me/notebook
 notebook.post|POST|/book/me/notebook
 notifications-read-all.post|POST|/book/me/notifications/read-all
 notifications.get|GET|/book/me/notifications
@@ -96,6 +93,7 @@ onboarding-complete.post|POST|/book/me/onboarding/complete
 onboarding-progress.get|GET|/book/me/onboarding/progress
 onboarding-progress.post|PATCH|/book/me/onboarding/progress
 own-profile.get|GET|/book/me/profile
+own-profile.patch|PATCH|/book/me/profile
 pair-accept.post|POST|/book/me/pairs/accept/{code}
 pair-invite.post|POST|/book/me/pairs/invite
 pair-nudge.post|POST|/book/me/pairs/{partnerId}/nudge
@@ -104,7 +102,6 @@ pair.get|GET|/book/me/pairs/{partnerId}
 pairs.get|GET|/book/me/pairs
 progress.get|GET|/book/me/progress
 public-profile.get|GET|/book/users/{userId}/profile
-quiz-check.post|POST|/book/books/{bookId}/chapters/{chapterNumber}/quiz/check
 quiz-event.post|POST|/book/me/quiz/{bookId}/{chapterNumber}/events
 quiz-submit.post|POST|/book/me/quiz/{bookId}/{chapterNumber}/submit
 quiz.get|GET|/book/books/{bookId}/chapters/{chapterNumber}/quiz
@@ -126,8 +123,11 @@ settings.get|GET|/book/me/settings
 settings.patch|PATCH|/book/me/settings
 share-event.post|POST|/book/me/share-events
 shop.get|GET|/book/me/shop
+shop-purchase.post|POST|/book/me/shop
 start-book.post|POST|/book/me/books/{bookId}/start
 streak.get|GET|/book/me/streak
+terms.get|GET|/book/me/terms
+terms.post|POST|/book/me/terms
 tier.post|GET|/book/me/tier
 user-journey.get|GET|/book/me/journeys/{journeyId}
 `
@@ -139,7 +139,6 @@ const expectedVariantIds = `
 account-deactivate.post:deactivateaccount
 account-delete.post:deleteaccount
 analytics-beacon.post:defaultanalyticsclient-path-beacon
-analytics-track.post:defaultanalyticsclient-path-track
 apple-verify.post:liveentitlementrepository-verifyappletransaction
 apple-verify.post:verifyapplepurchase
 ask-book.post:askbook
@@ -157,7 +156,6 @@ book-state.patch:patchbookpreferredvariant
 catalog.get:getbooks
 chapter.get:getchapter
 chapter.get:getchapterfordownload
-commitment.get:getcommitment
 commitment.patch:updatecommitment
 commitment.post:createcommitment
 commitments.get:getcommitments
@@ -169,7 +167,6 @@ device-unregister.post:unregisterdevice
 entitlements.get:getentitlements
 event-join.post:joinevent
 event-progress.get:geteventprogress
-event-progress.post:posteventprogress
 export.get:getexport
 flow-points-redeem.post:redeemflowpoints
 flow-points.get:getflowpoints
@@ -190,6 +187,7 @@ onboarding-complete.post:postonboardingcomplete
 onboarding-progress.get:getonboardingprogress
 onboarding-progress.post:postonboardingprogress
 own-profile.get:getmyprofile
+own-profile.patch:patchmyprofile
 pair-accept.post:acceptpairinvite
 pair-invite.post:createpairinvite
 pair-nudge.post:nudgepartner
@@ -198,7 +196,6 @@ pair.get:getpair
 pairs.get:getpairs
 progress.get:getprogressoverview
 public-profile.get:getpublicprofile
-quiz-check.post:checkquizanswer
 quiz-event.post:postquizevent
 quiz-submit.post:submitquiz-online
 quiz.get:getquiz
@@ -212,6 +209,7 @@ reflection.post:postreflection
 reflections.get:getreflections
 review-grade.post:gradereviewcard
 reviews.get:getreviews
+reviews.get:getreviewstats
 saved-toggle.post:togglesaved
 saved.get:getsavedbooks
 scenario.post:postscenario
@@ -224,8 +222,11 @@ settings.patch:patchnotificationsettings
 settings.patch:updatesettings
 share-event.post:postshareevent
 shop.get:getshop
+shop-purchase.post:purchaseshopitem
 start-book.post:startbook
 streak.get:getstreak
+terms.get:gettermsstatus
+terms.post:posttermsacceptance
 tier.post:posttier
 user-journey.get:getuserjourney
 `
@@ -476,7 +477,7 @@ test("focused provenance canary rejects missing, extra, moved, shim, and canonic
   );
 });
 
-test("native inventory equals the verified 83-operation / 92-producer iOS source inventory", () => {
+test("native inventory equals the verified 83-operation / 93-producer iOS source inventory", () => {
   const bundle = buildBundle();
   const actualOperationKeys = bundle.operations
     .map((operation) => `${operation.id}|${operation.method}|${operation.routeTemplate}`)
@@ -490,7 +491,7 @@ test("native inventory equals the verified 83-operation / 92-producer iOS source
   assert.deepEqual(actualOperationKeys, expectedOperationKeys);
   assert.deepEqual(actualVariantIds, expectedVariantIds);
   assert.equal(bundle.inventory.uniqueOperationCount, 83);
-  assert.equal(bundle.inventory.nativeProducerCount, 92);
+  assert.equal(bundle.inventory.nativeProducerCount, 93);
   assert.equal(bundle.inventory.matrixRowCount, 29);
   // WP-BE-MODERATION-01 implemented the four user-safety operations
   // (block-user.post, blocked-user.delete, blocked-users.get,
@@ -501,8 +502,14 @@ test("native inventory equals the verified 83-operation / 92-producer iOS source
   // W1-BE-PROFILE-PREFS implemented GET /book/users/{userId}/profile, moving
   // public-profile.get from blocked to partial: 66 -> 67 partial, 17 -> 16 blocked
   // (INT-W1 registry protocol: base 65/18 + NOTEBOOK +1/-1 + PROFILE-PREFS +1/-1).
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 67);
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 16);
+  // W8-CONTRACT-REPIN mirrors the iOS manifest delta: four retired blocked
+  // operations leave (analytics-track.post, commitment.get, event-progress.post,
+  // quiz-check.post: 16 -> 12 blocked), notebook.delete and notebook.patch move
+  // to the served collection route (12 -> 10 blocked, 67 -> 69 partial), and four
+  // added operations are served (own-profile.patch, shop-purchase.post, terms.get,
+  // terms.post: 69 -> 73 partial).
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 73);
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 10);
 });
 
 test("shared expected-missing route paths form a unique provenance input set", () => {
@@ -755,7 +762,9 @@ test("every blocker has closed resolution ownership and decision metadata", () =
   // 22 -> 18: the four user-safety operations are implemented (WP-BE-MODERATION-01).
   // 18 -> 17: reflections.get is served (W1-BE-NOTEBOOK; CL-065, OD-11).
   // 17 -> 16: public-profile.get is implemented (W1-BE-PROFILE-PREFS).
-  assert.equal(blocked.length, 16);
+  // 16 -> 10: W8-CONTRACT-REPIN retires four operations iOS no longer produces
+  // and serves notebook.delete / notebook.patch on the collection route.
+  assert.equal(blocked.length, 10);
   const validOwners = new Set([
     "ios",
     "backend",
@@ -796,8 +805,11 @@ test("authority metadata separates structural, production-consumer, and blocked 
   // success fixtures with required authority pointers instead of blocked-unproven
   // ones (WP-BE-MODERATION-01). blockedOrUnproven stays 0. 56 -> 57: the served
   // reflections.get carries a /reflections private-data pointer (W1-BE-NOTEBOOK).
+  // 57 -> 63: W8-CONTRACT-REPIN serves notebook.delete, notebook.patch, terms.get,
+  // terms.post, own-profile.patch and shop-purchase.post, each with route-produced
+  // success fixtures carrying their authority pointers.
   assert.deepEqual(bundle.authorityProofSummary, {
-    structuralFixtureVerifiedOperationCount: 57,
+    structuralFixtureVerifiedOperationCount: 63,
     productionConsumerVerifiedOperationCount: 4,
     blockedOrUnprovenOperationCount: 0,
   });
@@ -924,9 +936,9 @@ test("backend inventory is pinned to an independent iOS source manifest without 
   assert.equal(createHash("sha256").update(rawManifest).digest("hex"), evidence.manifestSha256);
   assert.equal(manifest.schemaVersion, "chapterflow-ios-native-inventory-v2");
   assert.equal(evidence.manifestSchemaVersion, "chapterflow-ios-native-inventory-v2");
-  assert.equal(manifest.records?.length, 92);
+  assert.equal(manifest.records?.length, 93);
   assert.equal(manifest.matrixRows?.length, 29);
-  assert.equal(manifest.relationalRecordCount, 92);
+  assert.equal(manifest.relationalRecordCount, 93);
   assert.equal(manifest.relationalRecordSha256, evidence.relationalRecordSha256);
   assert.equal(evidence.iosBaseRevision, "92a5c351a42771f546b3d0e575b3b37a8cbfb588");
   assert.equal(evidence.iosSourceRevisionPhase, "committed_contract_branch");
@@ -934,7 +946,7 @@ test("backend inventory is pinned to an independent iOS source manifest without 
   assert.equal(evidence.backendRuntimeFactoryValidationPerformed, false);
   assert.equal(evidence.exactFactoryTestedProducerCount, 6);
   assert.equal(evidence.bundleSuccessDecoderTestedOperationCount, 24);
-  assert.equal(evidence.relationalRecordCount, 92);
+  assert.equal(evidence.relationalRecordCount, 93);
   assert.equal(evidence.matrixRowCount, 29);
   assert.match(evidence.producerIdentitySha256, /^[0-9a-f]{64}$/);
   assert.match(evidence.sourceInputTreeSha256, /^[0-9a-f]{64}$/);
@@ -1154,7 +1166,7 @@ test("book-state success requires an authoritative closed stateStatus", () => {
     ["book_not_found", "book_version_not_found"]
   );
   assert.equal(bundle.inventory.uniqueOperationCount, 83);
-  assert.equal(bundle.inventory.nativeProducerCount, 92);
+  assert.equal(bundle.inventory.nativeProducerCount, 93);
   assert.equal(bundle.inventory.matrixRowCount, 29);
 
   const missing = structuredClone(bundle);
@@ -1458,7 +1470,7 @@ function cacheControlOf(operation: ReturnType<typeof operationById>): string | u
 const W1_BUILDER_USER = "user-synthetic";
 const W1_BUILDER_NOW = "2026-10-01T12:00:00.000Z";
 
-test("reflections.get is not blocked and has an executed_pure_builder fixture; event-progress.post resolution is decided; notebook.post success fixture equals the builder output", () => {
+test("reflections.get is not blocked and has an executed_pure_builder fixture; event-progress.post is retired; notebook.post success fixture equals the builder output", () => {
   const bundle = buildBundle();
 
   // reflections.get: covered by the served GET, fixture produced by the builder.
@@ -1501,16 +1513,15 @@ test("reflections.get is not blocked and has an executed_pure_builder fixture; e
   );
   assert.match(reflections.idempotency.notes, /ensureUserBookStarted/);
 
-  // event-progress.post: OD-07, decided and owned by iOS.
-  const eventProgress = operationById(bundle, "event-progress.post");
-  const resolution = eventProgress.blocker?.resolution;
-  assert.ok(resolution, "event-progress.post has a resolution");
-  assert.equal(resolution.owner, "ios");
-  assert.equal(resolution.decisionRequired, false);
-  assert.equal(resolution.unresolvedDecision, null);
-  assert.match(resolution.rationale, /OD-07/);
-  assert.match(resolution.rationale, /recordEventChapter/);
-  assert.match(resolution.rationale, /client POST is deleted/i);
+  // event-progress.post: OD-07 deleted the client POST (W2-SURFACES), so the
+  // iOS manifest no longer has the producer and the registry retires the
+  // operation (W8-CONTRACT-REPIN); event-progress.get stays the read.
+  assert.equal(
+    bundle.operations.some((operation) => operation.id === "event-progress.post"),
+    false,
+    "event-progress.post is retired"
+  );
+  assert.equal(operationById(bundle, "event-progress.get").method, "GET");
 
   // notebook.post: the success body is the builder's output for the request fixture.
   const notebookPost = operationById(bundle, "notebook.post");
@@ -1634,16 +1645,17 @@ test("reflection.post success fixture adds the stored reflection next to the awa
   assert.doesNotMatch(reflectionPost.idempotency.notes, /Duplicate reflection creation is possible/i);
 });
 
-test("CL-065 method mismatches are down to three, each with a decided iOS-owned resolution", () => {
+test("CL-065 method mismatches are down to one, with a decided iOS-owned resolution", () => {
   const bundle = buildBundle();
   const methodMismatch = bundle.operations
     .filter((operation) => operation.blocker?.kind === "method_mismatch")
     .map((operation) => operation.id)
     .sort();
-  assert.deepEqual(methodMismatch, ["commitment.get", "event-progress.post", "pair.get"]);
+  // W8-CONTRACT-REPIN retired commitment.get and event-progress.post: iOS no
+  // longer produces either request (W2-SURFACES; OD-07).
+  assert.deepEqual(methodMismatch, ["pair.get"]);
   const derivedFrom: Record<string, string> = {
     "pair.get": "pairs.get",
-    "commitment.get": "commitments.get",
   };
   for (const id of methodMismatch) {
     const resolution = operationById(bundle, id).blocker?.resolution;

@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "8dce92b61cf193beb0baa70eb497c166ff22396ab40b2b242084c532a78d8ecd",
+    "generatorTreeDigest": "d908be5b9411ade01a518f3c5b0baca45d67213f11105cc1f83cce23dd6b812f",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -17,22 +17,22 @@
   },
   "inventory": {
     "uniqueOperationCount": 83,
-    "nativeProducerCount": 92,
+    "nativeProducerCount": 93,
     "matrixRowCount": 29,
     "iosSourceEvidence": {
       "manifestPath": "contracts/native-ios/v1/ios-source-inventory-manifest.json",
-      "manifestSha256": "fc0daed99b0115bee380cd92f5767caf02bdee39e50971a3c141e0c7f8dc012b",
+      "manifestSha256": "cbc144f3dddcc919f8e60b21b00b3a64d1562902fe2fb8c49b1d33702e727d2a",
       "manifestSchemaVersion": "chapterflow-ios-native-inventory-v2",
       "iosRepository": "WillSoltani/Chapterflow-IOS",
       "iosBaseRevision": "92a5c351a42771f546b3d0e575b3b37a8cbfb588",
-      "iosSourceRevision": "32b282a64914caadfab90cebce383f276b7954cd",
+      "iosSourceRevision": "f74fe9ba7ea7e077d34ab8ecd719b88574107733",
       "iosSourceRevisionPhase": "committed_contract_branch",
-      "operationKeySha256": "b24a9ad2861744ad127ce1aca976c13b621fdb7460fc8cd9b9d5669ec9468174",
-      "producerVariantIdSha256": "2baa362580790da8a52d55a07f22a0fbf9be3c63b16eacabf14e250c0eb89cfa",
-      "producerIdentitySha256": "d2bca54bf6a332bcd3c80ae8002f39de27216ade334b77c73cff96c695e55a19",
-      "relationalRecordCount": 92,
-      "relationalRecordSha256": "cd18fb91ad043e03469ea7619bee6983099ea27e8743884d86694e76dc611040",
-      "sourceInputTreeSha256": "e23c204bea594b4cedd487769d51a588161b8f266a6b54ee3e5fe734dc9895bc",
+      "operationKeySha256": "35895df684bcf4eb0c00a265289544089b1fe0f8121aef202b7aceaab99f23c0",
+      "producerVariantIdSha256": "3220569e858a50192097262d7cfd30ee5606c711342e16d09153486fe4429bd7",
+      "producerIdentitySha256": "75c0c788bad43b12eb9d046e30000f703c2a532677b8cd2e43599c5985b871ab",
+      "relationalRecordCount": 93,
+      "relationalRecordSha256": "f4fb73e67dbad8077a3c877304cc54bca975e42b1e6c597c06b41b39f8e6aeca",
+      "sourceInputTreeSha256": "08b93ce031f8e9188595f23d79107d5fc52fee91b427c3238fd6c78820bfb8ae",
       "matrixRowCount": 29,
       "exactFactoryTestedProducerCount": 6,
       "bundleSuccessDecoderTestedOperationCount": 24,
@@ -105,7 +105,6 @@
       {
         "id": "commitments",
         "operationIds": [
-          "commitment.get",
           "commitment.patch",
           "commitment.post",
           "commitments.get"
@@ -174,7 +173,9 @@
         "operationIds": [
           "onboarding-complete.post",
           "onboarding-progress.get",
-          "onboarding-progress.post"
+          "onboarding-progress.post",
+          "terms.get",
+          "terms.post"
         ]
       },
       {
@@ -185,6 +186,7 @@
           "blocked-users.get",
           "moderation-report.post",
           "own-profile.get",
+          "own-profile.patch",
           "public-profile.get"
         ]
       },
@@ -197,7 +199,6 @@
       {
         "id": "quiz-load-check-events",
         "operationIds": [
-          "quiz-check.post",
           "quiz-event.post",
           "quiz.get"
         ]
@@ -320,139 +321,11 @@
     "gap": "Only the AWS-throttle 503 sets Retry-After today; per-operation native fixtures for it, and for a 429 rate_limited Retry-After, are not yet captured."
   },
   "authorityProofSummary": {
-    "structuralFixtureVerifiedOperationCount": 57,
+    "structuralFixtureVerifiedOperationCount": 63,
     "productionConsumerVerifiedOperationCount": 4,
     "blockedOrUnprovenOperationCount": 0
   },
   "operations": [
-    {
-      "id": "analytics-track.post",
-      "method": "POST",
-      "routeTemplate": "/book/me/analytics/track",
-      "matrixRowId": null,
-      "auth": {
-        "class": "active_book_user",
-        "credential": "conditional_bearer"
-      },
-      "nativeRequestFixtures": [
-        {
-          "operationVariantId": "analytics-track.post:defaultanalyticsclient-path-track",
-          "producerEvidence": [
-            "DefaultAnalyticsClient.Path.track@Packages/CoreKit/Sources/CoreKit/Analytics/AnalyticsClient.swift:60"
-          ],
-          "pathParameters": {},
-          "queryItems": [],
-          "headers": [],
-          "body": {
-            "kind": "json",
-            "value": {
-              "events": [
-                {
-                  "name": "chapter_opened",
-                  "properties": {
-                    "bookId": "book-synthetic"
-                  },
-                  "timestamp": "2026-01-01T00:00:00Z"
-                }
-              ]
-            }
-          },
-          "compatibility": "client_drift",
-          "notes": "Synthetic request derived from the named native producer."
-        }
-      ],
-      "cache": {
-        "class": "no_store",
-        "notes": "Disk-backed batches requeue on transport failure; memory-only failures drop."
-      },
-      "idempotency": {
-        "class": "unknown",
-        "notes": "No server idempotency identity is sent."
-      },
-      "responseContract": {
-        "iosModels": [
-          "IgnoredResponse"
-        ],
-        "decoders": [
-          "URLSessionAnalyticsTransport ignores the response body"
-        ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
-        "pagination": "none",
-        "versionSemantics": "No explicit API contract version is emitted.",
-        "assetSemantics": "No external asset semantics."
-      },
-      "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
-        "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
-          "productionConsumerTestIds": [],
-          "productionConsumerEvidence": [],
-          "gaps": []
-        }
-      },
-      "ios": {
-        "factories": [
-          "DefaultAnalyticsClient.Path.track@Packages/CoreKit/Sources/CoreKit/Analytics/AnalyticsClient.swift:60"
-        ],
-        "callSites": [
-          "AnalyticsClient.swift:187-208"
-        ]
-      },
-      "evidence": [
-        "DefaultAnalyticsClient.Path.track@Packages/CoreKit/Sources/CoreKit/Analytics/AnalyticsClient.swift:60",
-        "AnalyticsClient.swift:187-208"
-      ],
-      "coverage": "blocked",
-      "gaps": [
-        {
-          "kind": "request_mismatch",
-          "reason": "Native sends {events:[...]}; backend requires a singular allowlisted {event,bookId,...} object."
-        }
-      ],
-      "blocker": {
-        "kind": "request_mismatch",
-        "reason": "Native sends {events:[...]}; backend requires a singular allowlisted {event,bookId,...} object.",
-        "evidence": [
-          "Packages/CoreKit/Sources/CoreKit/Analytics/AnalyticsClient.swift:33-43 AnalyticsEvent and AnalyticsBatch define the batched native wire body",
-          "Packages/CoreKit/Sources/CoreKit/Analytics/AnalyticsClient.swift:187-208 URLSessionAnalyticsTransport.send(_:) encodes and posts the batch",
-          "app/app/api/book/me/analytics/track/route.ts:18-29 TRACK_EVENTS defines the backend event allowlist",
-          "app/app/api/book/me/analytics/track/route.ts:31-69 POST validates one event object and its scalar fields"
-        ],
-        "resolution": {
-          "owner": "product_or_security_decision",
-          "rationale": "The telemetry taxonomy, payload allowlist, consent boundary, and data minimization rule must be approved before either client or server shape changes.",
-          "dependency": "WP-PRIV-01 and WP-OBS-01",
-          "decisionRequired": true,
-          "unresolvedDecision": "Approve the analytics event schema and privacy/consent policy for batched native events."
-        },
-        "backendCandidate": {
-          "routeSource": "app/app/api/book/me/analytics/track/route.ts",
-          "exportedMethods": [
-            "POST"
-          ],
-          "sourceFiles": [
-            {
-              "path": "app/app/api/book/me/analytics/track/route.ts",
-              "role": "route",
-              "sourceSha256": "6b746ec655fa48f9fb7ae7e1d20a51a8699daab31a90e50d8663c6ff3199edf0"
-            },
-            {
-              "path": "app/app/api/book/_lib/http.ts",
-              "role": "error_envelope",
-              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
-            },
-            {
-              "path": "app/app/api/book/_lib/account-guard.ts",
-              "role": "auth",
-              "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
-            }
-          ]
-        }
-      }
-    },
     {
       "id": "analytics-beacon.post",
       "method": "POST",
@@ -660,7 +533,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -868,7 +741,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -1079,7 +952,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -1340,7 +1213,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -1708,7 +1581,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -2183,7 +2056,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -2409,7 +2282,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -2631,7 +2504,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -3006,7 +2879,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -3390,7 +3263,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -3813,7 +3686,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -4049,7 +3922,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -4276,7 +4149,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -4495,7 +4368,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -4714,7 +4587,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -4957,7 +4830,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -5085,7 +4958,7 @@
     {
       "id": "notebook.delete",
       "method": "DELETE",
-      "routeTemplate": "/book/me/notebook/{entryId}",
+      "routeTemplate": "/book/me/notebook",
       "matrixRowId": "notebook",
       "auth": {
         "class": "active_book_user",
@@ -5095,18 +4968,21 @@
         {
           "operationVariantId": "notebook.delete:deletenotebookentry",
           "producerEvidence": [
-            "deleteNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:342"
+            "deleteNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:316"
           ],
-          "pathParameters": {
-            "entryId": "entryId-synthetic"
-          },
-          "queryItems": [],
+          "pathParameters": {},
+          "queryItems": [
+            {
+              "name": "id",
+              "value": "note:6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a"
+            }
+          ],
           "headers": [],
           "body": {
             "kind": "none"
           },
-          "compatibility": "client_drift",
-          "notes": "Synthetic request derived from the named native producer."
+          "compatibility": "canonical",
+          "notes": "The native factory sends the entry id as the ?id= query item on the collection route: a first-class note:/bookmark:/capture: id verbatim, a highlight by its bare id (NotebookEntryID.bareHighlightId)."
         }
       ],
       "cache": {
@@ -5115,7 +4991,7 @@
       },
       "idempotency": {
         "class": "unknown",
-        "notes": "Delete should be idempotent, but path contracts do not align."
+        "notes": "Not idempotent at the HTTP layer: deleting a first-class entry that no longer exists answers 404 not_found, and a derived id answers 409 entry_read_only."
       },
       "responseContract": {
         "iosModels": [
@@ -5130,76 +5006,187 @@
         "assetSemantics": "No external asset semantics."
       },
       "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
+        "classification": "server_decision",
+        "expectedRequiredPointers": [
+          "/deleted"
+        ],
+        "failureMode": "fail_closed",
         "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "notebook.delete requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
           "productionConsumerTestIds": [],
           "productionConsumerEvidence": [],
-          "gaps": []
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /deleted."
+          ]
         }
       },
       "ios": {
         "factories": [
-          "deleteNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:342"
+          "deleteNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:316"
         ],
         "callSites": [
-          "NotebookRepository.swift:152",
-          "LiveAnnotationRepository.swift:233"
+          "NotebookRepository.swift:267",
+          "SyncDispatch.swift:274"
         ]
       },
       "evidence": [
-        "deleteNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:342",
-        "NotebookRepository.swift:152",
-        "LiveAnnotationRepository.swift:233"
+        "deleteNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:316",
+        "NotebookRepository.swift:267",
+        "SyncDispatch.swift:274"
       ],
-      "coverage": "blocked",
+      "coverage": "partial",
       "gaps": [
         {
-          "kind": "path_mismatch",
-          "reason": "Backend DELETE is served on the collection /book/me/notebook with ?id=<entry id> (legacy ?highlightId=): it deletes a first-class note, bookmark or capture, or a highlight, and answers 409 entry_read_only for a derived id and 404 not_found for a missing row. iOS sends the entry id as a path segment instead."
+          "kind": "response_path_execution",
+          "reason": "The { deleted: true } body is written inline by the DELETE handler; native-contract-route-fixtures.test.ts executes the route for this fixture, but the exporter itself runs no serializer seam."
+        },
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /deleted.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
         }
       ],
-      "blocker": {
-        "kind": "path_mismatch",
-        "reason": "Backend DELETE is served on the collection /book/me/notebook with ?id=<entry id> (legacy ?highlightId=): it deletes a first-class note, bookmark or capture, or a highlight, and answers 409 entry_read_only for a derived id and 404 not_found for a missing row. iOS sends the entry id as a path segment instead.",
-        "evidence": [
-          "app/app/api/book/me/notebook/route.ts exports DELETE on the base path"
-        ],
-        "resolution": {
-          "owner": "ios",
-          "rationale": "Backend already exposes DELETE on the notebook collection with highlightId; the native path producer is the divergent side.",
-          "dependency": "WP-NOTE-01",
-          "decisionRequired": false,
-          "unresolvedDecision": null
-        },
-        "backendCandidate": {
-          "routeSource": "app/app/api/book/me/notebook/route.ts",
-          "exportedMethods": [
-            "GET",
-            "POST",
-            "PATCH",
-            "DELETE"
+      "fixtures": {
+        "request": {
+          "operationVariantId": "notebook.delete:deletenotebookentry",
+          "producerEvidence": [
+            "deleteNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:316"
           ],
-          "sourceFiles": [
+          "pathParameters": {},
+          "queryItems": [
             {
-              "path": "app/app/api/book/me/notebook/route.ts",
-              "role": "route",
-              "sourceSha256": "549950be4b685ff1860dcc27be3dd89ea154f156a8e94696862bfa69bafa736d"
-            },
-            {
-              "path": "app/app/api/book/_lib/http.ts",
-              "role": "error_envelope",
-              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
-            },
-            {
-              "path": "app/app/api/book/_lib/account-guard.ts",
-              "role": "auth",
-              "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+              "name": "id",
+              "value": "note:6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a"
             }
+          ],
+          "headers": [],
+          "body": {
+            "kind": "none"
+          },
+          "compatibility": "canonical",
+          "notes": "The native factory sends the entry id as the ?id= query item on the collection route: a first-class note:/bookmark:/capture: id verbatim, a highlight by its bare id (NotebookEntryID.bareHighlightId)."
+        },
+        "requestVariants": [
+          {
+            "operationVariantId": "notebook.delete:deletenotebookentry",
+            "producerEvidence": [
+              "deleteNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:316"
+            ],
+            "pathParameters": {},
+            "queryItems": [
+              {
+                "name": "id",
+                "value": "note:6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a"
+              }
+            ],
+            "headers": [],
+            "body": {
+              "kind": "none"
+            },
+            "compatibility": "canonical",
+            "notes": "The native factory sends the entry id as the ?id= query item on the collection route: a first-class note:/bookmark:/capture: id verbatim, a highlight by its bare id (NotebookEntryID.bareHighlightId)."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "deleted": true
+            }
+          },
+          "requiredAuthorityFields": [
+            "/deleted"
           ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_notebook_delete"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_notebook_delete"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/me/notebook/route.ts",
+        "exportedMethod": "DELETE",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/me/notebook/route.ts",
+            "role": "route",
+            "sourceSha256": "549950be4b685ff1860dcc27be3dd89ea154f156a8e94696862bfa69bafa736d"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/notebook-entries-core.ts",
+            "role": "request_validator",
+            "sourceSha256": "c3843de1d05a47fb65c18946f61dbdb08edf3982956841acc377d0a77b831528"
+          },
+          {
+            "path": "app/app/api/book/_lib/notebook-entry-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "efb140499864810b09d7880b294e57c4074a483ee3071dc506f25444b714fa8d"
+          },
+          {
+            "path": "app/app/api/book/_lib/notebook-highlight-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "8221ebc4c026ed6786745ef45b102f5dded5f4746b97cd47bf2985b8c46213dd"
+          }
+        ],
+        "serializerProof": {
+          "kind": "source_fenced",
+          "reason": "The { deleted: true } body is written inline by the DELETE handler; native-contract-route-fixtures.test.ts executes the route for this fixture, but the exporter itself runs no serializer seam."
         }
       }
     },
@@ -5292,7 +5279,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -5509,7 +5496,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -5738,7 +5725,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -5977,7 +5964,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -6342,7 +6329,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -6560,7 +6547,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -6805,7 +6792,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -6941,6 +6928,503 @@
       }
     },
     {
+      "id": "terms.get",
+      "method": "GET",
+      "routeTemplate": "/book/me/terms",
+      "matrixRowId": "onboarding",
+      "auth": {
+        "class": "active_book_user",
+        "credential": "Authorization: Bearer <Cognito id_token>"
+      },
+      "nativeRequestFixtures": [
+        {
+          "operationVariantId": "terms.get:gettermsstatus",
+          "producerEvidence": [
+            "getTermsStatus@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:26"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "none"
+          },
+          "compatibility": "canonical",
+          "notes": "Synthetic request derived from the named native producer."
+        }
+      ],
+      "cache": {
+        "class": "private",
+        "notes": "Backend sets private, no-store; iOS re-reads the status before every gate decision."
+      },
+      "idempotency": {
+        "class": "safe_read",
+        "notes": "Side-effect-free authenticated read of the caller's recorded consent."
+      },
+      "responseContract": {
+        "iosModels": [
+          "TermsAcceptanceStatus",
+          "TermsDocumentRecord"
+        ],
+        "decoders": [
+          "Decodable<TermsAcceptanceStatus|TermsDocumentRecord>"
+        ],
+        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "pagination": "none",
+        "versionSemantics": "No explicit API contract version is emitted.",
+        "assetSemantics": "No external asset semantics."
+      },
+      "authority": {
+        "classification": "server_decision",
+        "expectedRequiredPointers": [
+          "/requiresTermsAcceptance",
+          "/requiresConductAcceptance"
+        ],
+        "failureMode": "fail_closed",
+        "proof": {
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "terms.get requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
+          "productionConsumerTestIds": [],
+          "productionConsumerEvidence": [],
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /requiresTermsAcceptance, /requiresConductAcceptance."
+          ]
+        }
+      },
+      "ios": {
+        "factories": [
+          "getTermsStatus@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:26"
+        ],
+        "callSites": [
+          "OnboardingRepository.swift:70",
+          "ScenarioRepository.swift:204",
+          "LiveSocialRepository.swift:146"
+        ]
+      },
+      "evidence": [
+        "getTermsStatus@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:26",
+        "OnboardingRepository.swift:70",
+        "ScenarioRepository.swift:204",
+        "LiveSocialRepository.swift:146"
+      ],
+      "coverage": "partial",
+      "gaps": [
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /requiresTermsAcceptance, /requiresConductAcceptance.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
+        }
+      ],
+      "fixtures": {
+        "request": {
+          "operationVariantId": "terms.get:gettermsstatus",
+          "producerEvidence": [
+            "getTermsStatus@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:26"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "none"
+          },
+          "compatibility": "canonical",
+          "notes": "Synthetic request derived from the named native producer."
+        },
+        "requestVariants": [
+          {
+            "operationVariantId": "terms.get:gettermsstatus",
+            "producerEvidence": [
+              "getTermsStatus@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:26"
+            ],
+            "pathParameters": {},
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "none"
+            },
+            "compatibility": "canonical",
+            "notes": "Synthetic request derived from the named native producer."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Cache-Control",
+              "value": "private, no-store"
+            }
+          ],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "currentTermsVersion": "2026-10-01",
+              "terms": {
+                "acceptedAt": "2026-10-01T09:00:00.000Z",
+                "version": "2026-10-01"
+              },
+              "conduct": {
+                "acceptedAt": null,
+                "version": null
+              },
+              "requiresTermsAcceptance": false,
+              "requiresConductAcceptance": true
+            }
+          },
+          "requiredAuthorityFields": [
+            "/requiresTermsAcceptance",
+            "/requiresConductAcceptance"
+          ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_terms_get"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_terms_get"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/me/terms/route.ts",
+        "exportedMethod": "GET",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/me/terms/route.ts",
+            "role": "route",
+            "sourceSha256": "8dfea7847aaabfa2c45753e48316a374b5b004277ca486b5fa697c4819f8a474"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/terms-consent-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "844b5567567a9f9ffe0256e78ed15bdc0e95d2f84604da9ec4ad905251a9b4f2"
+          },
+          {
+            "path": "app/app/api/book/_lib/user-profile-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "8fbc0286ec2ad44bef59aff7cc1f96e4c2b064bd28c3f2d648052ba1059a9d93"
+          },
+          {
+            "path": "lib/legal-entity.ts",
+            "role": "schema",
+            "sourceSha256": "72056ae9b422c6f9200064f97a2ef8334f4e87c030fe5931ba85d4e4581c5818"
+          }
+        ],
+        "serializerProof": {
+          "kind": "executed_pure_builder",
+          "module": "app/app/api/book/_lib/terms-consent-core.ts",
+          "exportedSymbol": "buildTermsStatus",
+          "fixtureId": "terms.get:success"
+        }
+      }
+    },
+    {
+      "id": "terms.post",
+      "method": "POST",
+      "routeTemplate": "/book/me/terms",
+      "matrixRowId": "onboarding",
+      "auth": {
+        "class": "active_book_user",
+        "credential": "Authorization: Bearer <Cognito id_token>"
+      },
+      "nativeRequestFixtures": [
+        {
+          "operationVariantId": "terms.post:posttermsacceptance",
+          "producerEvidence": [
+            "postTermsAcceptance@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:33"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "json",
+            "value": {
+              "version": "2026-10-01",
+              "documents": [
+                "terms",
+                "conduct"
+              ]
+            }
+          },
+          "compatibility": "canonical",
+          "notes": "The version is always the currentTermsVersion of the status the reader was shown; the documents are the ones still required, Terms before Conduct (TermsAcceptanceBody)."
+        }
+      ],
+      "cache": {
+        "class": "no_store",
+        "notes": "Backend sets private, no-store on the answer; iOS uses it as the new status."
+      },
+      "idempotency": {
+        "class": "unknown",
+        "notes": "Re-accepting a document already recorded at the current version keeps its original acceptedAt and writes nothing for it; a version other than the current one is 409 terms_version_mismatch and writes nothing."
+      },
+      "responseContract": {
+        "iosModels": [
+          "TermsAcceptanceStatus",
+          "TermsDocumentRecord"
+        ],
+        "decoders": [
+          "Decodable<TermsAcceptanceStatus|TermsDocumentRecord>"
+        ],
+        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "pagination": "none",
+        "versionSemantics": "No explicit API contract version is emitted.",
+        "assetSemantics": "No external asset semantics."
+      },
+      "authority": {
+        "classification": "server_decision",
+        "expectedRequiredPointers": [
+          "/requiresTermsAcceptance",
+          "/requiresConductAcceptance"
+        ],
+        "failureMode": "fail_closed",
+        "proof": {
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "terms.post requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
+          "productionConsumerTestIds": [],
+          "productionConsumerEvidence": [],
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /requiresTermsAcceptance, /requiresConductAcceptance."
+          ]
+        }
+      },
+      "ios": {
+        "factories": [
+          "postTermsAcceptance@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:33"
+        ],
+        "callSites": [
+          "OnboardingRepository.swift:74",
+          "ScenarioRepository.swift:212",
+          "LiveSocialRepository.swift:151"
+        ]
+      },
+      "evidence": [
+        "postTermsAcceptance@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:33",
+        "OnboardingRepository.swift:74",
+        "ScenarioRepository.swift:212",
+        "LiveSocialRepository.swift:151"
+      ],
+      "coverage": "partial",
+      "gaps": [
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /requiresTermsAcceptance, /requiresConductAcceptance.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
+        }
+      ],
+      "fixtures": {
+        "request": {
+          "operationVariantId": "terms.post:posttermsacceptance",
+          "producerEvidence": [
+            "postTermsAcceptance@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:33"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "json",
+            "value": {
+              "version": "2026-10-01",
+              "documents": [
+                "terms",
+                "conduct"
+              ]
+            }
+          },
+          "compatibility": "canonical",
+          "notes": "The version is always the currentTermsVersion of the status the reader was shown; the documents are the ones still required, Terms before Conduct (TermsAcceptanceBody)."
+        },
+        "requestVariants": [
+          {
+            "operationVariantId": "terms.post:posttermsacceptance",
+            "producerEvidence": [
+              "postTermsAcceptance@Packages/Networking/Sources/Networking/Endpoint+Onboarding.swift:33"
+            ],
+            "pathParameters": {},
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "json",
+              "value": {
+                "version": "2026-10-01",
+                "documents": [
+                  "terms",
+                  "conduct"
+                ]
+              }
+            },
+            "compatibility": "canonical",
+            "notes": "The version is always the currentTermsVersion of the status the reader was shown; the documents are the ones still required, Terms before Conduct (TermsAcceptanceBody)."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Cache-Control",
+              "value": "private, no-store"
+            }
+          ],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "currentTermsVersion": "2026-10-01",
+              "terms": {
+                "acceptedAt": "2026-10-01T12:00:00.000Z",
+                "version": "2026-10-01"
+              },
+              "conduct": {
+                "acceptedAt": "2026-10-01T12:00:00.000Z",
+                "version": "2026-10-01"
+              },
+              "requiresTermsAcceptance": false,
+              "requiresConductAcceptance": false
+            }
+          },
+          "requiredAuthorityFields": [
+            "/requiresTermsAcceptance",
+            "/requiresConductAcceptance"
+          ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_terms_post"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_terms_post"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/me/terms/route.ts",
+        "exportedMethod": "POST",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/me/terms/route.ts",
+            "role": "route",
+            "sourceSha256": "8dfea7847aaabfa2c45753e48316a374b5b004277ca486b5fa697c4819f8a474"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/terms-consent-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "844b5567567a9f9ffe0256e78ed15bdc0e95d2f84604da9ec4ad905251a9b4f2"
+          },
+          {
+            "path": "app/app/api/book/_lib/user-profile-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "8fbc0286ec2ad44bef59aff7cc1f96e4c2b064bd28c3f2d648052ba1059a9d93"
+          },
+          {
+            "path": "lib/legal-entity.ts",
+            "role": "schema",
+            "sourceSha256": "72056ae9b422c6f9200064f97a2ef8334f4e87c030fe5931ba85d4e4581c5818"
+          }
+        ],
+        "serializerProof": {
+          "kind": "executed_pure_builder",
+          "module": "app/app/api/book/_lib/terms-consent-core.ts",
+          "exportedSymbol": "buildTermsStatus",
+          "fixtureId": "terms.post:success"
+        }
+      }
+    },
+    {
       "id": "pair-accept.post",
       "method": "POST",
       "routeTemplate": "/book/me/pairs/accept/{code}",
@@ -7032,7 +7516,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -7256,7 +7740,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -7473,7 +7957,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -7699,7 +8183,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -7924,7 +8408,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -8183,7 +8667,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -8465,7 +8949,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -8705,7 +9189,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -8944,7 +9428,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -9174,7 +9658,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -9393,7 +9877,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -9533,124 +10017,6 @@
       }
     },
     {
-      "id": "event-progress.post",
-      "method": "POST",
-      "routeTemplate": "/book/me/events/{eventId}/progress",
-      "matrixRowId": null,
-      "auth": {
-        "class": "active_book_user",
-        "credential": "Authorization: Bearer <Cognito id_token>"
-      },
-      "nativeRequestFixtures": [
-        {
-          "operationVariantId": "event-progress.post:posteventprogress",
-          "producerEvidence": [
-            "postEventProgress@Packages/Networking/Sources/Networking/Endpoint.swift:374"
-          ],
-          "pathParameters": {
-            "eventId": "eventId-synthetic"
-          },
-          "queryItems": [],
-          "headers": [],
-          "body": {
-            "kind": "json",
-            "value": {}
-          },
-          "compatibility": "client_drift",
-          "notes": "Synthetic request derived from the named native producer."
-        }
-      ],
-      "cache": {
-        "class": "no_store",
-        "notes": "Client expects server-authoritative progress after the mutation."
-      },
-      "idempotency": {
-        "class": "unknown",
-        "notes": "No write is served (OD-07): event progress is derived server-side by the quiz-submit loop (recordEventChapter) and read through event-progress.get."
-      },
-      "responseContract": {
-        "iosModels": [
-          "EventProgressResponse",
-          "EventProgress"
-        ],
-        "decoders": [
-          "Decodable<EventProgressResponse|EventProgress>"
-        ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
-        "pagination": "none",
-        "versionSemantics": "No explicit API contract version is emitted.",
-        "assetSemantics": "No external asset semantics."
-      },
-      "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
-        "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
-          "productionConsumerTestIds": [],
-          "productionConsumerEvidence": [],
-          "gaps": []
-        }
-      },
-      "ios": {
-        "factories": [
-          "postEventProgress@Packages/Networking/Sources/Networking/Endpoint.swift:374"
-        ],
-        "callSites": [
-          "SeasonalEventRepository.swift:115"
-        ]
-      },
-      "evidence": [
-        "postEventProgress@Packages/Networking/Sources/Networking/Endpoint.swift:374",
-        "SeasonalEventRepository.swift:115"
-      ],
-      "coverage": "blocked",
-      "gaps": [
-        {
-          "kind": "method_mismatch",
-          "reason": "The backend event progress route exports GET only."
-        }
-      ],
-      "blocker": {
-        "kind": "method_mismatch",
-        "reason": "The backend event progress route exports GET only.",
-        "evidence": [
-          "app/app/api/book/me/events/[eventId]/progress/route.ts exports GET"
-        ],
-        "resolution": {
-          "owner": "ios",
-          "rationale": "Decided by OD-07: seasonal-event progress is server-derived. The quiz-submit loop records it (quiz-submit-service.ts calls events-repo.ts recordEventChapter), the progress route stays GET-only, and the client POST is deleted rather than served.",
-          "dependency": "W2-SURFACES (delete postEventProgress per OD-07)",
-          "decisionRequired": false,
-          "unresolvedDecision": null
-        },
-        "backendCandidate": {
-          "routeSource": "app/app/api/book/me/events/[eventId]/progress/route.ts",
-          "exportedMethods": [
-            "GET"
-          ],
-          "sourceFiles": [
-            {
-              "path": "app/app/api/book/me/events/[eventId]/progress/route.ts",
-              "role": "route",
-              "sourceSha256": "5c827d5fab3d0e3c4bcc9a9fdcb7db841aa314e9c51d0edac3763dd58a8c8091"
-            },
-            {
-              "path": "app/app/api/book/_lib/http.ts",
-              "role": "error_envelope",
-              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
-            },
-            {
-              "path": "app/app/api/book/_lib/account-guard.ts",
-              "role": "auth",
-              "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "flow-points-redeem.post",
       "method": "POST",
       "routeTemplate": "/book/me/flow-points/redeem",
@@ -9742,7 +10108,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -10054,7 +10420,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -10382,7 +10748,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -10656,7 +11022,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -10803,7 +11169,7 @@
     {
       "id": "notebook.patch",
       "method": "PATCH",
-      "routeTemplate": "/book/me/notebook/{entryId}",
+      "routeTemplate": "/book/me/notebook",
       "matrixRowId": "notebook",
       "auth": {
         "class": "active_book_user",
@@ -10813,24 +11179,24 @@
         {
           "operationVariantId": "notebook.patch:patchnotebookentry",
           "producerEvidence": [
-            "patchNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:347"
+            "patchNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:333"
           ],
-          "pathParameters": {
-            "entryId": "entryId-synthetic"
-          },
+          "pathParameters": {},
           "queryItems": [],
           "headers": [],
           "body": {
             "kind": "json",
             "value": {
-              "content": "Synthetic note",
+              "id": "note:6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a",
+              "content": "Make the cue obvious and the routine easy.",
               "tags": [
-                "synthetic"
+                "ai-answer",
+                "habits"
               ]
             }
           },
-          "compatibility": "client_drift",
-          "notes": "Synthetic request derived from the named native producer."
+          "compatibility": "canonical",
+          "notes": "The id travels in the body: a note:<uuid> sends { id, content, tags } (parseNoteUpdateInput); a bare or highlight: id sends { highlightId, color, snippet, anchor } (NotebookUpdateWireBody)."
         }
       ],
       "cache": {
@@ -10839,14 +11205,15 @@
       },
       "idempotency": {
         "class": "unknown",
-        "notes": "No HTTP idempotency identity is sent."
+        "notes": "The native client sends its mutation id as Idempotency-Key from the sync outbox, but the PATCH handler does not read it; re-applying the same note patch converges apart from updatedAt, which always moves forward."
       },
       "responseContract": {
         "iosModels": [
-          "NotebookUpdateResponse"
+          "NotebookUpdateResponse",
+          "NotebookWireEntry"
         ],
         "decoders": [
-          "Decodable<NotebookUpdateResponse>"
+          "Decodable<NotebookUpdateResponse|NotebookWireEntry>"
         ],
         "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
         "pagination": "none",
@@ -10854,76 +11221,232 @@
         "assetSemantics": "No external asset semantics."
       },
       "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
+        "classification": "private_data",
+        "expectedRequiredPointers": [
+          "/entry/id"
+        ],
+        "failureMode": "fail_closed",
         "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "notebook.patch requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
           "productionConsumerTestIds": [],
           "productionConsumerEvidence": [],
-          "gaps": []
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /entry/id."
+          ]
         }
       },
       "ios": {
         "factories": [
-          "patchNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:347"
+          "patchNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:333"
         ],
         "callSites": [
-          "NotebookRepository.swift:134",
-          "SyncDispatch.swift:95"
+          "NotebookRepository.swift:232",
+          "SyncDispatch.swift:119",
+          "SyncDispatch.swift:231"
         ]
       },
       "evidence": [
-        "patchNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:347",
-        "NotebookRepository.swift:134",
-        "SyncDispatch.swift:95"
+        "patchNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:333",
+        "NotebookRepository.swift:232",
+        "SyncDispatch.swift:119",
+        "SyncDispatch.swift:231"
       ],
-      "coverage": "blocked",
+      "coverage": "partial",
       "gaps": [
         {
-          "kind": "path_mismatch",
-          "reason": "Backend PATCH is served on the collection /book/me/notebook with the entry id in the body (id, or the legacy highlightId): a note:<uuid> accepts content, tags, snippet, anchor and color; a bare or highlight:-prefixed id keeps highlight semantics; bookmark and capture ids answer 400 unsupported_update and derived ids 409 entry_read_only. iOS sends the entry id as a path segment instead."
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /entry/id.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
+        },
+        {
+          "kind": "route_error_execution",
+          "reason": "The note success body is executed through applyNoteUpdate and notebookEntryItemToNotebookEntry; the highlight branch and the 400 invalid_input / unsupported_update, 404 not_found and 409 entry_read_only branches are source-fenced rather than executed by this exporter."
         }
       ],
-      "blocker": {
-        "kind": "path_mismatch",
-        "reason": "Backend PATCH is served on the collection /book/me/notebook with the entry id in the body (id, or the legacy highlightId): a note:<uuid> accepts content, tags, snippet, anchor and color; a bare or highlight:-prefixed id keeps highlight semantics; bookmark and capture ids answer 400 unsupported_update and derived ids 409 entry_read_only. iOS sends the entry id as a path segment instead.",
-        "evidence": [
-          "app/app/api/book/me/notebook/route.ts exports PATCH on the base path"
-        ],
-        "resolution": {
-          "owner": "ios",
-          "rationale": "Backend already exposes PATCH on the notebook collection with highlightId in the body; the native item-path producer diverges.",
-          "dependency": "WP-NOTE-01",
-          "decisionRequired": false,
-          "unresolvedDecision": null
-        },
-        "backendCandidate": {
-          "routeSource": "app/app/api/book/me/notebook/route.ts",
-          "exportedMethods": [
-            "GET",
-            "POST",
-            "PATCH",
-            "DELETE"
+      "fixtures": {
+        "request": {
+          "operationVariantId": "notebook.patch:patchnotebookentry",
+          "producerEvidence": [
+            "patchNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:333"
           ],
-          "sourceFiles": [
-            {
-              "path": "app/app/api/book/me/notebook/route.ts",
-              "role": "route",
-              "sourceSha256": "549950be4b685ff1860dcc27be3dd89ea154f156a8e94696862bfa69bafa736d"
-            },
-            {
-              "path": "app/app/api/book/_lib/http.ts",
-              "role": "error_envelope",
-              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
-            },
-            {
-              "path": "app/app/api/book/_lib/account-guard.ts",
-              "role": "auth",
-              "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "json",
+            "value": {
+              "id": "note:6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a",
+              "content": "Make the cue obvious and the routine easy.",
+              "tags": [
+                "ai-answer",
+                "habits"
+              ]
             }
+          },
+          "compatibility": "canonical",
+          "notes": "The id travels in the body: a note:<uuid> sends { id, content, tags } (parseNoteUpdateInput); a bare or highlight: id sends { highlightId, color, snippet, anchor } (NotebookUpdateWireBody)."
+        },
+        "requestVariants": [
+          {
+            "operationVariantId": "notebook.patch:patchnotebookentry",
+            "producerEvidence": [
+              "patchNotebookEntry@Packages/Networking/Sources/Networking/Endpoint.swift:333"
+            ],
+            "pathParameters": {},
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "json",
+              "value": {
+                "id": "note:6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a",
+                "content": "Make the cue obvious and the routine easy.",
+                "tags": [
+                  "ai-answer",
+                  "habits"
+                ]
+              }
+            },
+            "compatibility": "canonical",
+            "notes": "The id travels in the body: a note:<uuid> sends { id, content, tags } (parseNoteUpdateInput); a bare or highlight: id sends { highlightId, color, snippet, anchor } (NotebookUpdateWireBody)."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "entry": {
+                "id": "note:6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a",
+                "type": "note",
+                "bookId": "atomic-habits",
+                "bookTitle": "Atomic Habits",
+                "chapterNumber": 3,
+                "chapterTitle": "The Habit Loop",
+                "content": "Make the cue obvious and the routine easy.",
+                "tags": [
+                  "ai-answer",
+                  "habits"
+                ],
+                "createdAt": "2026-10-01T12:00:00.000Z",
+                "updatedAt": "2026-10-01T12:05:00.000Z",
+                "snippet": "The cue triggers the brain",
+                "color": "yellow",
+                "anchor": {
+                  "variant": "standard",
+                  "tone": "direct",
+                  "blockType": "paragraph",
+                  "blockIndex": 2,
+                  "startChar": 10,
+                  "endChar": 42
+                },
+                "mutable": true
+              }
+            }
+          },
+          "requiredAuthorityFields": [
+            "/entry/id"
           ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_notebook_patch"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_notebook_patch"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/me/notebook/route.ts",
+        "exportedMethod": "PATCH",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/me/notebook/route.ts",
+            "role": "route",
+            "sourceSha256": "549950be4b685ff1860dcc27be3dd89ea154f156a8e94696862bfa69bafa736d"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/notebook-entries-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "c3843de1d05a47fb65c18946f61dbdb08edf3982956841acc377d0a77b831528"
+          },
+          {
+            "path": "app/app/api/book/_lib/notebook-entry-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "efb140499864810b09d7880b294e57c4074a483ee3071dc506f25444b714fa8d"
+          },
+          {
+            "path": "app/app/api/book/_lib/notebook-highlight-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "8221ebc4c026ed6786745ef45b102f5dded5f4746b97cd47bf2985b8c46213dd"
+          },
+          {
+            "path": "app/app/api/book/_lib/notebook-highlights-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "45ca49de7c5533ca68c5577448b35398a3ca0b3f4f0281e896fb0b9283ddbcef"
+          },
+          {
+            "path": "app/app/api/book/_lib/types.ts",
+            "role": "schema",
+            "sourceSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64"
+          }
+        ],
+        "serializerProof": {
+          "kind": "executed_pure_builder",
+          "module": "app/app/api/book/_lib/notebook-entries-core.ts",
+          "exportedSymbol": "notebookEntryItemToNotebookEntry",
+          "fixtureId": "notebook.patch:success"
         }
       }
     },
@@ -11064,7 +11587,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -11403,130 +11926,6 @@
       }
     },
     {
-      "id": "quiz-check.post",
-      "method": "POST",
-      "routeTemplate": "/book/books/{bookId}/chapters/{chapterNumber}/quiz/check",
-      "matrixRowId": "quiz-load-check-events",
-      "auth": {
-        "class": "active_book_user",
-        "credential": "Authorization: Bearer <Cognito id_token>"
-      },
-      "nativeRequestFixtures": [
-        {
-          "operationVariantId": "quiz-check.post:checkquizanswer",
-          "producerEvidence": [
-            "checkQuizAnswer@Packages/QuizFeature/Sources/QuizFeature/Endpoints+Quiz.swift:24"
-          ],
-          "pathParameters": {
-            "bookId": "bookId-synthetic",
-            "chapterNumber": 1
-          },
-          "queryItems": [],
-          "headers": [],
-          "body": {
-            "kind": "json",
-            "value": {
-              "questionId": "question-synthetic-1",
-              "choiceId": "choice-a"
-            }
-          },
-          "compatibility": "client_drift",
-          "notes": "Synthetic request derived from the named native producer."
-        }
-      ],
-      "cache": {
-        "class": "no_store",
-        "notes": "Online-only correctness check; no caching."
-      },
-      "idempotency": {
-        "class": "unknown",
-        "notes": "Read-only grading oracle, but no request identity is sent."
-      },
-      "responseContract": {
-        "iosModels": [
-          "QuizCheckResult"
-        ],
-        "decoders": [
-          "Decodable<QuizCheckResult>"
-        ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
-        "pagination": "none",
-        "versionSemantics": "No explicit API contract version is emitted.",
-        "assetSemantics": "No external asset semantics."
-      },
-      "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
-        "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
-          "productionConsumerTestIds": [],
-          "productionConsumerEvidence": [],
-          "gaps": []
-        }
-      },
-      "ios": {
-        "factories": [
-          "checkQuizAnswer@Packages/QuizFeature/Sources/QuizFeature/Endpoints+Quiz.swift:24"
-        ],
-        "callSites": [
-          "LiveQuizRepository.swift:153"
-        ]
-      },
-      "evidence": [
-        "checkQuizAnswer@Packages/QuizFeature/Sources/QuizFeature/Endpoints+Quiz.swift:24",
-        "LiveQuizRepository.swift:153"
-      ],
-      "coverage": "blocked",
-      "gaps": [
-        {
-          "kind": "path_mismatch",
-          "reason": "Backend path is /book/me/quiz/{bookId}/{chapterNumber}/check and expects responses:[{questionId,selectedChoiceId}], not the native singleton body."
-        }
-      ],
-      "blocker": {
-        "kind": "path_mismatch",
-        "reason": "Backend path is /book/me/quiz/{bookId}/{chapterNumber}/check and expects responses:[{questionId,selectedChoiceId}], not the native singleton body.",
-        "evidence": [
-          "Packages/QuizFeature/Sources/QuizFeature/Endpoints+Quiz.swift:21-34 Endpoint.checkQuizAnswer defines the native path and singleton body",
-          "Packages/QuizFeature/Sources/QuizFeature/QuizTypes.swift:23-27 defines the native questionId/choiceId DTO",
-          "app/app/api/book/me/quiz/[bookId]/[chapterNumber]/check/route.ts:23-86 validates the responses array",
-          "app/app/api/book/me/quiz/[bookId]/[chapterNumber]/check/route.ts:101-156 parses the request and returns the result array"
-        ],
-        "resolution": {
-          "owner": "ios",
-          "rationale": "Backend has a concrete authenticated check route and response validator; native currently sends a different public path and singleton body.",
-          "dependency": "WP-SYNC-02",
-          "decisionRequired": false,
-          "unresolvedDecision": null
-        },
-        "backendCandidate": {
-          "routeSource": "app/app/api/book/me/quiz/[bookId]/[chapterNumber]/check/route.ts",
-          "exportedMethods": [
-            "POST"
-          ],
-          "sourceFiles": [
-            {
-              "path": "app/app/api/book/me/quiz/[bookId]/[chapterNumber]/check/route.ts",
-              "role": "route",
-              "sourceSha256": "d170eff226772eef34fbb5b3e475bdb868e45f7489e7b64453a5d439f6029d17"
-            },
-            {
-              "path": "app/app/api/book/_lib/http.ts",
-              "role": "error_envelope",
-              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
-            },
-            {
-              "path": "app/app/api/book/_lib/account-guard.ts",
-              "role": "auth",
-              "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "account-deactivate.post",
       "method": "POST",
       "routeTemplate": "/book/me/account/deactivate",
@@ -11614,7 +12013,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -11985,7 +12384,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -12358,7 +12757,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -12490,6 +12889,260 @@
       }
     },
     {
+      "id": "own-profile.patch",
+      "method": "PATCH",
+      "routeTemplate": "/book/me/profile",
+      "matrixRowId": "profile-social",
+      "auth": {
+        "class": "active_book_user",
+        "credential": "Authorization: Bearer <Cognito id_token>"
+      },
+      "nativeRequestFixtures": [
+        {
+          "operationVariantId": "own-profile.patch:patchmyprofile",
+          "producerEvidence": [
+            "patchMyProfile@Packages/Networking/Sources/Networking/Endpoint+Profile.swift:18"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "json",
+            "value": {
+              "profile": {
+                "displayName": "Synthetic Reader"
+              }
+            }
+          },
+          "compatibility": "canonical",
+          "notes": "The only native caller saves the display name (ProfileDisplayNamePatchBody encodes {\"profile\":{\"displayName\"}}); the route also accepts the bare object and drops keys it does not know."
+        }
+      ],
+      "cache": {
+        "class": "no_store",
+        "notes": "No client cache was observed; the answer is the same body as GET /book/me/profile."
+      },
+      "idempotency": {
+        "class": "unknown",
+        "notes": "A whole-profile write conditional on the stored updatedAt (a lost race re-reads and re-applies); repeating the same display name converges apart from updatedAt."
+      },
+      "responseContract": {
+        "iosModels": [
+          "OwnProfilePatchResponse"
+        ],
+        "decoders": [
+          "Decodable<OwnProfilePatchResponse>"
+        ],
+        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "pagination": "none",
+        "versionSemantics": "No explicit API contract version is emitted.",
+        "assetSemantics": "No external asset semantics."
+      },
+      "authority": {
+        "classification": "identity",
+        "expectedRequiredPointers": [
+          "/identity/sub"
+        ],
+        "failureMode": "fail_closed",
+        "proof": {
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "own-profile.patch requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
+          "productionConsumerTestIds": [],
+          "productionConsumerEvidence": [],
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /identity/sub."
+          ]
+        }
+      },
+      "ios": {
+        "factories": [
+          "patchMyProfile@Packages/Networking/Sources/Networking/Endpoint+Profile.swift:18"
+        ],
+        "callSites": [
+          "LiveSocialRepository.swift:109"
+        ]
+      },
+      "evidence": [
+        "patchMyProfile@Packages/Networking/Sources/Networking/Endpoint+Profile.swift:18",
+        "LiveSocialRepository.swift:109"
+      ],
+      "coverage": "partial",
+      "gaps": [
+        {
+          "kind": "response_path_execution",
+          "reason": "The body is assembled by the route's own buildProfileResponse, which is not exported; native-contract-route-fixtures.test.ts executes the route for this fixture, but the exporter itself runs no serializer seam."
+        },
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /identity/sub.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
+        }
+      ],
+      "fixtures": {
+        "request": {
+          "operationVariantId": "own-profile.patch:patchmyprofile",
+          "producerEvidence": [
+            "patchMyProfile@Packages/Networking/Sources/Networking/Endpoint+Profile.swift:18"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "json",
+            "value": {
+              "profile": {
+                "displayName": "Synthetic Reader"
+              }
+            }
+          },
+          "compatibility": "canonical",
+          "notes": "The only native caller saves the display name (ProfileDisplayNamePatchBody encodes {\"profile\":{\"displayName\"}}); the route also accepts the bare object and drops keys it does not know."
+        },
+        "requestVariants": [
+          {
+            "operationVariantId": "own-profile.patch:patchmyprofile",
+            "producerEvidence": [
+              "patchMyProfile@Packages/Networking/Sources/Networking/Endpoint+Profile.swift:18"
+            ],
+            "pathParameters": {},
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "json",
+              "value": {
+                "profile": {
+                  "displayName": "Synthetic Reader"
+                }
+              }
+            },
+            "compatibility": "canonical",
+            "notes": "The only native caller saves the display name (ProfileDisplayNamePatchBody encodes {\"profile\":{\"displayName\"}}); the route also accepts the bare object and drops keys it does not know."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "profile": {
+                "displayName": "Synthetic Reader"
+              },
+              "identity": {
+                "sub": "user-synthetic",
+                "email": null,
+                "emailVerified": false,
+                "displayName": "Synthetic Reader",
+                "authDisplayName": null,
+                "profileDisplayName": "Synthetic Reader",
+                "givenName": null,
+                "familyName": null,
+                "preferredUsername": null,
+                "source": "profile"
+              },
+              "inferredLocation": null,
+              "updatedAt": "2026-10-01T12:00:00.000Z"
+            }
+          },
+          "requiredAuthorityFields": [
+            "/identity/sub"
+          ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_own_profile_patch"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_own_profile_patch"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/me/profile/route.ts",
+        "exportedMethod": "PATCH",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/me/profile/route.ts",
+            "role": "route",
+            "sourceSha256": "3e0febc4cc6835942afb1f2b8b38bd08549ac13bad364554e6436e91c26a6ae4"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/app/api/book/_lib/identity.ts",
+            "role": "response_builder",
+            "sourceSha256": "efeb52c62a8996582f3f8075f5ae59a8998b3e3177efe9d971f14f9a16fadea6"
+          },
+          {
+            "path": "app/app/api/book/_lib/user-profile-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "8fbc0286ec2ad44bef59aff7cc1f96e4c2b064bd28c3f2d648052ba1059a9d93"
+          },
+          {
+            "path": "app/app/api/book/_lib/display-name-core.ts",
+            "role": "request_validator",
+            "sourceSha256": "2a63a17b05f559e7a858f3e16c7e3f14ebb56a68bba02e50ab76618433176b26"
+          },
+          {
+            "path": "app/app/api/book/_lib/terms-consent-core.ts",
+            "role": "response_builder",
+            "sourceSha256": "844b5567567a9f9ffe0256e78ed15bdc0e95d2f84604da9ec4ad905251a9b4f2"
+          }
+        ],
+        "serializerProof": {
+          "kind": "source_fenced",
+          "reason": "The body is assembled by the route's own buildProfileResponse, which is not exported; native-contract-route-fixtures.test.ts executes the route for this fixture, but the exporter itself runs no serializer seam."
+        }
+      }
+    },
+    {
       "id": "progress.get",
       "method": "GET",
       "routeTemplate": "/book/me/progress",
@@ -12579,7 +13232,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -12895,7 +13548,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -13089,6 +13742,25 @@
           },
           "compatibility": "canonical",
           "notes": "Synthetic request derived from the named native producer."
+        },
+        {
+          "operationVariantId": "reviews.get:getreviewstats",
+          "producerEvidence": [
+            "getReviewStats@Packages/EngagementFeature/Sources/EngagementFeature/Repository/Endpoints+Engagement.swift:17"
+          ],
+          "pathParameters": {},
+          "queryItems": [
+            {
+              "name": "mode",
+              "value": "stats"
+            }
+          ],
+          "headers": [],
+          "body": {
+            "kind": "none"
+          },
+          "compatibility": "canonical",
+          "notes": "mode=stats answers { stats: { totalCards, dueCards, avgRetrievability, bookIds } } (me/reviews/route.ts :28-31, fsrs-repo.ts getReviewStats), not the due-mode { cards, count } body of this operation's success fixture."
         }
       ],
       "cache": {
@@ -13132,15 +13804,19 @@
       },
       "ios": {
         "factories": [
-          "getReviews@Packages/Networking/Sources/Networking/Endpoint.swift:249"
+          "getReviews@Packages/Networking/Sources/Networking/Endpoint.swift:249",
+          "getReviewStats@Packages/EngagementFeature/Sources/EngagementFeature/Repository/Endpoints+Engagement.swift:17"
         ],
         "callSites": [
-          "ReviewsRepository.swift:88"
+          "ReviewsRepository.swift:88",
+          "EngagementRepository.swift:203"
         ]
       },
       "evidence": [
         "getReviews@Packages/Networking/Sources/Networking/Endpoint.swift:249",
-        "ReviewsRepository.swift:88"
+        "getReviewStats@Packages/EngagementFeature/Sources/EngagementFeature/Repository/Endpoints+Engagement.swift:17",
+        "ReviewsRepository.swift:88",
+        "EngagementRepository.swift:203"
       ],
       "coverage": "partial",
       "gaps": [
@@ -13154,7 +13830,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -13169,6 +13845,10 @@
           "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /cards.",
           "owner": "ios",
           "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
+        },
+        {
+          "kind": "variant_response_fixture",
+          "reason": "The reviews.get:getreviewstats variant (mode=stats) answers { stats } rather than the { cards, count } success fixture; its body has no success fixture of its own and ReviewStatsResponse is not exercised by this contract."
         }
       ],
       "fixtures": {
@@ -13200,6 +13880,25 @@
             },
             "compatibility": "canonical",
             "notes": "Synthetic request derived from the named native producer."
+          },
+          {
+            "operationVariantId": "reviews.get:getreviewstats",
+            "producerEvidence": [
+              "getReviewStats@Packages/EngagementFeature/Sources/EngagementFeature/Repository/Endpoints+Engagement.swift:17"
+            ],
+            "pathParameters": {},
+            "queryItems": [
+              {
+                "name": "mode",
+                "value": "stats"
+              }
+            ],
+            "headers": [],
+            "body": {
+              "kind": "none"
+            },
+            "compatibility": "canonical",
+            "notes": "mode=stats answers { stats: { totalCards, dueCards, avgRetrievability, bookIds } } (me/reviews/route.ts :28-31, fsrs-repo.ts getReviewStats), not the due-mode { cards, count } body of this operation's success fixture."
           }
         ],
         "success": {
@@ -13370,7 +14069,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -13582,7 +14281,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -13821,7 +14520,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -13954,6 +14653,237 @@
       }
     },
     {
+      "id": "shop-purchase.post",
+      "method": "POST",
+      "routeTemplate": "/book/me/shop",
+      "matrixRowId": null,
+      "auth": {
+        "class": "active_book_user",
+        "credential": "Authorization: Bearer <Cognito id_token>"
+      },
+      "nativeRequestFixtures": [
+        {
+          "operationVariantId": "shop-purchase.post:purchaseshopitem",
+          "producerEvidence": [
+            "purchaseShopItem@Packages/Networking/Sources/Networking/Endpoint+Shop.swift:19"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "json",
+            "value": {
+              "itemId": "obsidian"
+            }
+          },
+          "compatibility": "canonical",
+          "notes": "Native buys one cosmetic by catalog id; no native caller sends the gift-a-friend id, so the route's gift branch is not a native request."
+        }
+      ],
+      "cache": {
+        "class": "no_store",
+        "notes": "Success changes the Insight Points balance and inventory; the client re-reads the shop."
+      },
+      "idempotency": {
+        "class": "unknown",
+        "notes": "No request identity is sent. A one-time item bought twice answers 400 already_owned; a repeatable item is charged again."
+      },
+      "responseContract": {
+        "iosModels": [
+          "ShopPurchaseResponse"
+        ],
+        "decoders": [
+          "Decodable<ShopPurchaseResponse>"
+        ],
+        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
+        "pagination": "none",
+        "versionSemantics": "No explicit API contract version is emitted.",
+        "assetSemantics": "No external asset semantics."
+      },
+      "authority": {
+        "classification": "server_decision",
+        "expectedRequiredPointers": [
+          "/itemId",
+          "/balance"
+        ],
+        "failureMode": "fail_closed",
+        "proof": {
+          "level": "structural_fixture_only",
+          "structuralEvidence": [
+            "shop-purchase.post requiredAuthorityFields are validated against the synthetic success fixture by assertNativeContractBundle"
+          ],
+          "productionConsumerTestIds": [],
+          "productionConsumerEvidence": [],
+          "gaps": [
+            "No executed production iOS decoder/mapper deletion test is registered for /itemId, /balance."
+          ]
+        }
+      },
+      "ios": {
+        "factories": [
+          "purchaseShopItem@Packages/Networking/Sources/Networking/Endpoint+Shop.swift:19"
+        ],
+        "callSites": [
+          "EngagementRepository.swift:315"
+        ]
+      },
+      "evidence": [
+        "purchaseShopItem@Packages/Networking/Sources/Networking/Endpoint+Shop.swift:19",
+        "EngagementRepository.swift:315"
+      ],
+      "coverage": "partial",
+      "gaps": [
+        {
+          "kind": "response_path_execution",
+          "reason": "The { itemId, balance, message } body is written inline by the POST handler; native-contract-route-fixtures.test.ts executes the route for this fixture, but the exporter itself runs no serializer seam."
+        },
+        {
+          "kind": "route_specific_error_coverage",
+          "reason": "Documented error fixtures are representative, not an exhaustive route-specific status/code/header contract."
+        },
+        {
+          "kind": "native_request_fixture_proof",
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
+        },
+        {
+          "kind": "native_response_consumer_proof",
+          "reason": "Only 24 of 61 partial operations currently pass the bundle success payload through the production iOS decoder and a cache round-trip; the remaining success fixtures are schema evidence, not native-consumer execution proof."
+        },
+        {
+          "kind": "source_dependency_closure",
+          "reason": "Fenced backend source files are selected direct evidence, not a complete transitive import/dependency closure."
+        },
+        {
+          "kind": "native_authority_consumer_proof",
+          "reason": "Structural fixture validation exists, but no production iOS decoder/mapper deletion test is registered for /itemId, /balance.",
+          "owner": "ios",
+          "dependency": "WP-CONTRACT-01 iOS authority-consumer follow-up"
+        }
+      ],
+      "fixtures": {
+        "request": {
+          "operationVariantId": "shop-purchase.post:purchaseshopitem",
+          "producerEvidence": [
+            "purchaseShopItem@Packages/Networking/Sources/Networking/Endpoint+Shop.swift:19"
+          ],
+          "pathParameters": {},
+          "queryItems": [],
+          "headers": [],
+          "body": {
+            "kind": "json",
+            "value": {
+              "itemId": "obsidian"
+            }
+          },
+          "compatibility": "canonical",
+          "notes": "Native buys one cosmetic by catalog id; no native caller sends the gift-a-friend id, so the route's gift branch is not a native request."
+        },
+        "requestVariants": [
+          {
+            "operationVariantId": "shop-purchase.post:purchaseshopitem",
+            "producerEvidence": [
+              "purchaseShopItem@Packages/Networking/Sources/Networking/Endpoint+Shop.swift:19"
+            ],
+            "pathParameters": {},
+            "queryItems": [],
+            "headers": [],
+            "body": {
+              "kind": "json",
+              "value": {
+                "itemId": "obsidian"
+              }
+            },
+            "compatibility": "canonical",
+            "notes": "Native buys one cosmetic by catalog id; no native caller sends the gift-a-friend id, so the route's gift branch is not a native request."
+          }
+        ],
+        "success": {
+          "status": 200,
+          "headers": [],
+          "payload": {
+            "kind": "json",
+            "value": {
+              "itemId": "obsidian",
+              "balance": 100,
+              "message": "Obsidian acquired! You can equip it from your profile settings."
+            }
+          },
+          "requiredAuthorityFields": [
+            "/itemId",
+            "/balance"
+          ]
+        },
+        "deployedCompatibleSuccessAliases": [],
+        "errors": [
+          {
+            "status": 401,
+            "code": "unauthenticated",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "unauthenticated",
+                "message": "Authentication is required.",
+                "requestId": "req_synthetic_shop_purchase_post"
+              }
+            }
+          },
+          {
+            "status": 500,
+            "code": "server_error",
+            "headers": [],
+            "body": {
+              "error": {
+                "code": "server_error",
+                "message": "An unexpected server error occurred.",
+                "requestId": "req_synthetic_shop_purchase_post"
+              }
+            }
+          }
+        ]
+      },
+      "backend": {
+        "routeSource": "app/app/api/book/me/shop/route.ts",
+        "exportedMethod": "POST",
+        "authClass": "active_book_user",
+        "sourceFiles": [
+          {
+            "path": "app/app/api/book/me/shop/route.ts",
+            "role": "route",
+            "sourceSha256": "158d6482859875798696443e9f15b507d0d7e9ab272d1f4957b52ae213bdcc59"
+          },
+          {
+            "path": "app/app/api/book/_lib/http.ts",
+            "role": "error_envelope",
+            "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
+          },
+          {
+            "path": "app/app/api/book/_lib/account-guard.ts",
+            "role": "auth",
+            "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
+          },
+          {
+            "path": "app/book/_lib/personalization-catalog.ts",
+            "role": "schema",
+            "sourceSha256": "491205906bd2bf42ded6fa0c0d82eea3f6fde27da174f8cdb1a471a4e917b0d2"
+          },
+          {
+            "path": "app/app/api/book/_lib/flow-points-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "aad686ef7908513e9e7aebf1d27a3c09d32edc6f46e55d18333e9cafaa0613f4"
+          },
+          {
+            "path": "app/app/api/book/_lib/tier-repo.ts",
+            "role": "response_builder",
+            "sourceSha256": "cd9fa51acaeb25266dc4e87b4997251458a75565b2a3b88bf7493f8610e0ebe2"
+          }
+        ],
+        "serializerProof": {
+          "kind": "source_fenced",
+          "reason": "The { itemId, balance, message } body is written inline by the POST handler; native-contract-route-fixtures.test.ts executes the route for this fixture, but the exporter itself runs no serializer seam."
+        }
+      }
+    },
+    {
       "id": "streak.get",
       "method": "GET",
       "routeTemplate": "/book/me/streak",
@@ -14047,7 +14977,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -14423,7 +15353,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -14652,7 +15582,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -14863,7 +15793,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -15098,7 +16028,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -15327,7 +16257,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -15662,7 +16592,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -15977,7 +16907,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -16187,7 +17117,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -16398,7 +17328,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -16629,7 +17559,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -16867,7 +17797,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -17075,7 +18005,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -17283,7 +18213,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -17495,7 +18425,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -17709,7 +18639,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -17925,7 +18855,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -18204,7 +19134,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
@@ -18326,123 +19256,6 @@
       }
     },
     {
-      "id": "commitment.get",
-      "method": "GET",
-      "routeTemplate": "/book/me/commitments/{commitmentId}",
-      "matrixRowId": "commitments",
-      "auth": {
-        "class": "active_book_user",
-        "credential": "Authorization: Bearer <Cognito id_token>"
-      },
-      "nativeRequestFixtures": [
-        {
-          "operationVariantId": "commitment.get:getcommitment",
-          "producerEvidence": [
-            "getCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:502"
-          ],
-          "pathParameters": {
-            "commitmentId": "commitmentId-synthetic"
-          },
-          "queryItems": [],
-          "headers": [],
-          "body": {
-            "kind": "none"
-          },
-          "compatibility": "client_drift",
-          "notes": "Synthetic request derived from the named native producer."
-        }
-      ],
-      "cache": {
-        "class": "private",
-        "notes": "iOS would upsert the returned item into memory."
-      },
-      "idempotency": {
-        "class": "safe_read",
-        "notes": "Safe read if implemented."
-      },
-      "responseContract": {
-        "iosModels": [
-          "CommitmentResponse",
-          "Commitment"
-        ],
-        "decoders": [
-          "Decodable<CommitmentResponse|Commitment>"
-        ],
-        "optionality": "Exact optionality is source-fenced; additive unknown fields are allowed.",
-        "pagination": "none",
-        "versionSemantics": "No explicit API contract version is emitted.",
-        "assetSemantics": "No external asset semantics."
-      },
-      "authority": {
-        "classification": "none",
-        "expectedRequiredPointers": [],
-        "failureMode": "not_applicable",
-        "proof": {
-          "level": "not_applicable",
-          "structuralEvidence": [],
-          "productionConsumerTestIds": [],
-          "productionConsumerEvidence": [],
-          "gaps": []
-        }
-      },
-      "ios": {
-        "factories": [
-          "getCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:502"
-        ],
-        "callSites": [
-          "CommitmentRepository.swift:132"
-        ]
-      },
-      "evidence": [
-        "getCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:502",
-        "CommitmentRepository.swift:132"
-      ],
-      "coverage": "blocked",
-      "gaps": [
-        {
-          "kind": "method_mismatch",
-          "reason": "The backend item route exports PATCH only; it has no GET handler."
-        }
-      ],
-      "blocker": {
-        "kind": "method_mismatch",
-        "reason": "The backend item route exports PATCH only; it has no GET handler.",
-        "evidence": [
-          "app/app/api/book/me/commitments/[commitmentId]/route.ts exports PATCH"
-        ],
-        "resolution": {
-          "owner": "ios",
-          "rationale": "The commitment item route stays PATCH-only; the client derives commitment detail from the commitments.get collection response (GET /book/me/commitments) and treats an absent id as not found.",
-          "dependency": "W2-SURFACES (derive getCommitment from commitments.get)",
-          "decisionRequired": false,
-          "unresolvedDecision": null
-        },
-        "backendCandidate": {
-          "routeSource": "app/app/api/book/me/commitments/[commitmentId]/route.ts",
-          "exportedMethods": [
-            "PATCH"
-          ],
-          "sourceFiles": [
-            {
-              "path": "app/app/api/book/me/commitments/[commitmentId]/route.ts",
-              "role": "route",
-              "sourceSha256": "0d6c22ac100dc5fcc2fca604b2015c1573e2b991a8e418d638d7824ff8c9a2a9"
-            },
-            {
-              "path": "app/app/api/book/_lib/http.ts",
-              "role": "error_envelope",
-              "sourceSha256": "e42c1b796e5f2a5646d497f0aac0fb2d225ddc73ba9e43cb71e6c9d36eb78147"
-            },
-            {
-              "path": "app/app/api/book/_lib/account-guard.ts",
-              "role": "auth",
-              "sourceSha256": "aaf7e2fba47f91703610883194d3684d264f3f3786e62626af5698ec676f4df0"
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "dashboard.get",
       "method": "GET",
       "routeTemplate": "/book/me/dashboard",
@@ -18535,7 +19348,7 @@
         },
         {
           "kind": "native_request_fixture_proof",
-          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 92 producers currently have exact factory tests in the iOS consumer."
+          "reason": "Native requests are source-inventoried and hand-registered; the backend exporter does not instantiate Swift factories, and only six of 93 producers currently have exact factory tests in the iOS consumer."
         },
         {
           "kind": "native_response_consumer_proof",
