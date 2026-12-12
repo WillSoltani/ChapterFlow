@@ -533,7 +533,7 @@ test("shared expected-missing route paths form a unique provenance input set", (
 
 test("relational inventory rejects producer reassignment with unchanged counts", () => {
   const definitions = structuredClone(nativeContractOperationDefinitions);
-  const track = definitions.find((operation) => operation.id === "analytics-track.post");
+  const track = definitions.find((operation) => operation.id === "share-event.post");
   const beacon = definitions.find((operation) => operation.id === "analytics-beacon.post");
   assert.ok(track && beacon);
   const trackRequests = track.nativeRequestFixtures;
@@ -548,13 +548,13 @@ test("relational inventory rejects producer reassignment with unchanged counts",
 
 test("relational inventory rejects operation-to-matrix reassignment", () => {
   const definitions = structuredClone(nativeContractOperationDefinitions);
-  const commitment = definitions.find((operation) => operation.id === "commitment.get");
-  assert.ok(commitment);
-  commitment.matrixRowId = "catalog";
+  const pair = definitions.find((operation) => operation.id === "pair.get");
+  assert.ok(pair);
+  pair.matrixRowId = "catalog";
 
   assert.throws(
     () => buildNativeContractBundle(repoRoot, definitions),
-    /relational inventory[\s\S]*commitment\.get/i
+    /relational inventory[\s\S]*pair\.get/i
   );
 });
 
@@ -582,87 +582,87 @@ test("relational inventory rejects duplicate and removed producer membership", (
 
 test("relational inventory rejects method and route reassignment", () => {
   const methodDrift = structuredClone(nativeContractOperationDefinitions);
-  const methodCommitment = methodDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(methodCommitment);
-  methodCommitment.method = "POST";
+  const methodPair = methodDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(methodPair);
+  methodPair.method = "POST";
   assert.throws(
     () => buildNativeContractBundle(repoRoot, methodDrift),
-    /relational inventory[\s\S]*commitment\.get:getcommitment\.method[\s\S]*iOS=GET backend=POST/i
+    /relational inventory[\s\S]*pair\.get:getpair\.method[\s\S]*iOS=GET backend=POST/i
   );
 
   const routeDrift = structuredClone(nativeContractOperationDefinitions);
-  const routeCommitment = routeDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(routeCommitment);
-  routeCommitment.routeTemplate = "/book/me/commitments/{commitmentId}/history";
+  const routePair = routeDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(routePair);
+  routePair.routeTemplate = "/book/me/pairs/{partnerId}/history";
   assert.throws(
     () => buildNativeContractBundle(repoRoot, routeDrift),
-    /relational inventory[\s\S]*commitment\.get:getcommitment\.routeTemplate/i
+    /relational inventory[\s\S]*pair\.get:getpair\.routeTemplate/i
   );
 });
 
 test("relational inventory rejects producer symbol and source-path reassignment", () => {
   const symbolDrift = structuredClone(nativeContractOperationDefinitions);
-  const symbolCommitment = symbolDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(symbolCommitment);
-  symbolCommitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getOtherCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:502",
+  const symbolPair = symbolDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(symbolPair);
+  symbolPair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getOtherPair@Packages/Networking/Sources/Networking/Endpoint.swift:583",
   ];
   assert.throws(
     () => buildNativeContractBundle(repoRoot, symbolDrift),
-    /relational inventory.*commitment\.get.*does not match producer getOtherCommitment/i
+    /relational inventory.*pair\.get.*does not match producer getOtherPair/i
   );
 
   const sourceDrift = structuredClone(nativeContractOperationDefinitions);
-  const sourceCommitment = sourceDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(sourceCommitment);
-  sourceCommitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getCommitment@Packages/Networking/Sources/Networking/Endpoint+Other.swift:502",
+  const sourcePair = sourceDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(sourcePair);
+  sourcePair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getPair@Packages/Networking/Sources/Networking/Endpoint+Other.swift:583",
   ];
   assert.throws(
     () => buildNativeContractBundle(repoRoot, sourceDrift),
-    /relational inventory[\s\S]*commitment\.get:getcommitment\.producerSourcePath/i
+    /relational inventory[\s\S]*pair\.get:getpair\.producerSourcePath/i
   );
 });
 
 test("relational inventory rejects variant and derived stable-suffix reassignment", () => {
   const variantDrift = structuredClone(nativeContractOperationDefinitions);
-  const variantCommitment = variantDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(variantCommitment);
-  variantCommitment.nativeRequestFixtures[0]!.operationVariantId =
-    "commitment.get:getothercommitment";
+  const variantPair = variantDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(variantPair);
+  variantPair.nativeRequestFixtures[0]!.operationVariantId =
+    "pair.get:getotherpair";
   assert.throws(
     () => buildNativeContractBundle(repoRoot, variantDrift),
-    /relational inventory.*commitment\.get.*getothercommitment.*getCommitment/i
+    /relational inventory.*pair\.get.*getotherpair.*getPair/i
   );
 
   const suffixDrift = structuredClone(nativeContractOperationDefinitions);
-  const suffixCommitment = suffixDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(suffixCommitment);
-  suffixCommitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getOtherCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:502",
+  const suffixPair = suffixDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(suffixPair);
+  suffixPair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getOtherPair@Packages/Networking/Sources/Networking/Endpoint.swift:583",
   ];
-  suffixCommitment.nativeRequestFixtures[0]!.operationVariantId =
-    "commitment.get:getothercommitment";
+  suffixPair.nativeRequestFixtures[0]!.operationVariantId =
+    "pair.get:getotherpair";
   assert.throws(
     () => buildNativeContractBundle(repoRoot, suffixDrift),
-    /relational inventory[\s\S]*missing backend variant[\s\S]*getcommitment[\s\S]*unexpected backend variant[\s\S]*getothercommitment/i
+    /relational inventory[\s\S]*missing backend variant[\s\S]*getpair[\s\S]*unexpected backend variant[\s\S]*getotherpair/i
   );
 });
 
 test("relational inventory normalizes only a terminal numeric evidence line", () => {
   const lineOnlyDrift = structuredClone(nativeContractOperationDefinitions);
-  const commitment = lineOnlyDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(commitment);
-  commitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:999",
+  const pair = lineOnlyDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(pair);
+  pair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getPair@Packages/Networking/Sources/Networking/Endpoint.swift:999",
   ];
   assert.doesNotThrow(() => buildNativeContractBundle(repoRoot, lineOnlyDrift));
 
   const unsafeSuffix = structuredClone(nativeContractOperationDefinitions);
-  const unsafeCommitment = unsafeSuffix.find((operation) => operation.id === "commitment.get");
-  assert.ok(unsafeCommitment);
-  unsafeCommitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:502:extra",
+  const unsafePair = unsafeSuffix.find((operation) => operation.id === "pair.get");
+  assert.ok(unsafePair);
+  unsafePair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getPair@Packages/Networking/Sources/Networking/Endpoint.swift:583:extra",
   ];
   assert.throws(
     () => buildNativeContractBundle(repoRoot, unsafeSuffix),
