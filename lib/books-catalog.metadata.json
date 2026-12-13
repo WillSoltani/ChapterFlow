@@ -25,17 +25,21 @@
     "title": "Antifragile: Things That Gain from Disorder",
     "author": "Nassim Nicholas Taleb",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Decision Making",
+      "Risk",
+      "Philosophy"
     ],
-    "category": "Productivity",
+    "category": "Decision Making",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "antifragility",
+      "risk",
+      "uncertainty",
+      "optionality",
+      "via negativa",
+      "skin in the game"
     ],
     "chapterCount": 25,
-    "estimatedMinutes": 300,
+    "estimatedMinutes": 63,
     "icon": "🧬",
     "coverImage": "/book-covers/antifragile.webp",
     "difficulty": "Hard",
@@ -356,25 +360,20 @@
     "author": "Douglas Stone, Bruce Patton, Sheila Heen",
     "categories": [
       "Communication",
-      "Self-Help",
-      "Psychology",
-      "Negotiation"
+      "Relationships",
+      "Psychology"
     ],
     "category": "Communication",
     "tags": [
-      "dialogue",
-      "conflict-resolution",
+      "conflict",
       "feedback",
+      "listening",
       "feelings",
       "identity",
-      "listening",
-      "negotiation",
-      "harvard-negotiation-project",
-      "relationships",
-      "workplace-communication"
+      "negotiation"
     ],
     "chapterCount": 12,
-    "estimatedMinutes": 144,
+    "estimatedMinutes": 33,
     "icon": "🗣️",
     "coverImage": "/book-covers/difficult-conversations.webp",
     "difficulty": "Medium",
@@ -538,23 +537,21 @@
     "title": "Execution: The Discipline of Getting Things Done",
     "author": "Larry Bossidy and Ram Charan",
     "categories": [
-      "Strategy",
       "Management",
-      "Leadership"
+      "Leadership",
+      "Strategy"
     ],
-    "category": "Strategy",
+    "category": "Management",
     "tags": [
-      "execution-gap",
-      "execution-difference",
-      "leader-behaviors",
-      "cultural-operating-framework",
-      "right-people-in-right-roles",
-      "people-process-linkage",
-      "strategy-process-linkage",
-      "strategy-review-discipline"
+      "execution",
+      "leadership",
+      "management",
+      "strategy",
+      "operations",
+      "culture"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 63,
+    "estimatedMinutes": 23,
     "icon": "⚙️",
     "coverImage": "/book-covers/execution.webp",
     "difficulty": "Medium",
@@ -690,16 +687,20 @@
     "author": "David Allen",
     "categories": [
       "Productivity",
-      "Self Improvement"
+      "Self Improvement",
+      "Focus"
     ],
     "category": "Productivity",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "productivity",
+      "workflow",
+      "next actions",
+      "weekly review",
+      "organization",
+      "focus"
     ],
-    "chapterCount": 13,
-    "estimatedMinutes": 302,
+    "chapterCount": 15,
+    "estimatedMinutes": 42,
     "icon": "📊",
     "coverImage": "/book-covers/getting-things-done.webp",
     "difficulty": "Medium",
@@ -710,21 +711,25 @@
     "title": "Good Strategy / Bad Strategy",
     "author": "Richard Rumelt",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Strategy",
+      "Business",
+      "Leadership"
     ],
-    "category": "Productivity",
+    "category": "Strategy",
     "tags": [
-      "attention",
+      "strategy",
+      "diagnosis",
+      "guiding policy",
       "focus",
-      "habits"
+      "leverage",
+      "competitive advantage"
     ],
-    "chapterCount": 17,
-    "estimatedMinutes": 178,
+    "chapterCount": 18,
+    "estimatedMinutes": 45,
     "icon": "🎯",
     "coverImage": "/book-covers/good-strategy-bad-strategy.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of strategy, diagnosis, guiding policy, focus, and leverage with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "good-to-great",
@@ -1831,17 +1836,21 @@
     "title": "The 33 Strategies of War",
     "author": "Robert Greene",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Strategy",
+      "Leadership",
+      "Psychology"
     ],
-    "category": "Productivity",
+    "category": "Strategy",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "strategy",
+      "conflict",
+      "military history",
+      "competition",
+      "persuasion",
+      "leadership"
     ],
     "chapterCount": 33,
-    "estimatedMinutes": 396,
+    "estimatedMinutes": 84,
     "icon": "⚔️",
     "coverImage": "/book-covers/the-33-strategies-of-war.webp",
     "difficulty": "Hard",
@@ -2935,9 +2944,8 @@
     "author": "Jonathan Haidt",
     "categories": [
       "Psychology",
-      "Moral Psychology",
-      "Politics",
-      "Religion"
+      "Society",
+      "Politics"
     ],
     "category": "Psychology",
     "tags": [
@@ -2945,16 +2953,15 @@
       "moral psychology",
       "politics",
       "religion",
-      "tribalism",
       "intuition",
       "group behavior"
     ],
     "chapterCount": 12,
-    "estimatedMinutes": 144,
+    "estimatedMinutes": 36,
     "icon": "👁️",
     "coverImage": "/book-covers/the-righteous-mind.webp",
     "difficulty": "Medium",
-    "synopsis": "A modern reading of morality, moral psychology, politics, religion, and tribalism with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "synopsis": "A modern reading of morality, moral psychology, politics, religion, and intuition with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-slight-edge",
