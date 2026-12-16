@@ -32,20 +32,11 @@
  */
 import { isHeaderAuthenticatedRequest } from "@/app/app/api/_lib/auth-credential-core";
 import { BookApiError } from "./errors";
+import { CONSENT_PROFILE_KEYS, type ConsentProfileKey, type StoredConsent } from "./keys";
 
 // ─── Storage keys ────────────────────────────────────────────────────────────
 
-export const CONSENT_PROFILE_KEYS = [
-  "termsAcceptedAt",
-  "termsVersion",
-  "conductAcceptedAt",
-  "conductVersion",
-] as const;
-
-export type ConsentProfileKey = (typeof CONSENT_PROFILE_KEYS)[number];
-
-/** The consent attributes as stored; a key is present only when it is a string. */
-export type StoredConsent = Partial<Record<ConsentProfileKey, string>>;
+export { CONSENT_PROFILE_KEYS, type ConsentProfileKey, type StoredConsent } from "./keys";
 
 export const TERMS_DOCUMENTS = ["terms", "conduct"] as const;
 export type TermsDocument = (typeof TERMS_DOCUMENTS)[number];

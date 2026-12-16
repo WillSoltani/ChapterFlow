@@ -10,9 +10,11 @@ import {
 import { ddbDoc } from "@/app/app/api/_lib/aws";
 import { BookApiError } from "./errors";
 import {
+  CONSENT_PROFILE_KEYS,
   bookUserPk,
   nowIso,
   profileSk,
+  type StoredConsent,
 } from "./keys";
 import type { BookUserProfileItem } from "./types";
 import {
@@ -20,7 +22,6 @@ import {
   parseRecord,
   readStr,
 } from "./repo-shared";
-import { CONSENT_PROFILE_KEYS, type StoredConsent } from "./terms-consent-core";
 
 export async function getUserProfileItem(
   tableName: string,

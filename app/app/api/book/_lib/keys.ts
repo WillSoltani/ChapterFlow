@@ -949,3 +949,20 @@ export function retentionPolicyFor(
       return { ttl: false, reason: "not managed by #16 retention (durable, or sets its own ttl at its writer)" };
   }
 }
+
+// ── Consent attributes on the profile item ───────────────────────────────────
+//
+// Declared here, not in terms-consent-core.ts, so user-profile-repo.ts (shared with
+// the book pipeline) does not pull the request-auth code into the shared build.
+
+export const CONSENT_PROFILE_KEYS = [
+  "termsAcceptedAt",
+  "termsVersion",
+  "conductAcceptedAt",
+  "conductVersion",
+] as const;
+
+export type ConsentProfileKey = (typeof CONSENT_PROFILE_KEYS)[number];
+
+/** The consent attributes as stored; a key is present only when it is a string. */
+export type StoredConsent = Partial<Record<ConsentProfileKey, string>>;
