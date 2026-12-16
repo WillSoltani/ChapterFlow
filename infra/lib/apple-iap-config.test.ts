@@ -455,8 +455,20 @@ test("the presence step script writes names, never values, and treats blank as m
     try {
       const githubEnv = path.join(dir, "github-env");
       fs.writeFileSync(githubEnv, "");
+      // Mirror GitHub Actions: the step's env: block always defines these four
+      // keys, and an absent secret expands to "". Leaving them unset is not a
+      // state production can reach, and bash >= 4 under set -u rejects
+      // ${!NAME} for an unset variable, so the test failed on the ubuntu
+      // runner (bash 5) while passing on macOS /bin/bash 3.2.
+      const stepEnv = {
+        APNS_KEY_ID: "",
+        APNS_TEAM_ID: "",
+        APNS_AUTH_KEY: "",
+        APNS_BUNDLE_ID: "",
+        ...values,
+      };
       const result = spawnSync("bash", ["-c", script], {
-        env: { PATH: process.env.PATH ?? "", GITHUB_ENV: githubEnv, ...values },
+        env: { PATH: process.env.PATH ?? "", GITHUB_ENV: githubEnv, ...stepEnv },
         encoding: "utf8",
       });
       assert.equal(result.status, 0, result.stderr);
