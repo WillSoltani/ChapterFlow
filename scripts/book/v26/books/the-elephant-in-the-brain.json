@@ -1,0 +1,133 @@
+{
+  "bookId": "the-elephant-in-the-brain",
+  "title": "The Elephant in the Brain",
+  "author": "Kevin Simler, Robin Hanson",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Behavioral Economics",
+    "Philosophy"
+  ],
+  "tags": [
+    "hidden motives",
+    "self-deception",
+    "signaling",
+    "norms",
+    "status",
+    "social behavior"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Animal Behavior"
+    },
+    {
+      "number": 2,
+      "title": "Competition"
+    },
+    {
+      "number": 3,
+      "title": "Norms"
+    },
+    {
+      "number": 4,
+      "title": "Cheating"
+    },
+    {
+      "number": 5,
+      "title": "Self-Deception"
+    },
+    {
+      "number": 6,
+      "title": "Counterfeit Reasons"
+    },
+    {
+      "number": 7,
+      "title": "Body Language"
+    },
+    {
+      "number": 8,
+      "title": "Laughter"
+    },
+    {
+      "number": 9,
+      "title": "Conversation"
+    },
+    {
+      "number": 10,
+      "title": "Consumption"
+    },
+    {
+      "number": 11,
+      "title": "Art"
+    },
+    {
+      "number": 12,
+      "title": "Charity"
+    },
+    {
+      "number": 13,
+      "title": "Education"
+    },
+    {
+      "number": 14,
+      "title": "Medicine"
+    },
+    {
+      "number": 15,
+      "title": "Religion"
+    },
+    {
+      "number": 16,
+      "title": "Politics"
+    }
+  ],
+  "briefPath": "../briefs/the-elephant-in-the-brain.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 80,
+  "runDir": "~/cf-wt/v26-plan/runs/the-elephant-in-the-brain",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

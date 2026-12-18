@@ -1,0 +1,193 @@
+{
+  "bookId": "never-eat-alone",
+  "title": "Never Eat Alone",
+  "author": "Keith Ferrazzi",
+  "bookType": "how-to",
+  "categories": [
+    "Relationships",
+    "Career",
+    "Communication"
+  ],
+  "tags": [
+    "networking",
+    "relationships",
+    "generosity",
+    "mentoring",
+    "personal brand",
+    "connection"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Becoming a Member of the Club"
+    },
+    {
+      "number": 2,
+      "title": "Don't Keep Score"
+    },
+    {
+      "number": 3,
+      "title": "What's Your Mission?"
+    },
+    {
+      "number": 4,
+      "title": "Build It Before You Need It"
+    },
+    {
+      "number": 5,
+      "title": "The Genius of Audacity"
+    },
+    {
+      "number": 6,
+      "title": "The Networking Jerk"
+    },
+    {
+      "number": 7,
+      "title": "Do Your Homework"
+    },
+    {
+      "number": 8,
+      "title": "Take Names"
+    },
+    {
+      "number": 9,
+      "title": "Warming the Cold Call"
+    },
+    {
+      "number": 10,
+      "title": "Managing the Gatekeeper — Artfully"
+    },
+    {
+      "number": 11,
+      "title": "Never Eat Alone"
+    },
+    {
+      "number": 12,
+      "title": "Share Your Passions"
+    },
+    {
+      "number": 13,
+      "title": "Follow Up or Fail"
+    },
+    {
+      "number": 14,
+      "title": "Be a Conference Commando"
+    },
+    {
+      "number": 15,
+      "title": "Connecting with Connectors"
+    },
+    {
+      "number": 16,
+      "title": "Expanding Your Circle"
+    },
+    {
+      "number": 17,
+      "title": "The Art of Small Talk"
+    },
+    {
+      "number": 18,
+      "title": "Health, Wealth, and Children"
+    },
+    {
+      "number": 19,
+      "title": "Social Arbitrage"
+    },
+    {
+      "number": 20,
+      "title": "Pinging—All the Time"
+    },
+    {
+      "number": 21,
+      "title": "Find Anchor Tenants and Feed Them"
+    },
+    {
+      "number": 22,
+      "title": "Be Interesting"
+    },
+    {
+      "number": 23,
+      "title": "Build Your Brand"
+    },
+    {
+      "number": 24,
+      "title": "Broadcast Your Brand"
+    },
+    {
+      "number": 25,
+      "title": "The Write Stuff"
+    },
+    {
+      "number": 26,
+      "title": "Getting Close to Power"
+    },
+    {
+      "number": 27,
+      "title": "Build It and They Will Come"
+    },
+    {
+      "number": 28,
+      "title": "Never Give in to Hubris"
+    },
+    {
+      "number": 29,
+      "title": "Find Mentors, Find Mentees, Repeat"
+    },
+    {
+      "number": 30,
+      "title": "Balance Is B.S."
+    },
+    {
+      "number": 31,
+      "title": "Welcome to the Connected Age"
+    }
+  ],
+  "briefPath": "../briefs/never-eat-alone.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 140,
+  "runDir": "~/cf-wt/v26-plan/runs/never-eat-alone",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

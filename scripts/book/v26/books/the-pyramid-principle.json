@@ -1,0 +1,109 @@
+{
+  "bookId": "the-pyramid-principle",
+  "title": "The Pyramid Principle",
+  "author": "Barbara Minto",
+  "bookType": "how-to",
+  "categories": [
+    "Communication",
+    "Business",
+    "Learning"
+  ],
+  "tags": [
+    "business writing",
+    "structured thinking",
+    "logic",
+    "presentations",
+    "problem solving",
+    "clarity"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Why a Pyramid Structure?"
+    },
+    {
+      "number": 2,
+      "title": "The Substructures Within the Pyramid"
+    },
+    {
+      "number": 3,
+      "title": "How to Build a Pyramid Structure"
+    },
+    {
+      "number": 4,
+      "title": "Fine Points of Introductions"
+    },
+    {
+      "number": 5,
+      "title": "Deduction and Induction: The Difference"
+    },
+    {
+      "number": 6,
+      "title": "How to Highlight the Structure"
+    },
+    {
+      "number": 7,
+      "title": "Questioning the Order of a Grouping"
+    },
+    {
+      "number": 8,
+      "title": "Questioning the Problem-Solving Process"
+    },
+    {
+      "number": 9,
+      "title": "Questioning the Summary Statement"
+    },
+    {
+      "number": 10,
+      "title": "Putting It into Readable Words"
+    }
+  ],
+  "briefPath": "../briefs/the-pyramid-principle.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/the-pyramid-principle",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

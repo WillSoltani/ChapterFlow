@@ -1,0 +1,105 @@
+{
+  "bookId": "the-checklist-manifesto",
+  "title": "The Checklist Manifesto: How to Get Things Right",
+  "author": "Atul Gawande",
+  "bookType": "argument",
+  "categories": [
+    "Productivity",
+    "Management",
+    "Business"
+  ],
+  "tags": [
+    "checklists",
+    "complexity",
+    "teamwork",
+    "error prevention",
+    "medicine",
+    "aviation"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Problem of Extreme Complexity"
+    },
+    {
+      "number": 2,
+      "title": "The Checklist"
+    },
+    {
+      "number": 3,
+      "title": "The End of the Master Builder"
+    },
+    {
+      "number": 4,
+      "title": "The Idea"
+    },
+    {
+      "number": 5,
+      "title": "The First Try"
+    },
+    {
+      "number": 6,
+      "title": "The Checklist Factory"
+    },
+    {
+      "number": 7,
+      "title": "The Test"
+    },
+    {
+      "number": 8,
+      "title": "The Hero in the Age of Checklists"
+    },
+    {
+      "number": 9,
+      "title": "The Save"
+    }
+  ],
+  "briefPath": "../briefs/the-checklist-manifesto.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/the-checklist-manifesto",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

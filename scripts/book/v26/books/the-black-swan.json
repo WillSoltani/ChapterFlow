@@ -1,0 +1,145 @@
+{
+  "bookId": "the-black-swan",
+  "title": "The Black Swan",
+  "author": "Nassim Nicholas Taleb",
+  "bookType": "argument",
+  "categories": [
+    "Decision Making",
+    "Investing",
+    "Philosophy"
+  ],
+  "tags": [
+    "uncertainty",
+    "risk",
+    "prediction",
+    "randomness",
+    "black swans",
+    "probability"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Apprenticeship of an Empirical Skeptic"
+    },
+    {
+      "number": 2,
+      "title": "Yevgenia’s Black Swan"
+    },
+    {
+      "number": 3,
+      "title": "The Speculator and the Prostitute"
+    },
+    {
+      "number": 4,
+      "title": "One Thousand and One Days, or How Not to Be a Sucker"
+    },
+    {
+      "number": 5,
+      "title": "Confirmation Shmonfirmation!"
+    },
+    {
+      "number": 6,
+      "title": "The Narrative Fallacy"
+    },
+    {
+      "number": 7,
+      "title": "Living in the Antechamber of Hope"
+    },
+    {
+      "number": 8,
+      "title": "Giacomo Casanova’s Unfailing Luck: The Problem of Silent Evidence"
+    },
+    {
+      "number": 9,
+      "title": "The Ludic Fallacy, or The Uncertainty of the Nerd"
+    },
+    {
+      "number": 10,
+      "title": "The Scandal of Prediction"
+    },
+    {
+      "number": 11,
+      "title": "How to Look for Bird Poop"
+    },
+    {
+      "number": 12,
+      "title": "Epistemocracy, a Dream"
+    },
+    {
+      "number": 13,
+      "title": "Appelles the Painter, or What Do You Do if You Cannot Predict?"
+    },
+    {
+      "number": 14,
+      "title": "From Mediocristan to Extremistan, and Back"
+    },
+    {
+      "number": 15,
+      "title": "The Bell Curve, That Great Intellectual Fraud"
+    },
+    {
+      "number": 16,
+      "title": "The Aesthetics of Randomness"
+    },
+    {
+      "number": 17,
+      "title": "Locke’s Madmen, or Bell Curves in the Wrong Places"
+    },
+    {
+      "number": 18,
+      "title": "The Uncertainty of the Phony"
+    },
+    {
+      "number": 19,
+      "title": "Half and Half, or How to Get Even with the Black Swan"
+    }
+  ],
+  "briefPath": "../briefs/the-black-swan.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 90,
+  "runDir": "~/cf-wt/v26-plan/runs/the-black-swan",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

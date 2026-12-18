@@ -1,0 +1,161 @@
+{
+  "bookId": "ego-is-the-enemy",
+  "title": "Ego Is the Enemy",
+  "author": "Ryan Holiday",
+  "bookType": "how-to",
+  "categories": [
+    "Self Improvement",
+    "Philosophy",
+    "Career"
+  ],
+  "tags": [
+    "ego",
+    "humility",
+    "ambition",
+    "stoicism",
+    "success",
+    "failure"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Talk, Talk, Talk"
+    },
+    {
+      "number": 2,
+      "title": "To Be or To Do?"
+    },
+    {
+      "number": 3,
+      "title": "Become a Student"
+    },
+    {
+      "number": 4,
+      "title": "Don't Be Passionate"
+    },
+    {
+      "number": 5,
+      "title": "Follow the Canvas Strategy"
+    },
+    {
+      "number": 6,
+      "title": "Restrain Yourself"
+    },
+    {
+      "number": 7,
+      "title": "Get Out of Your Own Head"
+    },
+    {
+      "number": 8,
+      "title": "The Danger of Early Pride"
+    },
+    {
+      "number": 9,
+      "title": "Work, Work, Work"
+    },
+    {
+      "number": 10,
+      "title": "Always Stay a Student"
+    },
+    {
+      "number": 11,
+      "title": "Don't Tell Yourself a Story"
+    },
+    {
+      "number": 12,
+      "title": "What's Important to You?"
+    },
+    {
+      "number": 13,
+      "title": "Entitlement, Control, and Paranoia"
+    },
+    {
+      "number": 14,
+      "title": "Managing Yourself"
+    },
+    {
+      "number": 15,
+      "title": "Beware the Disease of Me"
+    },
+    {
+      "number": 16,
+      "title": "Meditate on the Immensity"
+    },
+    {
+      "number": 17,
+      "title": "Maintain Your Sobriety"
+    },
+    {
+      "number": 18,
+      "title": "Alive Time or Dead Time?"
+    },
+    {
+      "number": 19,
+      "title": "The Effort Is Enough"
+    },
+    {
+      "number": 20,
+      "title": "Fight Club Moments"
+    },
+    {
+      "number": 21,
+      "title": "Draw the Line"
+    },
+    {
+      "number": 22,
+      "title": "Maintain Your Own Scorecard"
+    },
+    {
+      "number": 23,
+      "title": "Always Love"
+    }
+  ],
+  "briefPath": "../briefs/ego-is-the-enemy.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 100,
+  "runDir": "~/cf-wt/v26-plan/runs/ego-is-the-enemy",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

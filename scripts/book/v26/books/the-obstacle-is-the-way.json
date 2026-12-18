@@ -1,0 +1,197 @@
+{
+  "bookId": "the-obstacle-is-the-way",
+  "title": "The Obstacle Is the Way",
+  "author": "Ryan Holiday",
+  "bookType": "how-to",
+  "categories": [
+    "Mental Toughness",
+    "Philosophy",
+    "Self Improvement"
+  ],
+  "tags": [
+    "stoicism",
+    "resilience",
+    "perception",
+    "action",
+    "adversity",
+    "acceptance"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Discipline of Perception"
+    },
+    {
+      "number": 2,
+      "title": "Recognize Your Power"
+    },
+    {
+      "number": 3,
+      "title": "Steady Your Nerves"
+    },
+    {
+      "number": 4,
+      "title": "Control Your Emotions"
+    },
+    {
+      "number": 5,
+      "title": "Practice Objectivity"
+    },
+    {
+      "number": 6,
+      "title": "Alter Your Perspective"
+    },
+    {
+      "number": 7,
+      "title": "Is It Up to You?"
+    },
+    {
+      "number": 8,
+      "title": "Live in the Present Moment"
+    },
+    {
+      "number": 9,
+      "title": "Think Differently"
+    },
+    {
+      "number": 10,
+      "title": "Finding the Opportunity"
+    },
+    {
+      "number": 11,
+      "title": "Prepare to Act"
+    },
+    {
+      "number": 12,
+      "title": "The Discipline of Action"
+    },
+    {
+      "number": 13,
+      "title": "Get Moving"
+    },
+    {
+      "number": 14,
+      "title": "Practice Persistence"
+    },
+    {
+      "number": 15,
+      "title": "Iterate"
+    },
+    {
+      "number": 16,
+      "title": "Follow the Process"
+    },
+    {
+      "number": 17,
+      "title": "Do Your Job, Do It Right"
+    },
+    {
+      "number": 18,
+      "title": "What's Right Is What Works"
+    },
+    {
+      "number": 19,
+      "title": "In Praise of the Flank Attack"
+    },
+    {
+      "number": 20,
+      "title": "Use Obstacles Against Themselves"
+    },
+    {
+      "number": 21,
+      "title": "Channel Your Energy"
+    },
+    {
+      "number": 22,
+      "title": "Seize the Offensive"
+    },
+    {
+      "number": 23,
+      "title": "Prepare for None of It to Work"
+    },
+    {
+      "number": 24,
+      "title": "The Discipline of the Will"
+    },
+    {
+      "number": 25,
+      "title": "Build Your Inner Citadel"
+    },
+    {
+      "number": 26,
+      "title": "Anticipation (Thinking Negatively)"
+    },
+    {
+      "number": 27,
+      "title": "The Art of Acquiescence"
+    },
+    {
+      "number": 28,
+      "title": "Love Everything That Happens: Amor Fati"
+    },
+    {
+      "number": 29,
+      "title": "Perseverance"
+    },
+    {
+      "number": 30,
+      "title": "Something Bigger Than Yourself"
+    },
+    {
+      "number": 31,
+      "title": "Meditate on Your Mortality"
+    },
+    {
+      "number": 32,
+      "title": "Prepare to Start Again"
+    }
+  ],
+  "briefPath": "../briefs/the-obstacle-is-the-way.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 140,
+  "runDir": "~/cf-wt/v26-plan/runs/the-obstacle-is-the-way",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

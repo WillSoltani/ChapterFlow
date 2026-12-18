@@ -1,0 +1,153 @@
+{
+  "bookId": "on-becoming-a-person",
+  "title": "On Becoming a Person",
+  "author": "Carl Rogers",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Self Improvement",
+    "Relationships"
+  ],
+  "tags": [
+    "psychotherapy",
+    "personal growth",
+    "empathy",
+    "acceptance",
+    "listening",
+    "authenticity"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "This is Me"
+    },
+    {
+      "number": 2,
+      "title": "Some Hypotheses Regarding the Facilitation of Personal Growth"
+    },
+    {
+      "number": 3,
+      "title": "The Characteristics of a Helping Relationship"
+    },
+    {
+      "number": 4,
+      "title": "What We Know About Psychotherapy—Objectively and Subjectively"
+    },
+    {
+      "number": 5,
+      "title": "Some of the Directions Evident in Therapy"
+    },
+    {
+      "number": 6,
+      "title": "What It Means to Become a Person"
+    },
+    {
+      "number": 7,
+      "title": "A Process Conception of Psychotherapy"
+    },
+    {
+      "number": 8,
+      "title": "To Be That Self Which One Truly Is: A Therapist's View of Personal Goals"
+    },
+    {
+      "number": 9,
+      "title": "A Therapist's View of the Good Life: The Fully Functioning Person"
+    },
+    {
+      "number": 10,
+      "title": "Persons or Science? A Philosophical Question"
+    },
+    {
+      "number": 11,
+      "title": "Personality Change in Psychotherapy"
+    },
+    {
+      "number": 12,
+      "title": "Client-Centered Therapy in Its Context of Research"
+    },
+    {
+      "number": 13,
+      "title": "Personal Thoughts on Teaching and Learning"
+    },
+    {
+      "number": 14,
+      "title": "Significant Learning: In Therapy and in Education"
+    },
+    {
+      "number": 15,
+      "title": "Student-Centered Teaching as Experienced by a Participant"
+    },
+    {
+      "number": 16,
+      "title": "The Implications of Client-Centered Therapy for Family Life"
+    },
+    {
+      "number": 17,
+      "title": "Dealing With Breakdowns in Communication—Interpersonal and Intergroup"
+    },
+    {
+      "number": 18,
+      "title": "A Tentative Formulation of a General Law of Interpersonal Relationships"
+    },
+    {
+      "number": 19,
+      "title": "Toward a Theory of Creativity"
+    },
+    {
+      "number": 20,
+      "title": "The Growing Power of the Behavioral Sciences"
+    },
+    {
+      "number": 21,
+      "title": "The Place of the Individual in the New World of the Behavioral Sciences"
+    }
+  ],
+  "briefPath": "../briefs/on-becoming-a-person.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 100,
+  "runDir": "~/cf-wt/v26-plan/runs/on-becoming-a-person",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}
