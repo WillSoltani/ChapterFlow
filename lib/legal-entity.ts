@@ -26,4 +26,4 @@ export const LEGAL_CONTACT_EMAIL = "support@chapterflow.ca";
  * the agreements change materially so re-acceptance can be required and recorded
  * consent stays auditable.
  */
-export const LEGAL_TERMS_VERSION = "2026-10-01";
+export const LEGAL_TERMS_VERSION = "2027-01-15";

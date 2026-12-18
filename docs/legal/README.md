@@ -1,10 +1,12 @@
 # Legal pages and owned public URLs
 
-**Copy status: PENDING OWNER APPROVAL (OD-21).** W2-BE-WEB-LEGAL drafted the Terms of Service, Privacy
-Policy, Refund & Cancellation Policy and Code of Conduct text below for the owner to review. It is a
-draft, not legal advice, and nobody has approved it. W8-BE-SHIP must not deploy it until the owner signs
-off. On approval, change this line to `APPROVED <date> by <name>` in the same commit that sets the final
-`LEGAL_TERMS_VERSION` (see "Changing the legal text" below).
+**Copy status: APPROVED 2026-12-18 by WillSoltani (OD-21).** The owner approved the Terms of Service,
+Privacy Policy, Refund & Cancellation Policy and Code of Conduct, the text of the pages listed below, as
+written on 2026-12-17, and on 2026-12-18 the sentence under each effective date that says which version covers which accounts
+(`app/legal/LegalVersionNotice.tsx`). W2-BE-WEB-LEGAL drafted the pages; none of it is legal advice. The
+commit that recorded this approval also set the final `LEGAL_TERMS_VERSION` (see "Changing the legal text"
+below). After any later change to the text, put the new approval date and name on this line in the same
+commit that sets the new version.
 
 ## Owned URLs
 
@@ -60,8 +62,25 @@ To change the Terms, Privacy Policy, Code of Conduct or Refund policy:
    Any other version gets `409 terms_version_mismatch`.
 4. Tests must import `LEGAL_TERMS_VERSION`, never repeat its literal value. Run `npm run verify`.
 5. Notice is an owner step. The Terms ("Changes to These Terms") promise at least 14 days' notice of
-   material changes through the app or by email. The owner decides the notice and sends it before the
-   deploy that makes the new text live. Nothing in this repo sends it.
+   material changes through the app or by email. The owner decides the notice and sends it at least 14 days
+   before the effective date. With an effective date in the future, that can be after the deploy that
+   publishes the new text. Nothing in this repo sends it.
 
-Current value: `LEGAL_TERMS_VERSION = "2026-10-01"`, set by W2-BE-WEB-LEGAL as the draft's date. Replace it
-with the real effective date when the owner approves the copy.
+Current value: `LEGAL_TERMS_VERSION = "2027-01-15"`, the date the approved text takes effect.
+
+That date keeps the Terms' promise only if two owner steps happen at least 14 days before it, that is on or
+before 2027-01-01: the text is published (the production deploy) and the notice in step 5 is sent. A future
+date on the page is not that notice. If either would be later, move the date first and deploy afterwards.
+Moving it after a deploy changes the version that accounts have already accepted.
+
+Because the date can be in the future, each of the four pages shows one sentence directly under it
+(`app/legal/LegalVersionNotice.tsx`): the version applies from sign-up to accounts created after it was
+published, the previous version applies to earlier accounts until the effective date, and the support
+address gives a copy of the previous version. The site does not publish earlier versions, so a request for
+one is answered from this repository's history of the page. The sentence is approved copy;
+`tests/legal-copy.contract.test.ts` pins it word for word and keeps it off the pages that do not print
+`LEGAL_TERMS_VERSION`.
+
+`tests/public-web-urls.test.ts` pins the approval line and this value. It also requires the date to be at
+least 14 days after the approval date, which is the earliest date that could keep the promise. No test can
+see when the text was published or the notice was sent.

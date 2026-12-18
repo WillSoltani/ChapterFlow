@@ -64,8 +64,11 @@ a 24-hour review aim.
 
 ## 6. Changing legal text
 
-Follow "Changing the legal text" in `docs/legal/README.md`. Bumping `LEGAL_TERMS_VERSION` asks every
-existing user to accept again.
+Follow "Changing the legal text" in `docs/legal/README.md`. After `LEGAL_TERMS_VERSION` changes, the terms
+status route reports that acceptance is required for every account whose stored version differs from it,
+or that has none. The iOS
+app asks during first-run setup, and asks for the Code of Conduct before pairing or submitting a scenario.
+The web app does not ask an existing account again.
 
 ## 7. Owner-only steps
 
@@ -75,7 +78,7 @@ Only the owner can do these. This repo prepares everything around them.
 |---|---|---|
 | Create the Sentry project; supply the DSN and a dSYM-upload auth token | OD-03, NL-release-pipeline-08 | No crash reports (section 1) |
 | Supply the Apple Team ID as `IOS_APP_TEAM_ID` for the deploy | OD-04 | The AASA returns 404; no universal links |
-| Approve the Terms, Privacy, Refund and Conduct copy, and send the change notice | OD-21 | W8 must not deploy the draft copy |
+| Send the change notice for the approved Terms, Privacy, Refund and Conduct copy, at least 14 days before its effective date | OD-21 | Users do not get the notice the Terms promise |
 | Name and staff the moderation inbox; confirm SES production access for `chapterflow.ca` | OD-20 | Report alerts may not be delivered |
 | Enter the App Store Connect privacy and support URLs from `docs/legal/README.md` | OD-26 | The App Store listing is incomplete |
 | Trigger and approve each production deploy | OD-06 | Nothing ships |
