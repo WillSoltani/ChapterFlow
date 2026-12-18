@@ -325,12 +325,27 @@ test("every URL path listed in docs/legal/README.md resolves", async () => {
 
 test("docs/legal/README.md records the approval state and the version bump procedure", async () => {
   const readme = readFileSync(join(ROOT, "docs/legal/README.md"), "utf8");
-  assert.match(readme, /PENDING OWNER APPROVAL \(OD-21\)/);
+  const approval = /^\*\*Copy status: APPROVED (\d{4}-\d{2}-\d{2}) by \S[^\n]*? \(OD-21\)\.\*\*/m.exec(readme);
+  assert.ok(approval, "the README must carry the owner's approval line: APPROVED <date> by <name> (OD-21)");
+  assert.doesNotMatch(readme, /PENDING OWNER APPROVAL/, "an approved copy must not also read as pending");
   assert.match(readme, /^## Changing the legal text$/m);
   const { LEGAL_TERMS_VERSION } = await import("../lib/legal-entity");
   assert.ok(
     readme.includes(`LEGAL_TERMS_VERSION = "${LEGAL_TERMS_VERSION}"`),
     "the README's current-value line must match lib/legal-entity.ts",
+  );
+  // The Terms promise at least 14 days' notice of material changes. The text
+  // cannot be published before it is approved, so an effective date 14 days
+  // after the approval date is the earliest one that can keep that promise.
+  const approvedAt = Date.parse(`${approval[1]}T00:00:00Z`);
+  const effectiveAt = Date.parse(`${LEGAL_TERMS_VERSION}T00:00:00Z`);
+  assert.ok(Number.isFinite(approvedAt) && Number.isFinite(effectiveAt), "both dates must be real YYYY-MM-DD dates");
+  // Date.parse accepts some impossible dates by rolling them over (2026-02-30 becomes March 2).
+  assert.equal(new Date(approvedAt).toISOString().slice(0, 10), approval[1], "the approval date must be a real calendar date");
+  const noticeDays = (effectiveAt - approvedAt) / 86_400_000;
+  assert.ok(
+    noticeDays >= 14,
+    `LEGAL_TERMS_VERSION (${LEGAL_TERMS_VERSION}) must be at least 14 days after the approval date (${approval[1]}); it is ${noticeDays}`,
   );
 });
 

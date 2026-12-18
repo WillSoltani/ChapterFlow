@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LegalVersionNotice } from "@/app/legal/LegalVersionNotice";
 import { LEGAL_ENTITY_NAME, LEGAL_TERMS_VERSION, SUPPORT_EMAIL } from "@/lib/legal-entity";
 import { formatLegalEffectiveDate } from "@/lib/legal-urls";
 import {
@@ -22,9 +23,10 @@ export default function TermsOfServicePage() {
       >
         Terms of Service
       </h1>
-      <p className="text-cf-body-sm mb-10" style={{ color: "var(--text-muted)" }}>
+      <p className="text-cf-body-sm mb-2" style={{ color: "var(--text-muted)" }}>
         Effective date: {formatLegalEffectiveDate(LEGAL_TERMS_VERSION)}
       </p>
+      <LegalVersionNotice />
 
       <div className="space-y-8 text-cf-body leading-[1.75]" style={{ color: "var(--text-secondary)" }}>
         <section>

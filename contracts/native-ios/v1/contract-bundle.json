@@ -7075,10 +7075,10 @@
           "payload": {
             "kind": "json",
             "value": {
-              "currentTermsVersion": "2026-10-01",
+              "currentTermsVersion": "2027-01-15",
               "terms": {
                 "acceptedAt": "2026-10-01T09:00:00.000Z",
-                "version": "2026-10-01"
+                "version": "2027-01-15"
               },
               "conduct": {
                 "acceptedAt": null,
@@ -7154,7 +7154,7 @@
           {
             "path": "lib/legal-entity.ts",
             "role": "schema",
-            "sourceSha256": "72056ae9b422c6f9200064f97a2ef8334f4e87c030fe5931ba85d4e4581c5818"
+            "sourceSha256": "42d447e8dcbe2d62fd768fe11ab3842f8ed7a5566ae4a114a1c29d038a8b97a3"
           }
         ],
         "serializerProof": {
@@ -7186,7 +7186,7 @@
           "body": {
             "kind": "json",
             "value": {
-              "version": "2026-10-01",
+              "version": "2027-01-15",
               "documents": [
                 "terms",
                 "conduct"
@@ -7290,7 +7290,7 @@
           "body": {
             "kind": "json",
             "value": {
-              "version": "2026-10-01",
+              "version": "2027-01-15",
               "documents": [
                 "terms",
                 "conduct"
@@ -7312,7 +7312,7 @@
             "body": {
               "kind": "json",
               "value": {
-                "version": "2026-10-01",
+                "version": "2027-01-15",
                 "documents": [
                   "terms",
                   "conduct"
@@ -7334,14 +7334,14 @@
           "payload": {
             "kind": "json",
             "value": {
-              "currentTermsVersion": "2026-10-01",
+              "currentTermsVersion": "2027-01-15",
               "terms": {
                 "acceptedAt": "2026-10-01T12:00:00.000Z",
-                "version": "2026-10-01"
+                "version": "2027-01-15"
               },
               "conduct": {
                 "acceptedAt": "2026-10-01T12:00:00.000Z",
-                "version": "2026-10-01"
+                "version": "2027-01-15"
               },
               "requiresTermsAcceptance": false,
               "requiresConductAcceptance": false
@@ -7413,7 +7413,7 @@
           {
             "path": "lib/legal-entity.ts",
             "role": "schema",
-            "sourceSha256": "72056ae9b422c6f9200064f97a2ef8334f4e87c030fe5931ba85d4e4581c5818"
+            "sourceSha256": "42d447e8dcbe2d62fd768fe11ab3842f8ed7a5566ae4a114a1c29d038a8b97a3"
           }
         ],
         "serializerProof": {

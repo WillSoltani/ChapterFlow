@@ -12,6 +12,8 @@
 //    Store; /legal/conduct exists and is listed.
 // O  the effective date on Terms, Privacy, Conduct and Refund derives from
 //    LEGAL_TERMS_VERSION.
+// P  those four pages say, directly under the date, which version covers which
+//    accounts before the date arrives; no other legal page says it.
 //
 // Pages are rendered with react-dom/server, so assertions read what a visitor
 // sees. Modules that did not exist at the wave base are imported dynamically,
@@ -23,7 +25,8 @@ import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { LEGAL_TERMS_VERSION } from "../lib/legal-entity";
+import { LEGAL_TERMS_VERSION, SUPPORT_EMAIL } from "../lib/legal-entity";
+import { formatLegalEffectiveDate } from "../lib/legal-urls";
 import { buildCspBaseDirectives } from "../lib/csp";
 import { ANNUAL_TOTAL_AMOUNT, PRICING, formatAmount } from "../lib/pricing";
 import type { PrivacyProcessor, PrivacyProcessorId } from "../lib/privacy-processors";
@@ -614,4 +617,72 @@ test("legal effective dates derive from LEGAL_TERMS_VERSION", async () => {
     LEGAL_TERMS_VERSION > "2026-06-10",
     "the Terms and Privacy text changed in W2-BE-WEB-LEGAL, so the accepted version must move past 2026-06-10",
   );
+});
+
+// --- P ------------------------------------------------------------------------
+
+// Owner-approved copy (OD-21). The effective date can be in the future, because the Terms promise notice
+// before a material change takes effect, so this sentence says which version covers which accounts until
+// then. It is repeated here on purpose: a change to the wording must also change this test, and it needs a
+// new approval first (docs/legal/README.md).
+// The address is written out, not read from SUPPORT_EMAIL: the owner approved this address in this sentence,
+// so a change to the constant must fail here and come back for approval.
+const VERSION_NOTICE_ADDRESS = "support@chapterflow.ca";
+const VERSION_NOTICE =
+  "This version applies from sign-up to accounts created after it was published. " +
+  "For accounts created earlier, the previous version applies until the effective date above. " +
+  `Email ${VERSION_NOTICE_ADDRESS} for a copy of the previous version.`;
+
+test("the four versioned pages say which version covers which accounts", async () => {
+  assert.equal(
+    SUPPORT_EMAIL,
+    VERSION_NOTICE_ADDRESS,
+    "the approved version notice names this support address; a new address needs the notice approved again",
+  );
+  const effective = formatLegalEffectiveDate(LEGAL_TERMS_VERSION);
+  for (const path of [
+    "app/legal/terms/page.tsx",
+    "app/legal/privacy/page.tsx",
+    "app/legal/conduct/page.tsx",
+    "app/legal/refund/page.tsx",
+  ]) {
+    const html = await renderPage(path);
+    const text = toText(html);
+    assert.ok(
+      text.includes(`Effective date: ${effective} ${VERSION_NOTICE}`),
+      `${path} must show the version notice, word for word, directly under its effective date`,
+    );
+    assert.equal(text.split(VERSION_NOTICE).length - 1, 1, `${path} must show the version notice exactly once`);
+    assert.equal(
+      (html.match(/This version applies/g) ?? []).length,
+      1,
+      `${path} must hold one version notice, not a second one in other words`,
+    );
+
+    // Its own paragraph, visible, with the address as a link. The text check above cannot see the spaces on
+    // each side of the link (toText turns tags into spaces), so the markup is checked here.
+    const paragraph = /<p([^>]*)>This version applies[\s\S]*?<\/p>/.exec(html);
+    assert.ok(paragraph, `${path} must render the version notice as its own paragraph`);
+    assert.doesNotMatch(paragraph[1] ?? "", /\b(hidden|sr-only|invisible)\b/, `${path} must not hide the version notice`);
+    const address = VERSION_NOTICE_ADDRESS.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(
+      paragraph[0].replace(/<!--[\s\S]*?-->/g, ""),
+      new RegExp(`above\\. Email <a [^>]*href="mailto:${address}"[^>]*>${address}</a> for a copy of the previous version\\.</p>$`),
+      `${path} must link the support address inside the notice, with a space on each side of the link`,
+    );
+  }
+
+  // The notice speaks about "this version", which is LEGAL_TERMS_VERSION. A legal page that does not print
+  // that version must not carry it, and neither may the layout all legal pages share.
+  const legalDir = join(ROOT, "app/legal");
+  const others = readdirSync(legalDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !["terms", "privacy", "conduct", "refund"].includes(entry.name))
+    .map((entry) => `app/legal/${entry.name}/page.tsx`)
+    .filter((path) => existsSync(join(ROOT, path)))
+    .concat("app/legal/page.tsx", "app/legal/layout.tsx");
+  assert.ok(others.length >= 5, `expected the other legal pages and the layout to be found, got ${others.join(", ")}`);
+  for (const path of others) {
+    const source = readFileSync(join(ROOT, path), "utf8");
+    assert.doesNotMatch(source, /LegalVersionNotice|This version applies/, `${path} must not carry the version notice`);
+  }
 });
