@@ -6,11 +6,20 @@ import { requireActiveBookUser } from "@/app/app/api/book/_lib/account-guard";
 import { getBookTableName } from "@/app/app/api/book/_lib/env";
 import { BookApiError } from "@/app/app/api/book/_lib/errors";
 import { bookOk, requireBodyObject, requireString, withBookApiErrors } from "@/app/app/api/book/_lib/http";
+import { getUserSettingsItem } from "@/app/app/api/book/_lib/repo";
 import {
   getOrCreateStreak,
+  listReadingDaysInRange,
   purchaseStreakShield,
   STREAK_MILESTONES,
 } from "@/app/app/api/book/_lib/streak-repo";
+import {
+  buildStreakHistory,
+  consistencyTodayDayKey,
+  consistencyWindowBounds,
+  isReadingHistoryRecorded,
+} from "@/app/app/api/book/_lib/streak-history-core";
+import { resolveReadingDayZone } from "@/app/app/api/book/_lib/reading-day-core";
 
 export const runtime = "nodejs";
 
@@ -20,6 +29,30 @@ export async function GET(req: Request) {
     const user = await requireActiveBookUser();
     const tableName = await getBookTableName();
     const streak = await getOrCreateStreak(tableName, user.sub);
+
+    // The reader's zone (W2-BE-READING-DAY, OD-29): the request `timezone`,
+    // then the stored zone on the row read above (no extra read), then UTC.
+    // An invalid zone on either side is absent, never a 4xx or 5xx.
+    const zone = resolveReadingDayZone(
+      new URL(req.url).searchParams.get("timezone"),
+      streak.lastActiveTimezone
+    );
+
+    // 30-day reading history (read-only), ending at today in that zone. The
+    // READINGDAY rows exist only while the reading-session writer records
+    // them, so when it does not, the history is null rather than 30 unvouched
+    // zeros.
+    const settingsItem = await getUserSettingsItem(tableName, user.sub);
+    const today = consistencyTodayDayKey(new Date(), zone.timezone);
+    const { startDayKey, endDayKey } = consistencyWindowBounds(today);
+    const recorded = isReadingHistoryRecorded(settingsItem?.settings);
+    const readingDays = recorded
+      ? await listReadingDaysInRange(tableName, user.sub, startDayKey, endDayKey)
+      : [];
+    const history = buildStreakHistory(today, readingDays, {
+      saveReadingHistory: recorded,
+      timezone: zone.timezone,
+    });
 
     // Find next milestone
     const nextMilestone = STREAK_MILESTONES.find(
@@ -32,6 +65,9 @@ export async function GET(req: Request) {
       lastActiveDate: streak.lastActiveDate,
       shieldsHeld: streak.streakShieldsHeld,
       consistencyScore: Math.min(100, Math.round((streak.consistencyLast30 / 30) * 100)),
+      // The day array or null, never the stored numeric count of the same name.
+      consistencyLast30: history.consistencyLast30,
+      consistencyTimezone: history.consistencyTimezone,
       nextMilestone: nextMilestone
         ? {
             days: nextMilestone.days,

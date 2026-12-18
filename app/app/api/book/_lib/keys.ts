@@ -452,6 +452,34 @@ export function reflectionFeedbackSk(
   return `FEEDBACK#${bookId}#${padChapterNumber(chapterNumber)}#${exampleId}`;
 }
 
+/**
+ * `begins_with` prefix of every reflection-feedback cache row of one chapter.
+ * `reflectionFeedbackSk(bookId, n, exampleId)` always starts with it, so the
+ * reflections GET reads a chapter's feedback in one Query.
+ */
+export function reflectionFeedbackChapterSkPrefix(bookId: string, chapterNumber: number): string {
+  return `FEEDBACK#${bookId}#${padChapterNumber(chapterNumber)}#`;
+}
+
+// ── Chapter reflection keys (W1-BE-NOTEBOOK; CL-065, OD-11) ──────────────────
+//
+// Durable (no TTL): a reader's own writing must never silently expire. The rows
+// live under `bookUserPk(sub)`, so the account-erasure partition sweep removes
+// them.
+
+/** SK prefix matching EVERY stored reflection row of an account (`begins_with`). */
+export const REFLECTION_SK_PREFIX = "REFLECTION#";
+
+/** `begins_with` prefix of every stored reflection row of one chapter. */
+export function reflectionChapterSkPrefix(bookId: string, chapterNumber: number): string {
+  return `${REFLECTION_SK_PREFIX}${bookId}#${padChapterNumber(chapterNumber)}#`;
+}
+
+/** SK of the one stored reflection per (bookId, chapterNumber, exampleId). */
+export function reflectionSk(bookId: string, chapterNumber: number, exampleId: string): string {
+  return `${reflectionChapterSkPrefix(bookId, chapterNumber)}${exampleId}`;
+}
+
 export function feedbackLimitSk(date: string, exampleId: string): string {
   return `FEEDBACK_LIMIT#${date}#${exampleId}`;
 }
@@ -503,6 +531,76 @@ export function pairBonusSk(partnerId: string, dayKey: string): string {
   return `PAIRBONUS#${partnerId}#${dayKey}`;
 }
 
+// ── User-safety block keys (WP-BE-MODERATION-01) ─────────────────────────────
+
+/**
+ * SK for one blocked user, stored in the BLOCKER's own partition
+ * (`bookUserPk(blockerUserId)`). Two consequences are deliberate:
+ *  - account erasure's partition sweep reaches a blocker's own block rows with
+ *    no reverse-pointer (pinned by `erasure-pointers-core.test.ts`);
+ *  - "did B block A?" is an exact GetItem on B's partition at `BLOCK#A`, so
+ *    bidirectional enforcement needs no GSI — just two point reads.
+ * The blocked id is an opaque Cognito sub, length-bounded by
+ * `SAFETY_USER_ID_MAX_LENGTH` before it reaches this builder.
+ */
+export function blockedUserSk(blockedUserId: string): string {
+  return `BLOCK#${blockedUserId}`;
+}
+
+/** SK prefix matching EVERY block row under a user partition (`begins_with`). */
+export const BLOCKED_USER_SK_PREFIX = "BLOCK#";
+
+// ── Moderation report keys (WP-BE-MODERATION-01) ─────────────────────────────
+
+/** Lifecycle of a user-filed moderation report. `received` is the queue an admin works. */
+export type ModerationReportStatus = "received" | "reviewed" | "dismissed" | "actioned";
+
+export const MODERATION_REPORT_STATUSES: readonly ModerationReportStatus[] = [
+  "received",
+  "reviewed",
+  "dismissed",
+  "actioned",
+];
+
+/**
+ * PK of the moderation work queue for one status. Reports are keyed OUTSIDE the
+ * reporter's partition on purpose: a report is evidence held for the safety of
+ * the person reported ON, so it must survive the REPORTER erasing their account
+ * (see docs/DATA-RETENTION.md — abuse-prevention basis, 365-day TTL).
+ *
+ * The queue row is the CANONICAL record (it carries the whole report), so the
+ * admin list is a single Query with no per-item follow-up read. Changing status
+ * moves the row between queue partitions, which is why the locator below exists.
+ */
+export function moderationReportQueuePk(status: ModerationReportStatus): string {
+  return `BOOKMODERATION#QUEUE#${status.toUpperCase()}`;
+}
+
+/** SK embeds createdAt (chronological Query) then the report id (uniqueness). */
+export function moderationReportQueueSk(createdAt: string, reportId: string): string {
+  return `${createdAt}#${reportId}`;
+}
+
+/**
+ * PK of the tiny locator row that maps a reportId to the queue row currently
+ * holding it. `PATCH /admin/moderation/reports/{reportId}` knows only the id,
+ * and the queue SK needs (status, createdAt) — this is that lookup, and it is
+ * rewritten in the SAME transaction as the queue move so the two cannot drift.
+ * Mirrors the existing `scenarioLookupPk` pattern.
+ */
+export function moderationReportLookupPk(reportId: string): string {
+  return `BOOKMODERATION#LOOKUP#${reportId}`;
+}
+
+export function moderationReportLookupSk(): string {
+  return "META";
+}
+
+/** Daily counter SK for the per-user moderation-report rate limit. `date` = `YYYY-MM-DD`. */
+export function moderationReportLimitSk(date: string): string {
+  return `REPORT_LIMIT#${date}`;
+}
+
 // ── Share Card keys (Feature #9) ─────────────────────────────────────────────
 
 export function shareEventSk(createdAt: string, shareId: string): string {
@@ -524,6 +622,46 @@ export function highlightSk(highlightId: string): string {
 
 /** SK prefix matching EVERY highlight row under a user partition (`begins_with`). */
 export const HIGHLIGHT_SK_PREFIX = "HIGHLIGHT#";
+
+// ── First-class notebook entry keys (W1-BE-NOTEBOOK — notes, bookmarks, captures) ──
+//
+// All rows live under the user partition `bookUserPk(sub)`, so the account-erasure
+// partition sweep removes them. No retention case: the default (durable, ttl:false)
+// matches highlights — a user's notes must never silently expire.
+
+/** SK prefix matching EVERY first-class notebook entry row (`begins_with`). */
+export const NOTEBOOK_ENTRY_SK_PREFIX = "NOTEBOOK_ENTRY#";
+
+/**
+ * SK for one first-class notebook entry. `entryId` is a server-minted uuid for a
+ * note or bookmark and the extension-minted `captureId` for a capture, so the
+ * public id `<entryType>:<entryId>` maps to exactly one row.
+ */
+export function notebookEntrySk(
+  entryType: "note" | "bookmark" | "capture",
+  entryId: string,
+): string {
+  return `${NOTEBOOK_ENTRY_SK_PREFIX}${entryType}#${entryId}`;
+}
+
+/**
+ * SK for a capture row, keyed by its extension-minted `captureId`: a conditional
+ * put on it is what makes a repeated capture upload first-write-wins.
+ */
+export function notebookCaptureSk(captureId: string): string {
+  return notebookEntrySk("capture", captureId);
+}
+
+/**
+ * Deterministic uniqueness-marker SK for a first-class bookmark on
+ * (bookId, chapterNumber). Written in the same transaction as the bookmark row
+ * (condition `attribute_not_exists`), it holds the owning `entryId` so a second
+ * create finds and returns the existing bookmark. Deliberately NOT under
+ * `NOTEBOOK_ENTRY_SK_PREFIX`, so listing entries never returns a marker.
+ */
+export function notebookBookmarkUniqueSk(bookId: string, chapterNumber: number): string {
+  return `NOTEBOOK_BOOKMARK_KEY#${bookId}#${padChapterNumber(chapterNumber)}`;
+}
 
 // ── AI Chat keys (Feature #16) ───────────────────────────────────────────────
 
@@ -695,6 +833,12 @@ const DAYS_PER_MONTH = 365 / 12;
 export const RETENTION_DAYS_18_MONTHS = Math.round(18 * DAYS_PER_MONTH);
 
 /**
+ * Retention for moderation reports. Owner-delegated DEFAULT and reversible:
+ * 365 days of abuse-prevention evidence (docs/DATA-RETENTION.md).
+ */
+export const RETENTION_DAYS_MODERATION_REPORT = 365;
+
+/**
  * Compute a DynamoDB TTL value: the epoch-SECONDS instant `retentionDays` from
  * `nowMs` (default: now). Pure and dependency-free so it can be unit tested and
  * reused by any writer. Returns whole seconds (DynamoDB ignores sub-second
@@ -747,7 +891,28 @@ export function retentionPolicyFor(
         reason: "share-card event stream; high-volume engagement telemetry",
       };
 
+    case "BOOK_MODERATION_REPORT":
+      return {
+        ttl: true,
+        retentionDays: RETENTION_DAYS_MODERATION_REPORT,
+        reason:
+          "user-filed moderation report retained as abuse-prevention evidence (owner-delegated default, reversible); survives the REPORTER's erasure by design",
+      };
+    case "BOOK_MODERATION_REPORT_LOOKUP":
+      return {
+        ttl: true,
+        retentionDays: RETENTION_DAYS_MODERATION_REPORT,
+        reason:
+          "locator for a moderation report; MUST expire on the same schedule as the report it points at, or it outlives its target",
+      };
+
     // ── Durable / legal / fraud / compliance classes → NEVER TTL'd ──────────
+    case "BOOK_USER_BLOCK":
+      return {
+        ttl: false,
+        reason:
+          "retained — a safety block must never silently lapse; removed only by an explicit unblock or by the blocker's account erasure (user-partition sweep)",
+      };
     case "BOOK_ANALYTICS_SNAPSHOT":
       return { ttl: false, reason: "durable per-user analytics snapshot (current state, not an event)" };
     case "BOOK_BILLING_EVENT":
@@ -763,6 +928,16 @@ export function retentionPolicyFor(
       // (PROCESSING leases carry a ttl; the DONE flip REMOVEs it so DONE markers
       // are retained forever). Retention (#16) must never stamp/alter it.
       return { ttl: false, reason: "owned by #10 webhook-claim lease; do not stamp here" };
+    case "BOOK_MODERATION_REPORT_COUNT":
+      // Ephemeral rate-limit counter: `enforceDailyUserLimit` stamps its own
+      // 3-day ttl at the writer, exactly like BOOK_EXPORT_COUNT. Enumerated
+      // explicitly (rather than falling through) so a reader never has to guess
+      // whether the omission was deliberate.
+      return {
+        ttl: false,
+        reason:
+          "not managed by #16 — daily moderation-report counter sets its own short ttl at enforceDailyUserLimit",
+      };
 
     default:
       // Unknown class → NO ttl from #16 (fail-safe — never silently expire an
@@ -774,3 +949,20 @@ export function retentionPolicyFor(
       return { ttl: false, reason: "not managed by #16 retention (durable, or sets its own ttl at its writer)" };
   }
 }
+
+// ── Consent attributes on the profile item ───────────────────────────────────
+//
+// Declared here, not in terms-consent-core.ts, so user-profile-repo.ts (shared with
+// the book pipeline) does not pull the request-auth code into the shared build.
+
+export const CONSENT_PROFILE_KEYS = [
+  "termsAcceptedAt",
+  "termsVersion",
+  "conductAcceptedAt",
+  "conductVersion",
+] as const;
+
+export type ConsentProfileKey = (typeof CONSENT_PROFILE_KEYS)[number];
+
+/** The consent attributes as stored; a key is present only when it is a string. */
+export type StoredConsent = Partial<Record<ConsentProfileKey, string>>;

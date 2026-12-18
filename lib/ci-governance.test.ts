@@ -76,3 +76,28 @@ test("every required_status_checks context is a real ci.yml job `name:`", () => 
     );
   }
 });
+
+// 52b80d026 (campaign): infra/tsconfig.json excludes infra/lambda and tsx does
+// not typecheck, so the lambda-checks job's "Lambda typecheck" step is the only
+// lane that proves the cron handlers (and the app cores they import by relative
+// path) compile. Pinned here so a later ci.yml edit cannot drop it silently.
+test("ci.yml lambda-checks runs `npm run typecheck:lambda` in infra, and infra defines it", () => {
+  const ciYml = readFileSync(CI_YML_PATH, "utf8");
+  const jobStart = ciYml.search(/^ {2}lambda-checks:\s*$/m);
+  assert.ok(jobStart >= 0, "ci.yml must declare a lambda-checks job");
+  const rest = ciYml.slice(jobStart + 1);
+  const nextJob = rest.search(/^ {2}[A-Za-z0-9_-]+:\s*$/m);
+  const jobBody = nextJob >= 0 ? rest.slice(0, nextJob) : rest;
+  const steps = jobBody.split(/^ {6}- /m).slice(1);
+  const typecheckStep = steps.find((step) =>
+    /^\s*run:\s*npm run typecheck:lambda\s*$/m.test(step),
+  );
+  assert.ok(typecheckStep, "lambda-checks must run `npm run typecheck:lambda`");
+  assert.match(typecheckStep!, /^\s*working-directory:\s*infra\s*$/m);
+  assert.doesNotMatch(typecheckStep!, /continue-on-error:\s*true/);
+
+  const infraPkg = JSON.parse(
+    readFileSync(path.join(REPO_ROOT, "infra", "package.json"), "utf8"),
+  ) as { scripts?: Record<string, string> };
+  assert.equal(infraPkg.scripts?.["typecheck:lambda"], "tsc -p tsconfig.lambda.json");
+});

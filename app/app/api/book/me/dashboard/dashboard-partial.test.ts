@@ -82,3 +82,15 @@ test("an absent outcome entry is treated as failed (never read as success)", () 
   assert.equal(decision.ok, false);
   assert.deepEqual(decision.failedCritical, [...CRITICAL_DASHBOARD_SOURCES]);
 });
+
+test("a failed stored-zone lookup is optional: partial with the storedTimezone warning, never a 503", () => {
+  // W2-BE-READING-DAY invariant 13: the dashboard then reports today in UTC,
+  // and must say so rather than serve it as if the reader's zone were known.
+  const outcomes = allOk();
+  outcomes.storedTimezone = false;
+  const decision = classifyDashboardReads(outcomes);
+  assert.equal(decision.ok, true);
+  assert.equal(decision.partial, true);
+  assert.deepEqual(decision.failedCritical, []);
+  assert.deepEqual(decision.warnings, ["storedTimezone"]);
+});

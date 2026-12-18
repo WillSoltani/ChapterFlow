@@ -1,14 +1,11 @@
 import "server-only";
 
-import http2 from "node:http2";
 import webpush from "web-push";
-import { importPKCS8, SignJWT } from "jose";
 import { getServerEnv } from "@/app/app/api/_lib/server-env";
+import { APNS_DEFAULT_HOST, sendApns, type ApnsConfig } from "@/app/app/api/book/_lib/apns-transport";
 import { isAllowedPushEndpoint } from "@/app/app/api/book/_lib/push-endpoint-allowlist";
+import type { PushTransportResult } from "@/app/app/api/book/_lib/push-fanout-core";
 import {
-  apnsJwtClaims,
-  apnsRequestHeaders,
-  buildApnsPayload,
   buildWebPushPayload,
   routeSpecFor,
   type PushMessage,
@@ -33,7 +30,12 @@ export type PushSubscription = {
   keys: { p256dh: string; auth: string };
 };
 
-export type PushResult = { sent: boolean; expired?: boolean; error?: string };
+/**
+ * Transport result (push-fanout-core `PushTransportResult`): the HTTP status and
+ * APNs reason are kept so the shared core can decide, in one place, which
+ * answers are a definitive "gone" (prune) and which are only counted.
+ */
+export type PushResult = PushTransportResult;
 
 /**
  * Send a Web-Push notification to a browser subscription. Serializes the
@@ -64,12 +66,14 @@ export async function sendPushNotification(
     );
     return { sent: true };
   } catch (error: unknown) {
-    const statusCode = (error as { statusCode?: number })?.statusCode;
-    if (statusCode === 410 || statusCode === 404) {
-      return { sent: false, expired: true };
+    const statusCode = (error as { statusCode?: unknown })?.statusCode;
+    const status = typeof statusCode === "number" ? statusCode : undefined;
+    if (status === 410 || status === 404) {
+      // The subscription is gone; push-fanout-core prunes exactly this row.
+      return { sent: false, status, error: "web_push_gone" };
     }
     logger.error("push_service_send_failed", { err: error });
-    return { sent: false, error: String(error) };
+    return { sent: false, status, error: String(error) };
   }
 }
 
@@ -94,18 +98,9 @@ function collapseIdFor(message: PushMessage): { topic?: string } | undefined {
 //   APNS_HOST     — optional override; defaults to api.push.apple.com (prod).
 //                   Set to api.sandbox.push.apple.com for debug builds.
 
-const APNS_DEFAULT_HOST = "api.push.apple.com";
-const APNS_JWT_REFRESH_SECONDS = 50 * 60;
-
-type ApnsConfig = {
-  keyId: string;
-  teamId: string;
-  authKey: string;
-  bundleId: string;
-  host: string;
-};
-
-let cachedApnsJwt: { token: string; iat: number } | null = null;
+// The bounded HTTP/2 POST and the ES256 provider token (node:crypto) live in
+// apns-transport.ts, which the hourly cron shares; this file only resolves the
+// config from SSM/env.
 
 async function loadApnsConfig(): Promise<ApnsConfig | null> {
   const [keyId, teamId, authKey, bundleId, host] = await Promise.all([
@@ -119,86 +114,13 @@ async function loadApnsConfig(): Promise<ApnsConfig | null> {
   return { keyId, teamId, authKey, bundleId, host: host || APNS_DEFAULT_HOST };
 }
 
-/** Normalize a PEM whose newlines were escaped as literal `\n` in SSM/env. */
-function normalizePem(pem: string): string {
-  return pem.includes("\\n") ? pem.replace(/\\n/g, "\n") : pem;
-}
-
-async function getApnsProviderToken(cfg: ApnsConfig, nowSeconds: number): Promise<string> {
-  if (cachedApnsJwt && nowSeconds - cachedApnsJwt.iat < APNS_JWT_REFRESH_SECONDS) {
-    return cachedApnsJwt.token;
-  }
-  const claims = apnsJwtClaims({ keyId: cfg.keyId, teamId: cfg.teamId, iatSeconds: nowSeconds });
-  const key = await importPKCS8(normalizePem(cfg.authKey), "ES256");
-  const token = await new SignJWT({})
-    .setProtectedHeader(claims.header)
-    .setIssuer(claims.payload.iss)
-    .setIssuedAt(claims.payload.iat)
-    .sign(key);
-  cachedApnsJwt = { token, iat: claims.payload.iat };
-  return token;
-}
-
-/** Map an APNs HTTP response to our unified PushResult. */
-function classifyApnsResponse(status: number, bodyText: string): PushResult {
-  if (status === 200) return { sent: true };
-  // 410 Unregistered, or 400 BadDeviceToken/DeviceTokenNotForTopic ⇒ prune it.
-  let reason = "";
-  try {
-    reason = String((JSON.parse(bodyText) as { reason?: string })?.reason ?? "");
-  } catch {
-    /* non-JSON body */
-  }
-  const expired =
-    status === 410 ||
-    reason === "Unregistered" ||
-    reason === "BadDeviceToken" ||
-    reason === "DeviceTokenNotForTopic";
-  if (expired) return { sent: false, expired: true };
-  return { sent: false, error: reason || `apns_status_${status}` };
-}
-
-function apnsPost(
-  host: string,
-  path: string,
-  headers: Record<string, string>,
-  body: string,
-): Promise<{ status: number; body: string }> {
-  return new Promise((resolve, reject) => {
-    const session = http2.connect(`https://${host}`);
-    const settle = (fn: () => void) => {
-      try {
-        session.close();
-      } catch {
-        /* already closing */
-      }
-      fn();
-    };
-    session.on("error", (err) => settle(() => reject(err)));
-
-    const req = session.request({ ":method": "POST", ":path": path, ...headers });
-    let status = 0;
-    let data = "";
-    req.setEncoding("utf8");
-    req.on("response", (h) => {
-      status = Number(h[":status"] ?? 0);
-    });
-    req.on("data", (chunk) => {
-      data += chunk;
-    });
-    req.on("end", () => settle(() => resolve({ status, body: data })));
-    req.on("error", (err) => settle(() => reject(err)));
-    req.write(body);
-    req.end();
-  });
-}
-
 /**
  * Send an APNs (iOS) notification for a device token. Emits the documented
  * `aps` + `{ type, route, data }` payload (see docs/ios/PUSH-CONTRACT.md and
- * push-payload-core). Returns `{ sent:false, expired:true }` for a dead token so
- * the caller can prune it, and `{ sent:false, error:"apns_not_configured" }`
- * (best-effort no-op) when the APNS_* env is unset.
+ * push-payload-core). Settles within the transport bound as
+ * `{ sent:false, error:"apns_timeout" }`, keeps APNs's status and reason for the
+ * shared prune decision, and returns `{ sent:false, error:"apns_not_configured" }`
+ * (best-effort no-op, never a prune) when the APNS_* env is unset.
  */
 export async function sendApnsNotification(
   apnsToken: string,
@@ -212,18 +134,15 @@ export async function sendApnsNotification(
     logger.warn("push_service_apns_not_configured");
     return { sent: false, error: "apns_not_configured" };
   }
-  try {
-    const spec = routeSpecFor(message.type, message.metadata);
-    const payload = buildApnsPayload(message);
-    const headers = apnsRequestHeaders({ bundleId: cfg.bundleId, spec });
-    const jwt = await getApnsProviderToken(cfg, Math.floor(Date.now() / 1000));
-    headers["authorization"] = `bearer ${jwt}`;
-    const res = await apnsPost(cfg.host, `/3/device/${apnsToken}`, headers, JSON.stringify(payload));
-    return classifyApnsResponse(res.status, res.body);
-  } catch (error: unknown) {
-    logger.error("push_service_apns_send_failed", { err: error });
-    return { sent: false, error: String(error) };
+  const result = await sendApns({ config: cfg, apnsToken, message });
+  if (!result.sent) {
+    logger.warn("push_service_apns_send_failed", {
+      status: result.status,
+      reason: result.reason,
+      error: result.error,
+    });
   }
+  return result;
 }
 
 export async function getVapidPublicKey(): Promise<string | undefined> {

@@ -8,11 +8,12 @@ import {
 } from "@aws-sdk/lib-dynamodb";
 
 import { ddbDoc } from "@/app/app/api/_lib/aws";
-import { bookUserPk, nowIso } from "./keys";
-import type {
-  IdempotencyStore,
-  ReserveResult,
-  StoredIdempotentOutcome,
+import { bookUserPk } from "./keys";
+import {
+  IDEMPOTENCY_STALE_RESERVATION_MS,
+  type IdempotencyStore,
+  type ReserveResult,
+  type StoredIdempotentOutcome,
 } from "./idempotency-core";
 
 // Durable, account-scoped DynamoDB implementation of the idempotency store
@@ -22,10 +23,10 @@ import type {
 
 const ENTITY = "BOOK_IDEMPOTENCY";
 
-// A completed record replays for this long; a still-in_progress reservation is
-// also bounded by it so a crashed executor cannot wedge a key forever (after
-// expiry the key is simply reservable again — the client outcome was never
-// applied, so re-execution is correct).
+// A completed record replays for this long. DynamoDB TTL deletes lazily, so
+// this is not what frees a crashed reservation: an `in_progress` record older
+// than IDEMPOTENCY_STALE_RESERVATION_MS is taken over by the next retry
+// (single winner, conditional write) — see `reserve`.
 const RECORD_TTL_SECONDS = 24 * 60 * 60;
 
 function idempotencySk(routeKey: string, key: string): string {
@@ -43,24 +44,54 @@ function isConditionalCheckFailed(error: unknown): boolean {
 
 interface IdempotencyRecord {
   status?: "in_progress" | "completed";
+  createdAt?: string;
   responseStatus?: number;
   responseBody?: string;
+}
+
+function replayOf(record: IdempotencyRecord | undefined): ReserveResult | null {
+  if (
+    record?.status === "completed" &&
+    typeof record.responseStatus === "number" &&
+    typeof record.responseBody === "string"
+  ) {
+    return {
+      kind: "replay",
+      outcome: { status: record.responseStatus, bodyJson: record.responseBody },
+    };
+  }
+  return null;
 }
 
 /**
  * Constructs an {@link IdempotencyStore} bound to a table and a `routeKey`
  * namespace. The namespace keeps the same client key isolated per operation, so
  * two unrelated routes can never replay each other's outcome even in the
- * (contractually impossible) event of a reused key.
+ * (contractually impossible) event of a reused key. `now` (epoch ms) is
+ * injectable for tests; routes use the wall clock.
  */
 export function createDynamoIdempotencyStore(
   tableName: string,
   routeKey: string,
+  options: { now?: () => number } = {},
 ): IdempotencyStore {
+  const now = options.now ?? Date.now;
+
+  async function read(accountId: string, sk: string): Promise<IdempotencyRecord | undefined> {
+    const result = await ddbDoc.send(
+      new GetCommand({
+        TableName: tableName,
+        Key: { PK: bookUserPk(accountId), SK: sk },
+      }),
+    );
+    return (result.Item as IdempotencyRecord | undefined) ?? undefined;
+  }
+
   return {
     async reserve(accountId: string, key: string): Promise<ReserveResult> {
       const sk = idempotencySk(routeKey, key);
-      const ttl = Math.floor(Date.now() / 1000) + RECORD_TTL_SECONDS;
+      const nowMs = now();
+      const ttl = Math.floor(nowMs / 1000) + RECORD_TTL_SECONDS;
       try {
         await ddbDoc.send(
           new PutCommand({
@@ -70,7 +101,7 @@ export function createDynamoIdempotencyStore(
               SK: sk,
               entity: ENTITY,
               status: "in_progress",
-              createdAt: nowIso(),
+              createdAt: new Date(nowMs).toISOString(),
               ttl,
             },
             // Single-winner: only the first caller for this key may reserve it.
@@ -83,26 +114,47 @@ export function createDynamoIdempotencyStore(
       }
 
       // Someone already holds or completed this key. Read the current record.
-      const result = await ddbDoc.send(
-        new GetCommand({
-          TableName: tableName,
-          Key: { PK: bookUserPk(accountId), SK: sk },
-        }),
-      );
-      const record = (result.Item as IdempotencyRecord | undefined) ?? undefined;
-      if (
-        record?.status === "completed" &&
-        typeof record.responseStatus === "number" &&
-        typeof record.responseBody === "string"
-      ) {
-        return {
-          kind: "replay",
-          outcome: { status: record.responseStatus, bodyJson: record.responseBody },
-        };
+      const record = await read(accountId, sk);
+      const replay = replayOf(record);
+      if (replay) return replay;
+
+      const cutoffMs = nowMs - IDEMPOTENCY_STALE_RESERVATION_MS;
+      const createdAtMs = record?.createdAt ? Date.parse(record.createdAt) : Number.NaN;
+      if (record?.status !== "in_progress" || !(createdAtMs < cutoffMs)) {
+        // A live reservation (or a race where the winner just deleted a failed
+        // reservation, or an unreadable timestamp): still in progress.
+        return { kind: "in_progress" };
       }
-      // Reserved-but-not-completed (or a race where the winner just deleted a
-      // failed reservation): treat as still in progress.
-      return { kind: "in_progress" };
+
+      // Stale reservation: its executor outlived every server-function timeout
+      // without completing or releasing. Take it over with a conditional write
+      // so exactly one concurrent retry wins; a record completed (or taken
+      // over) since our read fails the condition. `createdAt` is always an ISO
+      // 8601 UTC string, so string order is time order.
+      try {
+        await ddbDoc.send(
+          new UpdateCommand({
+            TableName: tableName,
+            Key: { PK: bookUserPk(accountId), SK: sk },
+            UpdateExpression: "SET createdAt = :now, #ttl = :ttl",
+            ConditionExpression: "#status = :inProgress AND createdAt < :cutoff",
+            ExpressionAttributeNames: { "#status": "status", "#ttl": "ttl" },
+            ExpressionAttributeValues: {
+              ":now": new Date(nowMs).toISOString(),
+              ":ttl": ttl,
+              ":inProgress": "in_progress",
+              ":cutoff": new Date(cutoffMs).toISOString(),
+            },
+          }),
+        );
+        return { kind: "reserved" };
+      } catch (error) {
+        if (!isConditionalCheckFailed(error)) throw error;
+      }
+
+      // Lost the takeover: another retry won it, or the record completed since
+      // our read (then replay it).
+      return replayOf(await read(accountId, sk)) ?? { kind: "in_progress" };
     },
 
     async complete(

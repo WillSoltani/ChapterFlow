@@ -10,7 +10,7 @@ You are implementing a premium, professional, genuinely impressive landing page 
 
 ## 2. Context
 
-**ChapterFlow** is a guided-reading product (Next.js 16 App Router, React 19.2, Tailwind v4, TypeScript) that turns each non-fiction book into a learning **loop**: Summary → real-world Examples/scenarios → **Quiz (passing is the SOLE chapter-completion and next-chapter-unlock gate)** → Practice, with a real **FSRS-5** spaced-repetition engine for long-term retention. The tagline in use is **"Stop forgetting what you read."** Two free books, no fabricated social proof; trust is earned through real memory-science citations.
+**ChapterFlow** is a guided-reading product (Next.js 16 App Router, React 19.2, Tailwind v4, TypeScript) that turns each non-fiction book into a learning **loop**: Summary → real-world Examples/scenarios → **Quiz (passing is the SOLE chapter-completion and next-chapter-unlock gate)** → Practice, with a real **FSRS-style** spaced-repetition engine for long-term retention. The tagline in use is **"Stop forgetting what you read."** Two free books, no fabricated social proof; trust is earned through real memory-science citations.
 
 **The V5 baseline you are elevating (the spine — keep and improve, never regress):**
 - **ScrollStory signature** — a pinned, scroll-*scrubbed* section where one scroll position drives the REAL in-app reader (`DesktopReaderShell`) through Summary → Examples → Quiz → Practice in lockstep with a live FSRS retention curve. **Load-bearing invariant: the large recall readout equals the cyan curve's line-height at the playhead.** Never break this.

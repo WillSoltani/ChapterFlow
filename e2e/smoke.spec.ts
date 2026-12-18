@@ -248,9 +248,6 @@ const PUBLIC_RECALL_ROUTES = [
   "/pricing",
   "/books",
   "/contact",
-  "/legal",
-  "/legal/privacy",
-  "/legal/cookies",
 ] as const;
 
 test.describe("shared Recall public chrome", () => {
@@ -347,17 +344,6 @@ test.describe("shared Recall public chrome", () => {
     await expect(page.locator("main#main")).toBeFocused();
   });
 
-  test("paper folio keyboard focus uses the contrast-safe Recall ink", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/legal/privacy");
-    const policyLink = page.getByRole("link", { name: "Cookie Policy" });
-    await policyLink.focus();
-    await expect(policyLink).toHaveCSS("outline-color", "rgb(82, 101, 194)");
-    await expect(policyLink).toHaveCSS("outline-width", "2px");
-  });
-
   test("1024px breakpoint closes the mobile dialog without an orphan lock", async ({
     page,
   }) => {
@@ -404,23 +390,21 @@ test.describe("shared Recall public chrome", () => {
     await expect(headerAction).toHaveCount(0);
   });
 
-  for (const path of ["/contact", "/legal/privacy"] as const) {
-    test(`${path} defers the persistent CTA until after its masthead`, async ({ page }) => {
-      await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(path);
-      const headerAction = page.locator("header.rl-nav").getByRole("link", {
-        name: /start free|dashboard/i,
-      });
-      await expect(headerAction).toHaveCount(0);
-
-      await page.evaluate(() => {
-        const sentinel = document.querySelector<HTMLElement>("[data-public-hero-end]");
-        if (!sentinel) throw new Error("missing public masthead boundary");
-        window.scrollTo(0, sentinel.offsetTop + 120);
-      });
-      await expect(headerAction).toHaveCount(1);
+  test("/contact defers the persistent CTA until after its masthead", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/contact");
+    const headerAction = page.locator("header.rl-nav").getByRole("link", {
+      name: /start free|dashboard/i,
     });
-  }
+    await expect(headerAction).toHaveCount(0);
+
+    await page.evaluate(() => {
+      const sentinel = document.querySelector<HTMLElement>("[data-public-hero-end]");
+      if (!sentinel) throw new Error("missing public masthead boundary");
+      window.scrollTo(0, sentinel.offsetTop + 120);
+    });
+    await expect(headerAction).toHaveCount(1);
+  });
 
   test("books persistent CTA yields only to an in-view equivalent CTA", async ({
     page,
@@ -536,9 +520,6 @@ test.describe("shared Recall public chrome", () => {
       "/pricing",
       "/books",
       "/contact",
-      "/legal",
-      "/legal/privacy",
-      "/legal/cookies",
     ] as const) {
       await page.goto(path);
       const actions = page.locator(
@@ -595,21 +576,6 @@ test.describe("shared Recall public chrome", () => {
     );
   });
 
-  test("cookie inventory keeps labels and duration values visible on phones", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/legal/cookies");
-    const essential = page.locator('dl[aria-label="Essential cookies"]');
-    await expect(essential).toBeVisible();
-    await expect(essential.locator("div").first()).toContainText("Duration");
-    await expect(essential.locator("div").first()).toContainText("1 hour");
-    await expect(page.locator('table[aria-label="Essential cookies"]')).toBeHidden();
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
-    ).toBe(true);
-  });
-
   test("OS reduced motion renders the meaningful final state", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 390, height: 844 });
@@ -631,6 +597,87 @@ test.describe("shared Recall public chrome", () => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
     await expectReducedMotionFinalState(page);
+  });
+});
+
+// Plain legal chrome (V2-01). /terms and /privacy redirect to /legal/*, so these
+// are documents a reader reaches from a store listing or an in-app link: no site
+// navigation, no marketing footer, no night-field masthead and no persistent
+// CTA. Every test that navigates to /legal/* lives in this block (and nothing
+// else does), so `--grep "plain legal chrome"` selects exactly the legal tests.
+const LEGAL_ROUTES = ["/legal", "/legal/privacy", "/legal/cookies"] as const;
+
+test.describe("plain legal chrome", () => {
+  for (const path of LEGAL_ROUTES) {
+    test(`${path} has the plain legal chrome and no mobile overflow`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const res = await page.goto(path);
+      expect(res?.status()).toBeLessThan(400);
+      await expectNoErrorOverlay(page);
+      await expect(page.locator("main#main")).toHaveCount(1);
+      await expect(page.locator("header.rl-nav")).toHaveCount(0);
+      await expect(page.locator("footer.rl-public-footer")).toHaveCount(0);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+        ),
+        `${path} must not overflow horizontally at 390px`,
+      ).toBe(true);
+    });
+
+    test(`${path} has no persistent CTA and no masthead boundary`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(path);
+      await expect(page.locator("[data-public-hero-end]")).toHaveCount(0);
+      await expect(
+        page.getByRole("link", { name: /start free|dashboard/i }),
+      ).toHaveCount(0);
+
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await expect(
+        page.getByRole("link", { name: /start free|dashboard/i }),
+      ).toHaveCount(0);
+    });
+
+    test(`${path} header links keep 44px mobile touch targets`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(path);
+      const header = page.locator("header").first();
+      await expectMinimumTouchTarget(
+        header.getByRole("link", { name: "ChapterFlow home" }),
+        `${path} header home link`,
+      );
+      await expectMinimumTouchTarget(
+        header.getByRole("link", { name: "Legal & policies" }),
+        `${path} header Legal & policies link`,
+      );
+    });
+  }
+
+  test("paper folio keyboard focus uses the contrast-safe Recall ink", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/legal/privacy");
+    const policyLink = page.getByRole("link", { name: "Cookie Policy" });
+    await policyLink.focus();
+    await expect(policyLink).toHaveCSS("outline-color", "rgb(82, 101, 194)");
+    await expect(policyLink).toHaveCSS("outline-width", "2px");
+  });
+
+  test("cookie inventory keeps labels and duration values visible on phones", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/legal/cookies");
+    const essential = page.locator('dl[aria-label="Essential cookies"]');
+    await expect(essential).toBeVisible();
+    await expect(essential.locator("div").first()).toContainText("Duration");
+    await expect(essential.locator("div").first()).toContainText("1 hour");
+    await expect(page.locator('table[aria-label="Essential cookies"]')).toBeHidden();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+    ).toBe(true);
   });
 });
 

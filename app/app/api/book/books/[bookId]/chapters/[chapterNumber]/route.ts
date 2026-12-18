@@ -8,8 +8,10 @@ import {
 } from "@/app/app/api/book/_lib/content-service";
 import {
   applyStartDeviceCookie,
+  assertReadOnlyBookAccess,
   ensureUserBookStarted,
 } from "@/app/app/api/book/_lib/ensure-book-started";
+import { parsePrefetchMode } from "@/app/app/api/book/_lib/ensure-book-started-core";
 import { BookApiError } from "@/app/app/api/book/_lib/errors";
 
 export const runtime = "nodejs";
@@ -26,16 +28,32 @@ export async function GET(
       throw new BookApiError(400, "invalid_chapter", "Invalid chapter number.");
     }
 
+    // `?prefetch=1` (background prefetch, offline download) reads without
+    // recording reading: no ensureUserBookStarted, so no cursor move, no
+    // lastOpenedAt/lastActiveAt, no free-slot reservation, no points and no
+    // device cookie. The default mode below is unchanged. W1-BE-NOTEBOOK.
+    const prefetch = parsePrefetchMode(new URL(req.url).searchParams.getAll("prefetch"));
+
     const tableName = await getBookTableName();
     const contentBucket = await getBookContentBucket();
-    const started = await ensureUserBookStarted({
-      req,
-      user,
-      tableName,
-      contentBucket,
-      bookId,
-      interactionChapterNumber: Math.floor(chapterNum),
-    });
+    const started = prefetch
+      ? null
+      : await ensureUserBookStarted({
+          req,
+          user,
+          tableName,
+          contentBucket,
+          bookId,
+          interactionChapterNumber: Math.floor(chapterNum),
+        });
+    if (prefetch) {
+      await assertReadOnlyBookAccess({
+        tableName,
+        userId: user.sub,
+        bookId,
+        chapterNumber: Math.floor(chapterNum),
+      });
+    }
     const { progress, chapter } = await getUserAccessibleChapter({
       tableName,
       contentBucket,
@@ -89,6 +107,6 @@ export async function GET(
       "private, max-age=300, stale-while-revalidate=600"
     );
 
-    return applyStartDeviceCookie(response, started);
+    return started ? applyStartDeviceCookie(response, started) : response;
   });
 }

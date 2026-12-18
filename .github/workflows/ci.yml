@@ -123,6 +123,13 @@ jobs:
         working-directory: infra
         run: npm test
 
+      # infra/tsconfig.json excludes lambda/ and tsx does not typecheck, so this is
+      # the only lane that proves the cron (and the app push cores it imports by
+      # relative path) compiles. Uses infra/node_modules only, like the bundle.
+      - name: Lambda typecheck
+        working-directory: infra
+        run: npm run typecheck:lambda
+
       # The reminder cron / suppression handler / cognito pre-signup linker deploy
       # from infra/lambda/dist via CDK fromAsset. Rebuild those bundles from source
       # here (mirrors _deploy-infra.yml's "Build Lambda bundles" step) so a PR that
@@ -487,7 +494,7 @@ jobs:
             components/ui/usePrefersReducedMotion.ts \
             lib/analytics.ts lib/auth-cache-generation.ts lib/book-covers.ts lib/book-slug-aliases.ts \
             lib/books-catalog.metadata.json lib/books-catalog.ts lib/catalog-stats.ts lib/category-taxonomy.ts \
-            lib/client lib/csp.ts lib/logout.ts lib/middleware-origin-core.ts lib/middleware-auth-core.ts lib/motion.ts \
+            lib/client lib/csp.ts lib/legal-urls.ts lib/logout.ts lib/middleware-origin-core.ts lib/middleware-auth-core.ts lib/motion.ts \
             lib/origin-verify-core.ts lib/pricing.ts lib/protected-surface.ts lib/utils.ts \
             middleware.ts next.config.ts playwright.config.ts .nvmrc \
             package.json package-lock.json .github/workflows/ci.yml)"

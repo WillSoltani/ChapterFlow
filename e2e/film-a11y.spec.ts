@@ -681,7 +681,10 @@ test.describe("film a11y", () => {
       await page.waitForTimeout(600);
       const seen = await navIndicators(page, webkit, judge("landing, pricing"));
       expect(seen.length, "the nav's controls were reached").toBeGreaterThan(1);
-      for (const path of ["/pricing", "/contact", "/legal", "/books"]) {
+      // /legal is not listed: its plain legal chrome renders no header.rl-nav
+      // (W4-BE-FOLLOWUPS V2-01; its focus ring is pinned by e2e/smoke.spec.ts
+      // "plain legal chrome" and app/legal/layout.test.tsx).
+      for (const path of ["/pricing", "/contact", "/books"]) {
         await page.goto(path);
         await page.waitForTimeout(1500);
         // Every page must really render the shared nav and be measured

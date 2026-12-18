@@ -21,6 +21,13 @@ import {
   listUserChapterStates,
 } from "@/app/app/api/book/_lib/repo";
 import { getUserFlowPointsState } from "@/app/app/api/book/_lib/flow-points-repo";
+import { readStreakSnapshot } from "@/app/app/api/book/_lib/streak-repo";
+import {
+  localDayKey,
+  readingMinutesOnDay,
+  resolveIanaZone,
+  resolveReadingDayZone,
+} from "@/app/app/api/book/_lib/reading-day-core";
 
 export const runtime = "nodejs";
 
@@ -32,6 +39,13 @@ export async function GET(req: Request) {
       getBookContentBucket(),
       getAppBaseUrl(req.url),
     ]);
+
+    // The reader's zone (W2-BE-READING-DAY, OD-29): the query `timezone`, then
+    // the stored zone (the streak row's `lastActiveTimezone`, read with the
+    // no-create snapshot read, and only when the query names no valid zone),
+    // then UTC. An invalid zone on either side is absent, never a 4xx or 5xx.
+    const requestTimezone = new URL(req.url).searchParams.get("timezone");
+    const needsStoredTimezone = resolveIanaZone(requestTimezone) === null;
 
     // Fan out every read, but split CRITICAL from OPTIONAL (#2). Critical reads
     // (catalog, entitlement, progress, bookStates, chapterStates) are NOT
@@ -52,6 +66,7 @@ export async function GET(req: Request) {
       readingDaysR,
       badgeAwardsR,
       flowPointsStateR,
+      storedStreakR,
     ] = await Promise.allSettled([
       listPublishedLibraryCatalog({ tableName, contentBucket, appBaseUrl }),
       getUserEntitlement(tableName, user.sub),
@@ -64,6 +79,7 @@ export async function GET(req: Request) {
       listReadingDays(tableName, user.sub),
       listBadgeAwards(tableName, user.sub),
       getUserFlowPointsState(tableName, user.sub),
+      needsStoredTimezone ? readStreakSnapshot(tableName, user.sub) : Promise.resolve(null),
     ]);
 
     // Typed as the EXHAUSTIVE record (not the Partial alias) so tsc REQUIRES
@@ -82,6 +98,9 @@ export async function GET(req: Request) {
       readingDays: readingDaysR.status === "fulfilled",
       badgeAwards: badgeAwardsR.status === "fulfilled",
       insightPoints: flowPointsStateR.status === "fulfilled",
+      // A failed stored-zone lookup is not an error: today is computed in UTC
+      // and reported as "UTC", and the response says it is partial.
+      storedTimezone: storedStreakR.status === "fulfilled",
     };
 
     const decision = classifyDashboardReads(outcomes);
@@ -128,6 +147,26 @@ export async function GET(req: Request) {
       | undefined;
     const saveReadingHistory = privacy?.saveReadingHistory ?? true;
 
+    // Today's reading minutes in the reader's own day (W2-BE-READING-DAY
+    // invariant 12). The date and the minutes rule are reading-day-core's, the
+    // same helpers the streak heatmap's last entry uses, so the two routes agree
+    // for the same zone and instant. `null` means unknown, never 0: history is
+    // off (no rows are recorded), the readingDays read failed, or the settings
+    // read failed (the base still defaults `saveReadingHistory` to true for
+    // `readingDays` then, but whether rows are being recorded is unknown, so a
+    // missing row cannot be vouched for as 0).
+    const zone = resolveReadingDayZone(
+      requestTimezone,
+      storedStreakR.status === "fulfilled" ? storedStreakR.value?.lastActiveTimezone : null,
+    );
+    const readingDayToday = localDayKey(new Date(), zone.timezone);
+    const todayReadingMinutes =
+      settingsR.status === "fulfilled" &&
+      readingDaysR.status === "fulfilled" &&
+      saveReadingHistory
+        ? readingMinutesOnDay(readingDayToday, readingDays)
+        : null;
+
     return bookOk({
       catalog,
       entitlement,
@@ -140,6 +179,9 @@ export async function GET(req: Request) {
       readingDays: saveReadingHistory ? readingDays : [],
       badgeAwards,
       insightPointsBalance,
+      readingDayTimezone: zone.timezone,
+      readingDayToday,
+      todayReadingMinutes,
       // Additive: tells the client some OPTIONAL data couldn't be loaded so it can
       // show a non-blocking "couldn't load everything" banner. Absent/false on a
       // fully-healthy response.

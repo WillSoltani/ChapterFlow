@@ -26,7 +26,6 @@ test("every owner route uses the shell and owns one focusable main landmark", ()
     "app/pricing/page.tsx",
     "app/books/page.tsx",
     "app/contact/page.tsx",
-    "app/legal/layout.tsx",
   ]) {
     const route = source(path);
     assert.match(route, /<PublicSiteShell\b/, `${path} must mount the public shell`);
@@ -45,13 +44,12 @@ test("every route masthead or hero owns a post-hero CTA boundary", () => {
   const catalog = source("components/website/BrowseLibraryPage.tsx");
   const pricing = source("app/pricing/page.tsx");
   const contact = source("app/contact/page.tsx");
-  const legal = source("app/legal/layout.tsx");
 
   // The home hero is the first chapter of the film reel; the sentinel is passed
   // into BookReelLanding, which mounts it right after that chapter.
   assert.match(home, /<BookReelLanding\b[\s\S]*?afterHero=\{\s*<div[^>]*data-public-hero-end/);
   assert.match(catalog, /<BrowseLibraryHero[\s\S]*?\/>\s*<div[^>]*data-public-hero-end/);
-  for (const route of [pricing, contact, legal]) {
+  for (const route of [pricing, contact]) {
     assert.match(route, /<PublicMasthead[\s\S]*?\/>\s*<div[^>]*data-public-hero-end/);
   }
   assert.match(home, /import \{ RecallClose \}/);
@@ -106,8 +104,11 @@ test("books, contact, and legal documents use intentional paper surfaces", () =>
   assert.doesNotMatch(catalog, /components\/sections\/(Navbar|Footer)/);
   assert.match(contact, /<PublicMasthead\b/);
   assert.match(contact, /cf-paper-folio/);
-  assert.match(legalLayout, /<PublicMasthead\b/);
+  // V2-01: the legal layout is plain legal chrome, not a public-shell route, so
+  // it keeps the paper surface but no longer mounts the shell or a masthead.
+  // app/legal/layout.test.tsx renders it and pins the absence of marketing chrome.
   assert.match(legalLayout, /cf-paper-folio/);
+  assert.doesNotMatch(legalLayout, /PublicSiteShell|PublicMasthead|RecallNav|Footer/);
 });
 
 test("the legal hub links every existing policy and support", () => {

@@ -66,3 +66,47 @@ export async function deleteDeviceTokenByIdentifier(
     })
   );
 }
+
+/**
+ * Prune exactly one device row after ITS send got a definitive "gone" answer
+ * (APNs 410, web-push 404/410 — push-fanout-core `isDefinitivelyGone`).
+ *
+ * Keyed by the SK that was read, never recomputed, and conditional on the
+ * `lastSeenAt` that was read: `deviceTokenSk` hashes the token/endpoint
+ * (keys.ts), so a device that re-registers between the failed send and this
+ * delete rewrites the SAME row with a newer `lastSeenAt`, the condition fails,
+ * and the fresh registration survives. (Residual: a re-register stamped with
+ * the identical millisecond ISO timestamp would still be deleted; the app then
+ * re-registers on its next launch.) A legacy row with no `lastSeenAt` is
+ * deleted only while it still has none.
+ *
+ * Resolves true when the row was deleted, false when it changed or vanished.
+ */
+export async function pruneDeviceTokenRow(
+  tableName: string,
+  userId: string,
+  row: { SK?: unknown; lastSeenAt?: unknown }
+): Promise<boolean> {
+  if (typeof row.SK !== "string" || !row.SK.startsWith("DEVICE#")) return false;
+  const condition =
+    typeof row.lastSeenAt === "string"
+      ? {
+          ConditionExpression: "lastSeenAt = :seen",
+          ExpressionAttributeValues: { ":seen": row.lastSeenAt },
+        }
+      : { ConditionExpression: "attribute_exists(SK) AND attribute_not_exists(lastSeenAt)" };
+  try {
+    await ddbDoc.send(
+      new DeleteCommand({
+        TableName: tableName,
+        Key: { PK: bookUserPk(userId), SK: row.SK },
+        ...condition,
+      })
+    );
+    return true;
+  } catch (error) {
+    const name = (error as { name?: unknown } | null)?.name;
+    if (name === "ConditionalCheckFailedException") return false;
+    throw error;
+  }
+}

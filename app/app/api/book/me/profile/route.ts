@@ -22,6 +22,11 @@ import {
 import { resolveLocation } from "@/app/app/api/book/_lib/location";
 import { nowIso } from "@/app/app/api/book/_lib/keys";
 import { LEGAL_TERMS_VERSION } from "@/lib/legal-entity";
+import {
+  carryForwardConsent,
+  onboardingTermsStamp,
+} from "@/app/app/api/book/_lib/terms-consent-core";
+import { assertDisplayNameAllowed } from "@/app/app/api/book/_lib/display-name-core";
 import { resolveBookIdentity } from "@/app/app/api/book/_lib/identity";
 import { inferLocationFromHeaders } from "@/app/app/api/book/_lib/location";
 import { applyDeviceIdCookie, getOrCreateDeviceId, recordRiskSignals } from "@/app/app/api/book/_lib/abuse";
@@ -347,32 +352,44 @@ export async function PATCH(req: Request) {
 
     const sanitizedIncoming = sanitizeProfile(incomingProfile);
 
+    // OD-20: every display name written here passes the server-side filter
+    // (web and native alike). A rejected name is 400 display_name_rejected with
+    // a generic message, before anything is written.
+    if (typeof sanitizedIncoming.displayName === "string") {
+      assertDisplayNameAllowed(sanitizedIncoming.displayName);
+    }
+
     // The merge re-runs on a concurrent write, so it only computes; the side
     // effects below use the values from the attempt that was saved.
     let completedOnboardingNow = false;
     const saved = await updateUserProfileItem(tableName, user.sub, (stored) => {
       const previousProfile = sanitizeProfile(stored);
-      const profile: Record<string, unknown> = {
-        ...previousProfile,
-        ...sanitizedIncoming,
-      };
+
+      // Terms / Code of Conduct acceptance is server-authoritative.
+      // sanitizeProfile drops unknown stored keys (conduct included) and client
+      // input for these fields, so all four are carried forward explicitly from
+      // the stored profile; client-supplied values are ignored.
+      const profile: Record<string, unknown> = carryForwardConsent(
+        { ...previousProfile, ...sanitizedIncoming },
+        stored
+      );
 
       completedOnboardingNow =
         previousProfile.onboardingCompleted !== true && profile.onboardingCompleted === true;
 
-      // Terms/Privacy acceptance is server-authoritative. sanitizeProfile strips
-      // these fields from client input, so we carry forward any prior recorded
-      // consent from the stored profile, and stamp it the first time onboarding
-      // completes (the signup gate required acceptance before reaching the app).
-      if (typeof stored.termsAcceptedAt === "string") {
-        profile.termsAcceptedAt = stored.termsAcceptedAt;
-        if (typeof stored.termsVersion === "string") {
-          profile.termsVersion = stored.termsVersion;
-        }
-      }
-      if (completedOnboardingNow && !profile.termsAcceptedAt) {
-        profile.termsAcceptedAt = nowIso();
-        profile.termsVersion = LEGAL_TERMS_VERSION;
+      // The first onboarding completion stamps Terms acceptance only for a cookie
+      // (web) session, whose sign-up page shows the Terms, and only when none is
+      // recorded. A Bearer-only (native) request never stamps; it records
+      // acceptance through POST /book/me/terms. Conduct is never stamped here.
+      if (completedOnboardingNow) {
+        const stamp = onboardingTermsStamp({
+          authorizationHeader: req.headers.get("authorization"),
+          cookieHeader: req.headers.get("cookie"),
+          storedProfile: stored,
+          now: nowIso(),
+          currentVersion: LEGAL_TERMS_VERSION,
+        });
+        if (stamp) Object.assign(profile, stamp);
       }
       return profile;
     });

@@ -1,8 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  buildAppleAppSiteAssociation,
-  resolveAppleAppId,
-} from "@/app/_lib/apple-app-site-association";
+import { resolveAppleAppSiteAssociation } from "@/app/_lib/apple-app-site-association";
 
 export const runtime = "nodejs";
 // Read the Team ID from Lambda env at request time (see docs/ENVIRONMENT.md);
@@ -20,8 +17,8 @@ export const dynamic = "force-dynamic";
  * `getServerEnv` lives in a `server-only` module, which throws when imported from a
  * non-server runtime (e.g. the `tsx --test` unit runner). It is therefore imported
  * dynamically and, if unavailable, we fall back to reading `process.env` directly —
- * identical behaviour to `resolveAppleAppId()`'s default, and what the route tests
- * exercise.
+ * identical behaviour to `resolveAppleAppSiteAssociation()`'s default, and what the
+ * route tests exercise.
  */
 async function resolveAppleIdentifiers(): Promise<{
   teamId?: string | undefined;
@@ -54,18 +51,31 @@ async function resolveAppleIdentifiers(): Promise<{
  *   • Cacheable — Apple caches aggressively; a public max-age lets CloudFront and
  *     Apple's CDN cache it without preventing a same-day rotation from landing.
  *
+ * FAIL CLOSED (CL-056): the document is served only when `IOS_APP_TEAM_ID` is a
+ * valid 10-character Team ID and the bundle id is well formed. Otherwise this is
+ * a 404 with `cache-control: no-store` and a body that carries neither `applinks`
+ * nor `webcredentials`, so no placeholder ever claims links, and Apple picks up a
+ * later fix on its next fetch instead of caching the miss.
+ *
  * The document itself is built by the pure, unit-tested core module. This route
- * only resolves the app id from env and serializes.
+ * only resolves the identifiers and serializes.
  */
 export async function GET(): Promise<NextResponse> {
   const { teamId, bundleId } = await resolveAppleIdentifiers();
-  // resolveAppleAppId keeps its documented placeholder/default fallbacks when
-  // either value is unset.
-  const appId = resolveAppleAppId({
+  const body = resolveAppleAppSiteAssociation({
     IOS_APP_TEAM_ID: teamId,
     IOS_APP_BUNDLE_ID: bundleId,
   });
-  const body = buildAppleAppSiteAssociation(appId);
+
+  if (body === null) {
+    return new NextResponse("Not Found", {
+      status: 404,
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+      },
+    });
+  }
 
   return NextResponse.json(body, {
     status: 200,
