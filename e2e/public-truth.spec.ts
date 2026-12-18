@@ -157,7 +157,9 @@ async function expectStartLabels(page: Page): Promise<void> {
   // The hero's start button is "Start free".
   await expect(page.locator("#hero").getByRole("link", { name: /^start free/i })).toHaveCount(1);
 
-  for (const path of ["/pricing", "/books", "/contact", "/legal"]) {
+  // /legal is not listed: its plain legal chrome has no start or dashboard link
+  // (W4-BE-FOLLOWUPS V2-01; e2e/smoke.spec.ts "plain legal chrome" pins it).
+  for (const path of ["/pricing", "/books", "/contact"]) {
     await page.goto(path);
     await page.waitForTimeout(800);
     const names = await startLinkNames(page);

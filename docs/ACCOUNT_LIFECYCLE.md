@@ -24,7 +24,7 @@ Every transition also appends an **immutable audit row** (`setAccountStatus` wri
 - `deactivated` → **auto-reactivates** (a valid token means the user signed back in) then proceeds. Consistent with the page guard `app/_lib/require-dashboard-access.ts`.
 - `active` / no record → proceeds.
 - **Dev bypass** short-circuits (no status read).
-- **Fail-open**: a DynamoDB read error logs `account_status_gate_error` and allows the request — a status-store outage must not lock out all users.
+- **Fail-open, except recently seen deletions** (accepted risk, OD-06): when the status read fails (for example a DynamoDB outage), the request is **allowed** and `account_status_gate_error` is logged — a status-store outage must not lock out all users. The one exception: an account that *this server process* read as `deleted` within the last 5 minutes (`KNOWN_DELETED_TTL_MS = 5 * 60 * 1000`, `account-guard.ts:49`; a per-process, in-memory cache) fails **closed** with `403 account_deleted` and logs `account_status_gate_fail_closed`. A later successful read of a non-deleted status clears that entry. **Residual risk:** during a status-store outage, a deleted account can still reach mutating routes on any process that has not read it as deleted in the last 5 minutes (a cold Lambda, another instance, or a deletion older than the window). The owner accepted this risk for v1 (OD-06); the behaviour is not changed, only documented. Pinned by `app/app/api/book/_lib/account-guard.test.ts`: `:104` (a read error fails open for a user never seen as deleted), `:113` (a read error fails closed for a recently deleted user) and `:128` (a non-deleted read clears the cache, so a later error fails open again).
 
 The decision is factored into a pure `decideAccountAccess(status)` for unit testing.
 
@@ -57,9 +57,10 @@ Non-book `auth/session` and `me` already degrade gracefully and are left as-is. 
   1. main partition `BOOKUSER#<userId>` (all personal data)
   2. derived `QUIZATTEMPT#<userId>#…` partitions
   3. analytics partition `USER#<userId>` (snapshot + events)
-  4. Stripe customer object + reverse map
-  5. Cognito user (resolve `Username` by `sub` filter → `AdminDeleteUser`)
-  Stripe/Cognito steps are best-effort: a failure is recorded as an ops-failure (+ CloudWatch metric) and surfaced in the returned summary's `residualWarnings`, never hidden. A permanent record is written to `BOOKERASURE#LOG` (outside the deleted user partition).
+  4. spoken-name greeting clips in the content bucket (`book-content/audio-segments/names/<userId>-<timeOfDay>.…mp3`, the "Good evening, <name>." audio; `erasure-greeting-audio.ts`). The bucket is versioned, so every stored version and delete marker is deleted by version id rather than leaving the audio as a hidden old version. Only the admin role holds the delete and list-versions rights this needs, limited to that prefix.
+  5. Stripe customer object + reverse map
+  6. Cognito user (resolve `Username` by `sub` filter → `AdminDeleteUser`)
+  Stripe/Cognito steps are best-effort: a failure is recorded as an ops-failure (+ CloudWatch metric) and surfaced in the returned summary's `residualWarnings`, never hidden. The greeting-clip step is best-effort too: a storage error or its 10-second limit adds a `residualWarnings` entry naming the error only (never the user id or clip name), marks the erasure `partial` (which raises the ops metric), and the erasure continues; running the erasure again retries it. A soft delete keeps the clips, like the rest of the account's data. A permanent record is written to `BOOKERASURE#LOG` (outside the deleted user partition).
   - **Known residuals** (no `userId` GSI in the single-table design): risk/fraud events keyed by device fingerprint, and any referral-code reverse index, are **not** auto-erased.
 
 ## Operational alerting (Stripe / erasure failures)

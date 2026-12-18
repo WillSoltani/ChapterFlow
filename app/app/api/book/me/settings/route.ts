@@ -17,49 +17,13 @@ import {
   getUserSettingsItem,
   updateUserSettingsItem,
 } from "@/app/app/api/book/_lib/repo";
+import {
+  isRecord,
+  settingsPatchFromBody,
+  validateSettingsPatch,
+} from "@/app/app/api/book/_lib/settings-patch-core";
 
 export const runtime = "nodejs";
-
-const ALLOWED_SETTINGS_KEYS = new Set([
-  "reading",
-  "learning",
-  "goals",
-  "notifications",
-  "library",
-  "appearance",
-  "accessibility",
-  "privacy",
-  "extended",
-  "whatsNewSeenAt",
-  // SET-1: canonical top-level mirror of settings.extended.learningMode. The
-  // IP-economy reads (quiz/check/submit/audio) read this key; the PATCH handler
-  // mirrors extended.learningMode → here on every save. See docs/audit-fixes/SET-1.md.
-  "learningMode",
-]);
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
-}
-
-const VALID_NOTIFICATION_KEYS = new Set([
-  // Server-canonical keys (read by Lambda nudge handlers)
-  "channels", "readingReminderEnabled", "reminderTimeLocal", "reminderTimezone",
-  "streakReminderEnabled", "badgeCelebrationEnabled", "achievementAlertsEnabled",
-  "weeklyDigestEnabled", "welcomeBackEnabled",
-  // Client preference keys (not read by Lambda, but legitimate user prefs)
-  "notificationsEnabled", "reminderSchedule", "customReminderDays",
-  "quietHoursStart", "quietHoursEnd", "chapterUnlockedNotification",
-  "reminderToneStyle", "productUpdates", "promotionalEmail",
-]);
-
-function validateNotificationPreferences(value: unknown): void {
-  if (!isRecord(value)) return;
-  for (const key of Object.keys(value)) {
-    if (!VALID_NOTIFICATION_KEYS.has(key)) {
-      throw new BookApiError(400, "invalid_notification_prefs", `Unknown notification preference key: ${key}`);
-    }
-  }
-}
 
 function mergeSettings(
   existing: Record<string, unknown>,
@@ -103,31 +67,19 @@ export async function PATCH(req: Request) {
     }
 
     const body = requireBodyObject(bodyRaw);
-    const settings =
-      body.settings && typeof body.settings === "object" && !Array.isArray(body.settings)
-        ? (body.settings as Record<string, unknown>)
-        : body;
+    const settings = settingsPatchFromBody(body);
 
-    // Reject unknown top-level keys to prevent arbitrary data injection
-    for (const key of Object.keys(settings)) {
-      if (!ALLOWED_SETTINGS_KEYS.has(key)) {
-        throw new BookApiError(
-          400,
-          "invalid_settings_key",
-          `Unknown settings key: ${key}`,
-        );
-      }
-    }
+    // Key allowlists and typed values (top-level keys, notifications incl. the
+    // native quiet-hours/marketing-push additions, privacy.publicProfile). The
+    // same function runs every registered settings.patch fixture in
+    // settings-patch-core.test.ts. It throws before any write.
+    validateSettingsPatch(settings);
 
     // Cap every string VALUE anywhere in the settings tree. The key allowlist
     // above bounds the shape but not the size — without this, a caller could
     // Put an arbitrarily large string under a legitimate key (e.g.
     // reading.* / appearance.*) and blow the DynamoDB item. (#8)
     assertWithinSizeLimits(settings, SETTINGS_VALUE_MAX_CHARS, "settings");
-
-    if (settings.notifications !== undefined) {
-      validateNotificationPreferences(settings.notifications);
-    }
 
     // SET-1: learningMode drives the Insight-Point economy (CHAPTER_FP /
     // LOOP_COMPLETE_IP) and the quiz depth/threshold, read server-side from

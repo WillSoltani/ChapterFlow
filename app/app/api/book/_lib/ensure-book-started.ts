@@ -17,7 +17,10 @@ import {
 } from "@/app/app/api/book/_lib/abuse";
 import { readClientIp } from "@/app/app/api/book/_lib/client-ip";
 import { BookApiError } from "@/app/app/api/book/_lib/errors";
-import { resolveSeededProgress } from "@/app/app/api/book/_lib/ensure-book-started-core";
+import {
+  decideReadOnlyBookAccess,
+  resolveSeededProgress,
+} from "@/app/app/api/book/_lib/ensure-book-started-core";
 import {
   awardFlowPoints,
   getUserReferralClaim,
@@ -440,6 +443,48 @@ export async function ensureUserBookStarted(params: {
     issuedDeviceId,
     deviceId: riskDeviceId,
   };
+}
+
+/**
+ * The read-only access check behind chapter/quiz `?prefetch=1` (W1-BE-NOTEBOOK;
+ * CR2-unaudited-surfaces-and-residual-contract-05).
+ *
+ * It only READS the catalog row, the published version row, the entitlement
+ * and the progress row, then applies the pure `decideReadOnlyBookAccess`. It
+ * never calls ensureUserBookStarted and has no write: no progress create or
+ * touch, no free-slot reservation, no risk signal, no flow points, no referral
+ * activation and no device cookie. A refusal is thrown as the decided
+ * BookApiError (404 book_not_found / book_version_not_found, 403
+ * book_not_started / book_not_unlocked / chapter_locked); it is never a 402.
+ */
+export async function assertReadOnlyBookAccess(params: {
+  tableName: string;
+  userId: string;
+  bookId: string;
+  chapterNumber: number;
+}): Promise<void> {
+  const { tableName, userId, bookId, chapterNumber } = params;
+  const catalog = await getCatalogBook(tableName, bookId);
+  const publishedVersion =
+    catalog?.status === "PUBLISHED" ? catalog.currentPublishedVersion : undefined;
+  const [version, entitlement, progress] = await Promise.all([
+    publishedVersion
+      ? getBookVersion(tableName, bookId, publishedVersion)
+      : Promise.resolve(null),
+    getUserEntitlement(tableName, userId),
+    getUserProgress(tableName, userId, bookId),
+  ]);
+  const decision = decideReadOnlyBookAccess({
+    bookId,
+    chapterNumber,
+    catalog,
+    versionExists: Boolean(version),
+    entitlement,
+    progress,
+  });
+  if (decision.kind === "refused") {
+    throw new BookApiError(decision.status, decision.code, decision.message);
+  }
 }
 
 export function applyStartDeviceCookie<T>(

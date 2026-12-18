@@ -1,13 +1,19 @@
 /**
- * FSRS-5 (Free Spaced Repetition Scheduler) implementation.
+ * FSRS-style spaced repetition scheduler.
  *
  * Based on the open-source FSRS algorithm by Jarrett Ye.
  * See: https://github.com/open-spaced-repetition/fsrs4anki
+ *
+ * Deliberately a simplification of the reference FSRS: the difficulty update has
+ * no linear damping and there is no same-day (short-term) stability. It uses a
+ * 19-element default weight vector. A faithful port of the current reference
+ * revision is post-launch work (OD-40); until then nothing may label this
+ * scheduler with a reference version number.
  */
 
 import type { FSRSCardState, FSRSRating } from "./types";
 
-// ── Default FSRS-5 Parameters ────────────────────────────────────────────────
+// ── Default FSRS Parameters ────────────────────────────────────────────────
 
 // `as const` tuple: fixed 19-element weight vector. Literal-index reads below
 // (DEFAULT_W[4]..DEFAULT_W[16]) are provably in-bounds and stay non-undefined
@@ -181,7 +187,7 @@ export function scheduleCard(
     const r = retrievability(elapsedDays, card.stability);
 
     if (rating === 1) {
-      // FSRS-5 invariant: a lapse must NEVER increase stability. The raw
+      // FSRS-style invariant: a lapse must NEVER increase stability. The raw
       // forget-stability formula can exceed the pre-lapse stability for
       // low-difficulty, low-stability cards reviewed well overdue (low r),
       // which would schedule a just-failed card FURTHER out. Clamp to the

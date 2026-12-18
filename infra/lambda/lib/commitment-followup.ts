@@ -10,6 +10,7 @@ import { commitmentFollowupEmail } from "./email-templates/commitment-followup";
 import { sendCompliantEmail, type EmailConfig } from "./email-compliance";
 import { emailChannelConsented } from "./email-consent";
 import { REMINDER_CONCURRENCY, runWithConcurrency } from "./concurrency";
+import type { CronPushSink } from "./cron-push";
 
 // Scanned BOOK_USER_SETTINGS rows the cron already has in memory — reused here so
 // this handler doesn't trigger a second full-table scan. We only read `channels.email`
@@ -76,6 +77,7 @@ export async function processCommitmentFollowup(
   tableName: string,
   config: EmailConfig,
   userItems: UserSettings[],
+  push?: CronPushSink,
 ): Promise<{ sent: number; skipped: number; errors: number }> {
   const nowMs = Date.now();
 
@@ -182,6 +184,9 @@ export async function processCommitmentFollowup(
         const notifId = crypto.randomUUID();
         const planPreview =
           c.ifThenPlan.length > 90 ? `${c.ifThenPlan.slice(0, 87)}...` : c.ifThenPlan;
+        const title = "How did it go?";
+        const body = `Time to reflect on the action you committed to: "${planPreview}"`;
+        const metadata = { commitmentId: c.commitmentId, bookId: c.bookId };
 
         // (B) In-app notification — the guaranteed channel. metadata.commitmentId
         // drives the NotificationBell deep-link to the exact dashboard check-in.
@@ -197,11 +202,11 @@ export async function processCommitmentFollowup(
               userId,
               notificationId: notifId,
               type: "commitment_followup",
-              title: "How did it go?",
-              body: `Time to reflect on the action you committed to: "${planPreview}"`,
+              title,
+              body,
               channel: "in_app",
               readAt: null,
-              metadata: { commitmentId: c.commitmentId, bookId: c.bookId },
+              metadata,
               createdAt: now,
             },
           }),
@@ -218,6 +223,17 @@ export async function processCommitmentFollowup(
         );
 
         sent++;
+
+        // Push the same nudge (claimed at (A), in-app row written at (B) in this
+        // pass, so a retry cannot push it twice). Shared gate + payload builder
+        // via cron-push; commitment_followup is in the iOS local-type set, so it
+        // reaches web rows only. Never throws.
+        await push?.push({
+          pk: item.PK,
+          settings: item.settings,
+          notification: { type: "commitment_followup", title, body, metadata },
+          inAppRowWritten: true,
+        });
 
         // Best-effort email (second channel). A send failure is logged, not retried:
         // the in-app notification already counts as the delivered nudge.

@@ -98,10 +98,17 @@ export async function addReadingDayActivity(
     dayKey: string;
     deltaMs: number;
     occurredAt?: string;
+    /**
+     * The IANA zone that bucketed this increment into `dayKey`
+     * (W2-BE-READING-DAY). SET on every increment, so the row records the zone
+     * of its latest increment. Rows written before the change have none.
+     */
+    timezone?: string;
   }
 ): Promise<BookUserReadingDayItem> {
   const safeDelta = Math.max(0, Math.round(params.deltaMs));
   const now = params.occurredAt || nowIso();
+  const timezone = params.timezone;
   const res = await ddbDoc.send(
     new UpdateCommand({
       TableName: tableName,
@@ -110,7 +117,12 @@ export async function addReadingDayActivity(
         SK: readingDaySk(params.dayKey),
       },
       UpdateExpression:
-        "SET entity = :entity, userId = :userId, dayKey = :dayKey, updatedAt = :updatedAt, lastActivityAt = :lastActivityAt ADD totalActiveMs :delta",
+        timezone === undefined
+          ? "SET entity = :entity, userId = :userId, dayKey = :dayKey, updatedAt = :updatedAt, lastActivityAt = :lastActivityAt ADD totalActiveMs :delta"
+          : "SET entity = :entity, userId = :userId, dayKey = :dayKey, updatedAt = :updatedAt, lastActivityAt = :lastActivityAt, #timezone = :timezone ADD totalActiveMs :delta",
+      ...(timezone === undefined
+        ? {}
+        : { ExpressionAttributeNames: { "#timezone": "timezone" } }),
       ExpressionAttributeValues: {
         ":entity": "BOOK_USER_READING_DAY",
         ":userId": params.userId,
@@ -118,17 +130,20 @@ export async function addReadingDayActivity(
         ":updatedAt": now,
         ":lastActivityAt": now,
         ":delta": safeDelta,
+        ...(timezone === undefined ? {} : { ":timezone": timezone }),
       },
       ReturnValues: "ALL_NEW",
     })
   );
   const item = res.Attributes ?? {};
+  const storedTimezone = readStr(item.timezone) ?? timezone;
   return {
     userId: params.userId,
     dayKey: params.dayKey,
     totalActiveMs: readNum(item.totalActiveMs) ?? safeDelta,
     updatedAt: readStr(item.updatedAt) || now,
     lastActivityAt: readStr(item.lastActivityAt) || now,
+    ...(storedTimezone === undefined ? {} : { timezone: storedTimezone }),
   };
 }
 
@@ -149,12 +164,16 @@ export async function listReadingDays(
     .map((item) => {
       const dayKey = readStr(item.dayKey);
       if (!dayKey) return null;
+      // `timezone` only when the row has one: rows written before
+      // W2-BE-READING-DAY are returned exactly as before.
+      const timezone = readStr(item.timezone);
       return {
         userId,
         dayKey,
         totalActiveMs: readNum(item.totalActiveMs) ?? 0,
         updatedAt: readStr(item.updatedAt) || "",
         lastActivityAt: readStr(item.lastActivityAt),
+        ...(timezone === undefined ? {} : { timezone }),
       } satisfies BookUserReadingDayItem;
     });
   return items.filter((item): item is BookUserReadingDayItem => item !== null);

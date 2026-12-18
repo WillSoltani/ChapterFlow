@@ -47,6 +47,11 @@ for account-deletion vs erasure mechanics see
 | Risk / fraud events (`BOOK_RISK_EVENT`) | app table | **Retained — fraud** | Indefinite | Abuse/fraud investigation. Period is an owner/counsel decision. Reachable by erasure via #4 reverse-pointers. |
 | Account-status changes (`BOOK_ACCOUNT_STATUS_CHANGE`) | app table | **Retained — compliance** | Indefinite (within user partition) | Immutable account-lifecycle audit; swept by erasure with the rest of the user partition. |
 | Erasure audit log (`BOOK_ERASURE_LOG`) | app table | **Retained — compliance** | Indefinite | Permanent proof an erasure occurred (HMAC of the sub, no plaintext identifier — #4b). Lives **outside** the user partition so it survives erasure. |
+| Moderation reports (`BOOK_MODERATION_REPORT`) | app table | **365 days** | **DynamoDB TTL** | User-filed safety reports. Keyed **outside** the reporter's partition (`BOOKMODERATION#QUEUE#<STATUS>`), so a reporter erasing their account does **not** delete them — see the policy note below. Written by `moderation-repo.ts`. |
+| Moderation report locator (`BOOK_MODERATION_REPORT_LOOKUP`) | app table | **365 days** | **DynamoDB TTL** | reportId → (status, createdAt) pointer used by the admin PATCH. Same period as the report it points at, pinned by `keys.retention.test.ts`. |
+| Daily report counter (`BOOK_MODERATION_REPORT_COUNT`) | app table | 3 days | **DynamoDB TTL** (writer-set) | Rate-limit counter; ttl set by `enforceDailyUserLimit`, same class as `BOOK_EXPORT_COUNT`. |
+| User blocks (`BOOK_USER_BLOCK`) | app table | Account lifetime | On-request erasure | A block is durable and carries **no** ttl — a safety block that silently lapsed would be worse than one never placed. Stored in the **blocker's** partition (`BLOCK#<blockedUserId>`), so the erasure partition sweep removes the blocks that account placed. |
+| Spoken-name greeting clips (`book-content/audio-segments/names/`) | content bucket (S3) | Account lifetime | On-request erasure | Generated on first listen; hold the reader's spoken display name and are keyed by the user id. Erasure deletes every stored version ([`erasure-greeting-audio.ts`](../app/app/api/book/_lib/erasure-greeting-audio.ts)). Kept on soft delete. |
 | Core user data — entitlement, progress, profile, settings, book/chapter state, quiz state, notes, FSRS cards | app table | Account lifetime | On-request erasure | Retained while the account is active, deactivated, **or deleted** — account deletion is a soft status flip (`setAccountStatus → "deleted"`) that preserves this data and only makes the account non-functional. It is removed **only** by on-request erasure ([`account-erasure.ts`](../app/app/api/book/_lib/account-erasure.ts)), never by the delete action itself. |
 
 ## TTL defaults summary
@@ -58,6 +63,50 @@ for account-deletion vs erasure mechanics see
 | Share events | 18 months | yes |
 | Billing/tax (refunds, disputes) | retained (legal/tax) — period TBD by counsel | **requires legal confirmation** |
 | Risk/fraud events | retained (fraud) — period TBD by owner | **requires owner confirmation** |
+| Moderation reports | **365 days** | yes — see the policy note below |
+| User blocks | no expiry (account lifetime) | yes |
+
+In-app notification rows (`BOOK_USER_NOTIFICATION`) now hold the human actor's
+opaque Cognito sub (`actorUserId`) when one caused the notification, so a block
+can find and remove that actor's rows from the recipient's inbox
+(CR1-ungated-branch-review-12); rows written before this change carry no
+`actorUserId` and are therefore invisible to that cleanup — a disclosed limit,
+never guessed at.
+
+## Policy note — moderation reports and account erasure (WP-BE-MODERATION-01)
+
+This is a **default, chosen under owner delegation, and it is reversible.** It is
+recorded here because it is a real privacy trade-off, not an implementation
+detail.
+
+**The default:** a moderation report is retained for **365 days** on a DynamoDB
+TTL and is **NOT deleted when the REPORTER erases their account.**
+
+**Why:** a report is evidence held for the safety of the person reported *on* and
+for the operator who has to act on it. If reports lived in the reporter's
+partition, the erasure sweep would delete them, and erasing an account would
+become a way to withdraw the evidence against someone — including one's own
+retaliation reports. The lawful basis relied on is abuse prevention / the
+legitimate interest in operating a safe service, not consent, which is why an
+erasure request does not reach it.
+
+**What it costs:** a report retains the reporter's user id for up to a year after
+they have asked to be forgotten. Nothing else about them is kept, and the report
+is unreachable from any user-facing route (`/book/admin/moderation/reports` is
+admin-only).
+
+**How to reverse it:** the period lives in one constant,
+`RETENTION_DAYS_MODERATION_REPORT` in `app/app/api/book/_lib/keys.ts`, and is
+pinned by `keys.retention.test.ts`. To make reports erasable with the reporter
+instead, write an erasure reverse-pointer at report-creation time (the `#4a`
+pattern in `erasure-pointers-core.ts`) — `account-erasure.ts` documents, at the
+residual-warnings block, exactly why one is deliberately absent today.
+
+**Blocks are the opposite case, and deliberately so.** A block placed *by* an
+account is erased with that account's partition. A block placed *against* it is
+not: that row lives in someone else's partition, holds only an opaque Cognito
+sub, and is what keeps *their* block working. Both behaviours are pinned in
+`erasure-pointers-core.test.ts`.
 
 ## Deploy note
 

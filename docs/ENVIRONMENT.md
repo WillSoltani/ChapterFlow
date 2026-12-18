@@ -104,6 +104,8 @@ if a caller supplies them.
 | `BOOK_STRIPE_PRICE_ID_ANNUAL` | O | secret | Annual price id (if offered). |
 | `BOOK_STRIPE_PRICE_ID_ANNUAL_UPFRONT` | O | secret | Annual-upfront price id (if offered). |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | O | secret | Client publishable key. **Caveat:** as a `NEXT_PUBLIC_*` var it is inlined at **build**; it is currently passed on the `cdk deploy` step (after `open-next build`), so confirm it is present during the build if you rely on client-side inlining. |
+| `APPLE_IAP_ENFORCE_PUSH_CONFIG` | O (prod only; set it with the OD-04 keys) | GitHub environment variable → CDK step env (read at synth, not forwarded to the server) | Exact `1` makes `assertAppleIapDeploymentConfig` fail a **prod** frontend deploy, before any AWS change, when any of `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_AUTH_KEY`, `APNS_BUNDLE_ID` or `IOS_APP_TEAM_ID` is empty. Unset or `0`: a prod deploy still proceeds and prints a warning with issue codes (for example `E_APNS_KEY_ID_MISSING`), never a value. Any other value fails a prod deploy (`E_APPLE_IAP_ENFORCE_PUSH_CONFIG_INVALID`). Dev and staging never block on it. The presence check reads the same-named secrets of the GitHub environment that `sync-runtime-secrets.yml` syncs, not SSM, so a parameter created some other way does not count. |
+| `APPLE_PUSH_CONFIG_MISSING` | generated; do not configure manually | CI-derived GitHub job env → CDK step env | Comma-separated **names** (never values) of the empty `APNS_*` secrets, written by the "Report Apple push configuration presence" step of `_deploy-app.yml`. It exists because the CDK step must not receive the APNs secrets (`runtime-secrets-sync.test.ts` pins that). When defined, even as empty, it is the source of truth for the APNs set; when undefined (a local synth), the check reads `APNS_*` directly and so reports all four missing under the opt-in. |
 | `APPLE_ISSUER_ID` | R (SIWA) | secret | Apple Developer **Team ID** — the `iss` of the Apple client-secret JWT. Shared by B3 (Apple IAP) and B8 (revoke-on-delete). |
 | `APPLE_BUNDLE_ID` | R (SIWA) | secret | Services ID / bundle id used as the Apple OAuth **client** (`sub`/`client_id`). |
 | `APPLE_KEY_ID` | R (SIWA) | secret | Key id of the `.p8` private key (JWT header `kid`). |
@@ -137,7 +139,9 @@ the manual **Sync runtime secrets to SSM** workflow
 parameters that do not exist yet and never changes an existing value. After
 changing one of these secrets in the GitHub environment, run it with mode
 `overwrite`. Then redeploy the app, because running servers keep the values
-they read at start.
+they read at start. The same workflow also copies the five optional `APNS_*`
+names (see their rows below): an empty one is not synced, and rotating one also
+needs mode `overwrite`.
 
 | Variable | Req | Source | Purpose |
 |---|---|---|---|
@@ -148,12 +152,13 @@ they read at start.
 | `ELEVENLABS_API_KEY` | O | ssm (SecureString) | Chapter audio / TTS narration. It remains lazy and optional; audio routes fail locally when it is absent. |
 | `VAPID_PUBLIC_KEY` | R (web push) | ssm | Web-push public VAPID key. Push routes throw "VAPID keys not configured" without it. |
 | `VAPID_PRIVATE_KEY` | R (web push) | ssm (SecureString) | Web-push private VAPID key. |
-| `APNS_KEY_ID` | R (iOS push) | ssm | Apple Push (APNs) token-auth `.p8` **Key ID** (10 chars) → provider-JWT `kid`. |
-| `APNS_TEAM_ID` | R (iOS push) | ssm | Apple Developer **Team ID** (10 chars) → provider-JWT `iss`. |
-| `APNS_AUTH_KEY` | R (iOS push) | ssm (SecureString) | The APNs `.p8` private key **PEM** (PKCS#8). Literal `\n` escapes are accepted and unescaped at load. Signs the ES256 provider JWT (`jose`). All four `APNS_*` must be set or iOS push is a best-effort no-op (`sendApnsNotification` returns `apns_not_configured`); web-push + registration keep working. |
-| `APNS_BUNDLE_ID` | R (iOS push) | ssm | The iOS app bundle id → APNs `apns-topic` header. |
-| `APNS_HOST` | O | ssm | APNs host override. Default `api.push.apple.com` (production); set `api.sandbox.push.apple.com` for debug/TestFlight builds signed with a sandbox APS entitlement. |
+| `APNS_KEY_ID` | R (iOS push) | ssm (SecureString) | Apple Push (APNs) token-auth `.p8` **Key ID** (10 chars) → provider-JWT `kid`. Provisioned by `sync-runtime-secrets.yml` from the same-named secret of the GitHub environment (optional there: an empty secret is warned "not synced" and leaves any existing parameter unchanged). The hourly reminder cron reads the same `/chapterflow/<env>/` parameter (its `SSM_PARAMETER_PREFIX`), so one sync serves both. |
+| `APNS_TEAM_ID` | R (iOS push) | ssm (SecureString) | Apple Developer **Team ID** (10 chars) → provider-JWT `iss`. Provisioned by `sync-runtime-secrets.yml` from the same-named secret of the GitHub environment (optional there: an empty secret is warned "not synced" and leaves any existing parameter unchanged). The reminder cron reads the same parameter. |
+| `APNS_AUTH_KEY` | R (iOS push) | ssm (SecureString) | The APNs `.p8` private key **PEM** (PKCS#8). Literal `\n` escapes are accepted and unescaped at load. Signs the ES256 provider JWT (`node:crypto`, `_lib/apns-transport.ts`). All four `APNS_*` credentials must be set or iOS push is a best-effort no-op (`sendApnsNotification` returns `apns_not_configured`); web-push + registration keep working. Provisioned by `sync-runtime-secrets.yml` from the same-named secret of the GitHub environment (optional there: an empty secret is warned "not synced" and leaves any existing parameter unchanged). The reminder cron reads the same parameter. |
+| `APNS_BUNDLE_ID` | R (iOS push) | ssm (SecureString) | The iOS app bundle id → APNs `apns-topic` header. Provisioned by `sync-runtime-secrets.yml` from the same-named secret of the GitHub environment (optional there: an empty secret is warned "not synced" and leaves any existing parameter unchanged). The reminder cron reads the same parameter. |
+| `APNS_HOST` | O | ssm (SecureString) | APNs host override. Default `api.push.apple.com` (production). **Leave it unset in prod**: TestFlight and App Store builds use the production APNs host. Set `api.sandbox.push.apple.com` only in a dev environment whose builds carry a sandbox (development) APS entitlement. Provisioned by `sync-runtime-secrets.yml` from the same-named secret of the GitHub environment (optional there: an empty secret is warned "not synced" and leaves any existing parameter unchanged). The reminder cron reads the same parameter. |
 | `SES_SENDER_EMAIL` | R (email) | ssm | From-address for transactional/notification email — **honored only by the app server Lambda** (`notifications-repo.ts`, via SSM). ⚠ The backend **reminder-cron Lambda ignores this param** and sends from a hardcoded `info@chapterflow.ca` (`chapterflow-backend-stack.ts`); the SES IAM identity is scoped to the `chapterflow.ca` domain. The real launch action is to **verify the sender's domain identity in SES**, not just set this param. |
+| `MODERATION_ALERT_EMAIL` | O | ssm | Recipient for the "new moderation report filed" alert (`_lib/moderation-alert.ts`, WP-BE-MODERATION-01). Falls back to `EMAIL_SUPPORT_ADDRESS`, then to `support@chapterflow.ca`, when unset. A missing parameter never blocks a deploy or a report — a skipped alert only logs `moderation_report_alert_skipped`. See [MODERATION.md](MODERATION.md)'s runbook. |
 | `BOOK_ADMIN_GROUP` | O | ssm | Cognito group that grants admin (default `admin`). |
 | `BOOK_FREE_SLOTS_DEFAULT` | O | ssm | Free-tier book slots (default `2`). |
 | `BOOK_PAYWALL_PRICE` | O | ssm | Display price string; falls back to `lib/pricing` `MONTHLY_PRICE_PER_MONTH`. |
@@ -234,27 +239,47 @@ Consumed by the App Site Association route
 [`app/.well-known/apple-app-site-association/route.ts`](../app/.well-known/apple-app-site-association/route.ts)
 (via the pure core
 [`app/_lib/apple-app-site-association.ts`](../app/_lib/apple-app-site-association.ts)),
-which serves `GET /.well-known/apple-app-site-association` as pure
-`application/json` (no redirect, cacheable). Apple fetches it from the prod apex
-to enable **Universal Links** (deep-link `/book/*`, `/pair/accept/*`, `/gift/*`,
-`/ref/*`, `/review` into the app, with the web pages as fallback) and **shared
-web credentials** (password autofill/save for the app).
+which serves `GET /.well-known/apple-app-site-association`. Apple fetches it from
+the prod hosts to enable **Universal Links** and **shared web credentials**
+(password autofill/save for the app). Universal Links open only the claimed paths
+in the app, with the web pages as fallback. The claimed paths are exactly
+`/pair/accept/*` and `/review` (the exported constant `IOS_UNIVERSAL_LINK_PATHS`).
+They are the only paths that the iOS `DeepLink` parser handles and the web also
+serves. `/book/*`, `/gift/*` and `/ref/*` are **not** claimed. Under AASA rules
+`*` crosses `/`, so `/book/*` would also claim web-only pages such as
+`/book/billing`. OD-11 removed gift redemption and cut referrals. The canonical
+table of claimed and unclaimed paths is
+[`docs/ios/UNIVERSAL-LINKS.md`](./ios/UNIVERSAL-LINKS.md), and a test pins it to
+the constant.
 
 The route builds the app identifier `"<Team ID>.<bundle id>"`. Both values are
-read from **raw `process.env` at request time** — injected into the server
-Lambda via a conditional spread in
-[`infra/bin/app.ts`](../infra/bin/app.ts) `serverEnv` (§3.B pattern). Both are
-**optional**: when unset the route still serves a structurally-valid document
-using the placeholder Team ID `TEAMID` and the default bundle id
-`com.chapterflow.ios`, so the shape is testable/deployable before the real Team
-ID is known. iOS only matches a real signed app against the real Team ID, so
-shipping the placeholder is harmless.
+resolved at request time through `getServerEnv`: `process.env` first, then SSM
+`${SSM_PARAMETER_PREFIX}/<KEY>`. The route **fails closed**:
+
+- It serves the document only when `IOS_APP_TEAM_ID` is exactly 10 characters
+  of `[A-Z0-9]` (surrounding whitespace is trimmed) **and** the bundle id is a
+  well-formed reverse-DNS id. Then the response is `200 application/json` with
+  `cache-control: public, max-age=3600, s-maxage=3600` and no redirect. The same
+  `appID` appears in `applinks.details[0].appID`, in `appIDs`, and as the only
+  `webcredentials.apps` entry.
+- Otherwise it returns `404` with `cache-control: no-store`, and the body carries
+  neither `applinks` nor `webcredentials`. That covers an unset or empty Team ID,
+  the old `TEAMID` placeholder, a wrong length, lowercase or other characters,
+  and a set but malformed `IOS_APP_BUNDLE_ID`. No placeholder document is ever
+  served. `no-store` lets Apple pick up the fixed file on its next fetch.
+
+So **until a valid Team ID is provisioned, no universal link opens the app**, and
+every path behaves as a normal web link. No deploy check requires the value
+today: a deploy without it succeeds, and the AASA then answers 404. Confirm the
+value is set before shipping the iOS app. Password AutoFill also needs the iOS
+entitlement `webcredentials:app.chapterflow.ca`, which the iOS app does not carry
+yet.
 
 | Variable | Req | Source | Purpose |
 |---|---|---|---|
-| `IOS_APP_TEAM_ID` | **R (for live Universal Links)** | secret (env → `serverEnv`) | The 10-char Apple Developer **Team ID** / App ID Prefix (e.g. `ABCDE12345`). Until set, the AASA file carries the placeholder `TEAMID` and no device will associate — set it before shipping the iOS app. Not secret, but supply it as a per-env value so staging/prod can differ. |
-| `IOS_APP_BUNDLE_ID` | O | env → `serverEnv` | iOS bundle identifier. Defaults to `com.chapterflow.ios`; only set to override (e.g. a beta/enterprise bundle). |
-| `NEXT_PUBLIC_IOS_APP_STORE_URL` | O | local/build | App Store URL rendered as an "Open in the App Store" CTA on the web fallback interstitials (`/pair/accept/*`, `/gift/*`, `/review`). Inlined at build (`NEXT_PUBLIC_*`); when unset the interstitials show a quiet "coming soon" line instead. |
+| `IOS_APP_TEAM_ID` | **R (for live Universal Links)** | var (secret fallback) → `serverEnv` | The 10-char Apple Developer **Team ID** / App ID Prefix (exactly `[A-Z0-9]{10}`, e.g. `ABCDE12345`). While it is unset or invalid, the AASA route answers 404 `no-store` and no device associates. Set it before shipping the iOS app. Not secret. Provisioned per GitHub environment: `_deploy-app.yml`'s CDK step passes `${{ vars.IOS_APP_TEAM_ID \|\| secrets.IOS_APP_TEAM_ID }}`, so set the environment **variable** (preferred), or a same-named secret (OD-04 has the owner supply it as a secret); the passthrough in `infra/lib/frontend-runtime-config.ts` forwards it to the server Lambda. |
+| `IOS_APP_BUNDLE_ID` | O | var (secret fallback) → `serverEnv` | iOS bundle identifier. If unset or empty, it defaults to `com.chapterflow.ios`. Set it only to override, for example for a beta or enterprise bundle. A set value must be a well-formed reverse-DNS id: two or more dot-separated labels of letters, digits and hyphens. Otherwise the AASA route answers 404 instead of falling back to the default. Provisioned like `IOS_APP_TEAM_ID`: `_deploy-app.yml` passes `${{ vars.IOS_APP_BUNDLE_ID \|\| secrets.IOS_APP_BUNDLE_ID }}`. |
+| `NEXT_PUBLIC_IOS_APP_STORE_URL` | O | local/build | App Store URL rendered as an "Open in the App Store" CTA on the app-link interstitial pages (`components/applink/AppLinkInterstitial.tsx`). Two of them are the fallbacks for the claimed paths (`/pair/accept/{code}`, `/review`). `/gift/{code}` also renders it, but it is a plain web page and is not claimed. Inlined at build (`NEXT_PUBLIC_*`). When it is unset, the interstitials show a quiet "coming soon" line instead. |
 
 ---
 

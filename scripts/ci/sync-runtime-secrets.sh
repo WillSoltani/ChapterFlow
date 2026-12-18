@@ -13,12 +13,20 @@
 # Values are never printed. On an AWS CLI failure only the error code is shown.
 # Exit codes: 0 all done, 1 at least one name failed, 2 usage error.
 #
+# REQUIRED_NAMES are the four the app refuses to boot without; OPTIONAL_NAMES is
+# the rest of FRONTEND_SSM_RUNTIME_SECRET_NAMES; APNS_OPTIONAL_NAMES is
+# APNS_SSM_RUNTIME_NAMES (infra/lib/frontend-runtime-config.ts: the APNS_* names
+# push-service.ts and the reminder cron read). An empty optional name is a
+# warning and is not synced. The lists are pinned by
+# tests/sync-runtime-secrets.test.ts and infra/lib/runtime-secrets-sync.test.ts.
+#
 # Kept bash-3.2 compatible so it also runs with the macOS system bash.
 
 set -euo pipefail
 
 REQUIRED_NAMES=(BOOK_STRIPE_SECRET_KEY BOOK_STRIPE_WEBHOOK_SECRET ANTHROPIC_API_KEY AUTH_STATE_SECRET)
 OPTIONAL_NAMES=(ELEVENLABS_API_KEY)
+APNS_OPTIONAL_NAMES=(APNS_KEY_ID APNS_TEAM_ID APNS_AUTH_KEY APNS_BUNDLE_ID APNS_HOST)
 
 usage() {
   echo "usage: SYNC_MODE=missing|overwrite $0 /chapterflow/<env>" >&2
@@ -101,6 +109,9 @@ for name in "${REQUIRED_NAMES[@]}"; do
   sync_one "$name" required
 done
 for name in "${OPTIONAL_NAMES[@]}"; do
+  sync_one "$name" optional
+done
+for name in "${APNS_OPTIONAL_NAMES[@]}"; do
   sync_one "$name" optional
 done
 

@@ -151,6 +151,10 @@ export async function POST(req: Request, { params }: Ctx) {
           body: message,
           metadata: { source: "admin_segment", segmentId, dispatchId },
           userEmail: user.email ?? undefined,
+          // A segment blast is commercial: its push reaches only users who opted
+          // in to promotional pushes (marketingPush === true). The in-app row,
+          // the email path and this route's response are unchanged.
+          promotional: true,
         });
         return "sent";
       } catch (err) {

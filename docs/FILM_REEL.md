@@ -499,7 +499,7 @@ disagreeing with the sign-in gate.
 | Pro: reading analytics | pricing | Progress shows the insights to Pro only (`isPro`, `ProInsightsPreview`) |
 | Pro: deeper depth mode, priority on requests | pricing | plan features as sold; not traced to a plan check in this pass |
 | "Export everything … as JSON, CSV, or Markdown" (every plan; not on the Pro card) | FAQ | `/app/api/book/me/export`: a signed-in user with a recent sign-in, no plan check; formats `json`, `csv`, `markdown` |
-| "FSRS-5 predicts the moment an idea is about to go dark" | Spaced review chapter | `app/app/api/book/_lib/fsrs.ts` (FSRS-5); cited in the footer |
+| "An FSRS-style model predicts the moment an idea is about to go dark" | Spaced review chapter | `app/app/api/book/_lib/fsrs.ts` (FSRS-style); cited in the footer |
 | "That small effort is the testing effect" | Quiz chapter | cited in the footer (Karpicke & Roediger, Science 2008) |
 | Search box in results (`/books?q=`) | JSON-LD SearchAction | `/books` is public (`lib/protected-surface.ts`); `useBrowseLibraryState` seeds the search from `q` |
 | Organization logo | JSON-LD | `/icon.svg` (`app/icon.svg`, the brand mark) |

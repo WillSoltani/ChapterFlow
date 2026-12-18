@@ -897,6 +897,102 @@
         "ux/2f-api",
         "chore/shared-file-approval-records"
       ]
+    },
+    {
+      "recordId": "9a072e9c2487303562b8005425c575a84120aaa0d217b92b64e161e165e70658",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/fsrs.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "b6686bf4a527022c56c813e4a418f59f23818d853b68b0040ae100bcf15cc6e8",
+      "repairedBlobSha256": "b09b6a37069cc02a1dfb7fdbeafd50601becf2a3b13901e037980a8e561478eb",
+      "evidenceRefs": [
+        "ChapterFlow-S-Tier-Plan/state/waves/OWNER_DECISIONS.md section M (2026-10-22): owner approval of the V3-04 relabel of fsrs.ts (comment-only; algorithm unchanged, fsrs.test.ts vectors green)",
+        "ChapterFlow-S-Tier-Plan/state/waves/wave-4/W4-BE-FOLLOWUPS.report.md section 5 finding 1",
+        "w4/be-followups@95e7475e8 fix(copy): label the scheduler FSRS-style, never FSRS-5 (V3-04)"
+      ]
+    },
+    {
+      "recordId": "b282093dc424e411766b9c1ac0f54d7bb4342d00196fb00c3454ad0943764065",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/apple-purchase-policy-core.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "4b4bb7b52355a8df1a25e2498965e6d060e3285900d33882fb74bf67457e9254",
+      "repairedBlobSha256": "1233194071b04adeb21f6c5e42972e495c6289e09acc11fe0c88c24ee49652d0",
+      "evidenceRefs": [
+        "ChapterFlow-S-Tier-Plan/state/waves/OWNER_DECISIONS.md S123 (e) and S124 (d): five V4-01 shared-closure records, owner approval at the W8 backend PR",
+        "W1-BE-INFRA-IAP d05af70b0 fix(iap): apply TestFlight Sandbox notifications to the TestFlightSandbox lane",
+        "ChapterFlow-S-Tier-Plan/state/waves/wave-1/W1-BE-INFRA-IAP.report.md (GATED_GREEN, head 21288764f)"
+      ]
+    },
+    {
+      "recordId": "c10e6bd9334b4a4724ad455c0d61969895d2526264de011f31382dab55f46cea",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/book-metrics-repo.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "06c28591fd9a48cd70cbff6cccba693d40349b92f9519326311678591e10ddeb",
+      "repairedBlobSha256": "8908ba3d8f3b5bbbc97b6e1803c3e307573c6f48257be3e7633459445a173e69",
+      "evidenceRefs": [
+        "ChapterFlow-S-Tier-Plan/state/waves/OWNER_DECISIONS.md S123 (e) and S124 (d): five V4-01 shared-closure records, owner approval at the W8 backend PR",
+        "W2-BE-READING-DAY 4a0ded7fd feat(reading-day): file reading minutes under the reader's own day (OD-29)",
+        "ChapterFlow-S-Tier-Plan/state/waves/wave-2/W2-BE-READING-DAY.report.md (GATED_GREEN, head 4647ae145)"
+      ]
+    },
+    {
+      "recordId": "40134f4dbef8ca04aedb72bf04bb4796ba9612ec821174b9987aaa050fd58a9b",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/keys.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": null,
+      "repairedBlobSha256": "ae7c15944ff6a3666d85f1272778697d04fc61f6e04048b3d648788b7e6d7a77",
+      "evidenceRefs": [
+        "ChapterFlow-S-Tier-Plan/state/waves/OWNER_DECISIONS.md S123 (e) and S124 (d): five V4-01 shared-closure records, owner approval at the W8 backend PR",
+        "W0-BE-MODERATION 395fd5e1b, W1-BE-NOTEBOOK 38050102d and fabe1def3: key builders for blocks, reports, notes, bookmarks, captures and reflections",
+        "W8-CONTRACT-REPIN 0ef87c954 refactor(book): CONSENT_PROFILE_KEYS and its two types moved into keys.ts (OWNER_DECISIONS S123)"
+      ]
+    },
+    {
+      "recordId": "6dfba82ce52ca6725e2eaf0580ec8fec66c3ee75e33262d5f6c1869cfd33b5dd",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/types.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "95f94f9e71c49d78dcb821fba9e55deb9b576c149b2b68c912a6d5924bc12e05",
+      "repairedBlobSha256": "df59e1cf6028d89121f7cf43abe0f971e2fadbb574a55661ae1ae6ea0b59ab64",
+      "evidenceRefs": [
+        "ChapterFlow-S-Tier-Plan/state/waves/OWNER_DECISIONS.md S123 (e) and S124 (d): five V4-01 shared-closure records, owner approval at the W8 backend PR",
+        "W0-BE-MODERATION 395fd5e1b, W1-BE-NOTEBOOK 38050102d and fabe1def3, W2-BE-READING-DAY 4a0ded7fd: item and response types for those routes",
+        "ChapterFlow-S-Tier-Plan/state/waves/wave-2/W2-BE-READING-DAY.report.md (GATED_GREEN, head 4647ae145)"
+      ]
+    },
+    {
+      "recordId": "b3c2af1bc5ba4cac22d847ba317a6873e4b5c845156b901a6518962527c790b3",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/user-profile-repo.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "77e9b49fafa7493c045ad90099768c39db855b908825e4efdca6cd20460a8885",
+      "repairedBlobSha256": "8d96c4f64e25cfe4c9f78b2b905d3e4c805fc402e41b3a72a10a9f52b05459a9",
+      "evidenceRefs": [
+        "ChapterFlow-S-Tier-Plan/state/waves/OWNER_DECISIONS.md S123 (e) and S124 (d): five V4-01 shared-closure records, owner approval at the W8 backend PR",
+        "W1-BE-PROFILE-PREFS 0dbcdba52 feat(consent): stamp Terms only for web sessions, add GET/POST /book/me/terms, filter display names",
+        "W8-CONTRACT-REPIN 0ef87c954 refactor(book): import CONSENT_PROFILE_KEYS from keys.ts (OWNER_DECISIONS S123)"
+      ]
     }
   ]
 }

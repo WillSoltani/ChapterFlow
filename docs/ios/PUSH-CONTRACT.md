@@ -93,8 +93,11 @@ Removes the row by the same hashed identifier. Response `200 { "unregistered": t
 | `apns-collapse-id` | present only for coalescing types (see table); capped at 64 bytes |
 | `authorization` | `bearer <ES256 provider JWT>` (token auth; `kid=APNS_KEY_ID`, `iss=APNS_TEAM_ID`) |
 
-Delivery errors: a `410 Unregistered` or `400 BadDeviceToken` /
-`DeviceTokenNotForTopic` marks the token expired so the caller can prune it.
+Delivery errors: only `410 Unregistered` prunes the device row (see §7).
+`400 BadDeviceToken` / `DeviceTokenNotForTopic` are logged and counted but never
+prune, so a wrong `APNS_HOST` or `APNS_BUNDLE_ID` cannot wipe every iOS
+registration. Every APNs request settles within 8 s (`APNS_REQUEST_BOUND_MS`) as
+`apns_timeout`, and its HTTP/2 session is destroyed.
 
 ---
 
@@ -148,7 +151,9 @@ Notes:
   `chapterflow://events`, `chapterflow://scenarios`).
 - **Badge count semantics:** `aps.badge` = the user's current **unread inbox
   count** (`countUnreadNotifications`), so clearing the app's inbox clears the
-  springboard badge. It is NOT a per-notification-type tally.
+  springboard badge. It is NOT a per-notification-type tally. Pushes from the
+  hourly cron carry **no** `badge` key (the cron does not count the inbox), so
+  they leave the springboard badge unchanged.
 - **Size:** the builder guarantees the serialized payload stays `< 4096` bytes by
   truncating `aps.alert.body` (the only unbounded field) with an ellipsis.
 
@@ -186,11 +191,53 @@ notification the backend creates for a push-enabled user emits the shape above.
 | `badge_earned` (journey/event) | journey advancement / event completion (`events-repo.ts`) |
 | `scenario_approved`, `scenario_rejected` | community-scenario auto/admin review |
 | `partner_nudge` | reading-partner nudge (`me/pairs/**/nudge`) |
-| `reading_reminder` | reading-reminder cron (`infra/lambda`) |
-| `streak_at_risk` | streak-at-risk cron (`infra/lambda`) |
-| `commitment_followup` | commitment-followup cron (`infra/lambda`) |
+| `reading_reminder` | reading-reminder cron (`infra/lambda`); web push only, see §7 |
+| `streak_at_risk` | streak-at-risk cron (`infra/lambda`); web push only, see §7 |
+| `commitment_followup` | commitment-followup cron (`infra/lambda`); web push only, see §7 |
+| `weekly_digest`, `welcome_back_nudge` | weekly-digest and welcome-back crons (`infra/lambda`); no per-type row in §4, so they use the fallback (`GENERAL`, `chapterflow://notifications`) |
 | `event_reminder` | seasonal-event reminder |
 
-> The cron Lambdas (`infra/lambda`) currently write the in-app + email channels
-> only; when their push channel is wired it MUST route through this same builder
-> so the emitted shape stays identical to the table above.
+> The hourly cron (`infra/lambda/reading-reminder-cron.ts` and its four nudge
+> sub-handlers) pushes every nudge it writes an in-app row for, right after that
+> write, through `infra/lambda/lib/cron-push.ts`. That module imports the SAME
+> app cores by relative path: the gate and prune rule (`push-fanout-core.ts`),
+> the APNs transport (`apns-transport.ts`) and the payload builders
+> (`push-payload-core.ts` `buildApnsPayload` / `buildWebPushPayload`). The shape
+> is identical to the tables above, pinned by `infra/lambda/lib/cron-push.test.ts`
+> ("E: ..."). The cron reads `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_AUTH_KEY`,
+> `APNS_BUNDLE_ID`, `APNS_HOST`, `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` from
+> SSM under its `SSM_PARAMETER_PREFIX`, once per run. A channel with no config is
+> skipped and counted in the run's `Push results` log line, and in-app + email
+> are unchanged.
+
+---
+
+## 7. Delivery gates (app path and cron)
+
+One core, `app/app/api/book/_lib/push-fanout-core.ts`, decides every push, for
+both `createNotification` and the cron. A push is sent to a device only when all
+of these hold:
+
+1. `settings.notifications.channels.push === true`.
+2. The notification's in-app row was written in the same pass.
+3. **Promotional opt-in:** an admin segment send (`admin/segments/<id>/notify`)
+   is promotional and needs `settings.notifications.marketingPush === true`
+   (absent means not opted in). No other notification is promotional.
+4. **Quiet hours:** suppressed while the time in `reminderTimezone` (UTC when
+   `Intl` rejects the zone) is inside `[quietHoursStart, quietHoursEnd)`,
+   wrapping midnight when start > end. In force only when
+   `quietHoursEnabled === true` and both times are `HH:MM`. An absent flag never
+   suppresses. A suppressed push is not queued or resent. The in-app row and
+   email are unaffected.
+5. **iOS local-type exclusion (cron only):** the cron never sends APNs for
+   `reading_reminder`, `streak_at_risk` or `commitment_followup`, because the iOS
+   app schedules those as local notifications
+   (`IOS_LOCALLY_SCHEDULED_NOTIFICATION_TYPES` in `infra/lambda/lib/cron-push.ts`).
+   Web rows still get them. A type added to the iOS local scheduler must be added
+   there too.
+
+**Pruning:** a device row is deleted only after that exact row's send answered
+APNs `410` or web-push `404`/`410`, and only if the row still has the
+`lastSeenAt` that was read (a device that re-registered in between survives).
+Timeouts, `BadDeviceToken`, `DeviceTokenNotForTopic` and an unconfigured channel
+never prune.
