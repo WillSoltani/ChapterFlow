@@ -1,0 +1,99 @@
+{
+  "bookId": "made-to-stick",
+  "title": "Made to Stick: Why Some Ideas Survive and Others Die",
+  "author": "Chip Heath, Dan Heath",
+  "bookType": "how-to",
+  "categories": [
+    "Communication",
+    "Business",
+    "Psychology"
+  ],
+  "tags": [
+    "messaging",
+    "storytelling",
+    "persuasion",
+    "memorability",
+    "teaching",
+    "marketing"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Simple",
+      "keys": "Find the core of your idea, then say it compactly. They give two steps in this order: first find the core, the one thing that matters most, which means cutting good points that are not the most important; then make it short enough to remember and repeat. Commander's intent is the army's plain statement of what a plan is meant to achieve, so soldiers can act rightly when the plan falls apart. The journalist's inverted pyramid puts the most important fact first, and burying the lead is the mistake of hiding it under lesser material. To fit a lot into a few words, attach the new idea to something people already know: explaining a pomelo as a big grapefruit with a thick rind borrows a schema, a ready-made picture, the listener already has. A generative analogy, like Disney calling its staff cast members, tells people how to act in situations no rule covered. They say it works because too many choices freeze people into decision paralysis and no plan survives contact with reality, so people need the core to decide by. Reversal: none. Story the author tells: Southwest's Herb Kelleher boiled the airline down to one core line: it is the low-fare airline. He showed how that line decides things with an imagined request from marketing to add a chicken Caesar salad on the Houston-to-Las Vegas flight, which is turned down unless it helps make Southwest the low-fare airline, and that one core line let any employee make such a call."
+    },
+    {
+      "number": 2,
+      "title": "Unexpected",
+      "keys": "Break the pattern your audience expects to get their attention, then open a gap in what they know to keep it. The order is surprise first, interest second. Surprise comes from breaking people's guessing machine, their running prediction of what comes next, at the point that matters for your core message. The gap theory of curiosity, from George Loewenstein, says curiosity is the discomfort of noticing a gap in our knowledge, so you open a gap and then close it. They say surprise works because it jolts us to stop and look for what went wrong in our prediction, and a known gap makes people want to fill it. Reversal: they say surprise that does not serve the core message, or that does not make sense once it is explained, is a gimmick and does not stick. Story the author tells: Nora Ephron's high school journalism teacher had students write the lead for a story about the faculty going to a conference in Sacramento, then told them the real lead was that there would be no school next Thursday. Ephron says the moment showed her that journalism is about finding the point of the facts, not just repeating them."
+    },
+    {
+      "number": 3,
+      "title": "Concrete",
+      "keys": "Turn abstract ideas into things people can see, touch and picture. Concrete means something the senses can take in, the way the fable of the fox and the sour grapes puts a vague idea into a fox, a vine and a leap. The Velcro theory of memory says memory works by hooks, and the more sensory hooks an idea has, the better it holds. Concrete language also gives experts and novices common ground, so a team can coordinate on a plain target instead of an abstract goal. They say abstraction is a luxury of expertise, and concrete ideas are easier to understand and remember. Reversal: none. Story the author tells: Jane Elliott, a third-grade teacher in Riceville, Iowa, split her class by eye color after Martin Luther King Jr. was killed and treated one group as better than the other, and her students remembered the lesson on prejudice vividly years later."
+    },
+    {
+      "number": 4,
+      "title": "Credible",
+      "keys": "Give people a reason to believe you, and where you can, let them test the claim themselves. External credibility comes from authorities and from antiauthorities, people believed because of who they are and what happened to them, such as a dying smoker speaking against smoking. Internal credibility comes from vivid details, from statistics put on a human scale, from the Sinatra test, one example so strong it proves you can handle the rest, and from testable credentials, a claim the audience can check on their own. They say detail and checkable claims make an idea believable from the inside, without depending on the speaker's rank. Reversal: none. Story the author tells: doctor Barry Marshall could not get colleagues to believe bacteria caused ulcers, so he drank a glass of the bacteria, became ill, and that helped turn the medical world toward his view."
+    },
+    {
+      "number": 5,
+      "title": "Emotional",
+      "keys": "Make people care by tying your idea to things they already care about. The Mother Teresa effect is that people are moved by one individual far more than by masses or numbers. Tools in this chapter: use associations that still carry feeling and avoid semantic stretch, where overused words lose force; appeal to self-interest, telling people what is in it for them; and appeal to identity, showing what someone like them would do. They warn against Maslow's basement, assuming others care only about base needs like money when they also care about higher things. They say analytical thinking dampens the emotional response, so numbers alone do not move people to act. Reversal: none. Story the author tells: in a study, people gave more to help Rokia, one hungry girl from Mali, than to a request built on statistics about hunger in Africa, and adding the statistics to Rokia's story lowered giving."
+    },
+    {
+      "number": 6,
+      "title": "Stories",
+      "keys": "Use stories to get people to act, and learn to spot good ones rather than invent them. Stories give simulation, knowledge of how to act, and inspiration, the motivation to act. Mental simulation works like a flight simulator: rehearsing events in the mind helps people perform them. To spot stories, they name three plots: the challenge plot, a protagonist beating the odds; the connection plot, people bridging a gap of race, class or other division; and the creativity plot, someone making a breakthrough or solving a puzzle. They say stories work because hearing one is close to living it, which prepares people to act and gives them the will to. Reversal: none. Story the author tells: Jared, a college student, lost 245 pounds eating Subway sandwiches, and once a franchisee noticed the story and Subway ran ads with it, sales rose."
+    }
+  ],
+  "briefPath": "../briefs/made-to-stick.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 40,
+  "runDir": "~/cf-wt/v26-plan/runs/made-to-stick",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}
