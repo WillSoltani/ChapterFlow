@@ -9,8 +9,9 @@ import {
 import { getBookTableName, getBookAnalyticsTableName } from "@/app/app/api/book/_lib/env";
 import {
   updateUserSettingsItem,
-  updateUserProfileItem,
+  updateUserProfileConsent,
 } from "@/app/app/api/book/_lib/repo";
+import { onboardingTermsStamp } from "@/app/app/api/book/_lib/terms-consent-core";
 import { generateStarterPrescription } from "@/app/app/api/book/_lib/starter-prescription";
 import {
   awardFlowPoints,
@@ -267,16 +268,20 @@ export async function POST(req: Request) {
 
       // Terms/Privacy acceptance stamp — server-authoritative, recorded on the
       // profile item (where the legacy path and the profile reader expect it).
-      // Only stamp if not already present, so a prior acceptance is preserved.
+      // Only a cookie (web) session stamps: the web sign-up page shows the
+      // Terms. A Bearer-only (native) request was never shown them and never
+      // stamps; it records acceptance through POST /book/me/terms. A prior
+      // acceptance is preserved, the Code of Conduct is never stamped here, and
+      // the write touches only the consent attributes (terms-consent-core).
       try {
-        await updateUserProfileItem(tableName, user.sub, (existingProfile) =>
-          typeof existingProfile.termsAcceptedAt === "string"
-            ? null
-            : {
-                ...existingProfile,
-                termsAcceptedAt: nowIso(),
-                termsVersion: LEGAL_TERMS_VERSION,
-              }
+        await updateUserProfileConsent(tableName, user.sub, (storedProfile) =>
+          onboardingTermsStamp({
+            authorizationHeader: req.headers.get("authorization"),
+            cookieHeader: req.headers.get("cookie"),
+            storedProfile,
+            now: nowIso(),
+            currentVersion: LEGAL_TERMS_VERSION,
+          })
         );
       } catch {
         /* non-fatal */

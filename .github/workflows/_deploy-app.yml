@@ -131,6 +131,29 @@ jobs:
               ;;
           esac
 
+      # Apple push configuration presence (V1-01). The CDK step must never hold
+      # the APNs secrets (infra/lib/runtime-secrets-sync.test.ts pins that), so
+      # this step reads them in its OWN env and hands CDK one derived value:
+      # the NAMES of the empty ones, never a value. assertAppleIapDeploymentConfig
+      # turns that into a prod deploy failure only when the environment variable
+      # APPLE_IAP_ENFORCE_PUSH_CONFIG is 1; otherwise it warns.
+      - name: Report Apple push configuration presence
+        env:
+          APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
+          APNS_TEAM_ID: ${{ secrets.APNS_TEAM_ID }}
+          APNS_AUTH_KEY: ${{ secrets.APNS_AUTH_KEY }}
+          APNS_BUNDLE_ID: ${{ secrets.APNS_BUNDLE_ID }}
+        run: |
+          set -euo pipefail
+          MISSING=""
+          for NAME in APNS_KEY_ID APNS_TEAM_ID APNS_AUTH_KEY APNS_BUNDLE_ID; do
+            if [ -z "${!NAME//[[:space:]]/}" ]; then
+              MISSING="${MISSING:+$MISSING,}$NAME"
+            fi
+          done
+          echo "APPLE_PUSH_CONFIG_MISSING=$MISSING" >> "$GITHUB_ENV"
+          echo "Apple push configuration missing: ${MISSING:-none}"
+
       # The server reads authored book packages from S3 at runtime (quiz/audio/ask)
       # instead of bundling all ~37.6 MB into the ServerFn (which would exceed
       # Lambda's 250 MiB unzipped limit). The packages live at
@@ -181,6 +204,16 @@ jobs:
           IOS_STOREKIT_PRODUCT_IDS: ${{ vars.IOS_STOREKIT_PRODUCT_IDS }}
           IOS_APP_STORE_URL: ${{ vars.IOS_APP_STORE_URL }}
           APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED: ${{ vars.APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED || '0' }}
+          # Opt-in (prod only): exact 1 makes a missing APNS_* or IOS_APP_TEAM_ID
+          # fail this deploy before CDK touches AWS; unset warns. The owner sets
+          # it with the OD-04 keys. APPLE_PUSH_CONFIG_MISSING (names only) is
+          # inherited from GITHUB_ENV after the presence step above.
+          APPLE_IAP_ENFORCE_PUSH_CONFIG: ${{ vars.APPLE_IAP_ENFORCE_PUSH_CONFIG || '' }}
+          # iOS app identity for the AASA file (not secret). Read the environment
+          # variable first, like the Apple values above; OD-04 has the owner
+          # supply the Team ID as a secret, so fall back to a same-named secret.
+          IOS_APP_TEAM_ID: ${{ vars.IOS_APP_TEAM_ID || secrets.IOS_APP_TEAM_ID }}
+          IOS_APP_BUNDLE_ID: ${{ vars.IOS_APP_BUNDLE_ID || secrets.IOS_APP_BUNDLE_ID }}
           # APPLE_IAP_TESTFLIGHT_QA_USER_HASHES is inherited from GITHUB_ENV
           # after the one-way derivation step; raw subjects never cross CDK.
           # Stripe

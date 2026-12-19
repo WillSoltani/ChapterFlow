@@ -24,6 +24,20 @@ export const runtime = "nodejs";
 
 type Params = { params: Promise<{ bookId: string }> };
 
+/** Whole seconds from `nowMs` to the next UTC midnight, never less than 1. */
+function secondsUntilNextUtcMidnight(nowMs: number): number {
+  const dayMs = 86_400_000;
+  return Math.max(1, Math.ceil((dayMs - (nowMs % dayMs)) / 1000));
+}
+
+// The daily counter is keyed by the UTC day (`today` below) and the request
+// carries no time zone, so the next UTC midnight is the only honest reset time.
+function questionLimitResponse(req: Request, limit: number) {
+  const res = bookErr(req, 429, "question_limit", `You've asked all ${limit} of today's questions. You can ask more tomorrow.`);
+  res.headers.set("Retry-After", String(secondsUntilNextUtcMidnight(Date.now())));
+  return res;
+}
+
 export async function POST(req: Request, ctx: Params) {
   try {
     // Same-origin/CSRF guard (#6): this route is hand-rolled (no
@@ -117,7 +131,7 @@ export async function POST(req: Request, ctx: Params) {
     // point (see H10).
     const currentCount = await getAiQuestionCount(tableName, user.sub, today);
     if (currentCount >= limit) {
-      return bookErr(req, 429, "question_limit", `You've asked all ${limit} of today's questions. You can ask more tomorrow.`);
+      return questionLimitResponse(req, limit);
     }
 
     // Get API key
@@ -282,7 +296,7 @@ export async function POST(req: Request, ctx: Params) {
     const countTtl = Math.floor(Date.now() / 1000) + 3 * 86400;
     const reserved = await reserveDailyAiQuestionSlot(tableName, user.sub, today, limit, countTtl);
     if (!reserved) {
-      return bookErr(req, 429, "question_limit", `You've asked all ${limit} of today's questions. You can ask more tomorrow.`);
+      return questionLimitResponse(req, limit);
     }
 
     // Stream Claude response. The question is already counted (reserved above),

@@ -9,6 +9,7 @@ import { weeklyDigestEmail } from "./email-templates/weekly-digest";
 import { sendCompliantEmail, type EmailConfig } from "./email-compliance";
 import { emailChannelConsented } from "./email-consent";
 import { REMINDER_CONCURRENCY, runWithConcurrency } from "./concurrency";
+import type { CronPushSink } from "./cron-push";
 
 type UserSettings = {
   PK: string;
@@ -27,6 +28,7 @@ export async function processWeeklyDigest(
   tableName: string,
   config: EmailConfig,
   userItems: UserSettings[],
+  push?: CronPushSink,
 ): Promise<{ sent: number; skipped: number }> {
   // Only run on Sundays
   if (new Date().getUTCDay() !== 0) {
@@ -96,6 +98,8 @@ export async function processWeeklyDigest(
       // Write in-app notification
       const notifId = crypto.randomUUID();
       const now = new Date().toISOString();
+      const title = "Your week in review";
+      const body = `${chaptersCompleted} chapters completed · ${currentStreak}-day streak · ${ipBalance} IP`;
       await ddb.send(
         new PutCommand({
           TableName: tableName,
@@ -106,8 +110,8 @@ export async function processWeeklyDigest(
             userId,
             notificationId: notifId,
             type: "weekly_digest",
-            title: "Your week in review",
-            body: `${chaptersCompleted} chapters completed · ${currentStreak}-day streak · ${ipBalance} IP`,
+            title,
+            body,
             channel: "in_app",
             readAt: null,
             createdAt: now,
@@ -126,6 +130,16 @@ export async function processWeeklyDigest(
           Item: { PK: item.PK, SK: dedupKey, entity: "NUDGE_DEDUP", createdAt: now, ttl },
         }),
       );
+
+      // Push the same digest (the in-app row above was written in this pass, and
+      // the per-week dedup marker is durable, so a retry cannot push it twice).
+      // Shared gate + payload builder via cron-push. Never throws.
+      await push?.push({
+        pk: item.PK,
+        settings: item.settings,
+        notification: { type: "weekly_digest", title, body },
+        inAppRowWritten: true,
+      });
 
       // Best-effort email digest (second channel). A send failure is logged but not
       // retried: the in-app notification already counts as the delivered digest.

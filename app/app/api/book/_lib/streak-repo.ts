@@ -29,6 +29,8 @@ import {
   type StreakMode,
 } from "@/app/app/api/book/_lib/streak-mode";
 import { decideStreakOnActiveDay } from "@/app/app/api/book/_lib/streak-policy";
+import { queryAllItems } from "@/app/app/api/book/_lib/repo-shared";
+import { windowBoundsEndingAt } from "@/app/app/api/book/_lib/reading-day-core";
 
 // ── Streak milestone thresholds and IP awards (§2.4) ────────────────────────
 
@@ -169,6 +171,71 @@ export async function getOrCreateStreak(
   return initial;
 }
 
+// ── Read-only helpers (W1-BE-PROFILE-PREFS) ─────────────────────────────────
+//
+// These never create or update a row. `readStreakSnapshot` is for reads about a
+// user who is not the caller (the public profile) and for W2-BE-READING-DAY;
+// `listReadingDaysInRange` backs the 30-day history on GET /book/me/streak.
+
+/**
+ * The stored streak row, or `null` when the user has none. Unlike
+ * getOrCreateStreak it never writes: no row means unknown, not a zero streak.
+ */
+export async function readStreakSnapshot(
+  tableName: string,
+  userId: string
+): Promise<BookUserStreakItem | null> {
+  const res = await ddbDoc.send(
+    new GetCommand({
+      TableName: tableName,
+      Key: { PK: bookUserPk(userId), SK: streakSk() },
+    })
+  );
+  if (!res.Item) return null;
+  return parseStreakItem(res.Item as Record<string, unknown>, userId);
+}
+
+function isCalendarDayKey(dayKey: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dayKey);
+  if (!match) return false;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return date.toISOString().slice(0, 10) === dayKey;
+}
+
+/**
+ * The user's `READINGDAY#<dayKey>` rows for `startDayKey..endDayKey` inclusive:
+ * one BETWEEN on the sort key (never a partition scan), following pages. Rows
+ * are the reading-session writer's (`book-metrics-repo.ts`
+ * addReadingDayActivity): `dayKey` and the accumulated `totalActiveMs`.
+ */
+export async function listReadingDaysInRange(
+  tableName: string,
+  userId: string,
+  startDayKey: string,
+  endDayKey: string
+): Promise<Array<{ dayKey: string; totalActiveMs: number }>> {
+  if (!isCalendarDayKey(startDayKey) || !isCalendarDayKey(endDayKey) || startDayKey > endDayKey) {
+    throw new RangeError(
+      `reading-day range must be two YYYY-MM-DD dates in order, got ${startDayKey}..${endDayKey}`
+    );
+  }
+  const rows = await queryAllItems({
+    TableName: tableName,
+    KeyConditionExpression: "PK = :pk AND SK BETWEEN :start AND :end",
+    ExpressionAttributeValues: {
+      ":pk": bookUserPk(userId),
+      ":start": readingDaySk(startDayKey),
+      ":end": readingDaySk(endDayKey),
+    },
+    ScanIndexForward: true,
+  });
+  const prefix = readingDaySk("");
+  return rows.map((item) => ({
+    dayKey: readStr(item.dayKey) ?? (readStr(item.SK) ?? "").slice(prefix.length),
+    totalActiveMs: readNum(item.totalActiveMs) ?? 0,
+  }));
+}
+
 /**
  * Strongly-consistent re-read of the streak row, used only by the
  * loop-complete compare-and-set retry loop. getOrCreateStreak reads at the
@@ -195,13 +262,19 @@ async function readStreakConsistent(
 
 // ── Consistency Score computation (§2.3) ────────────────────────────────────
 
+/**
+ * READINGDAY rows inside exactly the 30 dates ending at `today`, the local date
+ * the same streak update computed in the reader's zone (W2-BE-READING-DAY,
+ * invariant 16): a closed window, so the count is at most 30. (Before W2 it
+ * counted from the UTC date 30×24 h back with an open upper bound, and could
+ * reach 31.)
+ */
 async function computeConsistencyLast30(
   tableName: string,
-  userId: string
+  userId: string,
+  today: string
 ): Promise<number> {
-  const now = new Date();
-  const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-  const startDayKey = thirtyDaysAgo.toISOString().slice(0, 10);
+  const { startDayKey, endDayKey } = windowBoundsEndingAt(today);
 
   const res = await ddbDoc.send(
     new QueryCommand({
@@ -210,7 +283,7 @@ async function computeConsistencyLast30(
       ExpressionAttributeValues: {
         ":pk": bookUserPk(userId),
         ":start": readingDaySk(startDayKey),
-        ":end": readingDaySk("9999-99-99"),
+        ":end": readingDaySk(endDayKey),
       },
       Select: "COUNT",
     })
@@ -313,7 +386,7 @@ export async function updateStreakOnLoopComplete(
     // (e.g. 31/30 -> 103% when the beacon already wrote today's READINGDAY).
     // Recomputed on every attempt (it is SET in the write below); cheap and keeps
     // the retry snapshot self-consistent.
-    const consistencyLast30 = await computeConsistencyLast30(tableName, userId);
+    const consistencyLast30 = await computeConsistencyLast30(tableName, userId, today);
 
     // Track consistency above 80% for Steady State achievement.
     const consistencyPercent = Math.round((consistencyLast30 / 30) * 100);

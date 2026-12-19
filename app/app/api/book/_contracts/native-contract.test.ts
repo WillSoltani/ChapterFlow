@@ -6,6 +6,26 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 
 import { buildIosAppConfig } from "../config/ios/config-core";
+import { paginateArray } from "../_lib/list-pagination-core";
+import {
+  buildFirstClassNotebookEntries,
+  buildNotebookEntryItem,
+  notebookEntryItemToNotebookEntry,
+  parseBookmarkCreateInput,
+  parseNoteCreateInput,
+} from "../_lib/notebook-entries-core";
+import {
+  buildChapterReflectionsResponse,
+  buildReflectionItem,
+  reflectionItemToChapterReflection,
+} from "../_lib/reflection-core";
+import {
+  localDayKey,
+  minutesFromActiveMs,
+  parseReadingSessionBody,
+  readingMinutesOnDay,
+  resolveIanaZone,
+} from "../_lib/reading-day-core";
 import {
   assertNativeContractSourceConformance,
   buildNativeContractBundle,
@@ -30,7 +50,6 @@ const expectedOperationKeys = `
 account-deactivate.post|POST|/book/me/account/deactivate
 account-delete.post|POST|/book/me/account/delete
 analytics-beacon.post|POST|/book/me/analytics/beacon
-analytics-track.post|POST|/book/me/analytics/track
 apple-verify.post|POST|/book/me/billing/apple/verify
 ask-book.post|POST|/book/books/{bookId}/ask
 audio-plan.get|GET|/book/books/{bookId}/chapters/{chapterNumber}/audio
@@ -43,7 +62,6 @@ book-state.get|GET|/book/me/books/{bookId}/state
 book-state.patch|PATCH|/book/me/books/{bookId}/state
 catalog.get|GET|/book/books
 chapter.get|GET|/book/books/{bookId}/chapters/{chapterNumber}
-commitment.get|GET|/book/me/commitments/{commitmentId}
 commitment.patch|PATCH|/book/me/commitments/{commitmentId}
 commitment.post|POST|/book/me/commitments
 commitments.get|GET|/book/me/commitments
@@ -55,7 +73,6 @@ device-unregister.post|POST|/book/me/devices/unregister
 entitlements.get|GET|/book/me/entitlements
 event-join.post|POST|/book/me/events/{eventId}/join
 event-progress.get|GET|/book/me/events/{eventId}/progress
-event-progress.post|POST|/book/me/events/{eventId}/progress
 export.get|GET|/book/me/export
 flow-points-redeem.post|POST|/book/me/flow-points/redeem
 flow-points.get|GET|/book/me/flow-points
@@ -66,9 +83,9 @@ journey-start.post|POST|/book/me/journeys/{journeyId}/start
 journeys.get|GET|/book/books/journeys
 mobile-config.get|GET|/book/config/ios
 moderation-report.post|POST|/book/moderation/reports
-notebook.delete|DELETE|/book/me/notebook/{entryId}
+notebook.delete|DELETE|/book/me/notebook
 notebook.get|GET|/book/me/notebook
-notebook.patch|PATCH|/book/me/notebook/{entryId}
+notebook.patch|PATCH|/book/me/notebook
 notebook.post|POST|/book/me/notebook
 notifications-read-all.post|POST|/book/me/notifications/read-all
 notifications.get|GET|/book/me/notifications
@@ -76,6 +93,7 @@ onboarding-complete.post|POST|/book/me/onboarding/complete
 onboarding-progress.get|GET|/book/me/onboarding/progress
 onboarding-progress.post|PATCH|/book/me/onboarding/progress
 own-profile.get|GET|/book/me/profile
+own-profile.patch|PATCH|/book/me/profile
 pair-accept.post|POST|/book/me/pairs/accept/{code}
 pair-invite.post|POST|/book/me/pairs/invite
 pair-nudge.post|POST|/book/me/pairs/{partnerId}/nudge
@@ -84,7 +102,6 @@ pair.get|GET|/book/me/pairs/{partnerId}
 pairs.get|GET|/book/me/pairs
 progress.get|GET|/book/me/progress
 public-profile.get|GET|/book/users/{userId}/profile
-quiz-check.post|POST|/book/books/{bookId}/chapters/{chapterNumber}/quiz/check
 quiz-event.post|POST|/book/me/quiz/{bookId}/{chapterNumber}/events
 quiz-submit.post|POST|/book/me/quiz/{bookId}/{chapterNumber}/submit
 quiz.get|GET|/book/books/{bookId}/chapters/{chapterNumber}/quiz
@@ -106,8 +123,11 @@ settings.get|GET|/book/me/settings
 settings.patch|PATCH|/book/me/settings
 share-event.post|POST|/book/me/share-events
 shop.get|GET|/book/me/shop
+shop-purchase.post|POST|/book/me/shop
 start-book.post|POST|/book/me/books/{bookId}/start
 streak.get|GET|/book/me/streak
+terms.get|GET|/book/me/terms
+terms.post|POST|/book/me/terms
 tier.post|GET|/book/me/tier
 user-journey.get|GET|/book/me/journeys/{journeyId}
 `
@@ -119,7 +139,6 @@ const expectedVariantIds = `
 account-deactivate.post:deactivateaccount
 account-delete.post:deleteaccount
 analytics-beacon.post:defaultanalyticsclient-path-beacon
-analytics-track.post:defaultanalyticsclient-path-track
 apple-verify.post:liveentitlementrepository-verifyappletransaction
 apple-verify.post:verifyapplepurchase
 ask-book.post:askbook
@@ -137,7 +156,6 @@ book-state.patch:patchbookpreferredvariant
 catalog.get:getbooks
 chapter.get:getchapter
 chapter.get:getchapterfordownload
-commitment.get:getcommitment
 commitment.patch:updatecommitment
 commitment.post:createcommitment
 commitments.get:getcommitments
@@ -149,7 +167,6 @@ device-unregister.post:unregisterdevice
 entitlements.get:getentitlements
 event-join.post:joinevent
 event-progress.get:geteventprogress
-event-progress.post:posteventprogress
 export.get:getexport
 flow-points-redeem.post:redeemflowpoints
 flow-points.get:getflowpoints
@@ -170,6 +187,7 @@ onboarding-complete.post:postonboardingcomplete
 onboarding-progress.get:getonboardingprogress
 onboarding-progress.post:postonboardingprogress
 own-profile.get:getmyprofile
+own-profile.patch:patchmyprofile
 pair-accept.post:acceptpairinvite
 pair-invite.post:createpairinvite
 pair-nudge.post:nudgepartner
@@ -178,7 +196,6 @@ pair.get:getpair
 pairs.get:getpairs
 progress.get:getprogressoverview
 public-profile.get:getpublicprofile
-quiz-check.post:checkquizanswer
 quiz-event.post:postquizevent
 quiz-submit.post:submitquiz-online
 quiz.get:getquiz
@@ -192,6 +209,7 @@ reflection.post:postreflection
 reflections.get:getreflections
 review-grade.post:gradereviewcard
 reviews.get:getreviews
+reviews.get:getreviewstats
 saved-toggle.post:togglesaved
 saved.get:getsavedbooks
 scenario.post:postscenario
@@ -204,8 +222,11 @@ settings.patch:patchnotificationsettings
 settings.patch:updatesettings
 share-event.post:postshareevent
 shop.get:getshop
+shop-purchase.post:purchaseshopitem
 start-book.post:startbook
 streak.get:getstreak
+terms.get:gettermsstatus
+terms.post:posttermsacceptance
 tier.post:posttier
 user-journey.get:getuserjourney
 `
@@ -221,6 +242,7 @@ const focusedRepositoryProvenance = {
   "reading-session.post": [
     "app/app/api/book/_lib/book-metrics-repo.ts",
     "app/app/api/book/_lib/progress-repo.ts",
+    "app/app/api/book/_lib/streak-repo.ts",
     "app/app/api/book/_lib/user-settings-repo.ts",
   ],
   "reflection.post": ["app/app/api/book/_lib/flow-points-repo.ts"],
@@ -284,6 +306,7 @@ const focusedRepositoryProvenance = {
     "app/app/api/book/_lib/entitlement-repo.ts",
     "app/app/api/book/_lib/progress-repo.ts",
     "app/app/api/book/_lib/saved-books-repo.ts",
+    "app/app/api/book/_lib/streak-repo.ts",
     "app/app/api/book/_lib/user-profile-repo.ts",
     "app/app/api/book/_lib/user-settings-repo.ts",
   ],
@@ -454,7 +477,7 @@ test("focused provenance canary rejects missing, extra, moved, shim, and canonic
   );
 });
 
-test("native inventory equals the verified 83-operation / 92-producer iOS source inventory", () => {
+test("native inventory equals the verified 83-operation / 93-producer iOS source inventory", () => {
   const bundle = buildBundle();
   const actualOperationKeys = bundle.operations
     .map((operation) => `${operation.id}|${operation.method}|${operation.routeTemplate}`)
@@ -468,10 +491,25 @@ test("native inventory equals the verified 83-operation / 92-producer iOS source
   assert.deepEqual(actualOperationKeys, expectedOperationKeys);
   assert.deepEqual(actualVariantIds, expectedVariantIds);
   assert.equal(bundle.inventory.uniqueOperationCount, 83);
-  assert.equal(bundle.inventory.nativeProducerCount, 92);
+  assert.equal(bundle.inventory.nativeProducerCount, 93);
   assert.equal(bundle.inventory.matrixRowCount, 29);
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 61);
-  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 22);
+  // WP-BE-MODERATION-01 implemented the four user-safety operations
+  // (block-user.post, blocked-user.delete, blocked-users.get,
+  // moderation-report.post), moving them from blocked to partial: 61 -> 65
+  // partial, 22 -> 18 blocked. Re-pin, never relax: partial may only grow and
+  // blocked may only shrink as backend routes land. W1-BE-NOTEBOOK serves
+  // reflections.get (CL-065, OD-11): 65 -> 66 partial, 18 -> 17 blocked.
+  // W1-BE-PROFILE-PREFS implemented GET /book/users/{userId}/profile, moving
+  // public-profile.get from blocked to partial: 66 -> 67 partial, 17 -> 16 blocked
+  // (INT-W1 registry protocol: base 65/18 + NOTEBOOK +1/-1 + PROFILE-PREFS +1/-1).
+  // W8-CONTRACT-REPIN mirrors the iOS manifest delta: four retired blocked
+  // operations leave (analytics-track.post, commitment.get, event-progress.post,
+  // quiz-check.post: 16 -> 12 blocked), notebook.delete and notebook.patch move
+  // to the served collection route (12 -> 10 blocked, 67 -> 69 partial), and four
+  // added operations are served (own-profile.patch, shop-purchase.post, terms.get,
+  // terms.post: 69 -> 73 partial).
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "partial").length, 73);
+  assert.equal(bundle.operations.filter((operation) => operation.coverage === "blocked").length, 10);
 });
 
 test("shared expected-missing route paths form a unique provenance input set", () => {
@@ -481,12 +519,28 @@ test("shared expected-missing route paths form a unique provenance input set", (
   ).length;
 
   assert.equal(new Set(paths).size, paths.length);
-  assert.ok(paths.length < missingRouteOperationCount);
+  // The path set is derived from the missing-route blockers and deduplicated, so
+  // it can never exceed them.
+  assert.ok(paths.length <= missingRouteOperationCount);
+  // Previously this asserted a STRICT `<`, which held only because
+  // block-user.post and blocked-users.get shared /book/me/blocks. Implementing
+  // them (WP-BE-MODERATION-01) removed the only duplicate pair, so the strict
+  // bound now encodes "at least two routes must still be missing and share a
+  // path" — an accident of the drift set, not an invariant worth keeping (the
+  // goal is zero missing routes). Pinning the EXACT remaining set is strictly
+  // stronger than the old count bound: it fails on any addition OR removal.
+  // W1-BE-PROFILE-PREFS implemented /book/users/{userId}/profile, removing it
+  // from the set.
+  assert.deepEqual([...paths].sort(), [
+    "app/app/api/book/me/gifts/route.ts",
+    "app/app/api/book/me/referrals/apply/route.ts",
+    "app/app/api/book/me/referrals/route.ts",
+  ]);
 });
 
 test("relational inventory rejects producer reassignment with unchanged counts", () => {
   const definitions = structuredClone(nativeContractOperationDefinitions);
-  const track = definitions.find((operation) => operation.id === "analytics-track.post");
+  const track = definitions.find((operation) => operation.id === "share-event.post");
   const beacon = definitions.find((operation) => operation.id === "analytics-beacon.post");
   assert.ok(track && beacon);
   const trackRequests = track.nativeRequestFixtures;
@@ -501,13 +555,13 @@ test("relational inventory rejects producer reassignment with unchanged counts",
 
 test("relational inventory rejects operation-to-matrix reassignment", () => {
   const definitions = structuredClone(nativeContractOperationDefinitions);
-  const commitment = definitions.find((operation) => operation.id === "commitment.get");
-  assert.ok(commitment);
-  commitment.matrixRowId = "catalog";
+  const pair = definitions.find((operation) => operation.id === "pair.get");
+  assert.ok(pair);
+  pair.matrixRowId = "catalog";
 
   assert.throws(
     () => buildNativeContractBundle(repoRoot, definitions),
-    /relational inventory[\s\S]*commitment\.get/i
+    /relational inventory[\s\S]*pair\.get/i
   );
 });
 
@@ -535,87 +589,87 @@ test("relational inventory rejects duplicate and removed producer membership", (
 
 test("relational inventory rejects method and route reassignment", () => {
   const methodDrift = structuredClone(nativeContractOperationDefinitions);
-  const methodCommitment = methodDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(methodCommitment);
-  methodCommitment.method = "POST";
+  const methodPair = methodDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(methodPair);
+  methodPair.method = "POST";
   assert.throws(
     () => buildNativeContractBundle(repoRoot, methodDrift),
-    /relational inventory[\s\S]*commitment\.get:getcommitment\.method[\s\S]*iOS=GET backend=POST/i
+    /relational inventory[\s\S]*pair\.get:getpair\.method[\s\S]*iOS=GET backend=POST/i
   );
 
   const routeDrift = structuredClone(nativeContractOperationDefinitions);
-  const routeCommitment = routeDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(routeCommitment);
-  routeCommitment.routeTemplate = "/book/me/commitments/{commitmentId}/history";
+  const routePair = routeDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(routePair);
+  routePair.routeTemplate = "/book/me/pairs/{partnerId}/history";
   assert.throws(
     () => buildNativeContractBundle(repoRoot, routeDrift),
-    /relational inventory[\s\S]*commitment\.get:getcommitment\.routeTemplate/i
+    /relational inventory[\s\S]*pair\.get:getpair\.routeTemplate/i
   );
 });
 
 test("relational inventory rejects producer symbol and source-path reassignment", () => {
   const symbolDrift = structuredClone(nativeContractOperationDefinitions);
-  const symbolCommitment = symbolDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(symbolCommitment);
-  symbolCommitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getOtherCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:502",
+  const symbolPair = symbolDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(symbolPair);
+  symbolPair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getOtherPair@Packages/Networking/Sources/Networking/Endpoint.swift:583",
   ];
   assert.throws(
     () => buildNativeContractBundle(repoRoot, symbolDrift),
-    /relational inventory.*commitment\.get.*does not match producer getOtherCommitment/i
+    /relational inventory.*pair\.get.*does not match producer getOtherPair/i
   );
 
   const sourceDrift = structuredClone(nativeContractOperationDefinitions);
-  const sourceCommitment = sourceDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(sourceCommitment);
-  sourceCommitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getCommitment@Packages/Networking/Sources/Networking/Endpoint+Other.swift:502",
+  const sourcePair = sourceDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(sourcePair);
+  sourcePair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getPair@Packages/Networking/Sources/Networking/Endpoint+Other.swift:583",
   ];
   assert.throws(
     () => buildNativeContractBundle(repoRoot, sourceDrift),
-    /relational inventory[\s\S]*commitment\.get:getcommitment\.producerSourcePath/i
+    /relational inventory[\s\S]*pair\.get:getpair\.producerSourcePath/i
   );
 });
 
 test("relational inventory rejects variant and derived stable-suffix reassignment", () => {
   const variantDrift = structuredClone(nativeContractOperationDefinitions);
-  const variantCommitment = variantDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(variantCommitment);
-  variantCommitment.nativeRequestFixtures[0]!.operationVariantId =
-    "commitment.get:getothercommitment";
+  const variantPair = variantDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(variantPair);
+  variantPair.nativeRequestFixtures[0]!.operationVariantId =
+    "pair.get:getotherpair";
   assert.throws(
     () => buildNativeContractBundle(repoRoot, variantDrift),
-    /relational inventory.*commitment\.get.*getothercommitment.*getCommitment/i
+    /relational inventory.*pair\.get.*getotherpair.*getPair/i
   );
 
   const suffixDrift = structuredClone(nativeContractOperationDefinitions);
-  const suffixCommitment = suffixDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(suffixCommitment);
-  suffixCommitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getOtherCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:502",
+  const suffixPair = suffixDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(suffixPair);
+  suffixPair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getOtherPair@Packages/Networking/Sources/Networking/Endpoint.swift:583",
   ];
-  suffixCommitment.nativeRequestFixtures[0]!.operationVariantId =
-    "commitment.get:getothercommitment";
+  suffixPair.nativeRequestFixtures[0]!.operationVariantId =
+    "pair.get:getotherpair";
   assert.throws(
     () => buildNativeContractBundle(repoRoot, suffixDrift),
-    /relational inventory[\s\S]*missing backend variant[\s\S]*getcommitment[\s\S]*unexpected backend variant[\s\S]*getothercommitment/i
+    /relational inventory[\s\S]*missing backend variant[\s\S]*getpair[\s\S]*unexpected backend variant[\s\S]*getotherpair/i
   );
 });
 
 test("relational inventory normalizes only a terminal numeric evidence line", () => {
   const lineOnlyDrift = structuredClone(nativeContractOperationDefinitions);
-  const commitment = lineOnlyDrift.find((operation) => operation.id === "commitment.get");
-  assert.ok(commitment);
-  commitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:999",
+  const pair = lineOnlyDrift.find((operation) => operation.id === "pair.get");
+  assert.ok(pair);
+  pair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getPair@Packages/Networking/Sources/Networking/Endpoint.swift:999",
   ];
   assert.doesNotThrow(() => buildNativeContractBundle(repoRoot, lineOnlyDrift));
 
   const unsafeSuffix = structuredClone(nativeContractOperationDefinitions);
-  const unsafeCommitment = unsafeSuffix.find((operation) => operation.id === "commitment.get");
-  assert.ok(unsafeCommitment);
-  unsafeCommitment.nativeRequestFixtures[0]!.producerEvidence = [
-    "getCommitment@Packages/Networking/Sources/Networking/Endpoint.swift:502:extra",
+  const unsafePair = unsafeSuffix.find((operation) => operation.id === "pair.get");
+  assert.ok(unsafePair);
+  unsafePair.nativeRequestFixtures[0]!.producerEvidence = [
+    "getPair@Packages/Networking/Sources/Networking/Endpoint.swift:583:extra",
   ];
   assert.throws(
     () => buildNativeContractBundle(repoRoot, unsafeSuffix),
@@ -705,7 +759,12 @@ test("recent-auth routes that bypass the active-user guard use the precise auth 
 
 test("every blocker has closed resolution ownership and decision metadata", () => {
   const blocked = buildBundle().operations.filter((operation) => operation.coverage === "blocked");
-  assert.equal(blocked.length, 22);
+  // 22 -> 18: the four user-safety operations are implemented (WP-BE-MODERATION-01).
+  // 18 -> 17: reflections.get is served (W1-BE-NOTEBOOK; CL-065, OD-11).
+  // 17 -> 16: public-profile.get is implemented (W1-BE-PROFILE-PREFS).
+  // 16 -> 10: W8-CONTRACT-REPIN retires four operations iOS no longer produces
+  // and serves notebook.delete / notebook.patch on the collection route.
+  assert.equal(blocked.length, 10);
   const validOwners = new Set([
     "ios",
     "backend",
@@ -742,8 +801,15 @@ test("authority metadata separates structural, production-consumer, and blocked 
       blockedOrUnprovenOperationCount: number;
     };
   };
+  // 52 -> 56 structural: the four implemented safety operations now carry
+  // success fixtures with required authority pointers instead of blocked-unproven
+  // ones (WP-BE-MODERATION-01). blockedOrUnproven stays 0. 56 -> 57: the served
+  // reflections.get carries a /reflections private-data pointer (W1-BE-NOTEBOOK).
+  // 57 -> 63: W8-CONTRACT-REPIN serves notebook.delete, notebook.patch, terms.get,
+  // terms.post, own-profile.patch and shop-purchase.post, each with route-produced
+  // success fixtures carrying their authority pointers.
   assert.deepEqual(bundle.authorityProofSummary, {
-    structuralFixtureVerifiedOperationCount: 52,
+    structuralFixtureVerifiedOperationCount: 63,
     productionConsumerVerifiedOperationCount: 4,
     blockedOrUnprovenOperationCount: 0,
   });
@@ -808,6 +874,7 @@ test("authority metadata separates structural, production-consumer, and blocked 
           selectedChoiceId: "choice-a",
         },
       ],
+      timezone: "America/Toronto",
     },
   });
   assert.equal(submit?.idempotency.class, "unknown");
@@ -869,9 +936,9 @@ test("backend inventory is pinned to an independent iOS source manifest without 
   assert.equal(createHash("sha256").update(rawManifest).digest("hex"), evidence.manifestSha256);
   assert.equal(manifest.schemaVersion, "chapterflow-ios-native-inventory-v2");
   assert.equal(evidence.manifestSchemaVersion, "chapterflow-ios-native-inventory-v2");
-  assert.equal(manifest.records?.length, 92);
+  assert.equal(manifest.records?.length, 93);
   assert.equal(manifest.matrixRows?.length, 29);
-  assert.equal(manifest.relationalRecordCount, 92);
+  assert.equal(manifest.relationalRecordCount, 93);
   assert.equal(manifest.relationalRecordSha256, evidence.relationalRecordSha256);
   assert.equal(evidence.iosBaseRevision, "92a5c351a42771f546b3d0e575b3b37a8cbfb588");
   assert.equal(evidence.iosSourceRevisionPhase, "committed_contract_branch");
@@ -879,7 +946,7 @@ test("backend inventory is pinned to an independent iOS source manifest without 
   assert.equal(evidence.backendRuntimeFactoryValidationPerformed, false);
   assert.equal(evidence.exactFactoryTestedProducerCount, 6);
   assert.equal(evidence.bundleSuccessDecoderTestedOperationCount, 24);
-  assert.equal(evidence.relationalRecordCount, 92);
+  assert.equal(evidence.relationalRecordCount, 93);
   assert.equal(evidence.matrixRowCount, 29);
   assert.match(evidence.producerIdentitySha256, /^[0-9a-f]{64}$/);
   assert.match(evidence.sourceInputTreeSha256, /^[0-9a-f]{64}$/);
@@ -1099,7 +1166,7 @@ test("book-state success requires an authoritative closed stateStatus", () => {
     ["book_not_found", "book_version_not_found"]
   );
   assert.equal(bundle.inventory.uniqueOperationCount, 83);
-  assert.equal(bundle.inventory.nativeProducerCount, 92);
+  assert.equal(bundle.inventory.nativeProducerCount, 93);
   assert.equal(bundle.inventory.matrixRowCount, 29);
 
   const missing = structuredClone(bundle);
@@ -1175,11 +1242,98 @@ test("all missing-route blockers fail closed against their expected route path",
   const missingRoutes = buildBundle().operations.filter(
     (operation) => operation.blocker?.kind === "missing_route"
   );
-  assert.equal(missingRoutes.length, 8);
+  // 8 -> 4: the four user-safety routes now exist on disk (WP-BE-MODERATION-01).
+  // 4 -> 3: /book/users/{userId}/profile now exists (W1-BE-PROFILE-PREFS). The
+  // remaining three are separate, out-of-scope drifts.
+  assert.equal(missingRoutes.length, 3);
   for (const operation of missingRoutes) {
     assert.ok(operation.blocker?.expectedRouteSource, operation.id);
     assert.equal(existsSync(resolve(repoRoot, operation.blocker.expectedRouteSource)), false);
   }
+});
+
+test("public-profile.get is a matched partial operation with the brief's 200, 403 and 404 bodies", async () => {
+  const { BLOCK_REFUSAL_MESSAGE } = await import("../_lib/safety-core");
+  const { PUBLIC_PROFILE_FIELDS, PUBLIC_PROFILE_NOT_FOUND_MESSAGE } = await import(
+    "../_lib/public-profile-core"
+  );
+  const operation = buildBundle().operations.find(
+    (candidate) => candidate.id === "public-profile.get"
+  );
+  assert.ok(operation, "public-profile.get must be registered");
+  assert.equal(operation.coverage, "partial");
+  assert.equal(operation.blocker, undefined);
+  assert.equal(operation.method, "GET");
+  assert.equal(operation.routeTemplate, "/book/users/{userId}/profile");
+  assert.equal(operation.cache.class, "private");
+  assert.equal(operation.idempotency.class, "safe_read");
+  assert.equal(operation.backend?.routeSource, "app/app/api/book/users/[userId]/profile/route.ts");
+  assert.equal(operation.backend?.exportedMethod, "GET");
+  assert.equal(existsSync(resolve(repoRoot, operation.backend.routeSource)), true);
+  assert.ok(
+    operation.backend.sourceFiles.some(
+      (source) =>
+        source.path === "app/app/api/book/_lib/public-profile-core.ts" &&
+        source.role === "response_builder"
+    ),
+    "the projection core must be fenced"
+  );
+  assert.deepEqual(
+    operation.nativeRequestFixtures.map((request) => [request.operationVariantId, request.compatibility]),
+    [["public-profile.get:getpublicprofile", "canonical"]]
+  );
+
+  assert.ok(operation.fixtures?.success.payload.kind === "json");
+  assert.equal(operation.fixtures.success.status, 200);
+  assert.deepEqual(operation.fixtures.success.headers, [
+    { name: "Cache-Control", value: "private, no-store" },
+  ]);
+  const body = operation.fixtures.success.payload.value as { profile: Record<string, unknown> };
+  assert.deepEqual(body, {
+    profile: {
+      userId: "user-partner-synthetic",
+      displayName: "Synthetic Partner",
+      avatarUrl: null,
+      avatarEmoji: null,
+      tier: "analyst",
+      currentStreak: null,
+      booksFinished: null,
+      equippedFrame: null,
+      equippedTheme: null,
+      badgeCount: 3,
+      joinedAt: "2026-01-01T00:00:00.000Z",
+    },
+  });
+  assert.deepEqual(Object.keys(body.profile), [...PUBLIC_PROFILE_FIELDS]);
+
+  const errors = operation.fixtures.errors;
+  const blockedError = errors.find((error) => error.status === 403);
+  const notFoundError = errors.find((error) => error.status === 404);
+  assert.equal(blockedError?.code, "blocked");
+  assert.equal(
+    (blockedError?.body as { error: { message: string } } | undefined)?.error.message,
+    BLOCK_REFUSAL_MESSAGE
+  );
+  assert.equal(notFoundError?.code, "not_found");
+  assert.equal(
+    (notFoundError?.body as { error: { message: string } } | undefined)?.error.message,
+    PUBLIC_PROFILE_NOT_FOUND_MESSAGE
+  );
+});
+
+test("public-profile.get no longer carries a missing-route blocker or resolution", () => {
+  const operation = nativeContractOperationDefinitions.find(
+    (candidate) => candidate.id === "public-profile.get"
+  );
+  assert.ok(operation);
+  assert.equal(operation.coverage, "partial");
+  assert.equal(operation.blocker, undefined);
+  assert.equal(
+    nativeContractExpectedMissingInputPaths(nativeContractOperationDefinitions).some((path) =>
+      path.includes("users/[userId]/profile")
+    ),
+    false
+  );
 });
 
 test("drift canary rejects a changed route hash", () => {
@@ -1278,4 +1432,455 @@ test("generated bundle contains synthetic/redacted data only", () => {
     assert.ok(["example.invalid", "apps.apple.com"].includes(new URL(value).hostname), value);
   }
   assert.match(serialized, /synthetic/i);
+});
+
+// ── W1-BE-NOTEBOOK (CL-047, CL-065, CR2-…-05): registry truthfulness ───────────
+//
+// Red-team target L. The notebook.post / notebook.get / reflections.get success
+// fixtures are produced by executing the exported pure builders, never written
+// by hand; the CL-065 resolutions are decided; chapter.get and quiz.get state
+// their default-mode side effects and the prefetch guarantee, with the
+// Cache-Control their routes actually set. Every `assert.ok` carries a message:
+// a message-less failing `assert.ok` hangs `tsx --test`.
+
+function operationById(bundle: NativeContractBundle, id: string) {
+  const operation = bundle.operations.find((candidate) => candidate.id === id);
+  assert.ok(operation, `${id} is registered`);
+  return operation;
+}
+
+function jsonSuccess(operation: ReturnType<typeof operationById>): unknown {
+  assert.ok(operation.fixtures?.success.payload.kind === "json", `${operation.id} has a JSON success fixture`);
+  return operation.fixtures.success.payload.value;
+}
+
+function jsonRequestBody(operation: ReturnType<typeof operationById>): Record<string, unknown> {
+  const body = operation.nativeRequestFixtures[0]?.body;
+  assert.ok(body?.kind === "json", `${operation.id} has a JSON request fixture`);
+  return body.value as Record<string, unknown>;
+}
+
+function cacheControlOf(operation: ReturnType<typeof operationById>): string | undefined {
+  const value = operation.fixtures?.success.headers.find(
+    (header) => header.name.toLowerCase() === "cache-control"
+  )?.value;
+  return typeof value === "string" ? value : undefined;
+}
+
+const W1_BUILDER_USER = "user-synthetic";
+const W1_BUILDER_NOW = "2026-10-01T12:00:00.000Z";
+
+test("reflections.get is not blocked and has an executed_pure_builder fixture; event-progress.post is retired; notebook.post success fixture equals the builder output", () => {
+  const bundle = buildBundle();
+
+  // reflections.get: covered by the served GET, fixture produced by the builder.
+  const reflections = operationById(bundle, "reflections.get");
+  assert.equal(reflections.coverage, "partial");
+  assert.equal(reflections.blocker, undefined, "reflections.get carries no blocker");
+  assert.equal(reflections.backend?.exportedMethod, "GET");
+  assert.equal(
+    reflections.backend?.routeSource,
+    "app/app/api/book/me/reflections/[bookId]/[chapterNumber]/route.ts"
+  );
+  assert.deepEqual(reflections.backend?.serializerProof, {
+    kind: "executed_pure_builder",
+    module: "app/app/api/book/_lib/reflection-core.ts",
+    exportedSymbol: "buildChapterReflectionsResponse",
+    fixtureId: "reflections.get:success",
+  });
+  assert.deepEqual(
+    jsonSuccess(reflections),
+    buildChapterReflectionsResponse(
+      [
+        buildReflectionItem(
+          W1_BUILDER_USER,
+          {
+            bookId: "atomic-habits",
+            chapterNumber: 3,
+            exampleId: "ex-cue-2",
+            text: "I stack the cue onto brushing my teeth.",
+          },
+          W1_BUILDER_NOW
+        ),
+      ],
+      []
+    )
+  );
+  assert.equal(cacheControlOf(reflections), "private, no-store");
+  assert.ok(
+    reflections.fixtures?.errors.some((error) => error.status === 400 && error.code === "invalid_chapter"),
+    "reflections.get documents 400 invalid_chapter"
+  );
+  assert.match(reflections.idempotency.notes, /ensureUserBookStarted/);
+
+  // event-progress.post: OD-07 deleted the client POST (W2-SURFACES), so the
+  // iOS manifest no longer has the producer and the registry retires the
+  // operation (W8-CONTRACT-REPIN); event-progress.get stays the read.
+  assert.equal(
+    bundle.operations.some((operation) => operation.id === "event-progress.post"),
+    false,
+    "event-progress.post is retired"
+  );
+  assert.equal(operationById(bundle, "event-progress.get").method, "GET");
+
+  // notebook.post: the success body is the builder's output for the request fixture.
+  const notebookPost = operationById(bundle, "notebook.post");
+  assert.equal(notebookPost.fixtures?.success.status, 201);
+  assert.deepEqual(notebookPost.backend?.serializerProof, {
+    kind: "executed_pure_builder",
+    module: "app/app/api/book/_lib/notebook-entries-core.ts",
+    exportedSymbol: "notebookEntryItemToNotebookEntry",
+    fixtureId: "notebook.post:success",
+  });
+  const noteRequest = jsonRequestBody(notebookPost);
+  assert.equal(noteRequest.type, "note");
+  const expectedEntry = notebookEntryItemToNotebookEntry(
+    buildNotebookEntryItem(W1_BUILDER_USER, parseNoteCreateInput(noteRequest), {
+      entryId: "6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a",
+      now: W1_BUILDER_NOW,
+    })
+  );
+  assert.deepEqual(jsonSuccess(notebookPost), { entry: expectedEntry });
+  assert.equal(expectedEntry.id, "note:6f1c2a4e-2b1d-4c0e-9d7a-1f2e3d4c5b6a");
+  assert.equal(expectedEntry.mutable, true);
+  assert.deepEqual(notebookPost.authority.expectedRequiredPointers, ["/entry/id"]);
+  assert.match(notebookPost.idempotency.notes, /Idempotency-Key/);
+  assert.doesNotMatch(notebookPost.idempotency.notes, /No stable HTTP mutation ID/i);
+  assert.deepEqual(
+    (notebookPost.fixtures?.errors ?? []).map((error) => `${error.status} ${error.code}`).sort(),
+    [
+      "400 capture_too_large",
+      "400 invalid_anchor",
+      "400 invalid_input",
+      "400 unsupported_type",
+      "401 unauthenticated",
+      "409 idempotency_in_progress",
+      "500 server_error",
+    ]
+  );
+});
+
+test("notebook.get success fixture is the first-class builder output in the served envelope, with mutable on every entry", () => {
+  const bundle = buildBundle();
+  const notebookGet = operationById(bundle, "notebook.get");
+  assert.equal(notebookGet.coverage, "partial");
+  assert.deepEqual(notebookGet.backend?.serializerProof, {
+    kind: "executed_pure_builder",
+    module: "app/app/api/book/_lib/notebook-entries-core.ts",
+    exportedSymbol: "buildFirstClassNotebookEntries",
+    fixtureId: "notebook.get:success",
+  });
+  const entries = buildFirstClassNotebookEntries(
+    [
+      buildNotebookEntryItem(
+        W1_BUILDER_USER,
+        parseNoteCreateInput({
+          bookId: "atomic-habits",
+          chapterNumber: null,
+          content: "Habits are the compound interest of self-improvement.",
+          tags: ["ai-answer"],
+          bookTitle: "Atomic Habits",
+        }),
+        { entryId: "0b7d4c3e-8a91-4f6b-a2d5-3c4e5f6a7b8c", now: "2026-10-02T08:00:00.000Z" }
+      ),
+      buildNotebookEntryItem(
+        W1_BUILDER_USER,
+        parseBookmarkCreateInput({
+          bookId: "atomic-habits",
+          chapterNumber: 3,
+          snippet: "The cue triggers the brain",
+          bookTitle: "Atomic Habits",
+          chapterTitle: "The Habit Loop",
+        }),
+        { entryId: "9e8d7c6b-5a49-4382-b1a0-f9e8d7c6b5a4", now: W1_BUILDER_NOW }
+      ),
+    ],
+    { includeCaptures: false }
+  );
+  const page = paginateArray(entries, { limit: 500, cursor: null });
+  assert.deepEqual(jsonSuccess(notebookGet), {
+    entries: page.items,
+    items: page.items,
+    totalCount: entries.length,
+    nextCursor: page.nextCursor,
+    hasMore: page.hasMore,
+  });
+  const body = jsonSuccess(notebookGet) as { entries: Array<Record<string, unknown>> };
+  assert.ok(body.entries.length === 2, "the fixture carries a book-level note and a bookmark");
+  for (const entry of body.entries) {
+    assert.equal(entry.mutable, true, `${String(entry.id)} is a first-class, mutable entry`);
+  }
+  assert.equal(body.entries[0]?.chapterNumber, null, "a book-level note has chapterNumber null");
+  assert.equal(body.entries[0]?.chapterTitle, null, "a book-level note has chapterTitle null");
+  assert.match(notebookGet.idempotency.notes, /include=captures/);
+});
+
+test("reflection.post success fixture adds the stored reflection next to the award keys", () => {
+  const bundle = buildBundle();
+  const reflectionPost = operationById(bundle, "reflection.post");
+  const request = jsonRequestBody(reflectionPost);
+  assert.deepEqual(Object.keys(request).sort(), ["exampleId", "reflectionText"]);
+  const body = jsonSuccess(reflectionPost) as Record<string, unknown>;
+  assert.deepEqual(Object.keys(body), ["awarded", "amount", "alreadyClaimed", "reason", "balance", "reflection"]);
+  assert.deepEqual(
+    body.reflection,
+    reflectionItemToChapterReflection(
+      buildReflectionItem(
+        W1_BUILDER_USER,
+        {
+          bookId: "atomic-habits",
+          chapterNumber: 3,
+          exampleId: String(request.exampleId),
+          text: String(request.reflectionText),
+        },
+        W1_BUILDER_NOW
+      ),
+      null
+    )
+  );
+  assert.ok(
+    reflectionPost.fixtures?.errors.some((error) => error.status === 400 && error.code === "reflection_too_long"),
+    "reflection.post documents 400 reflection_too_long"
+  );
+  assert.doesNotMatch(reflectionPost.idempotency.notes, /Duplicate reflection creation is possible/i);
+});
+
+test("CL-065 method mismatches are down to one, with a decided iOS-owned resolution", () => {
+  const bundle = buildBundle();
+  const methodMismatch = bundle.operations
+    .filter((operation) => operation.blocker?.kind === "method_mismatch")
+    .map((operation) => operation.id)
+    .sort();
+  // W8-CONTRACT-REPIN retired commitment.get and event-progress.post: iOS no
+  // longer produces either request (W2-SURFACES; OD-07).
+  assert.deepEqual(methodMismatch, ["pair.get"]);
+  const derivedFrom: Record<string, string> = {
+    "pair.get": "pairs.get",
+  };
+  for (const id of methodMismatch) {
+    const resolution = operationById(bundle, id).blocker?.resolution;
+    assert.ok(resolution, `${id} has a resolution`);
+    assert.equal(resolution.owner, "ios", `${id} is owned by iOS`);
+    assert.equal(resolution.decisionRequired, false, `${id} needs no further decision`);
+    assert.equal(resolution.unresolvedDecision, null, `${id} has no open decision`);
+    const source = derivedFrom[id];
+    if (source) assert.ok(resolution.rationale.includes(source), `${id} derives from ${source}`);
+  }
+});
+
+test("chapter.get and quiz.get state default-mode side effects, the prefetch guarantee and the Cache-Control their routes set", () => {
+  const bundle = buildBundle();
+  const routes: Record<string, string> = {
+    "chapter.get": "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/route.ts",
+    "quiz.get": "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/quiz/route.ts",
+  };
+  for (const [id, routeSource] of Object.entries(routes)) {
+    const operation = operationById(bundle, id);
+    const source = readFileSync(resolve(repoRoot, routeSource), "utf8");
+    const header = cacheControlOf(operation);
+    assert.ok(header, `${id} documents a Cache-Control header`);
+    const routeHeaders = [...source.matchAll(/"Cache-Control",\s*"([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(routeHeaders, [header], `${id} Cache-Control fixture equals the route's header`);
+    assert.doesNotMatch(operation.idempotency.notes, /^Safe authenticated read\.?$/);
+    assert.notEqual(operation.idempotency.class, "safe_read", `${id} default mode writes, so it is not a safe read`);
+    for (const term of [
+      /ensureUserBookStarted/,
+      /currentChapterNumber/,
+      /lastOpenedAt/,
+      /free-book slot/,
+      /flow points/,
+      /referral/,
+      /device-id cookie/,
+      /prefetch=1/,
+      /invalid_input/,
+      /book_not_unlocked/,
+      /never 402/,
+      /resolveReaderProgress/,
+    ]) {
+      assert.match(operation.idempotency.notes, term, `${id} idempotencyNotes mention ${term}`);
+    }
+    assert.ok(
+      operation.nativeRequestFixtures.every((request) =>
+        request.queryItems.every((item) => item.name !== "prefetch")
+      ),
+      `${id} request fixtures do not send prefetch (iOS does not send it yet)`
+    );
+    assert.ok(
+      operation.backend?.sourceFiles.some(
+        (file) => file.path === "app/app/api/book/_lib/ensure-book-started-core.ts"
+      ),
+      `${id} pins the prefetch access decision source`
+    );
+  }
+});
+
+// W2-BE-READING-DAY (invariant 18, red-team M). The request fixtures must be
+// bodies the route accepts: this calls the same parser the route calls
+// (me/reading-sessions/route.ts -> parseReadingSessionBody), not a copy.
+test("every reading-session.post request fixture passes the route's body validation", () => {
+  const bundle = buildBundle();
+  const operation = operationById(bundle, "reading-session.post");
+  const variants = operation.nativeRequestFixtures.map((fixture) => fixture.operationVariantId).sort();
+  assert.deepEqual(variants, [
+    "reading-session.post:postaudiosessionevent",
+    "reading-session.post:postreadingsessionevent",
+  ]);
+  const now = "2026-10-01T12:00:00.000Z";
+  for (const fixture of operation.nativeRequestFixtures) {
+    assert.ok(fixture.body.kind === "json", `${fixture.operationVariantId} has a JSON body`);
+    const raw = fixture.body.value as Record<string, unknown>;
+    const parsed = parseReadingSessionBody(raw, now);
+    assert.equal(parsed.bookId, raw.bookId, fixture.operationVariantId);
+    assert.equal(parsed.deltaMs, raw.deltaMs, fixture.operationVariantId);
+    // occurredAt is the fixture's own instant, not the server-now default.
+    assert.equal(typeof raw.occurredAt, "string", fixture.operationVariantId);
+    assert.equal(parsed.occurredAt, raw.occurredAt, fixture.operationVariantId);
+    assert.notEqual(parsed.occurredInstant.toISOString(), now, fixture.operationVariantId);
+    // The canonical zone is one the route's resolver accepts.
+    assert.equal(resolveIanaZone(parsed.timezone), "America/Toronto", fixture.operationVariantId);
+  }
+});
+
+test("reading-session.post, dashboard.get and streak.get fixtures carry the zone fields", () => {
+  const bundle = buildBundle();
+
+  // reading-session.post: the real 200 shape (no invented readingDay.date).
+  const session = operationById(bundle, "reading-session.post");
+  const sessionRequest = jsonRequestBody(session);
+  const sessionZone = resolveIanaZone(sessionRequest.timezone);
+  assert.equal(sessionZone, "America/Toronto");
+  const sessionBody = jsonSuccess(session) as {
+    readingDay: Record<string, unknown>;
+    trackedMinutesToday: number;
+    dayKey: string;
+    readingDayTimezone: string;
+  };
+  assert.deepEqual(Object.keys(sessionBody), [
+    "readingDay",
+    "trackedMinutesToday",
+    "dayKey",
+    "readingDayTimezone",
+  ]);
+  assert.deepEqual(Object.keys(sessionBody.readingDay), [
+    "userId",
+    "dayKey",
+    "totalActiveMs",
+    "updatedAt",
+    "lastActivityAt",
+    "timezone",
+  ]);
+  assert.equal("date" in sessionBody.readingDay, false);
+  // 2026-09-27T02:30Z is 22:30 on 2026-09-26 in Toronto: the local date, not UTC's.
+  const sessionDay = localDayKey(new Date(String(sessionRequest.occurredAt)), "America/Toronto");
+  assert.equal(sessionDay, "2026-09-26");
+  assert.equal(sessionBody.dayKey, sessionDay);
+  assert.equal(sessionBody.readingDay.dayKey, sessionDay);
+  assert.equal(sessionBody.readingDayTimezone, sessionZone);
+  assert.equal(sessionBody.readingDay.timezone, sessionZone);
+  assert.equal(
+    sessionBody.trackedMinutesToday,
+    Math.floor(Number(sessionBody.readingDay.totalActiveMs) / 60000)
+  );
+
+  // dashboard.get: the canonical query zone and the three today fields.
+  const dashboard = operationById(bundle, "dashboard.get");
+  assert.deepEqual(dashboard.nativeRequestFixtures.map((fixture) => fixture.queryItems), [
+    [{ name: "timezone", value: "America/Toronto" }],
+  ]);
+  const dashboardBody = jsonSuccess(dashboard) as Record<string, unknown> & {
+    readingDays: Array<Record<string, unknown> & { dayKey: string; totalActiveMs: number }>;
+    readingDayTimezone: string;
+    readingDayToday: string;
+    todayReadingMinutes: number | null;
+  };
+  for (const key of [
+    "catalog",
+    "entitlement",
+    "profile",
+    "settings",
+    "progress",
+    "bookStates",
+    "chapterStates",
+    "saved",
+    "readingDays",
+    "badgeAwards",
+    "insightPointsBalance",
+    "partial",
+    "warnings",
+  ]) {
+    assert.ok(key in dashboardBody, `dashboard.get keeps the base key ${key}`);
+  }
+  assert.equal(dashboardBody.readingDayTimezone, "America/Toronto");
+  assert.equal(dashboardBody.readingDayToday, "2026-09-26");
+  assert.equal(
+    dashboardBody.todayReadingMinutes,
+    readingMinutesOnDay(dashboardBody.readingDayToday, dashboardBody.readingDays)
+  );
+  assert.equal(dashboardBody.todayReadingMinutes, 12);
+  // One legacy UTC row (no timezone) and one row filed in the reader's zone.
+  assert.deepEqual(
+    dashboardBody.readingDays.map((row) => row.timezone ?? null),
+    [null, "America/Toronto"]
+  );
+
+  // streak.get: the canonical query zone, and a window that ends at today in
+  // that zone and names it (never the literal "UTC").
+  const streak = operationById(bundle, "streak.get");
+  assert.deepEqual(streak.nativeRequestFixtures.map((fixture) => fixture.queryItems), [
+    [{ name: "timezone", value: "America/Toronto" }],
+  ]);
+  const streakBody = jsonSuccess(streak) as {
+    consistencyLast30: Array<{ date: string; minutesRead: number }>;
+    consistencyTimezone: string;
+  };
+  assert.equal(streakBody.consistencyTimezone, "America/Toronto");
+  assert.equal(streakBody.consistencyLast30.length, 30);
+  const lastDay = streakBody.consistencyLast30[29];
+  // Cross-route agreement in the fixtures (invariant 15).
+  assert.equal(lastDay?.date, dashboardBody.readingDayToday);
+  assert.equal(lastDay?.minutesRead, dashboardBody.todayReadingMinutes);
+  assert.equal(lastDay?.minutesRead, minutesFromActiveMs(12 * 60_000));
+  assert.match(streak.responseContract.optionality, /resolved zone/);
+  assert.doesNotMatch(streak.responseContract.optionality, /ending today in UTC/);
+
+  // Every request fixture of the three ids carries the canonical zone.
+  for (const fixture of session.nativeRequestFixtures) {
+    assert.ok(fixture.body.kind === "json");
+    assert.equal((fixture.body.value as Record<string, unknown>).timezone, "America/Toronto");
+  }
+});
+
+// V0-03: the quiz-submit.post sample carries the zone iOS sends since
+// W0-ENGAGE02, and that zone is one the reading-day resolver accepts. The
+// route already forwards it (submit/route.ts timezoneInput: body.timezone).
+test("the quiz-submit.post request fixture zone is accepted by reading-day-core's zone resolver", () => {
+  const bundle = buildBundle();
+  const submit = operationById(bundle, "quiz-submit.post");
+  const request = jsonRequestBody(submit);
+  assert.equal(request.timezone, "America/Toronto");
+  assert.equal(resolveIanaZone(request.timezone), "America/Toronto");
+  const route = readFileSync(
+    resolve(repoRoot, "app/app/api/book/me/quiz/[bookId]/[chapterNumber]/submit/route.ts"),
+    "utf8"
+  );
+  assert.match(route, /timezoneInput:\s*body\.timezone/);
+});
+
+// W8-BE-MAIN-SYNC (R5 union). reading-session.post documents both request
+// fields the route accepts: the web client's localDay (main #630) and the
+// native timezone (W2-BE-READING-DAY), in the route's order of precedence, and
+// that readingDayTimezone is absent only on the localDay path. Removing either
+// side's statement from the registry fails here, even after a regenerate.
+test("reading-session.post optionality states both request fields (main #630 localDay, W2-BE-READING-DAY timezone)", () => {
+  const session = operationById(buildBundle(), "reading-session.post");
+  const optionality = session.responseContract.optionality;
+  assert.match(optionality, /localDay \(YYYY-MM-DD/);
+  assert.match(optionality, /within one day of the server's UTC date/);
+  assert.match(optionality, /no valid timezone/);
+  assert.match(optionality, /readingDayTimezone is then absent/);
+  assert.match(
+    optionality,
+    /the request timezone when it is a valid IANA name, else the reader's stored streak zone, else UTC/
+  );
+  assert.match(optionality, /dayKey is present on every 200/);
 });

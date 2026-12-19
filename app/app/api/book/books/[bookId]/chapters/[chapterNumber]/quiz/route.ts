@@ -4,8 +4,10 @@ import { requireActiveBookUser } from "@/app/app/api/book/_lib/account-guard";
 import { getBookContentBucket, getBookTableName } from "@/app/app/api/book/_lib/env";
 import {
   applyStartDeviceCookie,
+  assertReadOnlyBookAccess,
   ensureUserBookStarted,
 } from "@/app/app/api/book/_lib/ensure-book-started";
+import { parsePrefetchMode } from "@/app/app/api/book/_lib/ensure-book-started-core";
 import { BookApiError } from "@/app/app/api/book/_lib/errors";
 import { bookOk, withBookApiErrors } from "@/app/app/api/book/_lib/http";
 import {
@@ -60,17 +62,33 @@ export async function GET(
       throw new BookApiError(400, "invalid_chapter", "Invalid chapter number.");
     }
 
+    // `?prefetch=1` (background prefetch, offline download) reads without
+    // recording reading: no ensureUserBookStarted, so no cursor move, no
+    // lastOpenedAt/lastActiveAt, no free-slot reservation, no points and no
+    // device cookie. The default mode below is unchanged. W1-BE-NOTEBOOK.
+    const prefetch = parsePrefetchMode(searchParams.getAll("prefetch"));
+
     const tableName = await getBookTableName();
     const contentBucket = await getBookContentBucket();
     const chapterNumberInt = Math.floor(chapterNum);
-    const started = await ensureUserBookStarted({
-      req,
-      user,
-      tableName,
-      contentBucket,
-      bookId,
-      interactionChapterNumber: chapterNumberInt,
-    });
+    const started = prefetch
+      ? null
+      : await ensureUserBookStarted({
+          req,
+          user,
+          tableName,
+          contentBucket,
+          bookId,
+          interactionChapterNumber: chapterNumberInt,
+        });
+    if (prefetch) {
+      await assertReadOnlyBookAccess({
+        tableName,
+        userId: user.sub,
+        bookId,
+        chapterNumber: chapterNumberInt,
+      });
+    }
 
     const [{ progress, quiz: s3Quiz }, persistedQuizState, history, userSettings] = await Promise.all([
       getUserAccessibleQuiz({
@@ -147,6 +165,6 @@ export async function GET(
     // Short private cache to avoid redundant refetches during the same session.
     response.headers.set("Cache-Control", "private, max-age=10, stale-while-revalidate=30");
 
-    return applyStartDeviceCookie(response, started);
+    return started ? applyStartDeviceCookie(response, started) : response;
   });
 }

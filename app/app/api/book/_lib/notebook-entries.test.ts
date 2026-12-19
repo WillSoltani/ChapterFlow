@@ -121,3 +121,20 @@ test("a malformed text map (array / null) is ignored rather than throwing", () =
   assert.deepEqual(buildChapterStateNotebookEntries(null, META), []);
   assert.deepEqual(buildChapterStateNotebookEntries(undefined, META), []);
 });
+
+// W1-BE-NOTEBOOK (Invariant 9): entries projected from chapter state are derived
+// and read-only. PATCH/DELETE answer 409 entry_read_only for their ids, and the
+// `mutable: false` flag tells a client not to offer edit or delete.
+test("derived chapter-state note and bookmark entries carry mutable: false", () => {
+  const entries = buildChapterStateNotebookEntries(
+    {
+      notes: "A plain note.",
+      bookmarkedTakeawayTexts: { "0": "A bookmarked line.", "1": "Another line." },
+    },
+    META,
+  );
+  assert.equal(entries.length, 3);
+  for (const entry of entries) {
+    assert.equal(entry.mutable, false, `${entry.id} must be read-only`);
+  }
+});

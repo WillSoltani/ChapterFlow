@@ -8,7 +8,7 @@ separated by a resource-name suffix: `dev`, `staging`, `prod`.
 
 | File | Trigger | What it does |
 |------|---------|--------------|
-| `.github/workflows/ci.yml` | PRs + push to `main` | **Hard gate:** app typecheck/unit tests/`next build`/OpenNext bundle, the v21 pipeline workspace typecheck/tests/doctor/build, and CDK backend synth. **Advisory:** an ESLint job that reports problems but never blocks. |
+| `.github/workflows/ci.yml` | PRs + push to `main` | App typecheck/unit tests/`next build`/OpenNext bundle, the v21 pipeline workspace typecheck/tests/doctor/build, CDK backend synth, lambda tests and the secret, style and lint-ratchet scans. The deploy gate (§3) reads only the jobs listed in `.github/rulesets/main-branch.json`. **Report only, never read by the gate:** the golden-journey integration job, both Playwright E2E smokes and an advisory ESLint job. |
 | `.github/workflows/deploy.yml` | `workflow_dispatch` only (pick env) | Orchestrates a deploy. Deploys are manual — there is no auto-deploy on push to `main`. Dispatch chooses `dev`/`prod` and what to run; staging is deliberately absent from this entry point (see §3). |
 | `.github/workflows/_deploy-infra.yml` | reusable (`workflow_call`) | Deploys the CDK **backend** stack for one env, then optionally seeds book data (names resolved from SSM — never hardcoded). |
 | `.github/workflows/_deploy-app.yml` | reusable (`workflow_call`) | Builds OpenNext, deploys the CDK **frontend** stack, invalidates CloudFront, runs a **blocking health gate**, and opens a failure issue on prod. |
@@ -37,14 +37,21 @@ Default env is **`dev`**: a bare `cdk deploy` / `cdk synth` never touches prod.
 
 ## 3) Day-to-day
 
-- **PR:** open a PR → `ci.yml` runs. The canonical required-status-checks list
-  lives in `.github/rulesets/main-branch.json` — do not restate it here or in
-  `ci.yml` comments; read that file (it's the versioned, machine-parseable
-  source of truth, enumerating the `ci.yml` job display names branch
-  protection must gate merge on). `Integration — Golden Journey (DynamoDB
-  Local)` (`continue-on-error: true`, not yet promoted) and `Lint (advisory)`
-  report but never block (see §6). `npm run verify` mirrors most, but not
-  all, of the required set — the exact delta is in §6/§7.
+- **PR:** open a PR → `ci.yml` runs. The list of `ci.yml` job display names that
+  must be green lives in one file, `.github/rulesets/main-branch.json` — do not
+  restate it here or in `ci.yml` comments. Two things read that file: the deploy
+  gate (`scripts/ci/require-green-ci.mjs`, see below) and GitHub, if the owner
+  applies it as a ruleset. Applying it to `main` is an owner action (the file's
+  `_comment` has the command). This repository cannot verify that it has been
+  applied, so nothing here promises that `main` is protected or that a merge is
+  blocked by it. `npm run verify` mirrors most, but not all, of the listed
+  checks — the exact delta is in §6/§7.
+  The gate does not read these five `ci.yml` jobs, so they never decide a
+  deploy: `Integration — Golden Journey (DynamoDB Local)`
+  (`continue-on-error: true`, not yet promoted), `E2E Smoke (dev build)`,
+  `E2E Smoke (prod build)`, `Film specs (placeholder frames, ${{ matrix.part }})`
+  and `Lint (advisory)` (see §6). A red run of any of them does not stop a
+  dispatch.
 - **Ship to dev:** `Actions → Deploy → Run workflow`, choose `dev` and the
   toggles (`deploy_infra`, `deploy_app`, `seed`). There is no auto-deploy on
   push to `main` — every dev deploy is a manual dispatch.
@@ -52,15 +59,34 @@ Default env is **`dev`**: a bare `cdk deploy` / `cdk synth` never touches prod.
   toggles. The run pauses for the `prod` GitHub Environment's required-reviewer
   approval before anything is applied, then runs the blocking health gate and
   prod-blocking deep readiness smoke in `_deploy-app.yml`.
-- **Staging is deliberately absent** from this entry point: the staging AWS
-  stacks and GitHub Environment secrets do not exist, so a prod deploy ships a
-  dev-validated commit directly rather than promoting through a staging stage.
-  `deploy.yml`'s `environment` choice is `[dev, prod]` only.
-  `_deploy-infra.yml` / `_deploy-app.yml` and `infra/lib/env-config.ts` keep
-  their `dev`/`staging`/`prod` modeling for later use — re-introducing a
-  staging promotion stage requires standing up the staging GitHub Environment
-  (scoped secrets) and AWS stacks first, then adding it back to `deploy.yml`'s
-  options.
+- **Staging is deliberately absent; deploys go direct to prod, gated on the CI
+  gate's definition of green CI** (OD-06). The staging AWS stacks and GitHub Environment
+  secrets do not exist, and there is no pre-prod stack: the owner dispatches
+  each deploy, and every dispatch (dev or prod) first runs the `ci-gate` job in
+  `deploy.yml`.
+  It runs `scripts/ci/require-green-ci.mjs`, which reads the list of required
+  checks from `.github/rulesets/main-branch.json` in the checkout of the commit
+  being deployed. That file is the only thing it reads for the list: it does
+  not ask GitHub whether the ruleset is applied or whether `main` is protected.
+  It refuses to continue unless every listed check concluded `success` on
+  exactly the commit being deployed (`github.sha`). A missing, queued,
+  in-progress, skipped, neutral, failed, cancelled or timed-out check is not
+  green, and neither is a check-runs API answer the gate cannot read. Both
+  deploy jobs (`infra`, `app`) need the gate; it has no bypass input and no
+  `continue-on-error`. The gate does not read the four jobs named under **PR**
+  above, and it does not check that the commit is on `main`, was reviewed or
+  came through a pull request. So a deploy ships a commit on which the listed
+  checks are green, not one on which all of CI is green; a prod deploy is then
+  held to the `prod` Environment's required-reviewer approval, the blocking
+  health gate and the prod-blocking deep readiness smoke in `_deploy-app.yml`.
+  If a listed check is still running, failed or was cancelled (CI's
+  `cancel-in-progress` can cancel a run), wait for or re-run that check on
+  the same commit, then dispatch again. `deploy.yml`'s `environment` choice is
+  `[dev, prod]` only. `_deploy-infra.yml` / `_deploy-app.yml` and
+  `infra/lib/env-config.ts` keep their `dev`/`staging`/`prod` modeling for
+  later use — re-introducing a staging promotion stage requires standing up
+  the staging GitHub Environment (scoped secrets) and AWS stacks first, then
+  adding it back to `deploy.yml`'s options.
 
 ## 4) One-time AWS / GitHub setup
 
@@ -132,10 +158,11 @@ Stateful RETAIN resources are not rolled back by an app redeploy.
 
 `npm run verify` = `typecheck && test && scan:secrets && scan:style &&
 lint:ratchet && build` (package.json — WS6-021). It is the enforced local
-gate and directly runs 4 of the 9 required CI jobs (`Secret & Artifact Scan`,
-`Style & Token Drift Scan`, `Lint Ratchet (no new errors)`, and the
-typecheck/test/build slice of `App Build + Tests`). A green `npm run verify`
-predicts a green CI required set **except** for what it does not run:
+gate and directly runs 4 of the checks the ruleset file lists
+(`Secret & Artifact Scan`, `Style & Token Drift Scan`,
+`Lint Ratchet (no new errors)`, and the typecheck/test/build slice of
+`App Build + Tests`). A green `npm run verify`
+predicts those checks going green **except** for what it does not run:
 
 - The PR-relative shared-TypeScript-closure diff (`typecheck:shared-closure`)
   — needs a real PR base SHA, so it only runs inside `App Build + Tests` on
@@ -144,7 +171,8 @@ predicts a green CI required set **except** for what it does not run:
   inventory) and `open-next build` — both also part of `App Build + Tests`.
 - `Lambda Handler Tests` (`infra/` lambda unit tests + bundle-freshness check).
 - `v21 Pipeline Typecheck + Tests` (the offline pipeline workspace).
-- `E2E Smoke (dev build)` / `E2E Smoke (prod build)` (Playwright).
+- `E2E Smoke (dev build)` / `E2E Smoke (prod build)` (Playwright). Not in the
+  ruleset file, so the deploy gate does not read them either.
 - `Infra Build + CDK Synth` (`cd infra && npx cdk synth ...` for dev/staging/prod).
 
 Run `npm run verify:ci` for a closer local mirror — it adds `test:coverage`,

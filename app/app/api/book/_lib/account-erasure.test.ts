@@ -193,3 +193,16 @@ test("a greeting-clip step that rejects outright never aborts the erasure", asyn
   const log = fake.errorLogs.find((l) => l.event === "account_erase_greeting_audio_failed");
   assert.deepEqual(log?.fields, { errorName: "unknown" });
 });
+
+// W8-BE-MAIN-SYNC: the campaign's moderation-retention notice (W0-BE-MODERATION,
+// invariant 4) survives next to the greeting-clip step. It is a plain residual
+// warning, never a failure, so it does not make the erasure partial.
+test("the erasure reports moderation reports filed by the user as intentionally retained", async () => {
+  const result = await eraseUserData(TABLE, ANALYTICS, USER_ID, "admin:op");
+
+  assert.equal(result.partial, false);
+  const warning = result.residualWarnings.find((w) => w.startsWith("Moderation reports filed BY this user"));
+  assert.ok(warning, "the moderation-retention notice is reported");
+  assert.match(warning, /intentionally retained/);
+  assert.ok(!warning.includes(USER_ID), "the notice never holds the user id");
+});

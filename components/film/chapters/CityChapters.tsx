@@ -61,7 +61,7 @@ export function LightsChapter({ film, index }: P) {
             It finds you again, right before you would forget.
           </FramePin>
           <FramePin {...p.lede} as="p" className="film-lede">
-            FSRS-5 predicts the moment an idea is about to go dark and brings it back right then.
+            An FSRS-style model predicts the moment an idea is about to go dark and brings it back right then.
             Never more review than you need.
           </FramePin>
         </FramePin>

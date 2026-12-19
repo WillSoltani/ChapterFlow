@@ -6,6 +6,8 @@ import { BookApiError } from "@/app/app/api/book/_lib/errors";
 import { bookOk, withBookApiErrors } from "@/app/app/api/book/_lib/http";
 import { nowIso } from "@/app/app/api/book/_lib/keys";
 import { getGiftCode, redeemGiftCode } from "@/app/app/api/book/_lib/gift-repo";
+import { isBlockedEitherWay } from "@/app/app/api/book/_lib/block-repo";
+import { blockRefusalError } from "@/app/app/api/book/_lib/safety-core";
 import { GIFT_PRO_DAYS } from "../../_constants";
 
 export const runtime = "nodejs";
@@ -36,6 +38,20 @@ export async function POST(
     }
     if (gift.giverUserId === user.sub) {
       throw new BookApiError(400, "self_redeem", "You cannot redeem your own gift code.");
+    }
+
+    // Block enforcement (WP-BE-MODERATION-01, invariant 1). A gift is a directed
+    // action: claiming it puts the claimant on the giver's gift history and is a
+    // channel between two named people. Refuse in BOTH directions, and do it
+    // BEFORE redeemGiftCode so a refused claim leaves the code unredeemed and
+    // still usable by someone else. The giver is known only after the code
+    // lookup, which is why the check sits here and not at the top of the route.
+    // `getGiftCode` returns a loosely typed record, so narrow before use: an
+    // absent/malformed giver id must skip the check rather than stringify to
+    // "undefined" and compare against a real sub.
+    const giverUserId = typeof gift.giverUserId === "string" ? gift.giverUserId : "";
+    if (giverUserId && (await isBlockedEitherWay(tableName, user.sub, giverUserId))) {
+      throw blockRefusalError();
     }
 
     const now = nowIso();

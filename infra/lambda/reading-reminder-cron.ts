@@ -4,8 +4,14 @@
 // notifications. Also dispatches streak-at-risk, weekly digest, and
 // welcome-back nudge sub-handlers.
 //
+// Push (W1-BE-INFRA-IAP, CR1-backend-deployability-03): every nudge that writes
+// an in-app row also pushes it, through ./lib/cron-push to the shared app cores
+// (push-fanout-core gate, apns-transport, push-payload-core builders). APNs and
+// VAPID config are read from SSM once per run. An unconfigured channel is
+// skipped and counted, and in-app + email behave exactly as before.
+//
 // Deployed via CDK EventBridge rule → Lambda.
-// Env vars: BOOK_TABLE_NAME, SES_SENDER_EMAIL
+// Env vars: BOOK_TABLE_NAME, SES_SENDER_EMAIL, SSM_PARAMETER_PREFIX
 //
 // Throughput model (H16): the reminder pass no longer processes users one
 // serial await-chain at a time (a Get + a Get + an Update + an optional SES
@@ -57,6 +63,13 @@ import {
   type EmailConfig,
 } from "./lib/email-compliance";
 import { emailChannelConsented } from "./lib/email-consent";
+import {
+  createCronPusher,
+  resolveCronPushConfig,
+  type CronPushSink,
+  type CronPushTotals,
+  type CronPushTransports,
+} from "./lib/cron-push";
 
 const tableName = process.env.BOOK_TABLE_NAME!;
 
@@ -116,7 +129,16 @@ async function batchGetByKeys(
   return collected;
 }
 
-type DueUser = { pk: string; userId: string; notifPrefs: Record<string, unknown> };
+type DueUser = {
+  pk: string;
+  userId: string;
+  notifPrefs: Record<string, unknown>;
+  /** The stored `settings` attribute, for the shared push gate. */
+  settings: Record<string, unknown>;
+};
+
+const READING_REMINDER_TITLE = "Time to read!";
+const READING_REMINDER_BODY = "A few minutes of focused reading can make a real difference.";
 
 /**
  * Send (or skip) the reading reminder for a single due user. Reads its dedup
@@ -128,8 +150,9 @@ async function processReminderUser(
   user: DueUser,
   today: string,
   emailConfig: EmailConfig,
+  push: CronPushSink,
 ): Promise<"sent" | "skipped" | "error"> {
-  const { pk, userId, notifPrefs } = user;
+  const { pk, userId, notifPrefs, settings } = user;
   const dedupKey = `REMINDER_SENT#${today}`;
 
   try {
@@ -166,14 +189,24 @@ async function processReminderUser(
           ":uid": userId,
           ":nid": notifId,
           ":type": "reading_reminder",
-          ":title": "Time to read!",
-          ":body": "A few minutes of focused reading can make a real difference.",
+          ":title": READING_REMINDER_TITLE,
+          ":body": READING_REMINDER_BODY,
           ":ch": "in_app",
           ":null": null,
           ":now": now,
         },
       }),
     );
+
+    // Push the same reminder (the in-app row above was written in this pass).
+    // reading_reminder is in the iOS local-type set (the app schedules it on the
+    // device), so this reaches web rows only. Never throws.
+    await push.push({
+      pk,
+      settings,
+      notification: { type: "reading_reminder", title: READING_REMINDER_TITLE, body: READING_REMINDER_BODY },
+      inAppRowWritten: true,
+    });
 
     // Send email if available.
     if (email && emailChannelConsented(notifPrefs as { channels?: { email?: boolean } })) {
@@ -214,10 +247,38 @@ async function processReminderUser(
 }
 
 export async function handler() {
+  return runReminderCron();
+}
+
+export type ReminderCronResult = {
+  sent: number;
+  skipped: number;
+  errors: number;
+  /** Push-channel counters for this run (also logged). */
+  push: CronPushTotals;
+};
+
+/**
+ * One cron run. `handler` calls it with no options; tests inject the push
+ * transports (the gates, payloads and config reads stay the production ones).
+ */
+export async function runReminderCron(
+  options: { pushTransports?: CronPushTransports } = {},
+): Promise<ReminderCronResult> {
   console.log(`[reading-reminder-cron] Running at ${new Date().toISOString()}`);
 
   // Owner email config (postal address, unsubscribe secret, …) is read from SSM.
   const emailConfig = await resolveEmailConfig();
+
+  // Push config (APNS_* / VAPID_*) from SSM under the same prefix, once per run.
+  // Missing or unreadable config never blocks the in-app/email passes below.
+  const pushConfig = await resolveCronPushConfig();
+  const pusher = createCronPusher({
+    ddb,
+    tableName,
+    config: pushConfig,
+    transports: options.pushTransports,
+  });
 
   let lastKey: Record<string, unknown> | undefined;
   // Skips decided during the scan with no IO (reminder disabled / wrong hour).
@@ -267,7 +328,7 @@ export async function handler() {
       }
 
       // Due this hour — defer the IO-heavy send to the bounded-concurrency pass.
-      dueUsers.push({ pk: item.PK as string, userId, notifPrefs });
+      dueUsers.push({ pk: item.PK as string, userId, notifPrefs, settings: settings ?? {} });
     }
 
     lastKey = scan.LastEvaluatedKey as Record<string, unknown> | undefined;
@@ -275,7 +336,7 @@ export async function handler() {
 
   // Process due users concurrently (bounded) instead of one serial await chain.
   const outcomes = await runWithConcurrency(dueUsers, REMINDER_CONCURRENCY, (u) =>
-    processReminderUser(u, today, emailConfig),
+    processReminderUser(u, today, emailConfig, pusher),
   );
   const sent = outcomes.filter((o) => o === "sent").length;
   const errors = outcomes.filter((o) => o === "error").length;
@@ -294,11 +355,11 @@ export async function handler() {
 
   const [streakResult, digestResult, welcomeResult, commitmentResult] =
     await Promise.allSettled([
-      processStreakAtRisk(ddb, ses, tableName, emailConfig, allUserItems as never),
-      processWeeklyDigest(ddb, ses, tableName, emailConfig, allUserItems as never),
-      processWelcomeBackNudge(ddb, ses, tableName, emailConfig, allUserItems as never),
+      processStreakAtRisk(ddb, ses, tableName, emailConfig, allUserItems as never, pusher),
+      processWeeklyDigest(ddb, ses, tableName, emailConfig, allUserItems as never, pusher),
+      processWelcomeBackNudge(ddb, ses, tableName, emailConfig, allUserItems as never, pusher),
       commitmentFollowupEnabled
-        ? processCommitmentFollowup(ddb, ses, tableName, emailConfig, allUserItems as never)
+        ? processCommitmentFollowup(ddb, ses, tableName, emailConfig, allUserItems as never, pusher)
         : Promise.resolve("disabled" as const),
     ]);
 
@@ -310,5 +371,10 @@ export async function handler() {
       commitmentResult.status === "fulfilled" ? commitmentResult.value : "failed",
   });
 
-  return { sent, skipped, errors };
+  // Push counters: unconfigured channels, gate skips, failures and prunes are
+  // visible per run (never looped or retried within the run).
+  const push = pusher.totals();
+  console.log("[reading-reminder-cron] Push results:", push);
+
+  return { sent, skipped, errors, push };
 }

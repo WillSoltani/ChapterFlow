@@ -9,6 +9,7 @@ import {
   Coins,
   FileCheck2,
   Filter,
+  Flag,
   Gauge,
   Globe,
   LayoutDashboard,
@@ -59,11 +60,19 @@ const NAV: NavItem[] = [
   { href: "/book/admin/content", label: "Content", icon: BookOpen, group: "content" },
   { href: "/book/admin/scenarios", label: "Scenario queue", icon: FileCheck2, group: "content" },
   { href: "/book/admin/moderation", label: "Moderation", icon: ShieldAlert, group: "content" },
+  { href: "/book/admin/reports", label: "Reports", icon: Flag, group: "content" },
 
   { href: "/book/admin/events", label: "Events", icon: Sparkles, group: "ops" },
   { href: "/book/admin/segments", label: "Segments", icon: Filter, group: "ops" },
   { href: "/book/admin/ops", label: "Ops & health", icon: Gauge, group: "ops" },
 ];
+
+/**
+ * Exported so `moderation-reports-core.test.ts` / `ModerationReportsClient.test.tsx`
+ * can pin admin-nav reachability (`navLinksToReports`, target K) without
+ * duplicating the nav list, and without importing/rendering `AdminShell` itself.
+ */
+export const ADMIN_NAV_ITEMS: readonly { href: string; label: string }[] = NAV;
 
 const GROUP_LABELS: Record<NavGroup, string> = {
   today: "Today",
