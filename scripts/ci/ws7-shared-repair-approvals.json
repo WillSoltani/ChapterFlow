@@ -993,6 +993,21 @@
         "W1-BE-PROFILE-PREFS 0dbcdba52 feat(consent): stamp Terms only for web sessions, add GET/POST /book/me/terms, filter display names",
         "W8-CONTRACT-REPIN 0ef87c954 refactor(book): import CONSENT_PROFILE_KEYS from keys.ts (OWNER_DECISIONS S123)"
       ]
+    },
+    {
+      "recordId": "6e9b0980e573fbf93852bd88f1d88cb04d360d5474f7a3eab806a33d87f1147f",
+      "changeId": "v26-site-ego-is-the-enemy-2026-12-19",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "428636e908a0aa1fad38434384116f52dc8ecb0e06adeca8818fe2bc41fc72d7",
+      "repairedBlobSha256": "b71569d182557fecb6e84bbd72a7cc96a14806ee474ae88f955a6c0eaf5b05b5",
+      "evidenceRefs": [
+        "book-packages/ego-is-the-enemy.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for ego-is-the-enemy"
+      ]
     }
   ]
 }

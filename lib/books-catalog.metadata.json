@@ -482,6 +482,31 @@
     "synopsis": "A modern reading of goal-clarity-before-action, advance-planning, vital-few-prioritization, long-term-consequence, and intentional-neglect with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "ego-is-the-enemy",
+    "title": "Ego Is the Enemy",
+    "author": "Ryan Holiday",
+    "categories": [
+      "Self Improvement",
+      "Philosophy",
+      "Career"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "ego",
+      "humility",
+      "ambition",
+      "stoicism",
+      "success",
+      "failure"
+    ],
+    "chapterCount": 23,
+    "estimatedMinutes": 51,
+    "icon": "🕯️",
+    "coverImage": "/book-covers/ego-is-the-enemy.webp",
+    "difficulty": "Hard",
+    "synopsis": "Ryan Holiday argues that ego, the voice that tells you that you matter more than you do, works against you at every stage: when you aspire, when you succeed, and when you fail. Learn to keep it in check."
+  },
+  {
     "id": "emotional-intelligence",
     "title": "Emotional Intelligence: Why It Can Matter More Than IQ",
     "author": "Daniel Goleman",
@@ -762,21 +787,25 @@
     "title": "Grit: The Power of Passion and Perseverance",
     "author": "Angela Duckworth",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Mental Toughness",
+      "Psychology",
+      "Learning"
     ],
-    "category": "Productivity",
+    "category": "Mental Toughness",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "grit",
+      "perseverance",
+      "passion",
+      "deliberate practice",
+      "purpose",
+      "growth mindset"
     ],
     "chapterCount": 13,
-    "estimatedMinutes": 156,
-    "icon": "✅",
+    "estimatedMinutes": 36,
+    "icon": "🧪",
     "coverImage": "/book-covers/grit.webp",
     "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "synopsis": "A modern reading of grit, perseverance, passion, deliberate practice, and purpose with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "high-output-management",
@@ -1005,21 +1034,20 @@
     "author": "Chip Heath, Dan Heath",
     "categories": [
       "Communication",
-      "Psychology",
       "Business",
-      "Messaging"
+      "Psychology"
     ],
     "category": "Communication",
     "tags": [
-      "communication",
       "messaging",
-      "persuasion",
       "storytelling",
-      "decision-making",
-      "ideas"
+      "persuasion",
+      "memorability",
+      "teaching",
+      "marketing"
     ],
     "chapterCount": 6,
-    "estimatedMinutes": 72,
+    "estimatedMinutes": 16,
     "icon": "📣",
     "coverImage": "/book-covers/made-to-stick.webp",
     "difficulty": "Medium",
@@ -1222,21 +1250,25 @@
     "title": "Never Eat Alone",
     "author": "Keith Ferrazzi",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Relationships",
+      "Career",
+      "Communication"
     ],
-    "category": "Productivity",
+    "category": "Relationships",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "networking",
+      "relationships",
+      "generosity",
+      "mentoring",
+      "personal brand",
+      "connection"
     ],
-    "chapterCount": 33,
-    "estimatedMinutes": 396,
-    "icon": "🎯",
+    "chapterCount": 31,
+    "estimatedMinutes": 65,
+    "icon": "📣",
     "coverImage": "/book-covers/never-eat-alone.webp",
     "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "synopsis": "A modern reading of networking, relationships, generosity, mentoring, and personal brand with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "never-split-the-difference",
@@ -1320,21 +1352,25 @@
     "title": "On Becoming a Person",
     "author": "Carl Rogers",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Self Improvement",
+      "Relationships"
     ],
-    "category": "Productivity",
+    "category": "Psychology",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "psychotherapy",
+      "personal growth",
+      "empathy",
+      "acceptance",
+      "listening",
+      "authenticity"
     ],
     "chapterCount": 21,
-    "estimatedMinutes": 252,
-    "icon": "🗂️",
+    "estimatedMinutes": 58,
+    "icon": "🧭",
     "coverImage": "/book-covers/on-becoming-a-person.webp",
     "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "synopsis": "A modern reading of psychotherapy, personal growth, empathy, acceptance, and listening with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "peak",
@@ -1570,21 +1606,25 @@
     "title": "Skin in the Game: Hidden Asymmetries in Daily Life",
     "author": "Nassim Nicholas Taleb",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Decision Making",
+      "Philosophy",
+      "Business"
     ],
-    "category": "Productivity",
+    "category": "Decision Making",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "risk",
+      "incentives",
+      "ethics",
+      "asymmetry",
+      "expertise",
+      "responsibility"
     ],
     "chapterCount": 19,
-    "estimatedMinutes": 228,
-    "icon": "🎯",
+    "estimatedMinutes": 46,
+    "icon": "⚖️",
     "coverImage": "/book-covers/skin-in-the-game.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of risk, incentives, ethics, asymmetry, and expertise with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "smarter-faster-better",
@@ -1592,16 +1632,20 @@
     "author": "Charles Duhigg",
     "categories": [
       "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Business"
     ],
     "category": "Productivity",
     "tags": [
-      "attention",
+      "productivity",
+      "motivation",
+      "teams",
       "focus",
-      "habits"
+      "goal setting",
+      "decision making"
     ],
     "chapterCount": 8,
-    "estimatedMinutes": 96,
+    "estimatedMinutes": 20,
     "icon": "📊",
     "coverImage": "/book-covers/smarter-faster-better.webp",
     "difficulty": "Medium",
@@ -2012,19 +2056,23 @@
   {
     "id": "the-black-swan",
     "title": "The Black Swan",
-    "author": "Nassim N. Taleb",
+    "author": "Nassim Nicholas Taleb",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Decision Making",
+      "Investing",
+      "Philosophy"
     ],
-    "category": "Productivity",
+    "category": "Decision Making",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "uncertainty",
+      "risk",
+      "prediction",
+      "randomness",
+      "black swans",
+      "probability"
     ],
     "chapterCount": 19,
-    "estimatedMinutes": 228,
+    "estimatedMinutes": 51,
     "icon": "🦢",
     "coverImage": "/book-covers/the-black-swan.webp",
     "difficulty": "Hard",
@@ -2059,19 +2107,20 @@
     "author": "Atul Gawande",
     "categories": [
       "Productivity",
-      "Execution",
-      "Self Management"
+      "Management",
+      "Business"
     ],
     "category": "Productivity",
     "tags": [
-      "focus",
-      "planning",
-      "systems",
-      "workflow",
-      "accountability"
+      "checklists",
+      "complexity",
+      "teamwork",
+      "error prevention",
+      "medicine",
+      "aviation"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 108,
+    "estimatedMinutes": 20,
     "icon": "✅",
     "coverImage": "/book-covers/the-checklist-manifesto.webp",
     "difficulty": "Medium",
@@ -2211,23 +2260,27 @@
   {
     "id": "the-elephant-in-the-brain",
     "title": "The Elephant in the Brain",
-    "author": "Kevin Simler; Robin Hanson",
+    "author": "Kevin Simler, Robin Hanson",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Behavioral Economics",
+      "Philosophy"
     ],
-    "category": "Productivity",
+    "category": "Psychology",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "hidden motives",
+      "self-deception",
+      "signaling",
+      "norms",
+      "status",
+      "social behavior"
     ],
     "chapterCount": 16,
-    "estimatedMinutes": 192,
-    "icon": "🎯",
+    "estimatedMinutes": 40,
+    "icon": "⚖️",
     "coverImage": "/book-covers/the-elephant-in-the-brain.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of hidden motives, self-deception, signaling, norms, and status with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-first-20-hours",
@@ -2666,21 +2719,25 @@
     "title": "The Obstacle Is the Way",
     "author": "Ryan Holiday",
     "categories": [
-      "Productivity",
+      "Mental Toughness",
+      "Philosophy",
       "Self Improvement"
     ],
-    "category": "Productivity",
+    "category": "Mental Toughness",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "stoicism",
+      "resilience",
+      "perception",
+      "action",
+      "adversity",
+      "acceptance"
     ],
-    "chapterCount": 28,
-    "estimatedMinutes": 336,
-    "icon": "🗂️",
+    "chapterCount": 32,
+    "estimatedMinutes": 71,
+    "icon": "📜",
     "coverImage": "/book-covers/the-obstacle-is-the-way.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of stoicism, resilience, perception, action, and adversity with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-one-thing",
@@ -2922,21 +2979,25 @@
     "title": "The Pyramid Principle",
     "author": "Barbara Minto",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Communication",
+      "Business",
+      "Learning"
     ],
-    "category": "Productivity",
+    "category": "Communication",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "business writing",
+      "structured thinking",
+      "logic",
+      "presentations",
+      "problem solving",
+      "clarity"
     ],
     "chapterCount": 10,
-    "estimatedMinutes": 120,
-    "icon": "✅",
+    "estimatedMinutes": 28,
+    "icon": "🧪",
     "coverImage": "/book-covers/the-pyramid-principle.webp",
     "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "synopsis": "A modern reading of business writing, structured thinking, logic, presentations, and problem solving with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-righteous-mind",

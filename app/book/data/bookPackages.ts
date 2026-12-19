@@ -134,6 +134,7 @@ import auto_high_output_management_Json from "@/book-packages/high-output-manage
 import auto_multipliers_Json from "@/book-packages/multipliers.v21.json";
 import auto_the_culture_code_Json from "@/book-packages/the-culture-code.v21.json";
 import auto_radical_candor_Json from "@/book-packages/radical-candor.v21.json";
+import auto_ego_is_the_enemy_Json from "@/book-packages/ego-is-the-enemy.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1446,6 +1447,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
     synopsis:
       "A modern reading of Scott H. Young's fourteen chapters on self-directed skill acquisition, directness, feedback, retention, experimentation, and designing learning projects that survive real proof.",
   },
+  "ego-is-the-enemy": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("ego-is-the-enemy"),
+    difficulty: "Hard",
+    synopsis:
+      "Ryan Holiday argues that ego, the voice that tells you that you matter more than you do, works against you at every stage: when you aspire, when you succeed, and when you fail. Learn to keep it in check.",
+    pages: 163,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2083,4 +2092,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_radical_candor_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["radical-candor"] = (tone) => normalizeAnyPackage(auto_radical_candor_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "ego-is-the-enemy" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_ego_is_the_enemy_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["ego-is-the-enemy"] = (tone) => normalizeAnyPackage(auto_ego_is_the_enemy_Json, tone);
 }
