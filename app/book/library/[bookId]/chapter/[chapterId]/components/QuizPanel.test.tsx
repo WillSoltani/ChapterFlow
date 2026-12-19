@@ -236,7 +236,9 @@ test("grading and retries survive an unmount and remount of the same attempt", a
   await waitFor(() => assert.ok(within(card(first.container, "q1")).getByText("Correct!")));
   fireEvent.click(choice(card(first.container, "q2"), "q2-b", "q2"));
   await waitFor(() => assert.ok(within(card(first.container, "q2")).getByText(/1 retry left/)));
-  assert.deepEqual(store.get(1)?.feedback, { q1: "correct", q2: "incorrect-retry" });
+  // The save runs in an effect after the grading paints; React runs it before
+  // any later commit (an unmount included), but a test read can come first.
+  await waitFor(() => assert.deepEqual(store.get(1)?.feedback, { q1: "correct", q2: "incorrect-retry" }));
   first.unmount();
 
   // The tab comes back: a new panel for the same attempt.
