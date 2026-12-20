@@ -18,39 +18,48 @@
   "chapters": [
     {
       "number": 1,
-      "title": "A Portrait of the Author as a Learning Junkie"
+      "title": "A Portrait of the Author as a Learning Junkie",
+      "keys": "Kaufman tells you to stop believing you need thousands of hours before you can be any good at something new. He separates rapid skill acquisition, which means getting from clueless to good enough to perform, from expert performance in competitive fields. His process is to deconstruct the skill, learn enough to self-correct, remove barriers to practice, and then put in twenty hours of focused practice. He says the frustration barrier, the early stretch where you feel clumsy and stupid, is what stops most people, and pushing through it is most of the battle. He says it works because the learning curve is steepest at the start, so a short burst of deliberate practice brings big early gains. Reversal: twenty hours makes you reasonably good, not world-class; for elite performance in competitive fields the long-practice research still applies. Story the author tells: after his first child was born he felt he no longer had time to learn anything, dug into the research on skill acquisition, and found that the popular ten-thousand-hour figure came from studies of top experts and had been misread as the time needed to learn anything at all."
     },
     {
       "number": 2,
-      "title": "Ten Principles of Rapid Skill Acquisition"
+      "title": "Ten Principles of Rapid Skill Acquisition",
+      "keys": "Kaufman gives ten steps, in this order, for getting good fast. Choose a lovable project, a skill you actually want. Focus your energy on one skill at a time. Define your target performance level, a concrete picture of what good enough looks like. Deconstruct the skill into subskills and practice the most important ones first. Obtain critical tools, the equipment you cannot practice without. Eliminate barriers to practice, anything that gets in the way of sitting down to do it. Make dedicated time for practice. Create fast feedback loops so you know right away when you are wrong. Practice by the clock in short bursts, using a timer. Emphasize quantity and speed over perfection early on. Reversal: none. Story the author tells: none recalled with confidence."
     },
     {
       "number": 3,
-      "title": "Ten Principles of Effective Learning"
+      "title": "Ten Principles of Effective Learning",
+      "keys": "Kaufman gives ten habits that make the learning part faster, so you can start real practice sooner. Research the skill and related topics, but only enough to begin. Jump in over your head instead of waiting until you feel ready. Identify mental models and mental hooks, simple frames that tie new ideas to things you already know. Imagine the opposite, picturing what failure would look like so you know what to avoid. Talk to practitioners who already do the skill. Eliminate distractions while you practice. Use spaced repetition and reinforcement, reviewing material at growing intervals. Create scaffolds and checklists that structure each session. Make and test predictions about what will happen. Honor your biology by sleeping, eating and resting properly. Reversal: none. Story the author tells: none recalled with confidence."
     },
     {
       "number": 4,
-      "title": "Yoga"
+      "title": "Yoga",
+      "keys": "Kaufman wants a daily yoga practice, so he breaks yoga down into its parts: individual postures, breathing, and the sequences that link the postures together. He picks the core poses that matter most and drills those before anything else. He gets a mat and sets up practice at home so nothing stops him from starting. He practices in short, regular sessions. This is his own case of deconstructing a skill and practicing the most important parts first. Reversal: none. Story the author tells: his own yoga project, in which he narrowed his practice to the Sun Salutation, about ten common poses and breathing, then practiced each morning until he could do the sequence from memory."
     },
     {
       "number": 5,
-      "title": "Programming"
+      "title": "Programming",
+      "keys": "Kaufman wants to build a working web application, so he picks a lovable project he actually needs and learns programming in service of it. He deconstructs web programming into the few pieces the project requires, learns enough of each to get started, and builds. He uses the program's own errors as a fast feedback loop, seeing at once whether the code works. He jumps in over his head instead of first studying everything about the language. Reversal: none. Story the author tells: his own programming project, in which he learned the Ruby language and Sinatra, a lightweight web framework, and built a web application that served a website as plain pre-built pages."
     },
     {
       "number": 6,
-      "title": "Touch Typing"
+      "title": "Touch Typing",
+      "keys": "Kaufman relearns touch typing by switching his keyboard from the standard QWERTY layout to a different layout called Colemak. He accepts that his speed will crash at first, which is the frustration barrier, and pushes through with short, timed drills. He uses typing software for fast feedback on speed and accuracy. He keeps practicing until his speed comes back on the new layout. Reversal: none. Story the author tells: his own switch from QWERTY to Colemak, in which his typing dropped sharply at the start and then recovered with daily practice; one concrete detail the book gives is that Colemak keeps common shortcuts such as copy and paste in their usual places."
     },
     {
       "number": 7,
-      "title": "Go"
+      "title": "Go",
+      "keys": "Kaufman learns the ancient board game Go by first learning the few basic rules. He plays against computer programs so he can get lots of games and instant feedback. He starts on a smaller board so the patterns are easier to see. He studies basic patterns and principles from books alongside play. Reversal: none. Story the author tells: his own Go project, in which he went from not knowing the rules to playing games against the SmartGo program on a nine-by-nine board and improving."
     },
     {
       "number": 8,
-      "title": "Ukulele"
+      "title": "Ukulele",
+      "keys": "Kaufman picks up the ukulele and sets a target performance level. He finds that a huge number of popular songs use the same four chords, so he learns those four first. He practices switching between those chords until the changes become smooth, then plays real songs with them. This is his own case of learning just enough of the most important parts to perform quickly. Reversal: none. Story the author tells: Chris Guillebeau invited Kaufman to a conference Guillebeau ran, and Kaufman played the four-chord pop medley on stage there."
     },
     {
       "number": 9,
-      "title": "Windsurfing"
+      "title": "Windsurfing",
+      "keys": "Kaufman learns to windsurf, a skill that depends heavily on equipment and conditions. He breaks the skill into parts such as standing up, handling the sail, and steering. He stresses getting the right critical tools, gear suited to a beginner. Reversal: none. Story the author tells: his own windsurfing project, in which by the end of the season he had logged only about nine hours of windsurfing against his goal of twenty."
     }
   ],
   "briefPath": "../briefs/the-first-20-hours.md",
