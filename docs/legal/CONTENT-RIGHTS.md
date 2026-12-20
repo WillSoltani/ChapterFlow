@@ -130,6 +130,7 @@ swap are deferred to the owner (OD-22).
 | `the-5-am-club` | The 5 AM Club (Robin Sharma) | `UNRESOLVED` | none | `public/book-covers/the-5-am-club.avif`, `public/book-covers/the-5-am-club.webp` |
 | `the-7-habits-of-highly-effective-people` | The 7 Habits of Highly Effective People (Stephen R. Covey) | `UNRESOLVED` | none | `public/book-covers/the-7-habits-of-highly-effective-people.avif`, `public/book-covers/the-7-habits-of-highly-effective-people.webp` |
 | `the-almanack-of-naval-ravikant` | The Almanack of Naval Ravikant (Eric Jorgenson) | `UNRESOLVED` | none | `public/book-covers/the-almanack-of-naval-ravikant.avif`, `public/book-covers/the-almanack-of-naval-ravikant.webp` |
+| `the-art-of-thinking-clearly` | The Art of Thinking Clearly (Rolf Dobelli) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `the-art-of-war` | The Art of War (Sunzi) | `UNRESOLVED` | none | `public/book-covers/the-art-of-war.avif`, `public/book-covers/the-art-of-war.webp` |
 | `the-black-swan` | The Black Swan (Nassim N. Taleb) | `UNRESOLVED` | none | `public/book-covers/the-black-swan.avif`, `public/book-covers/the-black-swan.webp` |
 | `the-charisma-myth` | The Charisma Myth (Olivia Fox Cabane) | `UNRESOLVED` | none | `public/book-covers/the-charisma-myth.avif`, `public/book-covers/the-charisma-myth.webp` |
