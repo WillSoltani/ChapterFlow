@@ -1,0 +1,116 @@
+{
+  "bookId": "superforecasting",
+  "title": "Superforecasting",
+  "author": "Philip E. Tetlock",
+  "bookType": "argument",
+  "categories": [
+    "Decision Making",
+    "Psychology"
+  ],
+  "tags": [
+    "forecasting",
+    "prediction",
+    "probability",
+    "judgment",
+    "Good Judgment Project",
+    "teams"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "An Optimistic Skeptic"
+    },
+    {
+      "number": 2,
+      "title": "Illusions of Knowledge"
+    },
+    {
+      "number": 3,
+      "title": "Keeping Score"
+    },
+    {
+      "number": 4,
+      "title": "Superforecasters"
+    },
+    {
+      "number": 5,
+      "title": "Supersmart?"
+    },
+    {
+      "number": 6,
+      "title": "Superquants?"
+    },
+    {
+      "number": 7,
+      "title": "Supernewsjunkies?"
+    },
+    {
+      "number": 8,
+      "title": "Perpetual Beta"
+    },
+    {
+      "number": 9,
+      "title": "Superteams"
+    },
+    {
+      "number": 10,
+      "title": "The Leader's Dilemma"
+    },
+    {
+      "number": 11,
+      "title": "Are They Really So Super?"
+    },
+    {
+      "number": 12,
+      "title": "What's Next?"
+    }
+  ],
+  "briefPath": "../briefs/superforecasting.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/superforecasting",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

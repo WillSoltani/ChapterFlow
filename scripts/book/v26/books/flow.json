@@ -1,0 +1,109 @@
+{
+  "bookId": "flow",
+  "title": "Flow: The Psychology of Optimal Experience",
+  "author": "Mihaly Csikszentmihalyi",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Productivity",
+    "Self Improvement"
+  ],
+  "tags": [
+    "flow",
+    "happiness",
+    "attention",
+    "focus",
+    "optimal experience",
+    "meaning"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Happiness Revisited"
+    },
+    {
+      "number": 2,
+      "title": "The Anatomy of Consciousness"
+    },
+    {
+      "number": 3,
+      "title": "Enjoyment and the Quality of Life"
+    },
+    {
+      "number": 4,
+      "title": "The Conditions of Flow"
+    },
+    {
+      "number": 5,
+      "title": "The Body in Flow"
+    },
+    {
+      "number": 6,
+      "title": "The Flow of Thought"
+    },
+    {
+      "number": 7,
+      "title": "Work as Flow"
+    },
+    {
+      "number": 8,
+      "title": "Enjoying Solitude and Other People"
+    },
+    {
+      "number": 9,
+      "title": "Cheating Chaos"
+    },
+    {
+      "number": 10,
+      "title": "The Making of Meaning"
+    }
+  ],
+  "briefPath": "../briefs/flow.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/flow",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

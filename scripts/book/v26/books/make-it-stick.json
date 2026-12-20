@@ -1,0 +1,100 @@
+{
+  "bookId": "make-it-stick",
+  "title": "Make It Stick",
+  "author": "Peter C. Brown; Henry L. Roediger III; Mark A. McDaniel",
+  "bookType": "how-to",
+  "categories": [
+    "Learning",
+    "Psychology"
+  ],
+  "tags": [
+    "retrieval practice",
+    "spacing",
+    "interleaving",
+    "desirable difficulties",
+    "studying",
+    "memory"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Learning Is Misunderstood"
+    },
+    {
+      "number": 2,
+      "title": "To Learn, Retrieve"
+    },
+    {
+      "number": 3,
+      "title": "Mix Up Your Practice"
+    },
+    {
+      "number": 4,
+      "title": "Embrace Difficulties"
+    },
+    {
+      "number": 5,
+      "title": "Avoid Illusions of Knowing"
+    },
+    {
+      "number": 6,
+      "title": "Get Beyond Learning Styles"
+    },
+    {
+      "number": 7,
+      "title": "Increase Your Abilities"
+    },
+    {
+      "number": 8,
+      "title": "Make It Stick"
+    }
+  ],
+  "briefPath": "../briefs/make-it-stick.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/make-it-stick",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

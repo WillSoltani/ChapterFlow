@@ -1,0 +1,109 @@
+{
+  "bookId": "competing-against-luck",
+  "title": "Competing Against Luck",
+  "author": "Clayton M. Christensen",
+  "bookType": "argument",
+  "categories": [
+    "Business",
+    "Innovation",
+    "Strategy"
+  ],
+  "tags": [
+    "jobs to be done",
+    "innovation",
+    "customers",
+    "product design",
+    "progress",
+    "marketing"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Milk Shake Dilemma"
+    },
+    {
+      "number": 2,
+      "title": "Progress, Not Products"
+    },
+    {
+      "number": 3,
+      "title": "Jobs in the Wild"
+    },
+    {
+      "number": 4,
+      "title": "Job Hunting"
+    },
+    {
+      "number": 5,
+      "title": "How to Hear What Your Customers Don't Say"
+    },
+    {
+      "number": 6,
+      "title": "Building Your Résumé"
+    },
+    {
+      "number": 7,
+      "title": "Integrating Around a Job"
+    },
+    {
+      "number": 8,
+      "title": "Keeping Your Eye on the Job"
+    },
+    {
+      "number": 9,
+      "title": "The Jobs-Focused Organization"
+    },
+    {
+      "number": 10,
+      "title": "Final Observations About the Theory of Jobs"
+    }
+  ],
+  "briefPath": "../briefs/competing-against-luck.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/competing-against-luck",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

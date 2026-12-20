@@ -1,0 +1,106 @@
+{
+  "bookId": "the-outsiders",
+  "title": "The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success",
+  "author": "William N. Thorndike Jr.",
+  "bookType": "argument",
+  "categories": [
+    "Business",
+    "Leadership",
+    "Investing",
+    "Management"
+  ],
+  "tags": [
+    "capital allocation",
+    "CEOs",
+    "buybacks",
+    "decentralization",
+    "shareholder value",
+    "rationality"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "A Perpetual Motion Machine for Returns"
+    },
+    {
+      "number": 2,
+      "title": "An Unconventional Conglomerateur"
+    },
+    {
+      "number": 3,
+      "title": "The Turnaround"
+    },
+    {
+      "number": 4,
+      "title": "Value Creation in a Fast-Moving Stream"
+    },
+    {
+      "number": 5,
+      "title": "The Widow Takes the Helm"
+    },
+    {
+      "number": 6,
+      "title": "A Public LBO"
+    },
+    {
+      "number": 7,
+      "title": "Optimizing the Family Firm"
+    },
+    {
+      "number": 8,
+      "title": "The Investor as CEO"
+    },
+    {
+      "number": 9,
+      "title": "Radical Rationality"
+    }
+  ],
+  "briefPath": "../briefs/the-outsiders.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/the-outsiders",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

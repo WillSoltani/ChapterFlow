@@ -1,0 +1,104 @@
+{
+  "bookId": "the-first-20-hours",
+  "title": "The First 20 Hours: How to Learn Anything... Fast!",
+  "author": "Josh Kaufman",
+  "bookType": "how-to",
+  "categories": [
+    "Learning",
+    "Productivity"
+  ],
+  "tags": [
+    "rapid skill acquisition",
+    "practice",
+    "beginners",
+    "deconstruction",
+    "learning",
+    "skills"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "A Portrait of the Author as a Learning Junkie"
+    },
+    {
+      "number": 2,
+      "title": "Ten Principles of Rapid Skill Acquisition"
+    },
+    {
+      "number": 3,
+      "title": "Ten Principles of Effective Learning"
+    },
+    {
+      "number": 4,
+      "title": "Yoga"
+    },
+    {
+      "number": 5,
+      "title": "Programming"
+    },
+    {
+      "number": 6,
+      "title": "Touch Typing"
+    },
+    {
+      "number": 7,
+      "title": "Go"
+    },
+    {
+      "number": 8,
+      "title": "Ukulele"
+    },
+    {
+      "number": 9,
+      "title": "Windsurfing"
+    }
+  ],
+  "briefPath": "../briefs/the-first-20-hours.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/the-first-20-hours",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

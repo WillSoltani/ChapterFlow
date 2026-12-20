@@ -1,0 +1,128 @@
+{
+  "bookId": "the-gift-of-fear",
+  "title": "The Gift of Fear",
+  "author": "Gavin de Becker",
+  "bookType": "how-to",
+  "categories": [
+    "Personal Safety",
+    "Psychology"
+  ],
+  "tags": [
+    "intuition",
+    "fear",
+    "safety",
+    "violence prediction",
+    "survival signals",
+    "threat assessment"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "In the Presence of Danger"
+    },
+    {
+      "number": 2,
+      "title": "The Technology of Intuition"
+    },
+    {
+      "number": 3,
+      "title": "The Academy of Prediction"
+    },
+    {
+      "number": 4,
+      "title": "Survival Signals"
+    },
+    {
+      "number": 5,
+      "title": "Imperfect Strangers"
+    },
+    {
+      "number": 6,
+      "title": "High-Stakes Predictions"
+    },
+    {
+      "number": 7,
+      "title": "Promises to Kill"
+    },
+    {
+      "number": 8,
+      "title": "Persistence, Persistence"
+    },
+    {
+      "number": 9,
+      "title": "Occupational Hazards"
+    },
+    {
+      "number": 10,
+      "title": "Intimate Enemies"
+    },
+    {
+      "number": 11,
+      "title": "\"I Was Trying to Let Him Down Easy\""
+    },
+    {
+      "number": 12,
+      "title": "Fear of Children"
+    },
+    {
+      "number": 13,
+      "title": "Better to Be Wanted by the Police Than Not to Be Wanted at All"
+    },
+    {
+      "number": 14,
+      "title": "Extreme Hazards"
+    },
+    {
+      "number": 15,
+      "title": "The Gift of Fear"
+    }
+  ],
+  "briefPath": "../briefs/the-gift-of-fear.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/the-gift-of-fear",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

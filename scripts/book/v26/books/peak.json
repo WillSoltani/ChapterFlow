@@ -1,0 +1,105 @@
+{
+  "bookId": "peak",
+  "title": "Peak",
+  "author": "Anders Ericsson, Robert Pool",
+  "bookType": "argument",
+  "categories": [
+    "Learning",
+    "Psychology",
+    "Self Improvement"
+  ],
+  "tags": [
+    "deliberate practice",
+    "expertise",
+    "mental representations",
+    "skill",
+    "talent",
+    "training"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Power of Purposeful Practice"
+    },
+    {
+      "number": 2,
+      "title": "Harnessing Adaptability"
+    },
+    {
+      "number": 3,
+      "title": "Mental Representations"
+    },
+    {
+      "number": 4,
+      "title": "The Gold Standard"
+    },
+    {
+      "number": 5,
+      "title": "Principles of Deliberate Practice on the Job"
+    },
+    {
+      "number": 6,
+      "title": "Principles of Deliberate Practice in Everyday Life"
+    },
+    {
+      "number": 7,
+      "title": "The Road to Extraordinary"
+    },
+    {
+      "number": 8,
+      "title": "But What About Natural Talent?"
+    },
+    {
+      "number": 9,
+      "title": "Where Do We Go from Here?"
+    }
+  ],
+  "briefPath": "../briefs/peak.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/peak",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

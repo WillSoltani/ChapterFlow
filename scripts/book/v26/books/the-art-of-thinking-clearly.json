@@ -1,0 +1,465 @@
+{
+  "bookId": "the-art-of-thinking-clearly",
+  "title": "The Art of Thinking Clearly",
+  "author": "Rolf Dobelli",
+  "bookType": "argument",
+  "categories": [
+    "Decision Making",
+    "Psychology",
+    "Behavioral Economics"
+  ],
+  "tags": [
+    "cognitive biases",
+    "fallacies",
+    "judgment",
+    "decision making",
+    "clear thinking",
+    "errors of thinking"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Why You Should Visit Cemeteries: Survivorship Bias"
+    },
+    {
+      "number": 2,
+      "title": "Does Harvard Make You Smarter?: Swimmer's Body Illusion"
+    },
+    {
+      "number": 3,
+      "title": "Why You See Shapes in the Clouds: Clustering Illusion"
+    },
+    {
+      "number": 4,
+      "title": "If Fifty Million People Say Something Foolish, It Is Still Foolish: Social Proof"
+    },
+    {
+      "number": 5,
+      "title": "Why You Should Forget the Past: Sunk Cost Fallacy"
+    },
+    {
+      "number": 6,
+      "title": "Don't Accept Free Drinks: Reciprocity"
+    },
+    {
+      "number": 7,
+      "title": "Beware the \"Special Case\": Confirmation Bias (Part 1)"
+    },
+    {
+      "number": 8,
+      "title": "Murder Your Darlings: Confirmation Bias (Part 2)"
+    },
+    {
+      "number": 9,
+      "title": "Don't Bow to Authority: Authority Bias"
+    },
+    {
+      "number": 10,
+      "title": "Leave Your Supermodel Friends at Home: Contrast Effect"
+    },
+    {
+      "number": 11,
+      "title": "Why We Prefer a Wrong Map to None at All: Availability Bias"
+    },
+    {
+      "number": 12,
+      "title": "Why \"No Pain, No Gain\" Should Set Alarm Bells Ringing: The It'll-Get-Worse-Before-It-Gets-Better Fallacy"
+    },
+    {
+      "number": 13,
+      "title": "Even True Stories Are Fairy Tales: Story Bias"
+    },
+    {
+      "number": 14,
+      "title": "Why You Should Keep a Diary: Hindsight Bias"
+    },
+    {
+      "number": 15,
+      "title": "Why You Systematically Overestimate Your Knowledge and Abilities: Overconfidence Effect"
+    },
+    {
+      "number": 16,
+      "title": "Don't Take News Anchors Seriously: Chauffeur Knowledge"
+    },
+    {
+      "number": 17,
+      "title": "You Control Less Than You Think: Illusion of Control"
+    },
+    {
+      "number": 18,
+      "title": "Never Pay Your Lawyer by the Hour: Incentive Super-Response Tendency"
+    },
+    {
+      "number": 19,
+      "title": "The Dubious Efficacy of Doctors, Consultants, and Psychotherapists: Regression to Mean"
+    },
+    {
+      "number": 20,
+      "title": "Never Judge a Decision by Its Outcome: Outcome Bias"
+    },
+    {
+      "number": 21,
+      "title": "Less Is More: Paradox of Choice"
+    },
+    {
+      "number": 22,
+      "title": "You Like Me, You Really, Really Like Me: Liking Bias"
+    },
+    {
+      "number": 23,
+      "title": "Don't Cling to Things: Endowment Effect"
+    },
+    {
+      "number": 24,
+      "title": "The Inevitability of Unlikely Events: Coincidence"
+    },
+    {
+      "number": 25,
+      "title": "The Calamity of Conformity: Groupthink"
+    },
+    {
+      "number": 26,
+      "title": "Why You'll Soon Be Playing Mega Trillions: Neglect of Probability"
+    },
+    {
+      "number": 27,
+      "title": "Why the Last Cookie in the Jar Makes Your Mouth Water: Scarcity Error"
+    },
+    {
+      "number": 28,
+      "title": "When You Hear Hoofbeats, Don't Expect a Zebra: Base-Rate Neglect"
+    },
+    {
+      "number": 29,
+      "title": "Why the \"Balancing Force of the Universe\" Is Baloney: Gambler's Fallacy"
+    },
+    {
+      "number": 30,
+      "title": "Why the Wheel of Fortune Makes Our Heads Spin: The Anchor"
+    },
+    {
+      "number": 31,
+      "title": "How to Relieve People of Their Millions: Induction"
+    },
+    {
+      "number": 32,
+      "title": "Why Evil Is More Striking Than Good: Loss Aversion"
+    },
+    {
+      "number": 33,
+      "title": "Why Teams Are Lazy: Social Loafing"
+    },
+    {
+      "number": 34,
+      "title": "Stumped by a Sheet of Paper: Exponential Growth"
+    },
+    {
+      "number": 35,
+      "title": "Curb Your Enthusiasm: Winner's Curse"
+    },
+    {
+      "number": 36,
+      "title": "Never Ask a Writer If the Novel Is Autobiographical: Fundamental Attribution Error"
+    },
+    {
+      "number": 37,
+      "title": "Why You Shouldn't Believe in the Stork: False Causality"
+    },
+    {
+      "number": 38,
+      "title": "Why Attractive People Climb the Career Ladder More Quickly: Halo Effect"
+    },
+    {
+      "number": 39,
+      "title": "Congratulations! You've Won Russian Roulette: Alternative Paths"
+    },
+    {
+      "number": 40,
+      "title": "False Prophets: Forecast Illusion"
+    },
+    {
+      "number": 41,
+      "title": "The Deception of Specific Cases: Conjunction Fallacy"
+    },
+    {
+      "number": 42,
+      "title": "It's Not What You Say, but How You Say It: Framing"
+    },
+    {
+      "number": 43,
+      "title": "Why Watching and Waiting Is Torture: Action Bias"
+    },
+    {
+      "number": 44,
+      "title": "Why You Are Either the Solution—or the Problem: Omission Bias"
+    },
+    {
+      "number": 45,
+      "title": "Don't Blame Me: Self-Serving Bias"
+    },
+    {
+      "number": 46,
+      "title": "Be Careful What You Wish For: Hedonic Treadmill"
+    },
+    {
+      "number": 47,
+      "title": "Do Not Marvel at Your Existence: Self-Selection Bias"
+    },
+    {
+      "number": 48,
+      "title": "Why Experience Can Damage Your Judgment: Association Bias"
+    },
+    {
+      "number": 49,
+      "title": "Be Wary When Things Get Off to a Great Start: Beginner's Luck"
+    },
+    {
+      "number": 50,
+      "title": "Sweet Little Lies: Cognitive Dissonance"
+    },
+    {
+      "number": 51,
+      "title": "Live Each Day as If It Were Your Last—but Only on Sundays: Hyperbolic Discounting"
+    },
+    {
+      "number": 52,
+      "title": "Any Lame Excuse: \"Because\" Justification"
+    },
+    {
+      "number": 53,
+      "title": "Decide Better—Decide Less: Decision Fatigue"
+    },
+    {
+      "number": 54,
+      "title": "Would You Wear Hitler's Sweater?: Contagion Bias"
+    },
+    {
+      "number": 55,
+      "title": "Why There Is No Such Thing as an Average War: The Problem with Averages"
+    },
+    {
+      "number": 56,
+      "title": "How Bonuses Destroy Motivation: Motivation Crowding"
+    },
+    {
+      "number": 57,
+      "title": "If You Have Nothing to Say, Say Nothing: Twaddle Tendency"
+    },
+    {
+      "number": 58,
+      "title": "How to Increase the Average IQ of Two States: Will Rogers Phenomenon"
+    },
+    {
+      "number": 59,
+      "title": "If You Have an Enemy, Give Him Information: Information Bias"
+    },
+    {
+      "number": 60,
+      "title": "Hurts So Good: Effort Justification"
+    },
+    {
+      "number": 61,
+      "title": "Why Small Things Loom Large: The Law of Small Numbers"
+    },
+    {
+      "number": 62,
+      "title": "Handle with Care: Expectations"
+    },
+    {
+      "number": 63,
+      "title": "Speed Traps Ahead!: Simple Logic"
+    },
+    {
+      "number": 64,
+      "title": "How to Expose a Charlatan: Forer Effect"
+    },
+    {
+      "number": 65,
+      "title": "Volunteer Work Is for the Birds: Volunteer's Folly"
+    },
+    {
+      "number": 66,
+      "title": "Why You Are a Slave to Your Emotions: Affect Heuristic"
+    },
+    {
+      "number": 67,
+      "title": "Be Your Own Heretic: Introspection Illusion"
+    },
+    {
+      "number": 68,
+      "title": "Why You Should Set Fire to Your Ships: Inability to Close Doors"
+    },
+    {
+      "number": 69,
+      "title": "Disregard the Brand New: Neomania"
+    },
+    {
+      "number": 70,
+      "title": "Why Propaganda Works: Sleeper Effect"
+    },
+    {
+      "number": 71,
+      "title": "Why It's Never Just a Two-Horse Race: Alternative Blindness"
+    },
+    {
+      "number": 72,
+      "title": "Why We Take Aim at Young Guns: Social Comparison Bias"
+    },
+    {
+      "number": 73,
+      "title": "Why First Impressions Are Deceiving: Primacy and Recency Effects"
+    },
+    {
+      "number": 74,
+      "title": "Why You Can't Beat Homemade: Not-Invented-Here Syndrome"
+    },
+    {
+      "number": 75,
+      "title": "How to Profit from the Implausible: The Black Swan"
+    },
+    {
+      "number": 76,
+      "title": "Knowledge Is Nontransferable: Domain Dependence"
+    },
+    {
+      "number": 77,
+      "title": "The Myth of Like-Mindedness: False-Consensus Effect"
+    },
+    {
+      "number": 78,
+      "title": "You Were Right All Along: Falsification of History"
+    },
+    {
+      "number": 79,
+      "title": "Why You Identify with Your Football Team: In-Group Out-Group Bias"
+    },
+    {
+      "number": 80,
+      "title": "The Difference between Risk and Uncertainty: Ambiguity Aversion"
+    },
+    {
+      "number": 81,
+      "title": "Why You Go with the Status Quo: Default Effect"
+    },
+    {
+      "number": 82,
+      "title": "Why \"Last Chances\" Make Us Panic: Fear of Regret"
+    },
+    {
+      "number": 83,
+      "title": "How Eye-Catching Details Render Us Blind: Salience Effect"
+    },
+    {
+      "number": 84,
+      "title": "Why Money Is Not Naked: House-Money Effect"
+    },
+    {
+      "number": 85,
+      "title": "Why New Year's Resolutions Don't Work: Procrastination"
+    },
+    {
+      "number": 86,
+      "title": "Build Your Own Castle: Envy"
+    },
+    {
+      "number": 87,
+      "title": "Why You Prefer Novels to Statistics: Personification"
+    },
+    {
+      "number": 88,
+      "title": "You Have No Idea What You Are Overlooking: Illusion of Attention"
+    },
+    {
+      "number": 89,
+      "title": "Hot Air: Strategic Misrepresentation"
+    },
+    {
+      "number": 90,
+      "title": "Where's the Off Switch?: Overthinking"
+    },
+    {
+      "number": 91,
+      "title": "Why You Take On Too Much: Planning Fallacy"
+    },
+    {
+      "number": 92,
+      "title": "Those Wielding Hammers See Only Nails: Déformation Professionnelle"
+    },
+    {
+      "number": 93,
+      "title": "Mission Accomplished: Zeigarnik Effect"
+    },
+    {
+      "number": 94,
+      "title": "The Boat Matters More Than the Rowing: Illusion of Skill"
+    },
+    {
+      "number": 95,
+      "title": "Why Checklists Deceive You: Feature-Positive Effect"
+    },
+    {
+      "number": 96,
+      "title": "Drawing the Bull's-Eye around the Arrow: Cherry Picking"
+    },
+    {
+      "number": 97,
+      "title": "The Stone Age Hunt for Scapegoats: Fallacy of the Single Cause"
+    },
+    {
+      "number": 98,
+      "title": "Why Speed Demons Appear to Be Safer Drivers: Intention-to-Treat Error"
+    },
+    {
+      "number": 99,
+      "title": "Why You Shouldn't Read the News: News Illusion"
+    }
+  ],
+  "briefPath": "../briefs/the-art-of-thinking-clearly.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 400,
+  "runDir": "~/cf-wt/v26-plan/runs/the-art-of-thinking-clearly",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}
