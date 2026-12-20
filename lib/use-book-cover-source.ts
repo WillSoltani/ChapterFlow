@@ -20,6 +20,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "behave",
   "decisive",
   "multipliers",
+  "the-art-of-thinking-clearly",
   "the-first-90-days",
   "the-now-habit",
 ]);

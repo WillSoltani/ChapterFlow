@@ -9,12 +9,15 @@
     ],
     "category": "Business",
     "tags": [
-      "competition",
+      "competitive advantage",
       "moats",
-      "strategy"
+      "strategy",
+      "scale economies",
+      "network effects",
+      "counter-positioning"
     ],
-    "chapterCount": 9,
-    "estimatedMinutes": 108,
+    "chapterCount": 10,
+    "estimatedMinutes": 26,
     "icon": "♟️",
     "coverImage": "/book-covers/seven-powers.webp",
     "difficulty": "Hard",
@@ -151,16 +154,20 @@
     "categories": [
       "Business",
       "Management",
-      "Strategy"
+      "Strategy",
+      "Leadership"
     ],
     "category": "Business",
     "tags": [
-      "institution-building",
-      "leadership",
-      "organizational-design"
+      "visionary companies",
+      "core ideology",
+      "BHAG",
+      "culture",
+      "management",
+      "long-term"
     ],
-    "chapterCount": 10,
-    "estimatedMinutes": 120,
+    "chapterCount": 11,
+    "estimatedMinutes": 30,
     "icon": "🏛️",
     "coverImage": "/book-covers/built-to-last.webp",
     "difficulty": "Hard",
@@ -220,11 +227,22 @@
     "id": "competing-against-luck",
     "title": "Competing Against Luck",
     "author": "Clayton M. Christensen",
-    "categories": [],
-    "category": "General",
-    "tags": [],
+    "categories": [
+      "Business",
+      "Innovation",
+      "Strategy"
+    ],
+    "category": "Business",
+    "tags": [
+      "jobs to be done",
+      "innovation",
+      "customers",
+      "product design",
+      "progress",
+      "marketing"
+    ],
     "chapterCount": 10,
-    "estimatedMinutes": 120,
+    "estimatedMinutes": 27,
     "icon": "🧲",
     "coverImage": "/book-covers/competing-against-luck.webp",
     "difficulty": "Hard",
@@ -639,21 +657,25 @@
     "title": "Flow: The Psychology of Optimal Experience",
     "author": "Mihaly Csikszentmihalyi",
     "categories": [
+      "Psychology",
       "Productivity",
       "Self Improvement"
     ],
-    "category": "Productivity",
+    "category": "Psychology",
     "tags": [
+      "flow",
+      "happiness",
       "attention",
       "focus",
-      "habits"
+      "optimal experience",
+      "meaning"
     ],
     "chapterCount": 10,
-    "estimatedMinutes": 120,
+    "estimatedMinutes": 28,
     "icon": "⏱️",
     "coverImage": "/book-covers/flow.webp",
     "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "synopsis": "A modern reading of flow, happiness, attention, focus, and optimal experience with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "fooled-by-randomness",
@@ -1012,17 +1034,21 @@
     "title": "Limitless",
     "author": "Jim Kwik",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Learning",
+      "Self Improvement",
+      "Productivity"
     ],
-    "category": "Productivity",
+    "category": "Learning",
     "tags": [
-      "attention",
+      "learning",
+      "memory",
+      "speed reading",
       "focus",
-      "habits"
+      "mindset",
+      "motivation"
     ],
     "chapterCount": 15,
-    "estimatedMinutes": 180,
+    "estimatedMinutes": 35,
     "icon": "🧠",
     "coverImage": "/book-covers/limitless.webp",
     "difficulty": "Medium",
@@ -1058,17 +1084,20 @@
     "title": "Make It Stick",
     "author": "Peter C. Brown; Henry L. Roediger III; Mark A. McDaniel",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Learning",
+      "Psychology"
     ],
-    "category": "Productivity",
+    "category": "Learning",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "retrieval practice",
+      "spacing",
+      "interleaving",
+      "desirable difficulties",
+      "studying",
+      "memory"
     ],
     "chapterCount": 8,
-    "estimatedMinutes": 96,
+    "estimatedMinutes": 20,
     "icon": "📚",
     "coverImage": "/book-covers/make-it-stick.webp",
     "difficulty": "Medium",
@@ -1102,21 +1131,25 @@
     "title": "Man's Search for Meaning",
     "author": "Viktor E. Frankl",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Philosophy",
+      "Memoir"
     ],
-    "category": "Productivity",
+    "category": "Psychology",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "meaning",
+      "logotherapy",
+      "suffering",
+      "resilience",
+      "attitude",
+      "purpose"
     ],
-    "chapterCount": 5,
-    "estimatedMinutes": 60,
-    "icon": "🎯",
+    "chapterCount": 3,
+    "estimatedMinutes": 8,
+    "icon": "⚖️",
     "coverImage": "/book-covers/mans-search-for-meaning.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of meaning, logotherapy, suffering, resilience, and attitude with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "measure-what-matters",
@@ -1148,21 +1181,25 @@
     "title": "Meditations",
     "author": "Marcus Aurelius",
     "categories": [
-      "Productivity",
+      "Philosophy",
+      "Classics",
       "Self Improvement"
     ],
-    "category": "Productivity",
+    "category": "Philosophy",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "stoicism",
+      "self-discipline",
+      "judgment",
+      "duty",
+      "acceptance",
+      "resilience"
     ],
     "chapterCount": 12,
-    "estimatedMinutes": 144,
-    "icon": "📌",
+    "estimatedMinutes": 31,
+    "icon": "🕯️",
     "coverImage": "/book-covers/meditations.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of stoicism, self-discipline, judgment, duty, and acceptance with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "mindset",
@@ -1198,22 +1235,20 @@
     "author": "Carol Tavris; Elliot Aronson",
     "categories": [
       "Psychology",
-      "Self-Help",
       "Relationships",
-      "Communication"
+      "Self Improvement"
     ],
     "category": "Psychology",
     "tags": [
+      "cognitive dissonance",
       "self-justification",
-      "cognitive-dissonance",
-      "accountability",
-      "bias",
+      "blind spots",
       "memory",
-      "conflict",
-      "apology"
+      "owning mistakes",
+      "bias"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 108,
+    "estimatedMinutes": 26,
     "icon": "🪞",
     "coverImage": "/book-covers/mistakes-were-made-but-not-by-me.webp",
     "difficulty": "Medium",
@@ -1377,17 +1412,21 @@
     "title": "Peak",
     "author": "Anders Ericsson, Robert Pool",
     "categories": [
-      "Productivity",
+      "Learning",
+      "Psychology",
       "Self Improvement"
     ],
-    "category": "Productivity",
+    "category": "Learning",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "deliberate practice",
+      "expertise",
+      "mental representations",
+      "skill",
+      "talent",
+      "training"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 108,
+    "estimatedMinutes": 23,
     "icon": "🏔️",
     "coverImage": "/book-covers/peak.webp",
     "difficulty": "Medium",
@@ -1432,14 +1471,14 @@
     "category": "Business",
     "tags": [
       "strategy",
-      "competitive-advantage",
-      "management-systems",
-      "choice-cascade",
-      "where-to-play",
-      "how-to-win"
+      "where to play",
+      "how to win",
+      "choice cascade",
+      "capabilities",
+      "Procter & Gamble"
     ],
     "chapterCount": 8,
-    "estimatedMinutes": 96,
+    "estimatedMinutes": 23,
     "icon": "♟️",
     "coverImage": "/book-covers/playing-to-win.webp",
     "difficulty": "Hard",
@@ -1811,16 +1850,19 @@
     "author": "Philip E. Tetlock",
     "categories": [
       "Decision Making",
-      "Strategy"
+      "Psychology"
     ],
     "category": "Decision Making",
     "tags": [
       "forecasting",
+      "prediction",
       "probability",
-      "thinking"
+      "judgment",
+      "Good Judgment Project",
+      "teams"
     ],
     "chapterCount": 12,
-    "estimatedMinutes": 144,
+    "estimatedMinutes": 28,
     "icon": "🔮",
     "coverImage": "/book-covers/superforecasting.webp",
     "difficulty": "Medium",
@@ -2029,6 +2071,31 @@
     "synopsis": "A modern reading of Naval Ravikant's six-part guide to wealth, judgment, happiness, self-governance, philosophy, and the reading life behind those ideas."
   },
   {
+    "id": "the-art-of-thinking-clearly",
+    "title": "The Art of Thinking Clearly",
+    "author": "Rolf Dobelli",
+    "categories": [
+      "Decision Making",
+      "Psychology",
+      "Behavioral Economics"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "cognitive biases",
+      "fallacies",
+      "judgment",
+      "decision making",
+      "clear thinking",
+      "errors of thinking"
+    ],
+    "chapterCount": 99,
+    "estimatedMinutes": 213,
+    "icon": "🫀",
+    "coverImage": "/book-covers/the-art-of-thinking-clearly.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Rolf Dobelli's ninety-nine short chapters on the errors of thought, from survivorship bias and sunk costs to social proof and the illusion of control, each with a plain fix."
+  },
+  {
     "id": "the-art-of-war",
     "title": "The Art of War",
     "author": "Sun Tzu",
@@ -2156,32 +2223,25 @@
     "title": "The Courage to Be Disliked",
     "author": "Ichiro Kishimi, Fumitake Koga",
     "categories": [
-      "Self-Help",
       "Psychology",
-      "Philosophy"
+      "Philosophy",
+      "Self Improvement"
     ],
-    "category": "Self-Help",
+    "category": "Psychology",
     "tags": [
       "Adlerian psychology",
-      "inferiority and comparison",
-      "interpersonal conflict",
       "separation of tasks",
-      "boundaries",
-      "approval-seeking",
-      "contribution",
-      "self-acceptance",
       "freedom",
-      "trust",
-      "self-consciousness",
-      "present-tense living",
-      "courage"
+      "relationships",
+      "courage",
+      "happiness"
     ],
     "chapterCount": 5,
-    "estimatedMinutes": 60,
+    "estimatedMinutes": 12,
     "icon": "🕯️",
     "coverImage": "/book-covers/the-courage-to-be-disliked.webp",
     "difficulty": "Hard",
-    "synopsis": "A modern reading of adlerian psychology, inferiority and comparison, interpersonal conflict, separation of tasks, and boundaries with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "synopsis": "A modern reading of adlerian psychology, separation of tasks, freedom, relationships, and courage with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-culture-code",
@@ -2215,21 +2275,24 @@
     "title": "The Denial of Death",
     "author": "Ernest Becker",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Philosophy"
     ],
-    "category": "Productivity",
+    "category": "Psychology",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "death",
+      "heroism",
+      "anxiety",
+      "character",
+      "meaning",
+      "psychoanalysis"
     ],
     "chapterCount": 11,
-    "estimatedMinutes": 132,
+    "estimatedMinutes": 29,
     "icon": "🕯️",
     "coverImage": "/book-covers/the-denial-of-death.webp",
-    "difficulty": "Medium",
-    "synopsis": "A modern reading of attention, focus, habits, productivity, and self improvement with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of death, heroism, anxiety, character, and meaning with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-effective-executive",
@@ -2287,17 +2350,20 @@
     "title": "The First 20 Hours: How to Learn Anything... Fast!",
     "author": "Josh Kaufman",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Learning",
+      "Productivity"
     ],
-    "category": "Productivity",
+    "category": "Learning",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "rapid skill acquisition",
+      "practice",
+      "beginners",
+      "deconstruction",
+      "learning",
+      "skills"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 108,
+    "estimatedMinutes": 20,
     "icon": "⚡",
     "coverImage": "/book-covers/the-first-20-hours.webp",
     "difficulty": "Medium",
@@ -2334,25 +2400,23 @@
     "author": "Gavin de Becker",
     "categories": [
       "Personal Safety",
-      "Psychology",
-      "Violence Prevention",
-      "Threat Assessment",
-      "Boundaries"
+      "Psychology"
     ],
     "category": "Personal Safety",
     "tags": [
       "intuition",
+      "fear",
       "safety",
-      "boundaries",
-      "violence prevention",
-      "judgment"
+      "violence prediction",
+      "survival signals",
+      "threat assessment"
     ],
     "chapterCount": 15,
-    "estimatedMinutes": 180,
+    "estimatedMinutes": 36,
     "icon": "🚨",
     "coverImage": "/book-covers/the-gift-of-fear.webp",
     "difficulty": "Medium",
-    "synopsis": "A modern reading of intuition, safety, boundaries, violence prevention, and judgment with concise summaries, scenarios, quizzes, and gated chapter progression."
+    "synopsis": "A modern reading of intuition, fear, safety, violence prediction, and survival signals with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
     "id": "the-gifts-of-imperfection",
@@ -2495,15 +2559,15 @@
     ],
     "category": "Business",
     "tags": [
-      "disruption",
-      "disruptive-innovation",
-      "value-networks",
+      "disruptive innovation",
+      "value networks",
+      "technology",
+      "markets",
       "incumbents",
-      "market-entry",
-      "organizational-fit"
+      "strategy"
     ],
-    "chapterCount": 11,
-    "estimatedMinutes": 132,
+    "chapterCount": 12,
+    "estimatedMinutes": 32,
     "icon": "⚙️",
     "coverImage": "/book-covers/the-innovators-dilemma.webp",
     "difficulty": "Hard",
@@ -2804,14 +2868,14 @@
     "category": "Business",
     "tags": [
       "capital allocation",
-      "ceos",
-      "shareholder returns",
+      "CEOs",
+      "buybacks",
       "decentralization",
-      "conglomerates",
-      "value creation"
+      "shareholder value",
+      "rationality"
     ],
     "chapterCount": 9,
-    "estimatedMinutes": 108,
+    "estimatedMinutes": 24,
     "icon": "📈",
     "coverImage": "/book-covers/the-outsiders.webp",
     "difficulty": "Hard",
@@ -3109,14 +3173,21 @@
     "title": "The War of Art",
     "author": "Steven Pressfield",
     "categories": [
-      "Self-Help",
-      "Creativity",
-      "Writing"
+      "Self Improvement",
+      "Mental Toughness",
+      "Productivity"
     ],
-    "category": "Self-Help",
-    "tags": [],
+    "category": "Self Improvement",
+    "tags": [
+      "resistance",
+      "creativity",
+      "procrastination",
+      "turning pro",
+      "discipline",
+      "the muse"
+    ],
     "chapterCount": 3,
-    "estimatedMinutes": 36,
+    "estimatedMinutes": 8,
     "icon": "🎨",
     "coverImage": "/book-covers/the-war-of-art.webp",
     "difficulty": "Medium",
@@ -3205,22 +3276,19 @@
     "author": "Annie Duke",
     "categories": [
       "Decision Making",
-      "Psychology",
-      "Risk"
+      "Psychology"
     ],
     "category": "Decision Making",
     "tags": [
-      "probabilistic-thinking",
+      "decision making",
       "uncertainty",
-      "decision-quality",
+      "probability",
       "resulting",
-      "calibration",
-      "truth-seeking",
-      "dissent",
-      "mental-time-travel"
+      "poker",
+      "truthseeking"
     ],
-    "chapterCount": 7,
-    "estimatedMinutes": 84,
+    "chapterCount": 6,
+    "estimatedMinutes": 15,
     "icon": "🎲",
     "coverImage": "/book-covers/thinking-in-bets.webp",
     "difficulty": "Medium",
@@ -3280,17 +3348,21 @@
     "title": "Ultralearning: Master Hard Skills, Outsmart the Competition, and Accelerate Your Career",
     "author": "Scott H. Young",
     "categories": [
+      "Learning",
       "Productivity",
-      "Self Improvement"
+      "Career"
     ],
-    "category": "Productivity",
+    "category": "Learning",
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "self-directed learning",
+      "metalearning",
+      "drill",
+      "retrieval",
+      "feedback",
+      "skills"
     ],
     "chapterCount": 14,
-    "estimatedMinutes": 168,
+    "estimatedMinutes": 35,
     "icon": "📚",
     "coverImage": "/book-covers/ultralearning.webp",
     "difficulty": "Medium",
