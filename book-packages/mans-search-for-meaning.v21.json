@@ -1,1362 +1,590 @@
 {
   "schemaVersion": "chapterflow-v21-authored",
-  "packageId": "mans-search-for-meaning-v21-1779140460813",
-  "createdAt": "2026-05-18T21:41:00.813Z",
+  "packageId": "mans-search-for-meaning-v26-1797730886166",
+  "createdAt": "2026-12-20T01:41:26.166Z",
   "contentOwner": "chapterflow",
   "book": {
     "bookId": "mans-search-for-meaning",
     "title": "Man's Search for Meaning",
     "author": "Viktor E. Frankl",
     "categories": [
-      "Productivity",
-      "Self Improvement"
+      "Psychology",
+      "Philosophy",
+      "Memoir"
     ],
     "tags": [
-      "attention",
-      "focus",
-      "habits"
+      "meaning",
+      "logotherapy",
+      "suffering",
+      "resilience",
+      "attitude",
+      "purpose"
     ]
   },
   "chapters": [
     {
       "chapterId": "mans-search-for-meaning-ch01",
       "number": 1,
-      "title": "Preface to the 1992 Edition",
-      "readingTimeMinutes": 12,
-      "hook": "A visa can promise safety, but a parent at the table can make safety answer to duty.",
-      "counterintuition": "Comfort can look like relief and still be fear with better lighting. Let cost question the belief before you lean on it.",
-      "tryThisNow": "Choose one belief you have been using for comfort. Write the exact cost it has already survived, or write not tested yet beside it.",
-      "keyTakeaway": "Before you let meaning comfort you, ask what cost it has faced; witness gives a claim weight that fluent explanation cannot borrow.",
+      "readingTimeMinutes": 3,
+      "title": "When Life Stops Giving, Ask What It Asks of You",
+      "hook": "Sit on the sofa waiting for life to repay your loss, and days go grey. Get up for whoever needs you, and days fill again.",
+      "counterintuition": "If life has nothing left to give me, why keep going? It sounds right, and it fails for one reason: it waits on what life owes you, which you cannot control. Life still asks something of you, and doing it keeps you going.",
+      "keyTakeaway": "When life stops giving you what you hoped for, ask what it now asks of you, then do it.",
+      "tryThisNow": "Name one thing the hardest part of your life right now asks of you, and spend ten minutes doing it before dinner today.",
+      "memorableLines": [
+        {
+          "text": "When life gives you nothing, find what it still needs from you, and do it."
+        }
+      ],
       "breakdown": {
-        "fastRead": "Amelia stands in the emergency stairwell with a triage policy in one hand and the blackout incident log in the other. The policy sounded humane under fluorescent lights. At 2:10 a.m., when the generator failed and the stairwell radio cracked with family names, one sentence did not survive contact with fear. She draws a line through it.\n\nThat is the opening test for meaning. A claim deserves trust only after it has met pressure. In Vienna, safety was possible, but parents and duty were already in the room. Meaning cannot arrive as a soft sentence. It has to answer to cost first.",
-        "deepRead": "The emergency stairwell still smells faintly of diesel when Amelia places the printed triage policy beside the blackout log. The board wants her to defend the policy as written. She can hear the night again: no elevator, one radio, families waiting on the landing, one sentence in the policy that assumed calm conditions nobody actually had. Her pen stops over that line. She must decide whether to protect the policy's elegance or admit that the sentence failed under the very pressure it was meant to guide.\n\nCost changes the status of a belief. Before pressure, a sentence may be clear, noble, even beautiful. After pressure, the sentence either carries witness or it does not. The difference is not style. It is evidence.\n\nVienna is the first moral pressure point. America offered a possible exit, but parents remained in Vienna, and duty was already speaking before any system of meaning could explain itself. The choice does not make danger good. It makes the later claim answerable to a real table, real parents, and a future that had started to narrow.\n\nNo comfort enters until it has faced cost.\n\nBe careful with that standard. It is not a demand that every person choose danger or prove pain. It is a filter for claims. When someone says a belief will hold you up, ask where it has already been tested. If the answer is nowhere, treat it gently but do not lean your full weight on it yet.",
-        "fullRead": "It took Emily two snowstorms to understand what the gala budget was hiding. The winter shelter's donor program had photographs, name cards, and a careful story about dignity. Then a cold alert filled every cot by 9:30 p.m., and the weather-night clipboard showed three names turned away. On the second storm, she opened the donor binder beside the intake schedule and saw the cost plainly: the public program was using the staff hours that could have kept the door open longer.\n\nShe cancels the event. Not because public support is false. Not because donors do not matter. She cancels it because the program had not survived the night it claimed to serve. The claim needed witness before polish.\n\nA pressure-tested claim is different from a strong opinion. Strong opinions can be rehearsed in clean rooms. Pressure-tested claims have been made to stand beside the people they affect. They know what they cost. They know what they cannot promise. They have lost some of their shine and gained weight.\n\nAsk a harder question than, does this sound true? Ask: where did it stand when safety, praise, or convenience pulled the other way?\n\nThat question keeps meaning from becoming cheap. If meaning appears only after the danger has been translated into a neat moral, it may comfort the observer more than the sufferer. The Vienna decision matters because it refuses that clean distance. Viktor E. Frankl's opening pressure is not a stray life detail; safety was not an abstraction, and parents were not an example. Duty before safety was not a slogan hung over someone else's pain. It was the first condition under which the later language had to earn the right to speak.\n\nThe Preface to the 1992 Edition works like a threshold: witness stands at the door before explanation is allowed in. You can use the same test in ordinary life without pretending ordinary life is the same terrain. A fellowship email on Andrew's phone looks like a clean escape into prestige. Then the rehab aide wipes down the transfer belt beside his father's therapy schedule, and the question changes. The issue is no longer whether the fellowship is impressive. It is whether the plan can survive the duty sitting in front of him. He defers for one term and builds the care schedule first.\n\nThat choice is not a lesson in martyrdom. Sometimes leaving is right. Sometimes safety is the duty. The point is narrower and more useful: do not let a claim about meaning float above the cost it has not faced. Put the belief beside the actual pressure. Put the policy beside the blackout log. Put the donor binder beside the turned-away names. Put the fellowship beside the therapy schedule.\n\nThen watch what remains.\n\nThe strongest beliefs do not always become louder after that test. Often they become simpler. They stop promising to make pain reasonable. They start naming the next obligation with less vanity. That is the kind of meaning worth carrying into harder rooms: not shiny, not soothing too early, but tested enough to hold."
+        "fastRead": "It is eleven on a Tuesday morning, and Tendai is still in yesterday's T-shirt. The print shop where he worked for nineteen years closed last month. He has decided nothing is worth getting up for until a new job turns up. Waiting hands his days to something he cannot control, while his son watches.\n\nViktor Frankl was a psychiatrist, a doctor for the mind, who spent years as a prisoner in Nazi camps. Two fellow prisoners told him they had nothing more to expect from life, and both were close to giving up. Frankl turned the question around. What mattered was what life still expected from them, and each found an answer. One had a child he loved, waiting in another country. The other was a scientist with books nobody else could finish. You answer that question, Frankl says, by doing, not by talking.\n\nTendai asks the other question: what does this hard stretch ask of me today? His son's bike chain broke two weeks ago, and the boy now walks to school. Tendai fixes it before lunch, then sends two job applications. The shop is still closed, but the day has a job in it again. Ask what a hard stretch needs from you and do that one thing, and the day gets a reason to begin.",
+        "deepRead": "It is eleven on a Tuesday morning, and Tendai is still in yesterday's T-shirt. The print shop where he worked for nineteen years closed last month. He has decided nothing is worth getting up for until a new job turns up, so he sits on the sofa refreshing a job site on his phone. Waiting feels sensible, even patient. But it hands every one of his days to something he cannot control, and each empty day makes the next one harder to start. His son, fourteen, is watching.\n\nViktor Frankl was a psychiatrist, a doctor for the mind, who spent years as a prisoner in Nazi camps. He saw where this kind of waiting could lead. The senior warden of his block, the prisoner in charge of his hut, is a man Frankl calls F. In February 1945, F. dreamed that the war would end for him on March 30. As the date came near, the war news stayed bad. F. fell ill on March 29 and died of typhus, a deadly fever, on March 31. Frankl ties that death to the sudden loss of hope. A prisoner who lost faith in the future, he says, was lost.\n\nTwo other prisoners told Frankl they had nothing more to expect from life, and both were close to giving up. He turned the question around. What mattered was not what they expected from life but what life still expected from them. Each found an answer, and neither answer was general. One had a child he loved, waiting for him in another country. The other was a scientist with a series of books that nobody else could finish. A person with a reason to live, Frankl says, can bear almost any way of living. And that question is answered by doing, one task at a time, not by thinking or talking.\n\nSo Tendai asks the other question: what does this hard stretch ask of me today? The answer does not have to be big, only real and in reach. His son's bike chain broke two weeks ago, and the boy now walks to school. Tendai fixes it before lunch, then sends two job applications. Nothing about the shop has changed. But someone was waiting on him, and the day has a job in it again. Ask what a hard stretch needs from you and do that one thing, and the day gets a reason to begin.",
+        "fullRead": "It is eleven on a Tuesday morning, and Tendai is still in yesterday's T-shirt. The print shop where he worked for nineteen years closed last month. He has decided nothing is worth getting up for until a new job turns up, so he sits on the sofa refreshing a job site on his phone. His son, fourteen, watches him from the doorway before school. Tendai thinks he is being patient. He is about to lose a whole month without noticing.\n\nHis thinking is common, and it sounds reasonable. Life gave him work, a routine and a reason to leave the house, and now it has stopped. If life has nothing left to give, why push? The trouble is that this question keeps him on hold. It ties his next step to news he cannot make happen. Until the news comes, nothing in the day is his to do. So he does nothing, and each empty day makes the next one harder to start.\n\nViktor Frankl was a psychiatrist, a doctor for the mind, who spent years as a prisoner in Nazi camps. He saw where this kind of waiting could lead. The senior warden of his block, the prisoner in charge of his hut, is a man Frankl calls F. In February 1945, F. dreamed that the war would end for him on March 30. As the date came near, the war news stayed bad. F. fell ill on March 29 and died of typhus, a deadly fever, on March 31. Frankl ties that death to the sudden loss of hope.\n\nFrankl watched other prisoners give up in another way. One morning a man who had lost faith in the future would simply refuse to get up. He would not dress, wash or go out to roll call, the daily count of prisoners, and no shouting or blows could move him. Frankl believed that losing hope wore down the body's power to fight off illness. He leaned on a line from the philosopher Nietzsche: anyone with a reason to live, a why, can bear almost any way of living, almost any how.\n\nTwo other prisoners told Frankl they had nothing more to expect from life, and both were close to giving up. He turned the question around. What mattered was not what they expected from life but what life still expected from them. Each found an answer, and neither answer was general. One had a child he loved, waiting for him in another country. The other was a scientist with a series of books that nobody else could finish.\n\nFrankl adds that this question is not answered by thinking or talking. It is answered by doing the right thing, one task at a time. He lived this himself. At the camp at Auschwitz, he had to hand over the draft of a book he had written, along with his clothes. On one freezing march to a work site, he found strength in picturing his wife's face. Even when everything outside was taken, he says, one freedom stayed: choosing how you meet what happens to you. He called it the last of the human freedoms.\n\nYou can make the same turn in a much smaller hard time. When something you hoped for stops coming, notice the thought that there is nothing left for you. Then ask the other question: what does this stretch ask of me? Look for one real task or one person waiting on you. The answer does not need to be grand, only real and in reach today. Then do it, because the answer only counts once it is done.\n\nSo Tendai asks the other question: what does this hard stretch ask of me today? The answer does not have to be big, only real and in reach. His son's bike chain broke two weeks ago, and the boy now walks to school. Tendai fixes it before lunch, then sends two job applications. Nothing about the shop has changed. But someone was waiting on him, and the day has a job in it again. Ask what a hard stretch needs from you and do that one thing, and the day gets a reason to begin."
       },
       "examples": [
         {
-          "exampleId": "ch01-ex01-amelia-blackout-policy",
-          "title": "Amelia Marks the Sentence That Failed",
+          "exampleId": "ex01",
+          "title": "The boutique order that fell through",
           "tags": [
-            "hospital",
-            "ethics",
-            "blackout"
+            "work"
           ],
-          "scenario": "The emergency stairwell still smells faintly of diesel from the failed generator when Amelia reaches the ethics board table at 7:40 a.m. She sets the paper triage policy beside the blackout incident log and the stairwell radio. One sentence assumes families can be updated every fifteen minutes. Last night, that sentence collapsed. Her pen hovers over it. She must decide whether to defend the calm wording or strike the line that never survived the dark.",
-          "whatToDo": "Put the policy beside the incident log and mark the sentence that failed under pressure. Let the night test the rule before the board protects its language.",
-          "whyItMatters": "A humane policy earns trust by surviving the conditions it claims to guide. If the sentence only works in a calm room, defending it protects polish instead of patients."
+          "scenario": "Folake sells hand-dyed scarves from an online shop she runs in her spare room. This morning a boutique cancelled the big spring order she had been counting on, and the cloth is already bought. Twelve small orders from last week sit unpacked by the door. With her hand on the light switch, she wonders why she should bother today.",
+          "whatToDo": "Ask what today still asks of her: twelve customers are waiting. Pack and post those orders this morning, before deciding anything about the cloth.",
+          "whyItMatters": "The lost order is out of her hands. Twelve people waiting is a task in reach, and doing it gives the day a reason."
         },
         {
-          "exampleId": "ch01-ex02-emily-weather-clipboard",
-          "title": "Emily Cancels the Donor Night",
+          "exampleId": "ex02",
+          "title": "Lessons on hold after a third failed test",
           "tags": [
-            "shelter",
-            "winter",
-            "capacity"
+            "school"
           ],
-          "scenario": "It took Emily two snowstorms at the Halifax winter shelter to understand what the gala budget was hiding. Before, the donor program binder looked like dignity: photographs, linen napkins, a short speech. After the second cold alert, the 11:20 p.m. weather-night clipboard showed three names turned away while folding cots sat unstaffed in storage. She cancels the donor event and moves those staff hours back to intake.",
-          "whatToDo": "Test the donor program against the weather-night clipboard. Cancel the event that cannot survive the shelter's coldest duty and move the hours to intake.",
-          "whyItMatters": "Public praise is not proof of service. The turned-away names show whether the program carries real cost or only tells a clean story about care."
+          "scenario": "Hyun failed his driving test for the third time, stalling on the same busy roundabout. He told his instructor he would stop lessons until he felt like trying again. That was five weeks ago. The feeling has not come back. His slot for a retest has lapsed, and his instructor has given his Saturday lesson to another learner.",
+          "whatToDo": "Text the instructor that pausing was a mistake, take the first free lesson this week, and spend it on that roundabout.",
+          "whyItMatters": "Waiting put his progress at the mercy of his mood. One lesson on that roundabout is the next task, and only doing it moves him."
         },
         {
-          "exampleId": "ch01-ex03-andrew-transfer-belt",
-          "title": "Andrew Tests the Fellowship Against the Belt",
+          "exampleId": "ex03",
+          "title": "A closed library and an empty reading night",
           "tags": [
-            "family",
-            "graduate",
-            "care"
+            "personal"
           ],
-          "scenario": "The transfer belt is still damp from the rehab aide wiping it down. Andrew reads the fellowship email again beside his father's therapy schedule, and the prestige feels thinner in the disinfectant smell. The offer would move him across the ocean in six weeks. The schedule would leave his mother without transport every Tuesday and Friday. He stops asking what the fellowship says about his ambition and tests it against the duty in the room.",
-          "whatToDo": "Place the fellowship email beside the therapy schedule and decide from the concrete duty first. Defer for one term if the care plan cannot honestly survive his absence.",
-          "whyItMatters": "A prestigious choice can still be untested. The transfer belt and calendar reveal the cost the offer letter does not mention."
-        },
-        {
-          "exampleId": "ch01-ex04-sophie-notice-council",
-          "title": "Sophie Reads the Broken Notice Aloud",
-          "tags": [
-            "city",
-            "language",
-            "testimony"
-          ],
-          "scenario": "\"Read the second line exactly as the family received it,\" the council chair says. Sophie stands at the microphone with the mistranslated notice and the case deadline stamp clipped together. \"Report after your hearing date,\" she reads. The room goes quiet because everyone hears the trap. Her supervisor watches from the back row. Sophie must decide whether to explain around the failure or let the broken sentence testify first.",
-          "whatToDo": "Read the mistranslated notice aloud, then stop. Let the council hear the deadline failure before you soften it with explanation or workplace caution.",
-          "whyItMatters": "The bad sentence carries the cost better than a summary. Once the room hears it, the claim is no longer abstract concern about access."
-        },
-        {
-          "exampleId": "ch01-ex05-megan-escape-clause",
-          "title": "Megan Writes Names Beside the Queue",
-          "tags": [
-            "startup",
-            "support",
-            "term-sheet"
-          ],
-          "scenario": "What does an escape clause cost on the morning after everyone celebrates? Megan predicts the term sheet will only simplify the acquisition. Then her operations lead opens the support queue: 418 unresolved tickets and four people scheduled for launch fallout. Megan writes each support person's name beside the queue on the whiteboard. Before the investor call, she must decide whether the clean clause has earned trust under day-one conditions.",
-          "whatToDo": "Write the support names beside the unresolved queue before signing. Reject the escape clause if it protects the founder while abandoning the people who carry the launch.",
-          "whyItMatters": "A legal clause can look clean until it is placed next to day-one responsibility. The names on the board make the cost visible before celebration hides it."
-        },
-        {
-          "exampleId": "ch01-ex06-daniel-restitution-file",
-          "title": "Daniel Moves the Statement Under the File",
-          "tags": [
-            "museum",
-            "restitution",
-            "postmortem"
-          ],
-          "scenario": "You see the cotton gloves first, laid flat beside a statement nobody has signed. Daniel's draft says the museum honors restitution, but the repatriation file is still under a stack of exhibition notes. In the postmortem, the failure is simple: the values statement was ready before the return was scheduled. Daniel moves the draft under the repatriation file and books the family call before approving a public word.",
-          "whatToDo": "Put the statement under the repatriation file and schedule the return first. Let the action earn the language before the institution publishes itself as virtuous.",
-          "whyItMatters": "A graceful statement can protect reputation while leaving the central duty untouched. The file order makes credibility depend on the return, not the phrasing."
+          "scenario": "For a year Soraya's residents' group fought to keep the local library open. It shut in March. She asked what the loss still asked of her and started a Thursday reading evening in the church hall. One man came and left early. The twins next door, who did homework at the library, now do it on a bus-stop bench. Soraya tells the group she is done.",
+          "whatToDo": "Keep the question, but aim the answer at the people already waiting. Offer the twins her kitchen table after school twice a week.",
+          "whyItMatters": "Frankl's prisoners found one child and one set of unfinished books. Two children doing homework in the cold are a task with real faces."
         }
       ],
       "quiz": {
         "passingScorePercent": 70,
         "questions": [
           {
-            "questionId": "q01",
-            "prompt": "When a school board praises its new safety plan, but the first snowstorm leaves two buses without radio contact for forty minutes, which response best tests the safety claim?",
+            "questionId": "q1",
+            "prompt": "Ricardo's bank turned down the loan for the café he had planned for years. He stopped cooking at home and stopped answering friends. A month later he still feels stuck. Which of his three reasons for stopping was the trap?",
             "choices": [
-              "Put the plan beside the storm log and revise the rule that failed under actual weather.",
-              "Remind parents that no safety plan can handle every condition perfectly.",
-              "Add a stronger values statement to the front page before the next meeting."
+              "Until a bank says yes, there is nothing for me to work toward.",
+              "The bank's answer is final, and arguing with them will not change it now.",
+              "Losing a plan this big is bound to leave me feeling low."
             ],
             "correctIndex": 0,
-            "explanation": "The storm log tests the plan under cost, so revision earns more trust than reassurance. A stronger statement protects appearance while the failed radio rule remains unexamined.",
+            "explanation": "The bank's no is real, and feeling low after it is natural. The trap was deciding nothing was his to work on until a bank said yes, which put the whole month on hold.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A friend's knee surgery rules out her whole football season. The coach has asked her to run the kids' warm-ups on Saturday mornings. She says, \"There's nothing for me at the club until I can play again.\" What is your best reply?",
+            "choices": [
+              "\"Rest this winter, and take on the Saturday warm-ups once you're back playing.\"",
+              "\"Run the warm-ups this Saturday, since the team is counting on you.\"",
+              "\"Think through what the warm-ups would mean to you first.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "The coach has already asked, so a task is waiting this Saturday. Running the warm-ups answers it by doing. Resting until she plays again leaves the whole season empty, waiting on her knee.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "After her divorce, Bianca spent weeks waiting to feel like herself again. Then she offered to drive her father to physio twice a week, since he can no longer drive himself. Within a month she felt steadier. Why did the drives help?",
+            "choices": [
+              "Her father depended on those drives, having no other way to get there.",
+              "The drives kept her hands and mind too busy to brood over the divorce.",
+              "Helping her father made her feel life owed her good luck."
+            ],
+            "correctIndex": 0,
+            "explanation": "Her father can no longer drive himself, so the drives were a job only she could do, and that gave her weeks a reason. Feeling life owed her luck would still be waiting on life to give.",
             "bloomsLevel": "understand"
           },
           {
-            "questionId": "q02",
-            "prompt": "In a youth program that claims to build belonging, attendance still requires forms that families without printers cannot complete. What should the nonprofit director do first?",
+            "questionId": "q4",
+            "prompt": "Adriana's flower shop closed in the spring. She decided this stretch was asking her to train as a bookkeeper, but the college course is full until September. The course workbook is on sale at the college office. What should she do now?",
             "choices": [
-              "Ask staff to explain the program's purpose more warmly during outreach calls.",
-              "Place the mission language beside the printer-dependent forms and fix the barrier before repeating the claim.",
-              "Run a social media campaign showing current participants enjoying the program."
+              "Save the workbook for September, so she learns it properly from the start.",
+              "Buy the workbook this afternoon and work through a chapter each evening.",
+              "Skip the workbook and switch to a course with places now."
             ],
             "correctIndex": 1,
-            "explanation": "The form barrier is the cost test for the belonging claim. Warmer outreach or photos may sound sincere, but they leave the untested obstacle in place.",
+            "explanation": "The course is full, but the workbook is on sale now, so part of the task she chose is in reach today. Working through it answers by doing. Saving it for September leaves months on hold.",
             "bloomsLevel": "apply"
           },
           {
-            "questionId": "q03",
-            "prompt": "A manager tells her team that fairness guides promotion, but the last three promotions all came from one informal lunch group. Which next step is strongest?",
+            "questionId": "q5",
+            "prompt": "Your friend Ivan was dropped from his band's summer tour. He tells you, \"I've worked out what this asks of me. I promised my little sister music lessons. Just knowing that feels better.\" His sister gets home from school at four. What do you tell him?",
             "choices": [
-              "Hold a listening session so employees feel heard about promotion concerns.",
-              "Ask team members to trust that leadership is still committed to fairness.",
-              "Compare the fairness statement with the promotion record and change the process before defending the value."
+              "\"Good, write that down before she gets home, so it sticks.\"",
+              "\"Good, and before she gets home, let's talk over why being dropped hurt.\"",
+              "\"Good, so get your guitar out the minute she gets home today.\""
             ],
             "correctIndex": 2,
-            "explanation": "The promotion record is where the value meets cost. Listening can help later, but defending fairness before testing it against decisions only preserves language.",
+            "explanation": "Ivan has named the task but not started it, and his sister is home at four. Starting the lesson then is the answer in action. Writing it down keeps it a nice plan, not a done thing.",
             "bloomsLevel": "apply"
           },
           {
-            "questionId": "q04",
-            "prompt": "A friend says her relationship is built on honesty, but she keeps hiding debt notices before hard conversations. What question best tests the honesty claim?",
+            "questionId": "q6",
+            "prompt": "Rahul lost his bread stall's spot at the Sunday market when the pitches were redrawn. He told himself he would start again once a new pitch came up. Three months on, none has, and he hasn't baked a loaf since. Why did waiting let him down?",
             "choices": [
-              "Has the honesty claim stood beside the debt notices, or only beside easy conversations?",
-              "Does she have a positive enough reason to become more honest now?",
-              "Can she explain the debt in language that avoids hurting her partner?"
+              "It made his next step wait on a pitch he could not control.",
+              "Three months is simply too short a wait for a good pitch to open.",
+              "Months without baking wore down both his skill and his nerve."
             ],
             "correctIndex": 0,
-            "explanation": "The debt notices are the pressure test for honesty. Positive reasons and careful wording may matter, but they cannot replace letting the claim face the real cost.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q05",
-            "prompt": "During floods, a city agency's emergency alerts still go out only in English while it publishes a statement about language access. Why is the statement weak?",
-            "choices": [
-              "Statements about language access are usually too abstract to influence residents.",
-              "The claim has not been tested against the flood condition where access is most needed.",
-              "Emergency translation is expensive, so the agency should avoid promising too much."
-            ],
-            "correctIndex": 1,
-            "explanation": "The flood alert exposes whether access is real under pressure. The weakness is not abstraction or cost alone, but a value that has not survived the condition it names.",
+            "explanation": "No new pitch came, so his plan stayed on hold and he had nothing to do meanwhile. Three months was not the problem. His next step depended on something outside his hands.",
             "bloomsLevel": "analyze"
           },
           {
-            "questionId": "q06",
-            "prompt": "The hospital donor wall says every patient is seen with dignity, but the discharge desk has no private space for families receiving bad news. What is the deepest issue?",
+            "questionId": "q7",
+            "prompt": "Hiroko retired in June, hoping her son's family would visit often. They come twice a year. Her grandson's quilt, half sewn, has sat in a bag since summer, and he turns five next month. It is Saturday morning. What is her move this weekend?",
             "choices": [
-              "The wall uses language that ignores the no-privacy desk where bad news is given.",
-              "The discharge desk staff may need more empathy training and a calmer script.",
-              "The dignity claim fails where dignity costs private space, time, and a changed room."
+              "Buy a ready-made quilt in town, so it arrives on time.",
+              "Invite her son's family to come over more often, now she has time.",
+              "Take the quilt out today and sew the next row of it."
             ],
             "correctIndex": 2,
-            "explanation": "Dignity is tested at the discharge desk, where privacy costs something. Empathy training or narrower wording misses the pressure point built into the room.",
-            "bloomsLevel": "analyze"
-          },
-          {
-            "questionId": "q07",
-            "prompt": "A graduate student is offered a prestigious research trip while his only caregiver sibling is recovering from surgery. How should he test the opportunity?",
-            "choices": [
-              "Place the offer beside the care calendar and decide whether the plan survives that duty.",
-              "Ask whether the trip will make him happier and more fulfilled long term.",
-              "Take the trip because sacrificing opportunity can become resentment."
-            ],
-            "correctIndex": 0,
-            "explanation": "The care calendar makes the cost visible. Happiness and resentment are relevant emotions, but the stronger test is whether meaning survives the duty in the room.",
+            "explanation": "The half-sewn quilt is a job only she can finish, and her grandson turns five next month. A row today starts it. More visits would still be waiting for life to give her what she hoped for.",
             "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q08",
-            "prompt": "Two leaders both speak about service. One repeats the value in meetings. The other cancels a popular event after seeing it blocks staff from serving people in crisis. Which leader has the stronger claim?",
-            "choices": [
-              "The first, because repeated values help organizations remember their purpose.",
-              "The second, because the service claim survived a visible cost to praise and convenience.",
-              "Both, because service can be expressed through language and through action."
-            ],
-            "correctIndex": 1,
-            "explanation": "The second leader lets the value face cost and changes behavior. Repetition can help memory, but it does not prove the value when praise pulls the other way.",
-            "bloomsLevel": "evaluate"
-          },
-          {
-            "questionId": "q09",
-            "prompt": "Before scheduling the actual return of an object, a museum wants to publish a statement about restitution. What does witness-before-comfort warn against?",
-            "choices": [
-              "Using public language that comforts the institution before the duty has faced its real cost.",
-              "Issuing a public statement before the institutional board has reached consensus, since unilateral communication will fracture the museum's coordinated response.",
-              "Letting families influence museum decisions that require expert judgment."
-            ],
-            "correctIndex": 0,
-            "explanation": "The warning is about comfort arriving before cost. The right action is not silence forever or excluding families, but making language answer to the return it claims to honor.",
-            "bloomsLevel": "analyze"
           }
         ]
       },
       "reviewCards": [
         {
-          "cardId": "rc01",
-          "front": "A belief comforts you, but you cannot name any pressure it has survived. What should you ask?",
-          "back": "Ask what cost the belief has already faced. If it has only lived in clean conditions, keep it provisional. Meaning earns trust when it stands beside duty, fear, loss, or inconvenience without pretending those costs are small.",
+          "cardId": "rc1",
+          "front": "A task that pulls you through a hard time usually has this in it: ...",
+          "back": "... a person or a job that is waiting on you, and that you can start on today.",
           "difficulty": "easy"
         },
         {
-          "cardId": "rc02",
-          "front": "A policy sounds humane in a meeting but failed during a blackout. What is the retrieval move?",
-          "back": "Place the policy beside the incident log and mark the exact sentence that failed. Do not defend the language until the real night has tested it. Witness has more authority than fluent explanation.",
+          "cardId": "rc2",
+          "front": "After her running club folded, a woman decided she would find a new hobby once something exciting came along. Four months later, her weekends are empty. What went wrong?",
+          "back": "She waited for life to hand her something she could not control. Asking what her empty weekends needed from her would have given her a task to start.",
           "difficulty": "medium"
         },
         {
-          "cardId": "rc03",
-          "front": "Why does duty before safety have to be handled carefully?",
-          "back": "It is a test for claims, not a command for people to choose danger. The point is to keep meaning answerable to cost without turning suffering into proof of virtue or blaming someone who chooses safety.",
+          "cardId": "rc3",
+          "front": "In your own words: what do you do when life stops giving you what you hoped for?",
+          "back": "Turn the question around. Ask what this hard time needs from me, find one real task or person waiting, and do it.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Your move to the coast fell through, and your weekends feel pointless. Months ago your nephew asked for help building a go-kart.",
+          "back": "Ring your nephew this week and fix a Saturday to start the go-kart. It is a task waiting on you, and doing it gives the weekends a reason.",
           "difficulty": "medium"
         },
         {
-          "cardId": "rc04",
-          "front": "A public statement is ready before the action that would prove it. What should happen first?",
-          "back": "Move the statement behind the concrete duty. Schedule the return, fix the access barrier, revise the failed process, or name the cost before publishing the value. Let action earn language.",
-          "difficulty": "hard"
-        },
-        {
-          "cardId": "rc05",
-          "front": "What makes witness stronger than explanation in this opening move?",
-          "back": "Witness has already stood near cost. Explanation can be clear and still weightless if it has not faced the pressure it claims to answer. The order matters: test first, comfort later.",
+          "cardId": "rc5",
+          "front": "Why does asking what a hard time needs from you help more than waiting for it to give you something again?",
+          "back": "Waiting leaves your days in hands you cannot control. A task or person waiting on you is there now, and doing it gives you a reason to keep going.",
           "difficulty": "hard"
         }
       ],
       "implementationPlan": {
-        "coreSkill": "You learn to place a belief beside the pressure it claims to answer. The skill is not cynicism. It is refusing to lean hard on comfort that has never been tested.",
+        "coreSkill": "Turning a loss into a job: finding what a hard time needs from you and getting on with it.",
         "ifThenPlans": [
           {
-            "context": "work",
-            "plan": "If a value statement is about to be defended in a meeting, then place it beside the last incident, complaint, or failed process that should have tested it."
-          },
-          {
-            "context": "family",
-            "plan": "If a choice looks meaningful because it raises status, then put it beside the care schedule or duty it would leave behind before deciding."
-          },
-          {
-            "context": "civic",
-            "plan": "If an institution wants to publish a promise, then ask which action must happen first so the promise is not only comfort for the institution."
+            "context": "personal",
+            "plan": "When I catch myself thinking there is no point in today, I name one task or person waiting on me and start on it within the hour."
           },
           {
             "context": "personal",
-            "plan": "If a belief is calming you, then write the hardest condition it has already survived and the condition it has not faced yet."
+            "plan": "When I sit down at my desk dreading the day ahead, I ask what this stretch asks of me today and do that one thing first."
           }
         ],
-        "twentyFourHourChallenge": "Within the next day, choose one belief, policy, or promise you are tempted to trust. Put it beside one real cost: an incident log, a calendar, a bill, a name, or a failed moment. Write one sentence about whether the claim survived.",
-        "weeklyPractice": "Once this week, review three statements you repeat often at work or home. For each one, name the concrete pressure that would test it. Revise one statement or one action so the claim can carry more weight."
-      },
-      "memorableLines": [
-        {
-          "text": "Meaning cannot arrive as a soft sentence."
-        },
-        {
-          "text": "No comfort enters until it has faced cost."
-        },
-        {
-          "text": "Pressure-tested claims have been made to stand beside the people they affect."
-        }
-      ]
+        "twentyFourHourChallenge": "Within the next day, finish one job that someone has been waiting on you to do while things felt hard.",
+        "weeklyPractice": "Each evening this week, look back at the hardest moment of your day and ask what it asked of you. If you left it undone, make it the first thing you do the next morning."
+      }
     },
     {
       "chapterId": "mans-search-for-meaning-ch02",
       "number": 2,
-      "title": "Part One: Induction and Adjustments",
-      "readingTimeMinutes": 12,
-      "hook": "Ash on an intake form can make rumor feel like evidence before anyone has slept.",
-      "counterintuition": "Shock feels like chaos. In fact, the first danger may be certainty: the safest-sounding story can feel factual because it is small enough to hold.",
-      "tryThisNow": "Draw three columns: confirmed, feared, unknown. Put one current worry in its honest column before you make the next move.",
-      "keyTakeaway": "In the first hours of shock, protect facts from fear; name the narrowing before you trust the bargain your mind offers to feel safer.",
+      "readingTimeMinutes": 2,
+      "title": "When a Pain Can't Change, Ask What It Spares",
+      "hook": "It's past midnight and you're replaying a loss nothing can undo. Time was supposed to help by now, so why hasn't it?",
+      "counterintuition": "The usual advice is to wait and let time dull a loss you cannot change. Asking what the pain spares or serves works better, because pain with a purpose stops feeling pointless and becomes something you can carry.",
+      "keyTakeaway": "When a pain cannot be changed, ask what it spares or serves, and bear it for that.",
+      "tryThisNow": "Set one object tied to a pain you cannot change on a table today, and write beside it what carrying it spares or serves.",
+      "memorableLines": [
+        {
+          "text": "Find who your pain protects or helps, and you can carry it."
+        }
+      ],
       "breakdown": {
-        "fastRead": "Ash falls from a jacket sleeve onto Rachel's intake form. A father keeps saying the town is probably fine because he has not seen flames from the highway. His daughter needs insulin, a dog is missing, and the folding table is filling with guesses. Rachel tapes three columns to the table: confirmed, feared, unknown.\n\nShock narrows the room. It can make one hopeful sentence feel like evidence because the full truth is too large. Do not argue with the need for hope. Give it a place where it cannot corrupt the record. Facts first, then decisions.",
-        "deepRead": "\"Maybe the bank can reverse it if I pay the recovery fee,\" the caller says. Michael hears the same tremor he has heard all morning on the fraud hotline. The account was emptied overnight. A second scam is already leaning into the panic. He asks her to read the bank timestamp aloud, then the fraud case number, then the wire-transfer form in front of her. Before she sends money, he must help her label the hope correctly: shock, not evidence.\n\nShock is not just fear. It is a narrowing of what the mind can bear. When the true situation is too large, a smaller story may arrive with strange confidence. That story can protect a person for a few minutes. It can also push the person toward the next bad decision.\n\nAuschwitz marks the collapse of ordinary expectation before any later lesson can be spoken. The crowded train ride, arrival, and selection broke the old rules quickly. The delusion of reprieve belongs to that first phase: the mind may tell a safer story because the true one is too large to hold. Selection makes the break visible. Planning, status, and prior identity lose authority in a few gestures.\n\nName the narrowing before it starts naming reality for you.\n\nThere is mercy in the distinction. You are not calling the first story foolish. You are protecting it from becoming a command. In shock, the needed move is often not inspiration or debate. It is a board, a timestamp, a list of confirmed facts, and someone calm enough to keep feared and known apart.",
-        "fullRead": "The turnstile clicks red for the third badge in a row. Thomas stands inside the factory gate with a severance packet under his arm while workers keep trying the reader as if the next beep might restore the old morning. The closure notice is real. The badge reader is making it real faster than anyone can absorb. A table beside the gate holds forms that would give up appeal rights by noon.\n\nThomas moves the severance packets away from the turnstile. He puts a folding privacy screen between the badge reader and the signature table. Nobody signs while still staring at the red light. The first thirty minutes after a shock do not belong to paperwork that can wait. They belong to stabilizing the facts.\n\nThis is not a lesson about staying calm. Calm may be unavailable. The body may shake, bargain, freeze, or search for the one sentence that makes the event smaller. The question is more practical: what must be protected while the mind is narrowed?\n\nYou protect records. You protect consent. You protect the next decision from a story that exists only because the whole fact has not yet fit inside the person.\n\nLea learns that in an oncology clinic after a scan result. The family nods through six pages of treatment explanation, but in the elevator she hears the son repeat only one word: cancer. At the failed teach-back, nobody can name the next appointment. Lea replaces the packet with a single card: diagnosis, next appointment, who to call tonight. The point is not to simplify truth into comfort. The point is to keep the first usable facts from drowning.\n\nThe early camp psychology around Auschwitz gives this move its severity. Shock follows arrival. Selection destroys ordinary expectation. Filth, mass bunks, beatings, and suicidal thinking press the mind into survival range. The delusion of reprieve is not a quirky error in judgment. It is a human mind trying to make a few moments survivable when death proximity has become immediate.\n\nThat fact sets a limit for ordinary examples. A wildfire intake table, a fraud hotline, and a layoff gate are not the same as a death camp. They are used only to teach the smaller mechanism: when shock narrows perception, first stories should be handled carefully. Do not despise them. Do not obey them too quickly.\n\nWhich sentence will still be true when the phone battery dies? Juliette asks that at an airport repatriation desk after a sudden border closure strands exchange students. Rumors move faster than the bus manifest. She asks each student to predict which rumor will still be true in two hours, then pins only confirmed transport to the board. A hopeful sentence can stay in the room. It just cannot drive the bus list.\n\nThe first adjustment is often both protective and damaging. It helps a person endure the unendurable minute. It may also narrow care, judgment, and memory. Treat shock with that double respect. Give the safer story a label. Give confirmed facts a place. Give decisions a little distance from the red badge light, the bank timestamp, the scan result, or the rumor board.\n\nA fact held apart from fear can still guide you when fear has taken the rest of the room."
+        "fastRead": "How could one question help a man who had grieved for two years? His wife was dead, and time had not dulled the hurt. Viktor Frankl's answer was that pain stops being only pain once it has a meaning, such as a sacrifice made for someone. When you cannot change what hurts, you can still choose what you carry it for.\n\nHe was an elderly family doctor, still badly depressed when he came to Frankl. Frankl asked what would have happened if the doctor had died first. His wife would have suffered terribly, the doctor said. Frankl told him he had spared her that suffering, and the price was living on to mourn her. The doctor said nothing, shook Frankl's hand and calmly left. His loss was the same, but now it had a reason.\n\nTwo years after her death, he still could not get past his depression. Many believe all you can do is wait for time to heal, but that treats a loss as pointless. Frankl's advice is to stop chasing pleasure or power and answer what each task, person and hardship asks, but you can begin with one pain. Pick one you cannot change, and ask who or what your carrying it helps. One question helps because once you see what your pain spares or serves, you stop waiting it out and carry it for that.",
+        "deepRead": "How could one question help a man who had grieved for two years? His wife was dead, and time had not dulled the hurt. Viktor Frankl's answer was that pain stops being only pain once it has a meaning, such as a sacrifice made for someone. He built a way of treating people on this idea, called logotherapy, which means healing through meaning. It turns a person toward what their own life is asking of them.\n\nFrankl named three ways to find meaning. You can make something or do a deed. You can love someone or take in something good. And you can choose how you face a suffering you cannot avoid. The third way stays open even when the first two are closed. A man cannot bring his wife back, but he can still choose what he carries his grief for.\n\nHe was an elderly family doctor, still badly depressed when he came to Frankl. Frankl asked what would have happened if the doctor had died first, and his wife had lived on without him. She would have suffered terribly, the doctor said. Frankl told him he had spared her that suffering, and the price was living on to mourn her. The doctor said nothing, shook Frankl's hand and calmly left. Nothing about the loss had changed. Now the grief was the cost of a gift he had given her.\n\nWaiting for time to heal treats a loss as pointless, so there is nothing to do but sit in it. Two years on, the doctor still could not get past it. Frankl's advice is to stop chasing pleasure or power and answer what each task, person and hardship asks, but you can begin with one pain. Pick one you cannot change, and ask who or what your carrying it helps. Say you drive two hours each Sunday to sit with a parent who no longer knows your name. Those drives spare your parent a whole day with only strangers around. One question helps because once you see what your pain spares or serves, you stop waiting it out and carry it for that.",
+        "fullRead": "How could one question help a man who had grieved for two years? His wife was dead, and time had not dulled the hurt. Nothing anyone did could bring her back. Most people would tell him what people always say, that these things take time. Two years had already passed.\n\nViktor Frankl's answer was that pain stops being only pain once it has a meaning, such as a sacrifice made for someone. He built a way of treating people on this idea, called logotherapy, which means healing through meaning. It turns a person toward what their own life is asking of them. Frankl believed our deepest drive is the will to meaning, the need to find a reason for living. He put it ahead of the drive for pleasure and the drive for power that other doctors had put first.\n\nFrankl named three ways to find meaning. You can make something or do a deed. You can love someone or take in something good. And you can choose your attitude toward a suffering you cannot avoid. He saw that choice as a freedom no one can take from you, even when everything else is gone. The third way stays open even when the first two are closed.\n\nThe man was an elderly family doctor, still badly depressed when he came to Frankl. Frankl asked what would have happened if the doctor had died first, and his wife had lived on without him. She would have suffered terribly, the doctor said. Frankl told him he had spared her that suffering, and the price was living on to mourn her. The doctor said nothing, shook Frankl's hand and calmly left.\n\nFrankl did not take away the doctor's pain. He changed what it was for. Before, the grief was only an empty space where his wife used to be. After, it was the price of sparing her. This was Frankl's point about suffering. It stops being only suffering once it finds a meaning, such as the meaning of a sacrifice made for someone you love.\n\nWaiting for time to heal treats a loss as pointless, so there is nothing to do but sit in it. Two years on, the doctor still could not get past it. Time can pass, but it cannot hand anyone a reason. A reason has to be looked for, and the doctor needed someone to ask the question that found it.\n\nFrankl's advice is to stop chasing pleasure or power and answer what each task, person and hardship asks, but you can begin with one pain. Pick one you cannot change, and ask who or what your carrying it helps. Say you drive two hours each Sunday to sit with a parent who no longer knows your name. The drive is long, and the visit hurts every time. Yet those hours spare your parent a whole day with only strangers around. Seen that way, the drive is no longer only a loss. It is something you do for them.\n\nThe question will not always point to someone you spare. Sometimes it points to what your carrying serves, such as a child who watches how you face a hard thing. Either way, the pain gets a reason, and a reason is something you can hold onto. One question helps because once you see what your pain spares or serves, you stop waiting it out and carry it for that."
       },
       "examples": [
         {
-          "exampleId": "ch02-ex01-rachel-intake-columns",
-          "title": "Rachel Tapes Three Columns to the Table",
+          "exampleId": "ex01",
+          "title": "Paying for a father's heart pills",
           "tags": [
-            "wildfire",
-            "intake",
-            "facts"
+            "personal"
           ],
-          "scenario": "Ash falls from a jacket sleeve onto the intake form while Rachel works the folding table at the wildfire center. One family says the north road is gone. Another says the school is still standing. A man keeps repeating that his insulin cooler is probably in the truck, though nobody has found the truck. Rachel tears masking tape into three columns: confirmed, feared, unknown. Before she logs the next family, she must decide whether every sentence gets a column or becomes part of the rumor pile.",
-          "whatToDo": "Tape confirmed, feared, and unknown onto the table. Make each family place its sentence before you record medicine, pets, addresses, or missing names.",
-          "whyItMatters": "Shock turns guesses into working facts if no one gives them a place. The columns let fear speak without letting it overwrite the record people need later."
+          "scenario": "It is payday, and Takeshi has just paid $400 for his father's heart pills, as he does every month. His bank app now shows $62 until the end of the month. His sister, raising twins alone, cannot share the cost, and the pills cannot be skipped. He opens the family chat, ready to type how unfair this is.",
+          "whatToDo": "Before typing, picture who would carry this bill if you didn't: your sister, torn between the twins' food and Dad's pills. Pay it for her.",
+          "whyItMatters": "The bill will not shrink. Seeing that it keeps his sister from an awful choice turns a pointless cost into one he carries for her."
         },
         {
-          "exampleId": "ch02-ex02-michael-fraud-timestamp",
-          "title": "Michael Labels the Hope as Shock",
+          "exampleId": "ex02",
+          "title": "Back in class a week after a funeral",
           "tags": [
-            "fraud",
-            "hotline",
-            "timestamp"
+            "work"
           ],
-          "scenario": "\"Maybe the bank can reverse it if I pay the recovery fee,\" she says. Michael sits at the fraud hotline with the case number open and a wire-transfer form blinking in the caller's email. \"Read me the bank timestamp first,\" he says. \"Now read the fee request.\" The account was emptied at 2:13 a.m.; the recovery email arrived at 2:19. Before she wires money, Michael must decide how to name the hope without shaming it.",
-          "whatToDo": "Ask for the timestamp, case number, and fee request in order. Say plainly that the recovery hope is shock talking, not evidence worth wiring money to.",
-          "whyItMatters": "The caller needs protection from the story that makes the loss feel reversible. Naming shock preserves dignity while stopping the next scam from using it."
+          "scenario": "Meera's father died in October. Her class of seven-year-olds had already had two stand-in teachers this year, so she came back after a week, telling herself time would dull it. For a month she has eaten lunch alone in her car, waiting. On Thursday she snapped at Ugo, her teaching assistant, over spilled paint. Since then he speaks to her only about lesson plans.",
+          "whatToDo": "Tell Ugo first that the snap came from grief, not paint. Then name what your coming back spares the class: a third stranger at the front this year.",
+          "whyItMatters": "Waiting left her pain pointless. Seeing that her return spares her pupils a third stranger gives it a reason she can carry."
         },
         {
-          "exampleId": "ch02-ex03-thomas-turnstile",
-          "title": "Thomas Moves the Packets Away",
+          "exampleId": "ex03",
+          "title": "A spelling sheet and a broken wrist",
           "tags": [
-            "factory",
-            "layoff",
-            "consent"
+            "school"
           ],
-          "scenario": "The turnstile clicks red for the third badge in a row at the factory gate. Thomas hears the badge reader deny people who have entered this building for twenty years. A severance packet sits on the same folding table as the closure notice, and the first worker is already reaching for a pen. Thomas has to choose, before signatures begin, whether stunned people should read legal forms beside the machine that just erased their morning.",
-          "whatToDo": "Move the severance packets away from the turnstile and set up a private room behind the folding screen. Let shock settle before any signature carries legal weight.",
-          "whyItMatters": "The red badge light narrows judgment. Physical distance from the shock protects consent from becoming a reflex in the first stunned minutes."
-        },
-        {
-          "exampleId": "ch02-ex04-lea-single-card",
-          "title": "Lea Replaces the Packet With One Card",
-          "tags": [
-            "oncology",
-            "diagnosis",
-            "teach-back"
-          ],
-          "scenario": "It took Lea one silent elevator ride to see the packet had become a wall. Before, she handed the family a scan result folder, consent forms, and a treatment calendar while they nodded at every sentence. After the teach-back question, nobody could name the next appointment. Lea takes back the packet and writes one card: diagnosis, Tuesday at 9:00, call this number tonight.",
-          "whatToDo": "Replace the packet with a single contact card after the failed teach-back. Keep only the first facts the family must use before the next appointment.",
-          "whyItMatters": "Shock can make agreement look like understanding. The single card protects the next decision from a stack of words the family cannot yet hold."
-        },
-        {
-          "exampleId": "ch02-ex05-juliette-rumor-board",
-          "title": "Juliette Pins Only Confirmed Transport",
-          "tags": [
-            "airport",
-            "repatriation",
-            "rumors"
-          ],
-          "scenario": "Which sentence will still be true when the battery dies? Juliette asks it at the airport repatriation desk while exchange students hold low-battery phones full of border-closure rumors. One message promises a private coach; another says the embassy bus leaves at 6:10. She asks each student to predict which sentence will survive two hours, then must decide what reaches the confirmed board beside the bus manifest.",
-          "whatToDo": "Move every travel claim onto the confirmed board only after it matches the manifest or an embassy update. Leave unverified messages off the departure list.",
-          "whyItMatters": "Panic rewards the newest hopeful message. The confirmed board gives students one place where action is separated from rumor before batteries and patience run out."
-        },
-        {
-          "exampleId": "ch02-ex06-antoine-cold-water-slate",
-          "title": "Antoine Marks the Automatic Gasp",
-          "tags": [
-            "rescue",
-            "training",
-            "shock"
-          ],
-          "scenario": "You hear the gasp before anyone says the water is cold. At 6:15 a.m. on a search-and-rescue training dock near Lac Simon, Antoine stands with a waterproof slate, a rescue rope, and a thermal blanket around the trainee who froze at the buoy. In the postmortem, he replays the first ninety seconds and marks each automatic gasp before any talk about courage. The failed swim becomes a body event first, then a training decision.",
-          "whatToDo": "Replay the first ninety seconds and mark the automatic gasps on the slate before discussing choices. Separate cold shock from a verdict on character.",
-          "whyItMatters": "A trainee who calls panic cowardice may quit before learning. Naming the body event preserves responsibility without turning shock into shame."
+          "scenario": "It is 7:45, and the school bus comes at 7:55. Aisha's son Anand has a cast on his right wrist from catching his little sister when she slipped off the bunk-bed ladder. His spelling sheet is half done, in wobbly left-handed letters. He shoves it away and sobs that the whole thing is pointless.",
+          "whatToDo": "With ten minutes left, ask Anand one thing: what did his sore wrist save his sister from? Then have him write just one more word.",
+          "whyItMatters": "The cast stays on for weeks. Seeing that his pain spared his sister gives it a reason he can carry."
         }
       ],
       "quiz": {
         "passingScorePercent": 70,
         "questions": [
           {
-            "questionId": "q01",
-            "prompt": "After an apartment fire, a resident insists her cat must still be inside because she did not see it leave. The intake worker has an evacuation list, a pet carrier tag, and three conflicting neighbor reports. What is the best first move?",
+            "questionId": "q1",
+            "prompt": "Your friend's father had a stroke, and the doctors say the damage is permanent. He refuses help from strangers, so she feeds him supper every evening and is worn out. She says, \"I'll just push through and wait until it stops feeling so heavy.\" What is your best reply?",
             "choices": [
-              "Create confirmed, feared, and unknown columns before recording the cat as missing or safe.",
-              "Reassure her that pets often hide nearby after fires and usually return.",
-              "Tell her the neighbor reports are unreliable until firefighters finish the search."
+              "\"Give it a few months, and the evenings will feel lighter on their own.\"",
+              "\"Think about who would be feeding your dad every evening if you were not there.\"",
+              "\"Try to see the evenings as a gift, and stop letting the tiredness get to you.\""
             ],
-            "correctIndex": 0,
-            "explanation": "The columns protect the record from shock-driven certainty. Reassurance may soothe, and dismissal may sound efficient, but both risk turning fear into fact.",
+            "correctIndex": 1,
+            "explanation": "Her dad refuses help from strangers, so her evenings spare him that. Seeing it gives her tiredness a reason she can carry. Waiting for the evenings to lighten treats them as pointless, which leaves her just sitting in it.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Two years ago Zuri gave her brother one of her kidneys, freeing him from long hours on a blood-cleaning machine. She has tired easily every afternoon since, and that will not change. Until last month the afternoons dragged. Then, each time the tiredness hit, she began picturing him free of that machine. Now the afternoons feel lighter. Why the change?",
+            "choices": [
+              "She finally accepted it is here to stay, so she stopped fighting it.",
+              "She has pushed the tiredness out of her mind, so it has less room to grow.",
+              "Her tiredness is now tied to something she values, so it feels worth enduring."
+            ],
+            "correctIndex": 2,
+            "explanation": "The afternoons lightened last month, when she began picturing her brother free of the machine. That gave her tiredness a purpose, and a pain with a purpose can be carried. Pushing it out of mind would not explain that timing.",
             "bloomsLevel": "understand"
           },
           {
-            "questionId": "q02",
-            "prompt": "Six minutes after discovering a drained account, a retiree wants to call the number in a recovery email. Which response best protects the next decision?",
+            "questionId": "q3",
+            "prompt": "A car crash left you with a limp that will not heal. As far as you can tell, it was plain bad luck that protected no one. Your twelve-year-old watches you take the stairs slowly each morning. What do you do?",
             "choices": [
-              "Encourage him to call quickly in case the recovery window closes.",
-              "Ask him to read the bank timestamp and the email timestamp aloud before taking any action.",
-              "Explain common fraud patterns until he understands why recovery scams work."
+              "Hide the hard mornings from your child, so they don't worry about you.",
+              "Treat each slow morning on the stairs as your child's lesson in facing hard things.",
+              "Keep on searching for someone the crash protected, until you find who it truly saved."
             ],
             "correctIndex": 1,
-            "explanation": "Reading the timestamps slows the bargain and grounds the decision in sequence. A quick call feeds the second scam, while a lecture may outrun his shock.",
+            "explanation": "The limp won't heal and seems to protect no one, but your child watches you on the stairs each morning. How you carry it helps them. Hiding those mornings throws away the one thing the pain can still serve.",
             "bloomsLevel": "apply"
           },
           {
-            "questionId": "q03",
-            "prompt": "A clinic family nods through a new diagnosis meeting, then cannot name the next appointment when asked in the hallway. What should the nurse navigator do?",
+            "questionId": "q4",
+            "prompt": "Your friend says, \"Dad's illness won't improve, and I worked out that my night shifts with him spare my pregnant sister. So that's done. Now I just wait until they stop wearing me down.\" What do you say back?",
             "choices": [
-              "Give them a larger folder so every question has written backup.",
-              "Repeat the full explanation more slowly and ask them to listen carefully.",
-              "Replace the packet with one card listing diagnosis, next appointment, and who to call tonight."
-            ],
-            "correctIndex": 2,
-            "explanation": "The single card respects the narrowing caused by shock and preserves usable facts. More paper or slower speech can still become a wall.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q04",
-            "prompt": "Workers at a closed factory are asked to sign severance forms beside the badge reader that has just rejected them. Which action best handles the first thirty minutes?",
-            "choices": [
-              "Move the forms to a separate room and delay signatures until people are away from the red badge light.",
-              "Explain the legal deadline clearly so workers know why signatures matter.",
-              "Invite workers to share feelings before beginning the required paperwork."
+              "\"Bring that answer back each night the shift wears on you, not just once.\"",
+              "\"Good, that's the hard part done, so now the nights should take care of themselves.\"",
+              "\"Now find a second good the shifts do, so you have two answers.\""
             ],
             "correctIndex": 0,
-            "explanation": "Physical distance protects consent from the immediate shock cue. Explanation or sharing may help later, but neither changes the narrowed state at the gate.",
+            "explanation": "He found what the shifts spare his sister, then went back to waiting. That answer only helps if he holds onto it on the hard nights. Calling the job done leaves the nights as heavy as before.",
             "bloomsLevel": "apply"
           },
           {
-            "questionId": "q05",
-            "prompt": "While stranded, a student group repeats a rumor that a private bus is coming, while the only confirmed manifest lists a public coach in two hours. What should the volunteer do?",
+            "questionId": "q5",
+            "prompt": "A year ago Kwabena turned down a job abroad to stay near his mother, who is ill and will not recover. The offer is gone for good. He has told himself time would ease it, and each time it stings he thinks only of the salary he missed. It still stings as much as ever. Why did waiting fail him?",
             "choices": [
-              "Let the students keep discussing the rumor because hope prevents panic.",
-              "Ask which sentence will still be true in two hours and pin only confirmed transport to the board.",
-              "Remove all phones so students stop spreading unverified messages."
+              "He kept seeing only the lost job, and not what staying gives his mother.",
+              "A single year is too short for a loss that size to fade by itself.",
+              "Thinking of the salary kept the wound open, where distraction would close it."
             ],
-            "correctIndex": 1,
-            "explanation": "The prediction question separates hope from action without humiliating anyone. Letting rumor drive behavior or seizing phones both mishandle the shock.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q06",
-            "prompt": "A trainee freezes in cold-water rescue practice and says he is not brave enough for the team. What is the deepest reason to replay the first ninety seconds on a slate?",
-            "choices": [
-              "The replay proves he failed because he did not follow instructions closely enough.",
-              "The replay gives the instructor more evidence for deciding whether he should remain on the team.",
-              "The replay separates automatic shock responses from choices, so a body event does not become a character verdict."
-            ],
-            "correctIndex": 2,
-            "explanation": "Marking automatic gasps keeps shock from turning into shame. The goal is not blame or removal, but clearer training after the body narrows.",
+            "correctIndex": 0,
+            "explanation": "Each time it stung, he thought only of the missed salary, and not of what his staying gives his ill mother. So the loss stayed pointless, and a year of waiting gave it no reason.",
             "bloomsLevel": "analyze"
           },
           {
-            "questionId": "q07",
-            "prompt": "During a cyberattack, an executive says the breach is probably minor because no customer has complained yet. The security team has partial logs and a failed alert. What should happen before public messaging?",
+            "questionId": "q6",
+            "prompt": "After a fall, Nanami's grandmother can no longer climb stairs. The other choice was a care home her grandmother dreaded, so Nanami gave up her ground-floor bedroom and now sleeps on the sofa. It is midnight, and she lies awake missing her own room again. What should she do as she lies there?",
             "choices": [
-              "Label what is confirmed, feared, and unknown from the logs before accepting the minor-breach story.",
-              "Use the minor-breach language because public fear could make the situation worse.",
-              "Wait for all technical analysis to finish before saying anything to anyone."
-            ],
-            "correctIndex": 0,
-            "explanation": "The minor-breach story may be shock bargaining. Sorting the logs protects decisions without pretending full certainty is already available.",
-            "bloomsLevel": "analyze"
-          },
-          {
-            "questionId": "q08",
-            "prompt": "Two disaster teams receive the same first reports. Team A immediately forms a hopeful public story. Team B builds a board of confirmed, feared, and unknown items before speaking. Which is stronger and why?",
-            "choices": [
-              "Team A, because hopeful language can reduce panic while facts are incomplete.",
-              "Team B, because early shock makes safe-sounding stories feel more reliable than they are.",
-              "Both, because incomplete facts require both hope and recordkeeping."
-            ],
-            "correctIndex": 1,
-            "explanation": "Team B protects the record from the first narrowing. Hope may have a place, but if it leads before facts are sorted, it can become false certainty.",
-            "bloomsLevel": "evaluate"
-          },
-          {
-            "questionId": "q09",
-            "prompt": "A parent leaving an emergency room after bad news keeps repeating, \"Maybe the lab mixed up the names,\" though the wristband, chart, and doctor all match. What should the social worker recognize?",
-            "choices": [
-              "The parent is being irrational and should be corrected firmly before leaving.",
-              "The parent may need a second medical opinion before accepting any plan.",
-              "The sentence may be shock offering a smaller story, so facts should be held gently and clearly."
+              "Promise herself a weekend away once her grandmother has settled in, as a reward for coping.",
+              "Tell herself this is simply how things are now, and try to sleep.",
+              "Remind herself what the sofa nights are saving her grandmother from, then try to sleep."
             ],
             "correctIndex": 2,
-            "explanation": "The safer story is a shock response, not a fact. Firm correction may shame the parent, while a second opinion is not the immediate issue when identifiers already match.",
+            "explanation": "Her grandmother dreaded the care home, and the sofa nights are what keep her out of it. Holding onto that gives the lost room a reason. Telling herself it is just how things are leaves it pointless.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Gideon's best friend died last spring, and Gideon promised to drive his friend's son to football every Saturday. Each drive brings the loss back, and for months he has dreaded Saturdays. He gave himself three reasons for how he handles it. Which of his three reasons was the trap?",
+            "choices": [
+              "\"I promised to be there for the boy, so I'll keep driving.\"",
+              "\"A loss like this has no point, so I'll wait for it to pass.\"",
+              "\"Missing my friend on these drives is normal, so I won't fight the feeling.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "His Saturday drives keep a promise and get his friend's son to football, so the pain does serve someone. Calling the loss pointless left him only waiting, and months of dread followed.",
             "bloomsLevel": "analyze"
           }
         ]
       },
       "reviewCards": [
         {
-          "cardId": "rc01",
-          "front": "In the first hour after a crisis, why should you separate confirmed, feared, and unknown?",
-          "back": "Shock narrows perception and makes safe-sounding stories feel like evidence. The three columns let fear speak without letting it rewrite the record that decisions will depend on.",
+          "cardId": "rc1",
+          "front": "A man has cared for his wife since her stroke a year ago. He calls it pointless bad luck and waits to get used to it. He is more worn out than ever. What went wrong?",
+          "back": "He treated the hard year as pointless and only waited. Asking what his care spares his wife would give the strain a reason he could carry.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc2",
+          "front": "In your own words, what do you do with a pain you cannot change?",
+          "back": "Look for who or what it spares or serves, then carry it for that, instead of waiting for time to wear it down.",
           "difficulty": "easy"
         },
         {
-          "cardId": "rc02",
-          "front": "A caller wants to send money to recover stolen savings. What should you ask for first?",
-          "back": "Ask for the bank timestamp, fraud case number, and fee request in order. Sequence slows the bargain and reveals whether the hopeful action is evidence or shock looking for relief.",
+          "cardId": "rc3",
+          "front": "You moved back to your hometown to help your ill father, and you miss your old city every day. What is your move?",
+          "back": "Name what your being there spares him, and carry the homesick days for that, instead of counting them.",
           "difficulty": "medium"
         },
         {
-          "cardId": "rc03",
-          "front": "Why is shock not the same as weakness?",
-          "back": "Shock is a narrowing of what the mind and body can bear. It may protect someone briefly while distorting judgment. The useful response is structure, not shame.",
-          "difficulty": "medium"
-        },
-        {
-          "cardId": "rc04",
-          "front": "A person is asked to sign legal papers beside the machine that just rejected them. What is the move?",
-          "back": "Move the papers away from the shock cue and create distance before consent is requested. The red light is still commanding the room, so signatures made beside it may be narrowed decisions.",
+          "cardId": "rc4",
+          "front": "Why does a loss you cannot undo often feel lighter once you see who it protects?",
+          "back": "Because pain with a purpose can be carried. Pain that seems pointless leaves you nothing to do but wait.",
           "difficulty": "hard"
         },
         {
-          "cardId": "rc05",
-          "front": "What does the delusion of reprieve teach about first stories under terror?",
-          "back": "The mind may produce a safer story because the full truth is too large to hold. Treat that story with mercy, but do not let it drive decisions until confirmed facts are separated from hope.",
-          "difficulty": "hard"
+          "cardId": "rc5",
+          "front": "When waiting for time to heal has left you stuck in a loss, the question to ask is ...",
+          "back": "... who or what this pain spares or serves, so you can carry it for that.",
+          "difficulty": "easy"
         }
       ],
       "implementationPlan": {
-        "coreSkill": "You learn to preserve facts while shock is narrowing the room. The skill is not emotional control. It is giving fear, hope, and unknowns separate places before they start making decisions for you.",
+        "coreSkill": "Finding the purpose inside a hurt you cannot fix, and leaning on it when the hurt returns.",
         "ifThenPlans": [
           {
-            "context": "emergency",
-            "plan": "If a crisis has just happened, then create confirmed, feared, and unknown columns before assigning tasks or recording needs."
+            "context": "personal",
+            "plan": "When I catch myself calling a hard thing pointless and waiting it out, I name one person or thing my carrying it spares or serves."
           },
           {
-            "context": "money",
-            "plan": "If a financial loss makes a recovery offer feel urgent, then read the timestamps in order before clicking, calling, or wiring anything."
-          },
-          {
-            "context": "medical",
-            "plan": "If someone nods through bad news but cannot repeat the next step, then reduce the plan to one card with the first usable facts."
-          },
-          {
-            "context": "work",
-            "plan": "If people are asked to sign or decide minutes after a shock cue, then move the decision away from the cue and add time before consent."
+            "context": "personal",
+            "plan": "When I switch off my alarm and the same old hurt is waiting, I say who or what my carrying it today is for, before I get up."
           }
         ],
-        "twentyFourHourChallenge": "Pick one worry active today. On paper, make three headings: confirmed, feared, unknown. Put every sentence you keep repeating under one heading before taking the next action.",
-        "weeklyPractice": "This week, whenever a new problem lands hard, pause before the first response and write down one confirmed fact, one feared outcome, and one unknown. Notice which one was trying to run the decision."
-      },
-      "memorableLines": [
-        {
-          "text": "The first adjustment is often both protective and damaging."
-        },
-        {
-          "text": "Name the narrowing before it starts naming reality for you."
-        },
-        {
-          "text": "A fact held apart from fear can still guide you when fear has taken the rest of the room."
-        }
-      ]
+        "twentyFourHourChallenge": "Before you sleep tonight, tell someone you trust about one pain you cannot change, and name aloud who or what your carrying it spares or serves.",
+        "weeklyPractice": "Pick the same evening each week to look again at that pain. Add one more person or thing it spares or serves to the note on your table."
+      }
     },
     {
       "chapterId": "mans-search-for-meaning-ch03",
       "number": 3,
-      "title": "Part One: Facts, Fulfillment, and Freedom",
-      "readingTimeMinutes": 12,
-      "hook": "A buttoned blue shirt can hold both a verdict and one remaining choice.",
-      "counterintuition": "Freedom sounds like choosing your attitude; instead, the useful freedom may be one small response after fate has taken the outcome.",
-      "tryThisNow": "Draw two boxes: cannot choose and still can choose. Put one hard fact in the first and one next humane action in the second.",
-      "keyTakeaway": "Inner freedom is narrow, not magical; protect the small response that remains without pretending fate, damage, or grief has disappeared.",
-      "breakdown": {
-        "fastRead": "The blue shirt hangs from the therapy peg with every button fastened. Anna leaves the prognosis paper visible on the table. Her patient has learned that one hand may not fully return. No cheerful sentence can touch that fact without insulting it. So Anna places the adaptive hook beside the shirt and asks which button he wants to practice first.\n\nThat is the narrow field of freedom. The loss is real. Fate has taken much of the board. Still, one response may remain: the first button, the next visit, the refusal to let false comfort speak for truth.",
-        "deepRead": "\"Do not tell me it will be fine,\" the man says before sitting down. James closes the clear plastic folder in the immigration detention visitor room. The delays are arbitrary, and he cannot promise release. A comforting prediction would be a lie with a kind voice. He crosses it off the visitor-room form and writes the one verified filing date instead.\n\nA narrow freedom is still a freedom.\n\nApathy and emotional deadening can protect a person from pain that arrives too often. They can also make the person feel as if nothing is left to choose. Later camp life carried that pressure: arbitrary fate, food fantasies, chance escapes from death, and the strange survival of beauty or small acts of comfort. A fantasy about food shows deprivation, but also a mind still trying to remain alive. A small decency matters because it is chosen where almost nothing else is.\n\nThe danger is making response sound larger than it is. If you say attitude conquers circumstance, you have left the suffering person alone with blame. The usable claim is smaller: fate may control the outcome, while one honest sentence, one shared crust, one noticed patch of beauty, or one verified date remains yours to choose.\n\nThat smaller claim is harder to misuse. It does not ask pain to become wise. It asks only what action still belongs to the person inside the pain.",
-        "fullRead": "Mud has dried in a brown ring around the furnace door. David kneels in the flooded basement while neighbors argue over who got insurance approval and who got nothing. The adjuster decisions look random. Some houses with less damage have checks. Some with ruined furnaces have silence. Resentment is not imaginary; the unfairness is sitting in the room with the wet insulation.\n\nDavid cannot make the adjusters fair by noon. He can stop the argument long enough to protect the one shared task before debris pickup: photograph every furnace serial plate. He points phone cameras at the metal tags and names the deadline. Not because documentation fixes the arbitrary split. Because the split must not swallow the one action still available.\n\nThat is the shape of inner freedom when the word is kept honest. It is not the power to make reality kinder. It is the power to locate the next response without lying about what reality has already done.\n\nWhat remains when relief arrives and the person cannot feel relieved?\n\nThe word liberation can arrive before the damaged person knows how to receive it. Freedom outside the gate may feel unreal, then later mix with bitterness and disillusionment. That matters for any serious use of the idea. Relief does not erase what numbness protected. Survival does not immediately become gratitude. If your language demands instant uplift, it has stopped listening.\n\nOlivia learns the same boundary in a public-defender office after six months of burnout leave. Three closed files sit on her kitchen table beside a return-to-work letter. If she treats every failed case as personal failure, she will collapse. If she treats none of them as personal, she will harden. She writes one repairable practice on a yellow sticky note: call families before Friday docket changes. Below it she writes one unfixable fact: the court moved too fast for the evidence. Both sentences stay on the page.\n\nYou notice the peach first in the nursing home dining room, untouched on the rim of the plate. Matthew's mother reads his name tag and still asks whether her son is coming. He starts to correct her, then stops. Recognition is not available today. Care is. He cuts the peach into smaller pieces and moves the vinyl chair closer so she can reach the fork. Love has lost one form and kept another.\n\nThe limit has to stay visible. Telling someone to find inner freedom can become cruelty when spoken from a safe distance. Some conditions crush choices. Some damage leaves a person with almost nothing. The word almost is doing the careful work. If one response remains, it should not be inflated into a triumph. It should be protected because it is small enough to be real.\n\nSmall acts of comfort belong here. So does the ability to notice beauty in a brutal place. These are not decorations added to suffering. They are signs that the person has not been reduced completely to what happened to them. A shared morsel, a remembered face, a quiet act of care, a date written truthfully on a form: none of them cancels fate. Each refuses to let fate write every line.\n\nKeep the two boxes separate. In the first, write what cannot be chosen: the diagnosis, the delay, the damaged hand, the denied claim, the lost recognition. In the second, write the next response still possible. Do not make the second box bigger than it is. Do not leave it empty if it is not empty.\n\nA small response is not a small thing when everything around it is trying to decide for you."
-      },
-      "examples": [
-        {
-          "exampleId": "ch03-ex01-anna-blue-shirt",
-          "title": "Anna Asks for the First Button",
-          "tags": [
-            "rehab",
-            "choice",
-            "injury"
-          ],
-          "scenario": "The blue shirt hangs from the therapy peg with every button fastened. Anna leaves the prognosis paper visible on the table: partial hand function may not return. Her patient stares past the adaptive hook and says there is no point. Anna does not cover the paper or soften the sentence. She places the hook beside the cuff. He must choose between treating the verdict as the whole day and picking the first button to practice.",
-          "whatToDo": "Leave the prognosis visible and ask for the first button. Keep the loss in the room while locating the smallest practice still available.",
-          "whyItMatters": "False cheer insults the injury, but total resignation gives the injury more territory than it owns. The button marks the remaining field honestly."
-        },
-        {
-          "exampleId": "ch03-ex02-james-filing-date",
-          "title": "James Crosses Out the Prediction",
-          "tags": [
-            "immigration",
-            "detention",
-            "truth"
-          ],
-          "scenario": "\"Do not tell me it will be fine,\" the man says. James sits down in the immigration detention visitor room with a clear plastic folder, a visitor-room form, and one verified filing date. The next hearing may move again for reasons nobody explains. \"I can tell you what is true today,\" James says. His pen hovers over a comforting prediction he wrote out of habit. He must decide whether to cross it out before it becomes a promise.",
-          "whatToDo": "Cross out the prediction and write the verified filing date. Offer the one reliable message without pretending arbitrary delay has become fair.",
-          "whyItMatters": "Dignity is not preserved by false hope. A true next step gives the person something to hold without making the volunteer's comfort the priority."
-        },
-        {
-          "exampleId": "ch03-ex03-david-furnace-photos",
-          "title": "David Photographs the Serial Plates",
-          "tags": [
-            "flood",
-            "insurance",
-            "task"
-          ],
-          "scenario": "Mud has dried in a brown ring around the furnace door. David listens as neighbors compare insurance decisions that make no sense: one approved, three denied, two still waiting. The debris pickup deadline is tomorrow, and the furnace serial plates will be gone with the wreckage. His phone is already open to the camera. David faces a choice: argue over adjuster luck, or assign the one shared task before the trucks arrive.",
-          "whatToDo": "Stop the argument long enough to photograph every furnace serial plate. Name the unfairness, then protect the documentation still within reach.",
-          "whyItMatters": "Arbitrary outcomes can swallow attention. The photos do not fix the unfairness, but they preserve the one action the block can still take together."
-        },
-        {
-          "exampleId": "ch03-ex04-olivia-closed-files",
-          "title": "Olivia Writes Two Sentences",
-          "tags": [
-            "law",
-            "burnout",
-            "repair"
-          ],
-          "scenario": "It took Olivia six months away to stop calling every bad outcome her verdict. On Sunday night, three closed case files sit beside her return-to-work letter. One client missed a hearing because the notice came late. One plea was rushed by a crowded docket. One family never got her call. Olivia writes one repairable practice on a yellow sticky note, then one unfixable fact below it.",
-          "whatToDo": "Write one practice you can change and one fact you cannot repair. Return with both sentences visible instead of blaming yourself for all of it or none of it.",
-          "whyItMatters": "Inner freedom gets distorted when responsibility is either total or absent. The two sentences keep repair from becoming self-destruction."
-        },
-        {
-          "exampleId": "ch03-ex05-matthew-peach",
-          "title": "Matthew Cuts the Peach Smaller",
-          "tags": [
-            "care",
-            "memory",
-            "love"
-          ],
-          "scenario": "You notice the peach first, untouched on the rim of the plate. Matthew sits in the nursing home dining room with a visitor name tag curling at the edge. His mother asks when her son is coming. He begins to correct her, then sees the fork slide away on the vinyl tray. He must decide whether to chase recognition again or cut the peach into smaller pieces because care is still available.",
-          "whatToDo": "Stop correcting and cut the peach smaller. Let love take the form still open today, even when recognition has not arrived with it.",
-          "whyItMatters": "The visit cannot choose memory back into place. It can still choose care, and that keeps love from depending only on being known in return."
-        },
-        {
-          "exampleId": "ch03-ex06-chloe-station-log",
-          "title": "Chloe Writes the Failed Assumption",
-          "tags": [
-            "weather",
-            "fieldwork",
-            "log"
-          ],
-          "scenario": "What remains for Chloe when the plane turns back and nobody has done anything wrong? At 5:30 a.m. inside the remote weather station, she reads the cancelled flight notice while the barometer printout keeps dropping. In the postmortem, the crew remembers the morale speech she almost gave. Instead, she opened the station log and wrote the failed assumption: three clear days after the first front was not enough for resupply.",
-          "whatToDo": "Write the failed assumption into the station log before giving another morale speech. Let chance remain chance while preserving what the next crew can use.",
-          "whyItMatters": "A storm may control the flight window, but it does not control the record. The log turns one arbitrary failure into usable care for people who come later."
-        }
-      ],
-      "quiz": {
-        "passingScorePercent": 70,
-        "questions": [
-          {
-            "questionId": "q01",
-            "prompt": "A rehab patient learns a hand injury may be permanent and says there is no point in therapy. Which response best protects the narrow field still available?",
-            "choices": [
-              "Hide the prognosis until he has rebuilt confidence through small wins.",
-              "Tell him many patients recover more than doctors initially expect.",
-              "Keep the prognosis visible and ask which button he wants to practice first."
-            ],
-            "correctIndex": 2,
-            "explanation": "The first button preserves a real choice without denying the prognosis. Hiding the paper or offering hopeful odds makes comfort compete with truth.",
-            "bloomsLevel": "understand"
-          },
-          {
-            "questionId": "q02",
-            "prompt": "A legal volunteer knows detention delays are arbitrary and cannot promise release. A client asks for one honest sentence. What should the volunteer offer?",
-            "choices": [
-              "The verified filing date and the next step, without pretending the delay is fair.",
-              "A prediction that the delay will probably resolve because the client needs hope.",
-              "A careful explanation of every possible reason the system may be slow."
-            ],
-            "correctIndex": 0,
-            "explanation": "The verified date is the small response available under arbitrary delay. A prediction lies kindly, while a full explanation may bury the only usable fact.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q03",
-            "prompt": "After a flood, neighbors argue over uneven insurance approvals while debris pickup is hours away. Which action best separates fate from response?",
-            "choices": [
-              "Keep comparing approvals until everyone understands how unfair the process is.",
-              "Photograph every furnace serial plate before the trucks remove the evidence.",
-              "Ask people to stay positive because bitterness will not rebuild houses."
-            ],
-            "correctIndex": 1,
-            "explanation": "The photos protect the action still available. Comparing approvals may be understandable, and positivity is insulting, but neither preserves evidence before pickup.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q04",
-            "prompt": "The public defender returning from leave sees three closed files: one missed call she could have made, two outcomes shaped by court speed. What is the strongest reflection?",
-            "choices": [
-              "Accept that the system caused the failures so she can stop carrying guilt.",
-              "Take full responsibility for all three files so the lapse becomes the motivational engine for her renewed practice.",
-              "Write one repairable practice and one unfixable fact, then return with both visible."
-            ],
-            "correctIndex": 2,
-            "explanation": "The two sentences keep responsibility narrow and real. Blaming only the system hardens her, while total blame turns repair into collapse.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q05",
-            "prompt": "A son visits a mother who no longer recognizes him and keeps asking when her son will arrive. What response best fits the narrow freedom here?",
-            "choices": [
-              "Stop correcting and help her eat the peach she cannot cut on her own.",
-              "Keep correcting her gently so the truth remains part of the visit.",
-              "End the visit early so he does not turn care into performance."
-            ],
-            "correctIndex": 0,
-            "explanation": "Cutting the peach chooses the care still available. Correction chases a form of recognition that is absent, and leaving may abandon the remaining act.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q06",
-            "prompt": "Minutes after a sudden death in the family, a supervisor tells a grieving employee, \"You still choose your response.\" What is wrong with that use of agency?",
-            "choices": [
-              "It assumes grief should disappear once a person chooses a constructive action.",
-              "It makes the response sound bigger than the damage and risks turning agency into blame.",
-              "It focuses too much on emotion instead of practical arrangements for work coverage."
-            ],
-            "correctIndex": 1,
-            "explanation": "Agency must stay narrow or it becomes blame. The problem is not too much emotion, but language that shrinks damage and overstates choice.",
-            "bloomsLevel": "analyze"
-          },
-          {
-            "questionId": "q07",
-            "prompt": "The remote field crew loses a supply flight to weather. The lead scientist wants to give a morale talk, but the station log still lacks the failed assumption. What should she do first?",
-            "choices": [
-              "Give the morale talk because the crew needs emotional steadiness before paperwork.",
-              "Avoid recording the assumption until she knows whether the storm pattern was unusual.",
-              "Write the failed assumption into the log so the next crew has something useful."
-            ],
-            "correctIndex": 2,
-            "explanation": "The log is the response still under her control. Morale may matter later, but the record protects future crews without denying chance.",
-            "bloomsLevel": "analyze"
-          },
-          {
-            "questionId": "q08",
-            "prompt": "Two counselors talk with someone after an arbitrary loss. One says the person can still choose their attitude. The other names the loss, then asks what one humane action remains. Which is stronger?",
-            "choices": [
-              "The second, because it keeps agency small enough to avoid blaming the person for the loss.",
-              "The first, because attitude is the root of all later recovery.",
-              "Both, because attitude and action are just different words for the same response."
-            ],
-            "correctIndex": 0,
-            "explanation": "The second keeps the remaining choice narrow and concrete. Broad attitude language can sound like the person is responsible for overcoming fate by will.",
-            "bloomsLevel": "evaluate"
-          },
-          {
-            "questionId": "q09",
-            "prompt": "After months in intensive care, a patient is discharged and feels angry rather than grateful. Which reading of the situation is most faithful to the lesson?",
-            "choices": [
-              "The anger means the patient has not yet chosen the right attitude toward survival.",
-              "Relief can arrive before a damaged person can feel relieved, so response should not be forced into uplift.",
-              "The staff should emphasize how lucky the patient is until gratitude becomes possible."
-            ],
-            "correctIndex": 1,
-            "explanation": "Liberation or relief may feel unreal and mixed with bitterness. Forcing gratitude turns narrow freedom into a demand for emotional performance.",
-            "bloomsLevel": "analyze"
-          }
-        ]
-      },
-      "reviewCards": [
-        {
-          "cardId": "rc01",
-          "front": "A hard fact cannot be changed, but one small action remains. What is the move?",
-          "back": "Keep the hard fact visible and choose the specific response still available. Do not cover the loss with comfort, and do not let the loss claim more territory than it owns.",
-          "difficulty": "easy"
-        },
-        {
-          "cardId": "rc02",
-          "front": "Why is inner freedom dangerous when stated too broadly?",
-          "back": "It can turn into blame. If agency sounds larger than the conditions allow, the harmed person is made responsible for not overcoming damage. Keep the claim narrow and concrete.",
-          "difficulty": "medium"
-        },
-        {
-          "cardId": "rc03",
-          "front": "A public defender sees one repairable miss and two unfixable system failures. What should she write?",
-          "back": "Write one practice she can change and one fact she cannot repair. The split keeps responsibility real without making every bad outcome her personal verdict.",
-          "difficulty": "medium"
-        },
-        {
-          "cardId": "rc04",
-          "front": "Why can liberation or relief feel unreal after harm?",
-          "back": "Damage does not vanish when the external condition changes. Numbness, bitterness, and disillusionment may remain, so the response must not demand instant gratitude or closure.",
-          "difficulty": "hard"
-        },
-        {
-          "cardId": "rc05",
-          "front": "What do small acts of comfort show under arbitrary fate?",
-          "back": "They show that fate has not written every line. A shared act, a verified date, a cut peach, or a protected record may be small, but it remains a chosen response.",
-          "difficulty": "hard"
-        }
-      ],
-      "implementationPlan": {
-        "coreSkill": "You learn to separate what fate controls from what still belongs to you. The skill is precision. Make the remaining choice small enough to be honest and concrete enough to act on.",
-        "ifThenPlans": [
-          {
-            "context": "health",
-            "plan": "If a diagnosis or prognosis cannot be changed, then leave the fact visible and choose the next practice or question still worth doing."
-          },
-          {
-            "context": "caregiving",
-            "plan": "If recognition, gratitude, or response is unavailable, then choose the form of care that can still be given without demanding a reward."
-          },
-          {
-            "context": "work",
-            "plan": "If an outcome was partly arbitrary, then write one repairable practice and one unfixable fact before assigning blame."
-          },
-          {
-            "context": "community",
-            "plan": "If unfairness is consuming the room, then name it once and assign the shared action still possible before the deadline passes."
-          }
-        ],
-        "twentyFourHourChallenge": "Today, draw two boxes. In the first, write one fact you cannot choose away. In the second, write one next humane action that remains available. Do the second before expanding it into a theory.",
-        "weeklyPractice": "For one difficult situation this week, revisit the two boxes each evening. Keep the unchangeable fact unchanged on the page, and update only the next response that still belongs to you."
-      },
+      "readingTimeMinutes": 3,
+      "title": "Hope Needs a Reason, Not an Order",
+      "hook": "Telling yourself to cheer up works about as well as telling a friend to laugh. Nothing happens until someone tells a joke.",
+      "counterintuition": "We tend to think we can talk ourselves into hope by repeating cheerful lines. What works is looking for one real reason to hope, since hope can't be ordered up, by others or by yourself, and only follows from a cause.",
+      "keyTakeaway": "When hope won't come, stop ordering yourself to feel it and go find a reason instead.",
+      "tryThisNow": "Tell one person before dinner today which job or person counting on you this week gives you a reason to keep going.",
       "memorableLines": [
         {
-          "text": "A narrow freedom is still a freedom."
-        },
-        {
-          "text": "It is not the power to make reality kinder."
-        },
-        {
-          "text": "A small response is not a small thing when everything around it is trying to decide for you."
+          "text": "Hope won't come when called. It comes when there's something to come for."
         }
-      ]
-    },
-    {
-      "chapterId": "mans-search-for-meaning-ch04",
-      "number": 4,
-      "title": "Part Two: Logotherapy in a Nutshell",
-      "readingTimeMinutes": 12,
-      "hook": "Three bridge binders on a garage shelf can accuse a comfortable morning of being empty.",
-      "counterintuition": "Despite comfort, the day can grow emptier when responsibility disappears and nothing has a claim on the hours.",
-      "tryThisNow": "Name one empty routine from today. Add the person, task, or unavoidable fact that could turn the next version into a responsibility.",
-      "keyTakeaway": "Meaning becomes practical when emptiness is translated into a concrete responsibility through work, love, or an attitude toward what cannot be avoided.",
+      ],
       "breakdown": {
-        "fastRead": "The garage shelf holds three binders of bridge inspections nobody has asked about in a year. Nicolas has errands, television, and afternoons that do not resist him. The freedom looked generous at first. Now it has become weightless. He opens the binders, finds an old culvert map, and agrees to mentor the town committee for six weeks.\n\nThat is the turn from emptiness to responsibility. The answer is not more noise or a better mood. It is a task with a claim on him. Skill becomes service, and the morning has someone to answer to.",
-        "deepRead": "The laminated card squeaks under Giulia's dry-erase marker in the pediatric speech clinic. She has run the same articulation drill nine times that morning and treated the sound deck like dull compliance. Then a child points to the sound she needs for her own name. Giulia writes the child's name above the deck, tapes over the timer buzzer, and slows the drill. The task has not become glamorous. It has become someone else's doorway.\n\nLogotherapy enters here as a discipline of responsibility, not a promise of better mood. The will to meaning asks what life is requesting from you in this situation. The answer may arrive through work, love, or the attitude taken toward unavoidable suffering. Each route makes meaning specific enough to change behavior.\n\nThe existential vacuum names the modern emptiness that can remain after pleasure, options, and status are available. Noise can cover it for a while. Power can disguise it. Neither gives the day a claim strong enough to organize action.\n\nResponsibility gives emptiness an address.\n\nParadoxical intention belongs to the same seriousness when fear feeds on resistance. Fighting the symptom directly can give it command. In a small open mic, the strange move may be to show the shaking hand on purpose, so the tremor stops ruling the whole stage. The point is not a trick. It is a way to loosen the symptom's grip by changing the relation to it.\n\nA practical logotherapy question is not what would improve my mood fastest. It is what responsibility is asking for a response here. In that same spirit, paradoxical intention should be treated as a disciplined shift in relation to fear, not a party trick.",
-        "fullRead": "What if the promotion gave him power and removed the work that made him answerable? Ryan stares at the status meeting invite while a screen reader transcript sits unread in the defect queue. His new title brings salary, meetings, and influence, but no daily object that needs his craft. The old accessibility bugs bored him, then challenged him, then taught him where users were being abandoned. The new calendar is cleaner and emptier.\n\nHe declines one status meeting and takes ownership of a recurring screen reader defect until the flow works. Not because status is bad. Not because meetings are worthless. He does it because the existential vacuum in his week is not asking for entertainment. It is asking for a responsibility precise enough to resist him.\n\nThere are three common escapes from emptiness: pleasure, power, and explanation. Pleasure fills time. Power fills the self-image. Explanation fills the air. None of them is automatically wrong. The problem begins when they are used to avoid the sharper question: what claim is being made on me now?\n\nYou can feel the difference in your calendar. One block asks nothing of you except attendance. Another asks for a sentence that will help a patient, a design that will let a blind user book an appointment, a call that keeps a promise to someone dead. The second block may be harder. It is also less hollow.\n\nJack learns that in a kitchen where the recipe card appears before the photograph. His wife used to make soup for neighbors after surgery. Since her death, the card has lived in a memory box, handled like an artifact from a closed life. Then the neighbor's surgery date appears on the calendar. Jack moves the card to the counter, takes out the soup pot, and lets love organize action after the beloved person is gone.\n\nThat route to meaning is not sentimental memory. Love becomes responsibility when it changes what the hands do next.\n\nAanya meets the therapeutic edge at a small open mic. Her fear of shaking has become larger than the jokes. Every attempt to hide the tremor makes it worse. Her coach says, \"Try to make the tremor obvious in the first ten seconds.\" Aanya predicts the audience will see only the shaking hand. Instead, when she lifts the index card and names the tremor, it loses some command. Paradoxical intention works here because resistance had become fuel.\n\nUse that carefully. A technique is not a shortcut around pain, and responsibility is not a weapon to use against someone who is depleted. Noogenic neurosis, the suffering tied to frustrated meaning, should not be collapsed into laziness or mood trouble. Sometimes a person needs rest, medicine, money, safety, or help before any responsibility can be carried.\n\nIt took Marco three advising appointments to admit that every open door felt weightless. The course grid had six possible paths and no claim strong enough to choose among them. His advisor stopped asking which option he preferred and asked whom the next semester of study would serve. Marco circled a community clinic practicum on the form. The freedom became smaller and more alive.\n\nThat is the practical test. If a routine feels empty, do not ask first how to make it more exciting. Ask what person, work, promise, or unavoidable fact could make the next version answerable. The task may still be ordinary. The card may still squeak. The soup still has to simmer. The culvert map is not glamorous. Meaning does not need the task to glow. It needs the task to claim you truthfully."
+        "fastRead": "Hope does not take orders, not even from you. Viktor Frankl said hope can't be commanded, by anyone else or by yourself. Jerry Long showed what works instead. A diving accident at seventeen left him paralyzed from the neck down. He typed with a stick held in his mouth and took college courses over a special telephone. He wrote to Frankl that breaking his neck had not broken him. He was taking his first psychology course, and he believed his injury would only make him better at helping others. His hope grew out of that reason.\n\nMost of us still give ourselves pep talks, since a mood feels like a switch we can flip. Frankl compared happiness to laughter. Telling someone to laugh gets nothing, but a joke does. Chase a good mood and it slips away. It comes only after you have a reason.\n\nFrankl's own advice goes further, saying yes to life through pain, guilt and death, but you can start with one reason this week. When you catch yourself thinking you should just cheer up, stop. Ask what is waiting for you, such as a job only you can do or a person who counts on you. Take the first small step toward it. Stop ordering yourself to feel hopeful, and look for a reason to hope instead.",
+        "deepRead": "Hope does not take orders, not even from you. Viktor Frankl said hope, faith and love can't be commanded, by anyone else or by yourself. Happiness works the same way. Chase it head-on and it slips away. It shows up only once you have a reason to be happy.\n\nJerry Long showed what works instead. A diving accident at seventeen left him paralyzed from the neck down. He typed with a stick held in his mouth and took college courses over a special telephone. He wrote to Frankl that breaking his neck had not broken him. He was taking his first psychology course, and he believed his injury would only make him better at helping others. He did not order himself to be cheerful. He found a reason, and his hope grew out of it.\n\nMost of us still give ourselves pep talks. A mood feels like a switch we can flip, and friends tell us to cheer up as if we could. When a pep talk fails, we decide we didn't push hard enough, and we push harder. Frankl compared happiness to laughter. You can't make someone laugh by telling them to laugh. You have to tell them a joke. Hope needs the same thing, something real to answer to.\n\nFrankl's advice, which he called tragic optimism, is to say yes to life despite pain, guilt and death, but you can start with one reason. When you catch yourself thinking you should just cheer up, stop. Ask what is waiting for you, such as a job only you can do or a person who counts on you. Then take the first small step toward it. Renata has been out of work for three months, and her savings are running thin. Each morning she stands at the bathroom mirror and tells herself today will be a good day. By noon, after an hour on job sites, she feels worse than when she started. One morning she skips the mirror speech and asks what is waiting for her. Her younger brother has a job interview on Friday and has asked for her help. She spends an hour running practice questions with him. That afternoon she sends off two applications of her own. Stop ordering yourself to feel hopeful, and look for a reason to hope instead.",
+        "fullRead": "Hope does not take orders, not even from you. Viktor Frankl said hope, faith and love can't be commanded, by anyone else or by yourself. Happiness works the same way. Chase it head-on and it slips away. It shows up only once you have a reason to be happy. That sounds backward, since cheering up feels like something you should be able to decide. A letter Frankl received shows how it really works.\n\nJerry Long wrote that letter. A diving accident at seventeen had left him paralyzed from the neck down. He typed with a stick held in his mouth and took college courses over a special telephone. In the letter, he told Frankl that breaking his neck had not broken him. He was taking his first psychology course, and he believed his injury would only make him better at helping others. He did not order himself to be cheerful. He found a reason, and his hope grew out of it. The reason came first, and the hope came after.\n\nMost of us still give ourselves pep talks. A mood feels like a switch we can flip, and friends tell us to cheer up as if we could. When a pep talk fails, we decide we didn't push hard enough, and we push harder. Frankl compared happiness to laughter. You can't make someone laugh by telling them to laugh. You have to tell them a joke. Hope needs the same thing, something real to answer to.\n\nFrankl saw a wider version of this trap. Many people, he said, feel empty inside because they can see no meaning in their lives. He called this the existential vacuum, a hollow left where a reason to live should be. He traced much of the depression, aggression and addiction of his time back to that hollow. Telling an empty life to feel full does not fill it. A reason can.\n\nSo where does a reason come from when life is hard? Frankl's answer was tragic optimism, which means saying yes to life in spite of pain, guilt and death. He believed each of the three could be turned into something. Pain can become a human achievement, a hard thing carried well. Guilt can become a chance to change for the better. And knowing that life runs out can push you to act responsibly while you still can. Even the past counts. What you have done, loved and bravely come through is safely stored there, and time cannot undo it.\n\nFrankl asks you to say yes to life through all three, but you can start with one reason found this week. The steps are small. Notice when you are ordering yourself to cheer up, and stop. Ask what is waiting for you, such as a job only you can do or a person who counts on you. Then take the first small step toward it, and let the feeling come later.\n\nRenata has been out of work for three months, and her savings are running thin. Each morning she stands at the bathroom mirror and tells herself today will be a good day. By noon, after an hour on job sites, she feels worse than when she started, and she is close to giving up on applying. One morning she skips the mirror speech and asks what is waiting for her. Her younger brother has a job interview on Friday and has asked for her help. She spends an hour running practice questions with him. That afternoon she sends off two applications of her own, and the day feels lighter than any in weeks. Stop ordering yourself to feel hopeful, and look for a reason to hope instead."
       },
       "examples": [
         {
-          "exampleId": "ch04-ex01-nicolas-bridge-binders",
-          "title": "Nicolas Opens the Bridge Binders",
+          "exampleId": "ex01",
+          "title": "A sales slump and a sticky note",
           "tags": [
-            "retirement",
-            "engineering",
-            "service"
-          ],
-          "scenario": "The garage shelf holds three binders of bridge inspections nobody has asked about in a year. Before retirement, Nicolas complained that every morning had a deadline. After retirement, errands and television fill the space but leave no claim on his skill. A neighbor brings a culvert map from the town committee and a list of flooded driveways. Nicolas opens the binders, lays out a six-week calendar, and agrees to mentor the review.",
-          "whatToDo": "Turn the unused skill toward a bounded service. Open the binders, accept the six-week culvert review, and let the morning answer to a real need.",
-          "whyItMatters": "Free time can become hollow when nothing has a claim on the person. The committee gives Nicolas's skill a direction without pretending work has to return whole."
-        },
-        {
-          "exampleId": "ch04-ex02-giulia-sound-deck",
-          "title": "Giulia Writes the Name Above the Deck",
-          "tags": [
-            "speech",
-            "clinic",
             "work"
           ],
-          "scenario": "The laminated card squeaks under the dry-erase marker. Giulia is on her tenth articulation drill at the pediatric speech clinic, with the timer buzzer taped to the table and the sound deck sliding under her wrist. A child points to the sound in her own name and whispers, \"That one.\" Giulia must choose whether to push through the stack or write the child's name above the deck and slow the drill.",
-          "whatToDo": "Write the child's name above the sound deck and slow the timer. Let the repetitive exercise become responsibility to one child, not a task to finish.",
-          "whyItMatters": "The work changes when it has a face. The cards do not become glamorous, but they become answerable to the child who needs the sound."
+          "scenario": "Luca has lost three deals in a row on his sales team. This morning he stuck a note on his monitor that says \"Stay positive.\" It is five to nine, his call list is open, and every glance at the note makes him feel worse. If his numbers stay flat this month, he loses his bonus. He reaches for the phone.",
+          "whatToDo": "Stop rereading the note. Pick one client on the list whose problem you can really solve, and call that person first.",
+          "whyItMatters": "The note orders up a feeling that won't come on command. A client he can truly help gives his hope something real to grow from."
         },
         {
-          "exampleId": "ch04-ex03-ryan-screen-reader",
-          "title": "Ryan Takes the Screen Reader Defect",
+          "exampleId": "ex02",
+          "title": "Dishes, a roommate and a bad Saturday",
           "tags": [
-            "software",
-            "accessibility",
-            "vacuum"
+            "personal"
           ],
-          "scenario": "What if the promotion gave him power and removed the work that made him answerable? Ryan looks at a status meeting invite beside a screen reader transcript and a defect queue full of reopened accessibility bugs. His new title has salary and influence, but no object that needs his craft today. Before the meeting starts, he can attend another status loop or decline once and own the broken booking flow until it works.",
-          "whatToDo": "Block two hours for the screen reader transcript, assign yourself the defect, and define success as a completed booking by keyboard and audio.",
-          "whyItMatters": "Status can hide emptiness when it removes direct responsibility. The defect gives Ryan's skill a concrete claim and a user who will feel the repair."
+          "scenario": "Amaka's dishes have piled up for weeks, and her roommate can't cook their shared weeknight dinners around them. Each Saturday she plays upbeat music and orders herself to snap out of it. Today it didn't work either, and she was angry at herself for still feeling low. When her roommate offered to help, she snapped at him. He went to his room without a word.",
+          "whatToDo": "Say sorry to your roommate for snapping first. Then skip the music and wash just what he needs for tonight's dinner.",
+          "whyItMatters": "Ordering herself to cheer up only added shame and a hurt roommate. A meal he counts on gives her a real reason to start."
         },
         {
-          "exampleId": "ch04-ex04-jack-recipe-card",
-          "title": "Jack Moves the Recipe to the Counter",
+          "exampleId": "ex03",
+          "title": "Ashamed to log back in",
           "tags": [
-            "grief",
-            "love",
-            "promise"
+            "school"
           ],
-          "scenario": "You see the recipe card before you see the photograph. Jack has kept it in the memory box since the funeral: lentil soup, written in his wife's square handwriting. The neighbor's surgery date sits on the calendar, and Jack remembers the promise they once kept together. He moves the card to the counter, sets out the soup pot, and lets love become an action instead of only an object to preserve.",
-          "whatToDo": "Move the recipe card from the memory box to the counter and cook for the neighbor after surgery. Let love organize one concrete promise.",
-          "whyItMatters": "Memory can become a shrine that asks nothing. The soup makes love active again without pretending grief has been solved."
-        },
-        {
-          "exampleId": "ch04-ex05-aanya-tremor",
-          "title": "Aanya Shows the Shaking Hand",
-          "tags": [
-            "open-mic",
-            "anxiety",
-            "intention"
-          ],
-          "scenario": "\"Try to make the tremor obvious in the first ten seconds,\" the coach says. Aanya waits beside the open-mic stool with one index card and a shaking hand she has tried to hide all month. She predicts the audience will notice nothing else. Before her name is called, she must decide whether to fight the tremor again or begin by deliberately showing it.",
-          "whatToDo": "Begin by showing the shaking hand on purpose. Let the feared symptom enter the room deliberately so hiding it stops feeding its command.",
-          "whyItMatters": "The tremor grows when every move is organized around concealment. Paradoxical intention changes the relation to the symptom instead of wrestling it directly."
-        },
-        {
-          "exampleId": "ch04-ex06-marco-practicum",
-          "title": "Marco Circles the Clinic Practicum",
-          "tags": [
-            "advising",
-            "choice",
-            "service"
-          ],
-          "scenario": "It took Marco three advising appointments to admit that every open door felt weightless. The course grid covers the desk, and the practicum form sits untouched beside a list of preferences. \"Who would next semester serve?\" his advisor asks. Marco looks at the community clinic row. He must decide whether to keep ranking options or circle the practicum tied to someone outside his own uncertainty.",
-          "whatToDo": "Ask whom the next semester would serve, then circle the practicum tied to that answer. Convert open choice into one concrete responsibility.",
-          "whyItMatters": "Limitless options can feel like freedom while emptying action of weight. A served person gives the semester a claim stronger than preference."
+          "scenario": "Vikram takes an online bookkeeping course at night so he can take over the books at his brother's shop. He failed the midterm and is too embarrassed to face the class forum. Each night he tells himself to cheer up, opens the laptop, and shuts it again, his face hot. Two weeks of lessons are now piled up and waiting.",
+          "whatToDo": "Keep your reason, but shrink the step. Tonight, open only the first lesson you missed and watch ten minutes, leaving the forum for later.",
+          "whyItMatters": "He already has a reason, but shame makes the whole course look too big to face. A first small step gives hope room to follow."
         }
       ],
       "quiz": {
         "passingScorePercent": 70,
         "questions": [
           {
-            "questionId": "q01",
-            "prompt": "After retirement, an engineer has enough leisure but feels increasingly hollow. A town committee asks for help reviewing flood-prone culverts. What response best fits the will to meaning?",
+            "questionId": "q1",
+            "prompt": "After a breakup, Arjun spent a week telling himself to cheer up and still felt flat. Then a neighbor asked him to coach her son's football team. He still misses his ex, but by the second practice he feels hopeful again. Why did his hope come back?",
             "choices": [
-              "Add a more enjoyable hobby so free time feels less empty.",
-              "Use his inspection skill for a bounded six-week service to the committee.",
-              "Decline the request because retirement should not become unpaid work."
+              "That whole week of self-talk had finally sunk in and started working.",
+              "Coaching kept him too busy to notice he was sad.",
+              "Children counting on him gave him something to show up for."
             ],
-            "correctIndex": 1,
-            "explanation": "The committee gives his skill a concrete responsibility. A hobby may fill hours, and refusal may protect rest, but neither answers the specific emptiness of unused service.",
+            "correctIndex": 2,
+            "explanation": "His week of telling himself to cheer up left him flat. Hope came back once the team gave him a reason to show up. He still misses his ex, so he wasn't too busy to notice.",
             "bloomsLevel": "understand"
           },
           {
-            "questionId": "q02",
-            "prompt": "A clinic aide is bored by articulation cards until a child points to the sound in her own name. Which action turns the routine into responsibility?",
+            "questionId": "q2",
+            "prompt": "You were passed over for a promotion you had worked toward all year. You're angry, and telling yourself to stay upbeat isn't working. Your team still needs you to lead a training tomorrow morning. What do you do tonight?",
             "choices": [
-              "Speed up the drill so the child gets more repetitions before the session ends.",
-              "Switch to a more entertaining speech game so the child stays engaged.",
-              "Write the child's name above the sound deck and slow the drill around that sound."
-            ],
-            "correctIndex": 2,
-            "explanation": "The name makes the drill answerable to one child. More repetitions or entertainment can help technique, but the meaningful shift is responsibility with a face.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q03",
-            "prompt": "A promoted analyst has status but no work that feels real. A screen reader defect keeps blocking users from booking appointments. What should he choose?",
-            "choices": [
-              "Decline one status meeting and own the defect until the screen reader flow works.",
-              "Use his new influence to ask another team to prioritize the defect next quarter.",
-              "Accept that leadership work naturally feels less concrete than hands-on craft."
-            ],
-            "correctIndex": 0,
-            "explanation": "Owning the defect turns power back into responsibility to users. Delegating later or accepting emptiness leaves the existential vacuum untouched.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q04",
-            "prompt": "A widower keeps a recipe card in a memory box after his wife's death. A neighbor has surgery next week, and the soup was once their shared promise. What is the strongest move?",
-            "choices": [
-              "Keep the card preserved because grief should not be forced into productivity.",
-              "Move the card to the counter and cook the soup for the neighbor.",
-              "Invite friends over to talk about the recipe and remember his wife together."
+              "Let the anger cool off first, then get the training ready.",
+              "Start getting the training ready now, and let the mood catch up.",
+              "Before you run the training, work out why the promotion went to someone else."
             ],
             "correctIndex": 1,
-            "explanation": "Cooking turns love into a concrete responsibility without denying grief. Preserving or discussing the card may honor memory, but neither carries the old promise forward.",
+            "explanation": "Anger won't leave on command, and the training is tomorrow morning. Getting it ready for people who need it gives you a reason, and the mood can follow. Digging into the promotion or waiting for calm puts that off.",
             "bloomsLevel": "apply"
           },
           {
-            "questionId": "q05",
-            "prompt": "At a small open mic, a performer grips an index card because her hand shakes harder whenever she tries to hide it. Her coach suggests naming the tremor in the first ten seconds. How does paradoxical intention apply?",
+            "questionId": "q3",
+            "prompt": "Your friend Marisol says, \"I've quit telling myself to cheer up every morning. That was the problem, so the hope should come back on its own.\" She hasn't changed anything else about her week. What's your best reply?",
             "choices": [
-              "Practice relaxation backstage until the tremor disappears.",
-              "Cancel the open mic until she can perform without visible anxiety.",
-              "Begin by deliberately showing the shaking hand so concealment stops feeding it."
-            ],
-            "correctIndex": 2,
-            "explanation": "Deliberately showing the tremor changes her relation to the symptom. Relaxation or cancellation keeps the whole stage organized around hiding it.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q06",
-            "prompt": "With every major option open, a student feels emptier each week. The advisor asks whom next semester would serve. What does that question do?",
-            "choices": [
-              "It converts abstract preference into a concrete responsibility.",
-              "It narrows choices too early and may reduce the student's freedom.",
-              "It helps the student pick the option with the strongest career return."
+              "\"Good. Now pick one thing this week that needs you, and start it.\"",
+              "\"Good. Now give it a few weeks, since moods lift without pushing.\"",
+              "\"Good. Now swap it for a gentler line, like 'it's fine to be low.'\""
             ],
             "correctIndex": 0,
-            "explanation": "The served person gives choice weight beyond preference. The question narrows freedom in a useful way, and career return is not the central test here.",
-            "bloomsLevel": "analyze"
+            "explanation": "Marisol has dropped the orders, but nothing in her week has changed, so hope has nothing to follow. Waiting adds nothing, and a gentler line is still self-talk. Something that needs her is the missing part.",
+            "bloomsLevel": "apply"
           },
           {
-            "questionId": "q07",
-            "prompt": "After gaining status, perks, and control over others, a comfortable employee feels empty. Which diagnosis best matches the mechanism?",
+            "questionId": "q4",
+            "prompt": "Bilal's café is losing money. Each morning in the back room, he says \"Today will be great\" three times before opening. Nothing else about his mornings has changed. A month later he feels worse. Why didn't the ritual help him?",
             "choices": [
-              "He needs more pleasure because his work life has become too demanding.",
-              "He is experiencing emptiness because power replaced direct responsibility.",
-              "He should lower expectations because no job can provide meaning every day."
+              "He said the words too few times each morning to really shift his mood.",
+              "He kept demanding a mood without giving it anything to grow from.",
+              "Money trouble at the café is too heavy for good moods."
             ],
             "correctIndex": 1,
-            "explanation": "Power has not answered the need for meaning because responsibility disappeared. More pleasure or lower expectations may avoid the sharper problem.",
+            "explanation": "The line only demanded a mood, and nothing else in his mornings gave it a reason. More repeats would just demand harder. Hard times aren't the block, since a reason can grow hope anyway.",
             "bloomsLevel": "analyze"
           },
           {
-            "questionId": "q08",
-            "prompt": "Two responses to emptiness are offered. One adds stimulation to the schedule. The other asks what task, person, or unavoidable fact has a claim on the day. Which is stronger?",
+            "questionId": "q5",
+            "prompt": "It's Sunday night, the week ahead looks gray, and you catch yourself thinking, 'Just be positive.' You promised to bake your sister's birthday cake for Wednesday. What is your move?",
             "choices": [
-              "The stimulation response, because energy must return before responsibility can matter.",
-              "Both are equal because empty routines need variety and commitment.",
-              "The responsibility response, because the vacuum is answered by a claim, not only by noise."
+              "Let that line go and start planning the cake for your sister.",
+              "Put off your sister's cake until your mood has picked up.",
+              "Ask your sister to buy a cake instead, so the week weighs less."
             ],
-            "correctIndex": 2,
-            "explanation": "The responsibility response addresses the will to meaning directly. Stimulation can cover emptiness for a while, but it may leave the vacuum intact.",
-            "bloomsLevel": "evaluate"
+            "correctIndex": 0,
+            "explanation": "Your sister is counting on that cake, a real reason sitting inside your week. Starting on it lets hope follow. Waiting for your mood to lift puts the reason off, and handing it away throws it out.",
+            "bloomsLevel": "apply"
           },
           {
-            "questionId": "q09",
-            "prompt": "In a conversation about meaning and responsibility, a friend says people who feel empty are just avoiding duty. What correction keeps the idea humane?",
+            "questionId": "q6",
+            "prompt": "Since her old dog died, Farida has felt low. For two weeks she watched upbeat videos every night to pump herself up, and each morning she felt emptier. Which of her three reasons was the trap?",
             "choices": [
-              "Responsibility-talk should wait until the person's emotional symptoms are fully addressed in therapy, since meaning-language risks deepening shame in someone already struggling.",
-              "Emptiness is primarily a spiritual problem that practical or clinical responses tend to anesthetize without resolving the underlying meaning gap.",
-              "Responsibility must not become blame; people may also need rest, safety, treatment, or help before they can carry it."
+              "\"A low mood is dragging down my work, so it's worth tackling now.\"",
+              "\"If I keep feeding myself cheerful words, my mood will lift soon.\"",
+              "\"Evenings are my worst time, so that's when I need help.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Her mood was worth working on, and evenings were her hardest hours. The trap was expecting cheerful words to order a mood up. Two weeks of them left her emptier, with no reason added to her days.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Your friend Nikolai starts night shifts at a warehouse tomorrow to pay his daughter's school fees. He dreads the job. He says, \"Tonight I'll just keep telling myself I'm going to love it.\" What do you tell him?",
+            "choices": [
+              "\"Ask your family to keep telling you it'll be fine.\"",
+              "\"Save the self-talk and just push your way through that first shift.\"",
+              "\"Picture who that paycheck is for, and walk in with that.\""
             ],
             "correctIndex": 2,
-            "explanation": "The humane limit prevents responsibility from becoming accusation. Some emptiness may involve frustrated meaning, but need, illness, and danger still matter.",
-            "bloomsLevel": "analyze"
+            "explanation": "He already has a reason, since the shifts pay for his daughter's school. Holding onto that beats ordering himself to love the job. Family saying it'll be fine is the same order, just from outside.",
+            "bloomsLevel": "apply"
           }
         ]
       },
       "reviewCards": [
         {
-          "cardId": "rc01",
-          "front": "A routine feels empty even though it is comfortable. What question should you ask?",
-          "back": "Ask what person, task, promise, or unavoidable fact could make the next version answerable. Meaning enters as responsibility, not only as better mood.",
+          "cardId": "rc1",
+          "front": "In your own words, what do you do when you can't make yourself feel hopeful?",
+          "back": "Stop telling yourself to cheer up. Look for something real that needs you, a task or a person, and start on it. Hope comes after a reason.",
           "difficulty": "easy"
         },
         {
-          "cardId": "rc02",
-          "front": "A person has comfort, options, and status but still feels hollow. What does the existential vacuum name?",
-          "back": "It names an emptiness that remains when pleasure, options, or power do not give the day a real claim. Noise may cover it, but responsibility gives it an address.",
+          "cardId": "rc2",
+          "front": "You've had a rough month and catch yourself repeating 'stay positive' on the drive to work. A coworker is waiting on your part of Friday's report. What's your move?",
+          "back": "Drop the slogan and start your part of the report, because someone is counting on it. That gives hope something real to grow from.",
           "difficulty": "medium"
         },
         {
-          "cardId": "rc03",
-          "front": "A symptom gets worse the harder someone hides it. What tool may help?",
-          "back": "Paradoxical intention may help: deliberately invite or show the feared symptom in a bounded way. The aim is to change the relation to the symptom, not to perform a trick.",
+          "cardId": "rc3",
+          "front": "Why does telling yourself to cheer up so rarely work?",
+          "back": "A good mood can't be ordered up, by you or by anyone else. Like a laugh, it needs a cause, and it follows once you have one.",
           "difficulty": "medium"
         },
         {
-          "cardId": "rc04",
-          "front": "How can love remain meaningful after the beloved person is gone?",
-          "back": "Love can still organize action through a promise, care, or service that remains. The recipe card moves from memory box to counter because love changes what the hands do next.",
-          "difficulty": "hard"
+          "cardId": "rc4",
+          "front": "You can't make a friend laugh by telling them to laugh. In the same way, you can't make yourself hopeful by ...",
+          "back": "... ordering yourself to be. Look for something real to hope for first, and the feeling can come after it.",
+          "difficulty": "medium"
         },
         {
-          "cardId": "rc05",
-          "front": "What is the danger in turning responsibility into the whole answer?",
-          "back": "It can become blame. Some people need rest, safety, treatment, or help before they can carry responsibility. Meaning must stay tethered to mercy and real conditions.",
+          "cardId": "rc5",
+          "front": "After failing an exam, a student taped 'You've got this!' above the desk and read it every night for a month. The mood only got heavier. What went wrong?",
+          "back": "The note kept ordering up a feeling that won't come on command. Nothing that month gave the student a reason, like a goal or a person the course was for.",
           "difficulty": "hard"
         }
       ],
       "implementationPlan": {
-        "coreSkill": "You learn to answer emptiness with a concrete claim rather than more noise. The skill is to identify whether work, love, or an unavoidable fact is asking for the next responsible action.",
+        "coreSkill": "Swapping orders to feel good for a real cause that hope can grow from.",
         "ifThenPlans": [
           {
-            "context": "work",
-            "plan": "If a role feels hollow after a promotion, then choose one concrete defect, patient, customer, or user outcome to own until it visibly improves."
+            "context": "personal",
+            "plan": "When I sit down to start a task I've been dreading, I say out loud who or what that task is for before I begin."
           },
           {
-            "context": "relationships",
-            "plan": "If grief has turned a promise into an artifact, then move one object into action: cook the recipe, make the call, finish the errand, or keep the appointment."
-          },
-          {
-            "context": "study",
-            "plan": "If every option feels weightless, then ask whom the next semester or project would serve and choose one commitment tied to that answer."
-          },
-          {
-            "context": "anxiety",
-            "plan": "If hiding a symptom gives it more control, then test a bounded paradoxical move by naming or showing the symptom deliberately in a safe setting."
+            "context": "personal",
+            "plan": "When I catch myself thinking I should just cheer up, I name one job or person this week that is counting on me."
           }
         ],
-        "twentyFourHourChallenge": "Choose one empty routine from today. Add one person, task, promise, or unavoidable fact that could make the next version answerable, then do the smallest visible piece of it.",
-        "weeklyPractice": "At the end of each day this week, mark one hour as pleasure, power, noise, or responsibility. Do not judge the first three. Just notice which hours felt less hollow because someone or something could claim them."
-      },
-      "memorableLines": [
-        {
-          "text": "Responsibility gives emptiness an address."
-        },
-        {
-          "text": "Love becomes responsibility when it changes what the hands do next."
-        },
-        {
-          "text": "Meaning does not need the task to glow."
-        }
-      ]
-    },
-    {
-      "chapterId": "mans-search-for-meaning-ch05",
-      "number": 5,
-      "title": "Postscript: The Case for a Tragic Optimism",
-      "readingTimeMinutes": 12,
-      "hook": "The 2:17 a.m. missed call can hold grief and repair in the same room.",
-      "counterintuition": "Hope looks like brightness; the opposite is harder: refuse to brighten the wound before repair has been made exact.",
-      "tryThisNow": "Choose one hard fact you cannot improve with language. Write the single repair, promise, or responsibility it makes more exact today.",
-      "keyTakeaway": "Tragic optimism means answering pain, guilt, or death with a bounded responsibility while refusing to call the tragedy good.",
-      "breakdown": {
-        "fastRead": "\"Do not bring me a speech yet,\" the guide says. Simon sits with an apology draft after a drunk-driving crash. The words are polished, but the victim still needs rides to therapy. She slides the draft aside and asks for the weekly ride schedule he will fund before the meeting.\n\nGuilt can become theater if it only asks to be seen. It becomes change when it accepts a concrete loss, repair, or duty. The harm stays harm. The repair does not redeem it. It only makes the next answer more truthful.",
-        "deepRead": "The whiteboard has one time written in black marker: 2:17 a.m. Rebecca leaves the patient's name card visible beside the missed-call log. The palliative care team wants language that will let the meeting end cleanly. She does not give it to them. Before anyone says closure, she writes one callback rule under the time: any new symptom call after midnight gets a nurse reply within fifteen minutes.\n\nThe tragic triad names pain, guilt, and death as hard facts, not prompts for cheerful reframing. Tragic optimism stays honest only while the tragedy remains named. Pain is not improved by being called useful. Guilt is not improved by being performed. Death is not softened by a sentence that hurries toward meaning.\n\nDeath can make the next promise more exact because time no longer pretends to be endless.\n\nThat is the narrow opening. Pain may ask for endurance without glamour. Guilt may ask for change without self-punishment theater. Death may ask for responsibility without sentimental closure. None of these responses makes the tragedy good. Each keeps the tragedy from having the only word.\n\nThe limit matters. If the response is demanded from the outside, it becomes coercion. If optimism arrives before the grief has been named, it becomes denial in a clean shirt. The useful question is smaller: what responsibility has this hard fact made more exact?",
-        "fullRead": "Rainwater beads in the photograph of the unchecked expansion joint. Mateusz sits in the bridge maintenance office with a red pencil, an inspection photo, and a revised checklist. A cyclist was injured after his missed line on the old form. His first draft is an explanation. It says the schedule was compressed, the crew was short, and the joint was partly hidden by runoff. All of that is true. None of it changes the next inspection standard.\n\nHe circles the unchecked joint in red and sends the revised checklist before drafting the explanation. The order matters. Guilt wants either escape or punishment. Responsibility asks for the change that makes the false advantage, missed call, unchecked joint, or broken promise harder to repeat.\n\nWhat would make the stolen advantage impossible to keep?\n\nErik asks that in a graduate plagiarism case. The student has three options on the table: deny, confess vaguely, or rebuild trust through concrete loss. The source comparison sheet is clear. The prize application is still pending. The appeal form is open. Erik asks which consequence would make the false grade impossible to keep, and the student withdraws the prize application before the appeal. A confession without forfeited advantage would be clean language with no repair attached.\n\nTragic optimism is easy to counterfeit, and tragic optimism survives only by keeping tragedy named. One counterfeit is silver-lining talk, where pain becomes a lesson too quickly. Another is moral theater, where guilt becomes a performance of suffering that never changes the next action. A third is shrine-making, where death turns every object sacred so no promise has to be chosen.\n\nYou find the masking-tape label before you open the drawer. Julia is sorting her father's workshop after his sudden death. Every tool seems to ask for preservation. Then she finds the broken lamp ticket from the neighbor down the hall, dated two days before he died. She could keep the whole workshop intact and call it love. Instead, she keeps the ticket, finds the part in the tool drawer, and delivers the repair. Death has not become less terrible. It has made one promise exact.\n\nThe three hard facts stay hard. Pain still hurts. Guilt still burns. Death still ends what it ends. Optimism earns the word tragic only when it refuses to deny any of that. The response is not a glow around the wound. It is a repair schedule, a callback rule, a red circle on a checklist, a returned lamp.\n\nNatalie learns the pain side of this in the community choir after losing her voice permanently. Before, everyone offered the back-row chair and called her brave. After five rehearsals, she stops accepting the role they invented for her. She marks breath cues in the alto scores for two new singers, using a pencil instead of applause. The work is specific and chosen. It does not pretend the voice is coming back.\n\nThat distinction protects the whole lesson. Pain should not be glorified. Guilt should not be left vague. Death should not be covered with tidy closure. The response must be bounded enough to do and honest enough not to lie.\n\nA hard fact you cannot improve with language may still sharpen the next responsibility. The call time on the board. The unchecked joint in the photo. The application that should be withdrawn. The lamp ticket in the drawer. The alto score waiting for breath marks. Each one asks for something more exact than a speech.\n\nDo that one thing. Leave the tragedy named."
-      },
-      "examples": [
-        {
-          "exampleId": "ch05-ex01-simon-ride-schedule",
-          "title": "Simon Brings the Ride Schedule",
-          "tags": [
-            "restorative",
-            "guilt",
-            "repair"
-          ],
-          "scenario": "\"Do not bring me a speech yet,\" the facilitator says. Simon sits across from her with an apology draft, a restitution receipt, and shaking hands after the drunk-driving injury. The meeting room clock says 8:10 p.m., and the victim still needs rides to therapy three mornings a week. The facilitator slides the draft back into the folder. Simon must decide whether guilt will stay polished on the page or become a weekly ride schedule he funds before the meeting.",
-          "whatToDo": "Bring a paid ride calendar, receipt, and contact plan to the meeting. Let the apology wait until the injured person's week is practically supported.",
-          "whyItMatters": "A polished apology may serve the offender's need to be seen as sorry. The ride schedule changes the harmed person's week without pretending harm is undone."
-        },
-        {
-          "exampleId": "ch05-ex02-rebecca-missed-call",
-          "title": "Rebecca Leaves the Name Visible",
-          "tags": [
-            "palliative",
-            "review",
-            "repair"
-          ],
-          "scenario": "The whiteboard has one time written in black marker: 2:17 a.m. Rebecca stands with the missed-call log open and the patient's name card still visible. In the postmortem, the team keeps reaching for phrases that would let the meeting end gently. Rebecca writes one callback rule under the time before anyone says closure: symptom calls after midnight get a nurse response within fifteen minutes.",
-          "whatToDo": "Keep the name visible, write the missed-call time, and assign one callback rule before any closure language enters the room.",
-          "whyItMatters": "A protocol change does not redeem the death. It keeps guilt from becoming either blame theater or a soft ending with no repair."
-        },
-        {
-          "exampleId": "ch05-ex03-mateusz-expansion-joint",
-          "title": "Mateusz Circles the Joint in Red",
-          "tags": [
-            "bridge",
-            "inspection",
-            "guilt"
-          ],
-          "scenario": "Rainwater beads in the photograph of the unchecked expansion joint. Mateusz sits in the bridge maintenance office with a red pencil, the inspection photo, and a revised checklist. A cyclist was injured after the missed line on his old form, and the Tuesday inspection deadline is still on the wall calendar. His explanation draft is open, but the checklist is not sent. He must decide whether the next act will defend the miss or circle the joint in red and change the standard.",
-          "whatToDo": "Circle the unchecked joint in red and send the revised inspection checklist before drafting the explanation. Make changed practice precede self-defense.",
-          "whyItMatters": "Guilt can hide inside explanation. The checklist makes responsibility concrete where the next inspection will happen."
-        },
-        {
-          "exampleId": "ch05-ex04-julia-lamp-ticket",
-          "title": "Julia Keeps the Lamp Ticket",
-          "tags": [
-            "death",
-            "workshop",
-            "promise"
-          ],
-          "scenario": "You find the masking-tape label before you open the drawer. On Saturday at 9:20 a.m., Julia stands in her father's basement workshop after his sudden death, with a broken lamp ticket from the neighbor stuck to a tool drawer. Every object feels impossible to move. She must decide whether to preserve the whole room as a shrine or keep the ticket, find the part, and deliver the one repair still promised.",
-          "whatToDo": "Keep the lamp ticket and complete the promised repair. Let death sharpen one responsibility instead of freezing every object in place.",
-          "whyItMatters": "Sentiment can protect grief while avoiding the promise still available. The delivered lamp honors the loss without pretending repair equals closure."
-        },
-        {
-          "exampleId": "ch05-ex05-erik-prize-application",
-          "title": "Erik Asks About the Prize",
-          "tags": [
-            "academic",
-            "plagiarism",
-            "change"
-          ],
-          "scenario": "What would make the stolen advantage impossible to keep? Erik asks the question with the prize application, appeal form, and source comparison sheet on the table. The student predicts a full confession will be enough. Erik points to the pending prize tied to the false grade. Before the appeal begins, the student has to choose whether guilt will cost anything concrete.",
-          "whatToDo": "Ask which consequence makes the false advantage impossible to keep. Require withdrawal of the prize application before treating the confession as repair.",
-          "whyItMatters": "A confession can leave the benefit untouched. Concrete loss turns guilt toward change instead of letting clean language protect the stolen advantage."
-        },
-        {
-          "exampleId": "ch05-ex06-natalie-alto-scores",
-          "title": "Natalie Marks the Alto Scores",
-          "tags": [
-            "choir",
-            "pain",
-            "contribution"
-          ],
-          "scenario": "It took Natalie five rehearsals to stop accepting the chair everyone called brave. Before, she sat in the back row of the community hall after losing her voice permanently while the choir director protected her from every task. After rehearsal five, she takes two alto scores, marks breath cues in pencil for new singers, and chooses that work herself. No standing ovation follows.",
-          "whatToDo": "Give Natalie a specific chosen role: mark breath cues in the alto scores for new singers. Refuse both pity and false triumph.",
-          "whyItMatters": "Pain becomes distorted when others turn it into inspiration theater. A concrete contribution respects the loss while letting Natalie choose useful work."
-        }
-      ],
-      "quiz": {
-        "passingScorePercent": 70,
-        "questions": [
-          {
-            "questionId": "q01",
-            "prompt": "A man who caused a drunk-driving injury arrives with a polished apology, while the injured person still needs rides to therapy. What response best turns guilt toward change?",
-            "choices": [
-              "Encourage him to read the apology first so the injured person can hear remorse.",
-              "Ask him to wait until he feels less ashamed before meeting anyone.",
-              "Ask for the weekly ride schedule and restitution receipt before any speech."
-            ],
-            "correctIndex": 2,
-            "explanation": "The ride schedule makes guilt concrete. A polished apology may be sincere, but if it costs nothing, it can serve the offender more than the harmed person.",
-            "bloomsLevel": "understand"
-          },
-          {
-            "questionId": "q02",
-            "prompt": "A palliative care team reviews a missed symptom call after a patient's death. People keep using gentle closure language. What should the nurse manager do first?",
-            "choices": [
-              "Write the missed-call time, leave the patient's name visible, and assign one callback rule.",
-              "Let the team finish expressing grief before introducing process changes.",
-              "Avoid naming the patient so the review stays objective and less painful."
-            ],
-            "correctIndex": 0,
-            "explanation": "The visible time, name, and rule hold pain, guilt, and repair together. Delaying or depersonalizing the review can turn grief into an ending without change.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q03",
-            "prompt": "With a missed inspection line contributing to an injury, an engineer has both an explanation draft and a revised checklist open. Which order best fits tragic optimism?",
-            "choices": [
-              "Send the explanation first so everyone understands the context.",
-              "Circle the missed joint and send the revised checklist before defending himself.",
-              "Wait to change the checklist until the investigation assigns formal fault."
-            ],
-            "correctIndex": 1,
-            "explanation": "The checklist makes guilt a changed standard. Explaining first may hide inside self-defense, and waiting keeps responsibility abstract.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q04",
-            "prompt": "A daughter sorting her father's workshop finds an unfinished repair ticket for a neighbor. Which action treats death as responsibility pressure without sentimental closure?",
-            "choices": [
-              "Preserve the workshop untouched until grief feels less raw.",
-              "Tell the neighbor the repair cannot happen because the loss is too recent.",
-              "Keep the ticket, find the part, and deliver the repair her father had promised."
-            ],
-            "correctIndex": 2,
-            "explanation": "The delivered repair keeps one promise exact without pretending death has become meaningful. Preserving everything may avoid the specific responsibility still present.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q05",
-            "prompt": "After being caught plagiarizing, a student gives a clean confession but keeps a prize application based on the false grade. What should the integrity officer require?",
-            "choices": [
-              "A longer written apology that explains why the student made the mistake.",
-              "Withdrawal of the prize application before the confession is treated as repair.",
-              "A private warning because public consequences may become excessive shame."
-            ],
-            "correctIndex": 1,
-            "explanation": "Withdrawing the application forfeits the false advantage. A longer apology may sound complete while leaving the concrete benefit untouched.",
-            "bloomsLevel": "apply"
-          },
-          {
-            "questionId": "q06",
-            "prompt": "After losing her voice permanently, a choir member keeps hearing praise for her bravery while sitting in the back row. What would be the best response?",
-            "choices": [
-              "Offer her a specific chosen contribution, such as marking breath cues for new singers.",
-              "Keep praising her courage so she knows the group still values her.",
-              "Avoid asking her to help until she has fully accepted the loss."
-            ],
-            "correctIndex": 0,
-            "explanation": "The breath cues make contribution specific and chosen. Praise alone risks inspiration theater, while avoidance may turn pain into permanent exclusion.",
-            "bloomsLevel": "analyze"
-          },
-          {
-            "questionId": "q07",
-            "prompt": "At a hospital coffee stand after a serious accident, a friend says, \"At least it taught everyone what matters,\" while the injured person's family is still arranging care. Why is that response too quick?",
-            "choices": [
-              "It focuses on learning instead of assigning blame to the right person.",
-              "It may turn pain into a lesson before the pain has been fully processed.",
-              "It should be replaced with a more positive statement about resilience."
-            ],
-            "correctIndex": 1,
-            "explanation": "Silver-lining talk hurries past the wound. Tragic optimism keeps the pain named while asking what responsibility now becomes exact.",
-            "bloomsLevel": "analyze"
-          },
-          {
-            "questionId": "q08",
-            "prompt": "Two people feel guilty after serious harm. One punishes himself publicly. The other accepts a concrete loss that prevents the same advantage from continuing. Which response is stronger?",
-            "choices": [
-              "The public self-punishment, because it shows the guilt is deeply felt.",
-              "The concrete loss, because it changes the conditions that guilt exposed.",
-              "Both, because guilt must be emotionally visible before it can change behavior."
-            ],
-            "correctIndex": 1,
-            "explanation": "Concrete loss changes reality. Public self-punishment can become performance if it leaves the advantage or risk untouched.",
-            "bloomsLevel": "evaluate"
-          },
-          {
-            "questionId": "q09",
-            "prompt": "During a death review, a team wants to describe the review as healing because a new rule was written. What is the most accurate correction?",
-            "choices": [
-              "The new rule can be a bounded repair, but it does not redeem or erase the death.",
-              "The team should delay rule-writing until the immediate grief settles, since rules drafted under emotional pressure tend to overcorrect or under-target the actual failure.",
-              "Healing language is acceptable if it helps staff return to work."
-            ],
-            "correctIndex": 0,
-            "explanation": "A bounded repair matters, but it must not be inflated into redemption. Waiting for grief to pass or using easy healing language both avoid the hard distinction.",
-            "bloomsLevel": "analyze"
-          }
-        ]
-      },
-      "reviewCards": [
-        {
-          "cardId": "rc01",
-          "front": "What makes optimism tragic rather than sentimental?",
-          "back": "It keeps pain, guilt, and death named while asking for the responsibility still possible. It does not deny tragedy, hurry to a lesson, or call the wound good.",
-          "difficulty": "easy"
-        },
-        {
-          "cardId": "rc02",
-          "front": "A guilty person brings a polished apology. What should you look for?",
-          "back": "Look for the concrete repair, loss, or changed practice attached to the apology. Guilt becomes useful when it changes what happens next, not when it only performs remorse.",
-          "difficulty": "medium"
-        },
-        {
-          "cardId": "rc03",
-          "front": "How can death intensify responsibility without creating false closure?",
-          "back": "Death can make one promise or duty more exact: return the lamp, make the call, keep the rule, mark the score. The act matters without pretending the loss is redeemed.",
-          "difficulty": "medium"
-        },
-        {
-          "cardId": "rc04",
-          "front": "Why is silver-lining talk dangerous after pain?",
-          "back": "It can hurry past the wound and turn suffering into a lesson for observers. Tragic optimism names the pain first, then asks what bounded response remains.",
-          "difficulty": "hard"
-        },
-        {
-          "cardId": "rc05",
-          "front": "What should happen before closure language enters a review of serious harm?",
-          "back": "Name the hard fact and assign the concrete repair: the callback rule, revised checklist, withdrawn application, or delivered promise. Closure language must not arrive before responsibility.",
-          "difficulty": "hard"
-        }
-      ],
-      "implementationPlan": {
-        "coreSkill": "You learn to answer pain, guilt, or death without denying it. The skill is to find the bounded responsibility the hard fact makes more exact, then refuse to inflate that response into redemption.",
-        "ifThenPlans": [
-          {
-            "context": "repair",
-            "plan": "If guilt is pushing you toward a speech, then identify the concrete repair, forfeited advantage, or changed rule that should come before the speech."
-          },
-          {
-            "context": "grief",
-            "plan": "If death has frozen every object in place, then choose one promise or duty tied to the person and complete that one thing without calling it closure."
-          },
-          {
-            "context": "team review",
-            "plan": "If people reach for healing language after harm, then write the hard fact on the board and assign one rule or practice before naming any lesson."
-          },
-          {
-            "context": "pain",
-            "plan": "If others turn your pain into inspiration theater, then choose one specific contribution you can make and decline the role they are performing around you."
-          }
-        ],
-        "twentyFourHourChallenge": "Choose one hard fact you cannot improve with language. Write the one repair, forfeiture, promise, or responsibility it makes more exact, then take the first visible step.",
-        "weeklyPractice": "This week, watch for one moment when you or someone else reaches for a silver lining. Pause and name the pain, guilt, or death plainly. Then ask what bounded responsibility remains."
-      },
-      "memorableLines": [
-        {
-          "text": "The repair does not redeem it. It only makes the next answer more truthful."
-        },
-        {
-          "text": "Death can make the next promise more exact because time no longer pretends to be endless."
-        },
-        {
-          "text": "Do that one thing. Leave the tragedy named."
-        }
-      ]
+        "twentyFourHourChallenge": "Within the next day, pick one job someone is counting on you for this week and spend ten minutes on its first step.",
+        "weeklyPractice": "Each time you sit down to plan your week, list the jobs and people waiting on you. Choose one as your reason for the week and take its first step before lunch."
+      }
     }
   ]
 }
