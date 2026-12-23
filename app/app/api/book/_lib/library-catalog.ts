@@ -11,7 +11,6 @@ import type {
 import { boilerplateSynopsis } from "@/lib/library-catalog-stub";
 import { logger } from "@/lib/logging/logger";
 import { buildCoverUrl } from "./app-base-url-core";
-import { clearedCoverImage } from "./cleared-covers";
 import { getPublishedBookManifest } from "./content-service";
 import { BookApiError } from "./errors";
 import {
@@ -26,6 +25,22 @@ import { readJsonFromS3 } from "./storage";
 import type { BookCatalogItem } from "./types";
 
 const LIBRARY_CATALOG_KEY = "book-content/library/catalog.json";
+
+/**
+ * Titles whose cover rights are on file. The catalog answers carry a
+ * `coverImage` for these ids only; for every other title a client draws its own
+ * cover. An id may be here only when its row in docs/legal/CONTENT-RIGHTS.md has
+ * a cleared status and names the evidence (tests/content-rights-register.test.ts).
+ */
+export const CLEARED_COVER_BOOK_IDS: readonly string[] = [];
+
+export function clearedCoverImage(
+  bookId: string,
+  coverImage: string | undefined,
+  cleared: readonly string[] = CLEARED_COVER_BOOK_IDS
+): string | undefined {
+  return cleared.includes(bookId) ? coverImage : undefined;
+}
 
 function chapterCode(number: number): string {
   return `CH.${String(Math.max(1, Math.floor(number))).padStart(2, "0")}`;

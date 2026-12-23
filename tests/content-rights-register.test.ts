@@ -6,12 +6,20 @@
 // set (default UNRESOLVED), an evidence reference and a cover source that tells
 // the truth about the repo's cover files. The register claims nothing about a
 // title's rights beyond its status.
-import { test } from "node:test";
+import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CLEARED_COVER_BOOK_IDS } from "../app/app/api/book/_lib/cleared-covers";
 import { getBookCoverCandidates } from "../lib/book-covers";
+import { installRouteHarness } from "./_lib/route-harness";
+
+// library-catalog.ts is server-only; only its list of cleared covers is read here.
+const harness = installRouteHarness({ "./repo": {}, "./storage": {}, "./content-service": {} });
+let CLEARED_COVER_BOOK_IDS: readonly string[];
+before(async () => {
+  ({ CLEARED_COVER_BOOK_IDS } = await import("../app/app/api/book/_lib/library-catalog"));
+});
+after(() => harness.restore());
 
 const ROOT = process.cwd();
 const REGISTER = join(ROOT, "docs/legal/CONTENT-RIGHTS.md");

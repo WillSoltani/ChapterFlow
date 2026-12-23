@@ -2,7 +2,6 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 
 import { installRouteHarness } from "@/tests/_lib/route-harness";
-import { clearedCoverImage } from "./cleared-covers";
 
 // The catalog sends a cover only for a title whose cover rights are on file.
 // Everything else about the title is unchanged.
@@ -56,7 +55,7 @@ test("the list and the detail carry no cover for a title that is not cleared", a
 
 test("a cleared title keeps its cover, and only that title", () => {
   const url = "https://app.chapterflow.ca/cover.jpg";
-  assert.equal(clearedCoverImage("deep-work", url, ["deep-work"]), url);
-  assert.equal(clearedCoverImage("deep", url, ["deep-work"]), undefined);
-  assert.equal(clearedCoverImage("deep-work", undefined, ["deep-work"]), undefined);
+  assert.equal(catalog.clearedCoverImage("deep-work", url, ["deep-work"]), url);
+  assert.equal(catalog.clearedCoverImage("deep", url, ["deep-work"]), undefined);
+  assert.equal(catalog.clearedCoverImage("deep-work", undefined, ["deep-work"]), undefined);
 });
