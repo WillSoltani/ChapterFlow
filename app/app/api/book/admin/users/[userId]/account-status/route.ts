@@ -33,10 +33,11 @@ export const runtime = "nodejs";
  *   Body: { action: "reactivate" | "deactivate" | "delete", reason? }
  *
  * Admin-driven account-lifecycle transitions (the reversal/override tooling the
- * self-service routes never offered). These are pure status transitions — they
- * do NOT touch Stripe or purge data. Use the `/erase` endpoint for a full,
- * irreversible teardown. Every transition is recorded in the status audit log
- * with changedBy="admin:<adminUserId>".
+ * self-service routes never offered). They erase no data; use the `/erase`
+ * endpoint for a full, irreversible teardown. An active Stripe subscription is
+ * set to end at the period end by `deactivate` and cancelled at once by `delete`.
+ * Every transition is recorded in the status audit log with
+ * changedBy="admin:<adminUserId>".
  */
 export async function GET(
   req: Request,

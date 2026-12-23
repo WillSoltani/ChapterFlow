@@ -44,8 +44,9 @@ export default function DataRightsPage() {
             profile, settings, entitlement, reading progress and history, completed chapters, quiz and badge
             records, saved books, and Insight Points. The product records described in section 1 of our Privacy Policy
             are included too, with any usage analytics and approximate-location telemetry we hold for you (collected
-            while &quot;Share Usage Analytics&quot; is enabled): the JSON and Markdown exports contain a summary and
-            your most recent activity. For your complete event history beyond the most recent 200 events, email{" "}
+            while &quot;Share Usage Analytics&quot; is enabled): the JSON export contains a summary and
+            the individual records, and the Markdown export contains the summary. If an export is marked as incomplete,
+            ask us for the rest at{" "}
             <a href={`mailto:${SUPPORT_EMAIL}`} className="underline" style={{ color: "var(--accent-cyan)" }}>{SUPPORT_EMAIL}</a>.
           </p>
         </section>

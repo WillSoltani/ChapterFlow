@@ -52,7 +52,7 @@ test("a failed delete says the account is still active only when the reply prove
     accountDeleteError(400),
     new TypeError("Failed to fetch"),
     // After an attempt without an answer, a refusal proves nothing any more.
-    accountDeleteError(401),
+    accountDeleteError(403),
   ];
   const view = render(
     <DangerZone
@@ -81,6 +81,6 @@ test("a failed delete says the account is still active only when the reply prove
 
 test("only a refusal before any work counts as proof", () => {
   const proves = (status: number) => accountDeleteError(status).constructor !== Error;
-  assert.deepEqual([400, 401, 403, 429].map(proves), [true, true, true, true]);
-  assert.deepEqual([408, 500, 502, 503, 504].map(proves), [false, false, false, false, false]);
+  assert.deepEqual([400, 403, 429].map(proves), [true, true, true]);
+  assert.deepEqual([401, 408, 500, 502, 503, 504].map(proves), [false, false, false, false, false, false]);
 });

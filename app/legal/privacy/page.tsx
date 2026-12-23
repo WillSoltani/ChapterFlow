@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
               <strong style={{ color: "var(--text-heading)" }}>Product records:</strong> While you use ChapterFlow, on our website or in the iOS app, our servers record key steps with your account:
               quiz attempts and results, chapters unlocked and books finished, plans you make to apply a chapter and how they went, scenarios you submit, Insight Points you earn or spend, referrals,
               and, when you set up your account, your email address and the goals, interests and books you choose.
-              On our website they also cover badges, steps in the reader and in quizzes (such as changing the reading depth or opening an explanation), subscription changes, and license codes you try to redeem.
+              On our website they also cover badges, steps in the reader and in quizzes (such as changing the reading depth or opening an explanation), subscription changes, and attempts to redeem a license code.
               We use these records to understand how ChapterFlow is used, help you with support, and improve the product. They are kept whether or not Share Usage Analytics is on.
             </li>
             <li>
@@ -136,7 +136,7 @@ export default function PrivacyPolicyPage() {
             <li><strong style={{ color: "var(--text-heading)" }}>Usage analytics:</strong> Off by default. Turn usage analytics (including approximate-location collection) on or off at any time. The product records described in section 1 are not part of this setting.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Personalized recommendations:</strong> Toggle personalized book and chapter recommendations.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Reading history:</strong> Choose whether your daily reading activity is tracked.</li>
-            <li><strong style={{ color: "var(--text-heading)" }}>Data export:</strong> Download all your data — reading history, notes, bookmarks, quiz results, badges, product records, and any usage analytics and approximate-location telemetry we hold (collected while Share Usage Analytics is enabled) — in JSON, CSV, or Markdown format (the JSON and Markdown exports include the detail of product records and usage analytics).</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Data export:</strong> Download all your data — reading history, notes, bookmarks, quiz results, badges, product records, and any usage analytics and approximate-location telemetry we hold (collected while Share Usage Analytics is enabled) — in JSON, CSV, or Markdown format (the JSON export includes the individual product records and usage analytics; the Markdown export includes a summary).</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Account deactivation:</strong> Temporarily disable your account from Settings. Your data is preserved and you can reactivate by signing back in.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Account deletion:</strong> Permanently delete your account from Settings. You can also contact us at <a href="mailto:support@chapterflow.ca" className="underline" style={{ color: "var(--accent-cyan)" }}>support@chapterflow.ca</a>.</li>
           </ul>

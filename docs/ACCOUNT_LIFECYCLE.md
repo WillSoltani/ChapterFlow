@@ -77,7 +77,7 @@ The reply is `{ success, redirectTo }` in every case after step 1: the account i
 ## Admin tooling
 
 - **View** current status + history in the user-detail drawer (`UsersClient.tsx`); `GET admin/users/[userId]` now returns `accountStatus`, `accountStatusChangedAt`, `accountStatusHistory`.
-- **Lifecycle actions** — `POST admin/users/[userId]/account-status` `{ action: "reactivate" | "deactivate" | "delete", reason? }`. These change the status row only and record `changedBy: admin:<id>`. Unlike the reader's own delete, this `delete` closes the account without erasing data or touching Stripe; run the erasure below to remove the data.
+- **Lifecycle actions** — `POST admin/users/[userId]/account-status` `{ action: "reactivate" | "deactivate" | "delete", reason? }`. They change the status and record `changedBy: admin:<id>`. `deactivate` also sets an active Stripe subscription to end at the period end, and `delete` cancels it at once; a failed cancellation is recorded as an operational failure. Unlike the reader's own delete, this `delete` erases no data; run the erasure below to remove it.
 - **Repeat an erasure** — `POST admin/users/[userId]/erase` `{ confirm: "ERASE" }`. **Irreversible.** The Ops dashboard offers it on every `account_erase` row; a complete run removes the row.
 
 ## Complete erasure

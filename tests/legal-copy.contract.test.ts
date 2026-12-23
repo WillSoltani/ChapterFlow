@@ -482,7 +482,7 @@ const ANALYTICS_WRITERS: Record<string, "optional" | RegExp> = {
   analyticsTrackOnboarding: /your email address and the goals, interests and books you choose/,
   analyticsTrackBadge: /badges/,
   analyticsTrackSubscription: /subscription changes/,
-  analyticsTrackLicenseAttempt: /license codes you try to redeem/,
+  analyticsTrackLicenseAttempt: /attempts to redeem a license code/,
 };
 
 test("the privacy policy names what is recorded with the account without the optional analytics setting", async () => {
@@ -813,4 +813,13 @@ test("the deletion copy says what is deleted at once, what stays and for how lon
   assertBlock(dataRights, [/^Delete from Settings/, /right away/i, /can.t be undone/i, /section 6/i], "data rights: delete");
   const terms = toBlocks(await renderPage("app/legal/terms/page.tsx"));
   assertBlock(terms, [/right away and can.t be undone\. A few records stay, as our Privacy Policy explains\./], "terms: delete");
+});
+
+test("the legal pages say which export holds the individual product records", () => {
+  // exportToMarkdown prints the snapshot and a count of the events, never the events.
+  const policy = readFileSync("app/legal/privacy/page.tsx", "utf8").replace(/\s+/g, " ");
+  const rights = readFileSync("app/legal/data-rights/page.tsx", "utf8").replace(/\s+/g, " ");
+  assert.match(policy, /the JSON export includes the individual product records and usage analytics; the Markdown export includes a summary/);
+  assert.match(rights, /the JSON export contains a summary and the individual records, and the Markdown export contains the summary/);
+  assert.doesNotMatch(rights, /most recent 200 events/);
 });
