@@ -11,13 +11,9 @@ import {
 import { getBookAnalyticsTableName, getBookTableName } from "@/app/app/api/book/_lib/env";
 import { BookApiError } from "@/app/app/api/book/_lib/errors";
 import {
-  deleteApprovedScenario,
-  deleteScenarioModerationItem,
   getScenarioLookup,
   getUserScenarioSubmission,
-  putApprovedScenario,
-  putScenarioLookup,
-  putUserScenarioSubmission,
+  saveScenarioReview,
 } from "@/app/app/api/book/_lib/repo";
 import {
   analyticsTrackFlowPointsTransaction,
@@ -96,45 +92,46 @@ export async function PATCH(
       updatedAt: now,
     };
 
-    await putUserScenarioSubmission(tableName, updatedSubmission);
-
-    if (lookup.queuedAt) {
-      await deleteScenarioModerationItem(tableName, submissionId, lookup.queuedAt);
-    }
-
-    if (status === "approved") {
-      await putApprovedScenario(tableName, {
-        submissionId,
-        userId: existing.userId,
-        bookId: existing.bookId,
-        chapterNumber: existing.chapterNumber,
-        chapterId: existing.chapterId,
-        title: existing.title,
-        scenario: existing.scenario,
-        whatToDo: existing.whatToDo,
-        whyItMatters: existing.whyItMatters,
-        scope: existing.scope,
-        approvedAt: now,
-        createdAt: existing.createdAt,
+    const saved = await saveScenarioReview(tableName, {
+      submission: updatedSubmission,
+      lookup: {
+        ...lookup,
+        status,
+        queuedAt: undefined,
+        approvedAt: status === "approved" ? now : undefined,
         updatedAt: now,
-      });
-    } else if (lookup.approvedAt) {
-      await deleteApprovedScenario(
-        tableName,
-        existing.bookId,
-        existing.chapterNumber,
-        lookup.approvedAt,
-        submissionId
+      },
+      queuedAt: lookup.queuedAt,
+      ...(status === "approved"
+        ? {
+            publish: {
+              submissionId,
+              userId: existing.userId,
+              bookId: existing.bookId,
+              chapterNumber: existing.chapterNumber,
+              chapterId: existing.chapterId,
+              title: existing.title,
+              scenario: existing.scenario,
+              whatToDo: existing.whatToDo,
+              whyItMatters: existing.whyItMatters,
+              scope: existing.scope,
+              approvedAt: now,
+              createdAt: existing.createdAt,
+              updatedAt: now,
+            },
+          }
+        : { unpublishApprovedAt: lookup.approvedAt }),
+    });
+    if (saved === "not_found") {
+      throw new BookApiError(404, "not_found", "Scenario submission not found.");
+    }
+    if (saved === "account_deleted") {
+      throw new BookApiError(
+        409,
+        "author_account_deleted",
+        "The reader's account is deleted, so this scenario can't be published."
       );
     }
-
-    await putScenarioLookup(tableName, {
-      ...lookup,
-      status,
-      queuedAt: undefined,
-      approvedAt: status === "approved" ? now : undefined,
-      updatedAt: now,
-    });
 
     if (status === "approved" && !wasApprovedAlready) {
       const awarded = await awardFlowPoints(tableName, {

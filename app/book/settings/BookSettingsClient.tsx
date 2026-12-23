@@ -73,6 +73,7 @@ import type { RefreshResult } from "./components/RefreshPreferencesModal";
 
 // Constants
 import { READING_PROFILES, DAILY_GOAL_OPTIONS, MOTIVATION_OPTIONS } from "./constants/profiles";
+import { accountDeleteError } from "./lib/account-delete-core";
 import { effectiveReadingProfile } from "./lib/reading-profile-core";
 import {
   QUIZ_STYLE_TO_INTENSITY,
@@ -1976,7 +1977,7 @@ export function BookSettingsClient({
                     // Force a fresh login and return to settings to retry.
                     redirectToReauth("/book/settings");
                   } else {
-                    throw new Error(`Delete failed (${res.status})`);
+                    throw accountDeleteError(res.status);
                   }
                 }}
                 reducedMotion={reducedMotion}

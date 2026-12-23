@@ -811,4 +811,6 @@ test("the deletion copy says what is deleted at once, what stays and for how lon
   }
   const dataRights = toBlocks(await renderPage("app/legal/data-rights/page.tsx"));
   assertBlock(dataRights, [/^Delete from Settings/, /right away/i, /can.t be undone/i, /section 6/i], "data rights: delete");
+  const terms = toBlocks(await renderPage("app/legal/terms/page.tsx"));
+  assertBlock(terms, [/right away and can.t be undone\. A few records stay, as our Privacy Policy explains\./], "terms: delete");
 });

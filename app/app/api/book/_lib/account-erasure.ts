@@ -306,7 +306,9 @@ async function sweepUserRecords(ctx: SweepContext): Promise<SweepOutcome> {
   // would block a new partner and keep nudges coming here. Conditional, because
   // the partner may have paired with somebody else since.
   const partnerId = items.find((it) => it.SK === pairActiveSk())?.partnerId;
-  if (typeof partnerId === "string" && partnerId) {
+  if (typeof partnerId === "string" && partnerId && shouldStop()) {
+    outsideComplete = false;
+  } else if (typeof partnerId === "string" && partnerId) {
     try {
       await ddbDoc.send(
         new DeleteCommand({

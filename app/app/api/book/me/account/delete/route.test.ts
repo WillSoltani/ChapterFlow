@@ -272,6 +272,48 @@ test("a failed Apple revoke keeps the token row for the repeat", async () => {
   assert.equal(followUps().length, 1);
 });
 
+test("the revoke is tried once, and the erasure goes by its outcome", async () => {
+  const token = () => fake.table.get(TABLE, keys.bookUserPk(READER), "APPLE#IDENTITY");
+  for (const [outcome, kept] of [
+    [{ status: "failed", attempts: 2, error: "http_503" }, true],
+    [{ status: "revoked", attempts: 1 }, false],
+  ] as [AppleRevokeOutcome, boolean][]) {
+    fake.table.put(TABLE, { PK: keys.bookUserPk(READER), SK: "APPLE#IDENTITY", appleRefreshToken: "token" });
+    fake.apple = outcome;
+    fake.steps = [];
+    assert.equal((await call()).status, 200);
+    assert.equal(fake.steps.filter((step) => step === "apple").length, 1, outcome.status);
+    assert.equal(token() !== undefined, kept, outcome.status);
+  }
+});
+
+test("no delete is sent once the stop time has passed, and a repeat finishes", async (t) => {
+  const startedAt = Date.parse("2026-12-01T10:00:00.000Z");
+  t.mock.timers.enable({ apis: ["Date"], now: startedAt });
+  const { SELF_DELETE_STOP_AFTER_MS } = await import("@/app/app/api/book/_lib/self-delete-erasure");
+  fake.table.put(TABLE, { PK: keys.bookUserPk(READER), SK: keys.pairActiveSk(), userId: READER, partnerId: "partner" });
+  fake.table.put(TABLE, { PK: keys.bookUserPk("partner"), SK: keys.pairActiveSk(), userId: "partner", partnerId: READER });
+
+  // The first delete takes until the stop time.
+  let deletes = 0;
+  fake.table.onCommand = (command) => {
+    if (!/^(BatchWrite|Delete)Command$/.test(command.constructor.name)) return;
+    deletes += 1;
+    if (deletes === 1) t.mock.timers.setTime(startedAt + SELF_DELETE_STOP_AFTER_MS);
+  };
+  const res = await call();
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), SUCCESS);
+  assert.equal(deletes, 1);
+  assert.ok(fake.table.get(TABLE, keys.bookUserPk(READER), "PROFILE"), "kept for the repeat");
+  assert.match(String(followUps()[0]?.errorMessage), /time limit was reached/);
+
+  fake.table.onCommand = null;
+  assert.equal((await call()).status, 200);
+  assert.deepEqual(readerRows(), []);
+  assert.deepEqual(followUps(), []);
+});
+
 test("a call that hangs cannot hold the reply past the function's limit", async () => {
   const { eraseAfterSelfDelete, SELF_DELETE_REPLY_AFTER_MS, SELF_DELETE_STOP_AFTER_MS } = await import(
     "@/app/app/api/book/_lib/self-delete-erasure"

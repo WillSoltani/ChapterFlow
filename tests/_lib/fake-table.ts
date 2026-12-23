@@ -1,8 +1,9 @@
 /**
  * A small in-memory DynamoDB for tests that need real rows rather than canned
  * replies: Get, Put, Query (partition key, optional `begins_with`, optional
- * `userId = :userId` filter, paging), BatchWrite deletes, conditional Delete and
- * the two Updates the account deletion sends. Anything else throws, so a test can
+ * `userId = :userId` filter, paging), BatchWrite deletes, conditional Delete,
+ * TransactWrite with the conditions the scenario writes use, and the two Updates
+ * the account deletion sends. Anything else throws, so a test can
  * never pass because a call was silently ignored.
  */
 export type Row = Record<string, unknown> & { PK: string; SK: string };
@@ -36,6 +37,19 @@ export class FakeTable {
   /** Every row whose key or value mentions `text`. */
   mentioning(text: string): Row[] {
     return [...this.rows.values()].filter((row) => JSON.stringify(row).includes(text));
+  }
+
+  private holds(condition: unknown, row: Row | undefined): boolean {
+    switch (condition) {
+      case undefined:
+        return true;
+      case "attribute_exists(PK)":
+        return row !== undefined;
+      case "attribute_not_exists(#status) OR #status <> :deletedStatus":
+        return row?.status !== "deleted";
+      default:
+        throw new Error(`unexpected condition ${String(condition)}`);
+    }
   }
 
   async send(command: FakeCommand): Promise<Record<string, unknown>> {
@@ -97,6 +111,33 @@ export class FakeTable {
           }
         }
         this.rows.delete(id);
+        return {};
+      }
+      case "TransactWriteCommand": {
+        const items = input.TransactItems as Record<string, Record<string, unknown>>[];
+        const entries = items.map((item) => {
+          const [kind, entry] = Object.entries(item)[0]!;
+          const key = (kind === "Put" ? entry.Item : entry.Key) as Key;
+          return { kind, entry, id: this.id(entry.TableName, key) };
+        });
+        // DynamoDB refuses two operations on one row in the same transaction.
+        if (new Set(entries.map(({ id }) => id)).size !== entries.length) {
+          throw new Error("transaction touches a row twice");
+        }
+        const reasons = entries.map(({ entry, id }) => ({
+          Code: this.holds(entry.ConditionExpression, this.rows.get(id)) ? "None" : "ConditionalCheckFailed",
+        }));
+        if (reasons.some(({ Code }) => Code !== "None")) {
+          throw Object.assign(new Error("Transaction cancelled"), {
+            name: "TransactionCanceledException",
+            CancellationReasons: reasons,
+          });
+        }
+        for (const { kind, entry, id } of entries) {
+          if (kind === "Put") this.rows.set(id, entry.Item as Row);
+          else if (kind === "Delete") this.rows.delete(id);
+          else if (kind !== "ConditionCheck") throw new Error(`unexpected transaction entry ${kind}`);
+        }
         return {};
       }
       case "UpdateCommand": {

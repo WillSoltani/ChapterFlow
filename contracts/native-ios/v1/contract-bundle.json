@@ -8819,7 +8819,7 @@
           {
             "path": "app/app/api/book/me/books/[bookId]/chapters/[chapterNumber]/scenarios/route.ts",
             "role": "route",
-            "sourceSha256": "1f2b964e0e3c37ad1f1792ffb5749ca9efae7658d58e3c51861d01f1dfaa343a"
+            "sourceSha256": "31c8d91985c66bdbf236d12ce5b8892ae5e18559575c59fd7147093125f03663"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -8844,7 +8844,7 @@
           {
             "path": "app/app/api/book/_lib/scenario-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "163cae528fc45ed71cc3a04401f72a886b331999dcc82d4e31dc9ce4b8fd3f3a"
+            "sourceSha256": "6d5f805e6ac4b6b123f8f95ea99d7602f8410ce5acb5056599194409a651a884"
           },
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",
@@ -18522,7 +18522,7 @@
           {
             "path": "app/app/api/book/me/books/[bookId]/chapters/[chapterNumber]/scenarios/route.ts",
             "role": "route",
-            "sourceSha256": "1f2b964e0e3c37ad1f1792ffb5749ca9efae7658d58e3c51861d01f1dfaa343a"
+            "sourceSha256": "31c8d91985c66bdbf236d12ce5b8892ae5e18559575c59fd7147093125f03663"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
@@ -18537,7 +18537,7 @@
           {
             "path": "app/app/api/book/_lib/scenario-repo.ts",
             "role": "response_builder",
-            "sourceSha256": "163cae528fc45ed71cc3a04401f72a886b331999dcc82d4e31dc9ce4b8fd3f3a"
+            "sourceSha256": "6d5f805e6ac4b6b123f8f95ea99d7602f8410ce5acb5056599194409a651a884"
           },
           {
             "path": "app/app/api/book/_lib/book-metrics-repo.ts",

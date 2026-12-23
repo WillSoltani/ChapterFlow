@@ -71,12 +71,13 @@ The reply is `{ success, redirectTo }` in every case after step 1: the account i
 | A Stripe event arrives during or after | It is acknowledged and writes nothing (`stripe-deleted-account.ts`). Refunds and disputes are still recorded as billing events. This holds only for an account whose data is erased: one that an admin closed with the lifecycle action still follows its subscription. |
 | An App Store notification arrives during or after | Its transaction requires that the account status is not `deleted`, and the map that leads to the user is gone. |
 | The reminder job runs during or after | It asks for the account status before its first write for each reader and skips a deleted one. |
+| A scenario is submitted or approved during or after | Everything the submission or decision writes is one transaction that requires that the account status is not `deleted` (a rejection requires only that the submission still exists), so nothing is published or queued after the erasure looked for it. |
 | A late write lands in the erased partition | The erasure ends with one more pass over the partition, and a status row stays for 24 hours so late requests are still refused. |
 
 ## Admin tooling
 
 - **View** current status + history in the user-detail drawer (`UsersClient.tsx`); `GET admin/users/[userId]` now returns `accountStatus`, `accountStatusChangedAt`, `accountStatusHistory`.
-- **Lifecycle actions** — `POST admin/users/[userId]/account-status` `{ action: "reactivate" | "deactivate" | "delete", reason? }`. Pure status transitions (no Stripe/data side effects); records `changedBy: admin:<id>`.
+- **Lifecycle actions** — `POST admin/users/[userId]/account-status` `{ action: "reactivate" | "deactivate" | "delete", reason? }`. These change the status row only and record `changedBy: admin:<id>`. Unlike the reader's own delete, this `delete` closes the account without erasing data or touching Stripe; run the erasure below to remove the data.
 - **Repeat an erasure** — `POST admin/users/[userId]/erase` `{ confirm: "ERASE" }`. **Irreversible.** The Ops dashboard offers it on every `account_erase` row; a complete run removes the row.
 
 ## Complete erasure
@@ -125,4 +126,4 @@ The app code works without these, but the alerting + erasure aren't fully live u
 
 - **Deactivated** users self-reactivate by signing in.
 - **Deleted** users cannot be recovered: their data is erased. The admin `reactivate` action only changes the status row; it is useful for accounts an admin closed with the lifecycle action, which erases nothing. While such an account is closed its plan still changes with its Stripe subscription, so a reactivated account has the plan it pays for.
-- Accounts deleted before deletion erased data still hold it. The admin erase removes it.
+- A closed account whose data has not been erased, for example one closed with the lifecycle action, keeps its data until the admin erase is run for it.

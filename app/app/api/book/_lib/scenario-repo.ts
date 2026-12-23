@@ -1,15 +1,17 @@
 // This module was split out of repo.ts (WS3-004). Code moved verbatim.
 
 import {
-  DeleteCommand,
   GetCommand,
-  PutCommand,
   QueryCommand,
+  TransactWriteCommand,
+  type TransactWriteCommandInput,
   UpdateCommand,
 } from "@aws-sdk/lib-dynamodb";
 import { ConditionalCheckFailedException } from "@aws-sdk/client-dynamodb";
 import { ddbDoc } from "@/app/app/api/_lib/aws";
+import { BookApiError, transactionCancellationReasons } from "./errors";
 import {
+  accountStatusSk,
   approvedScenarioPk,
   approvedScenarioSk,
   bookUserPk,
@@ -35,21 +37,184 @@ function parseScenarioScope(value: unknown): "work" | "school" | "personal" {
   return "personal";
 }
 
-export async function putUserScenarioSubmission(
-  tableName: string,
-  item: BookUserScenarioSubmissionItem
-): Promise<void> {
-  await ddbDoc.send(
-    new PutCommand({
+type TransactItems = NonNullable<TransactWriteCommandInput["TransactItems"]>;
+
+const SCENARIO_WRITE_ATTEMPTS = 3;
+
+/**
+ * The gate every write that publishes or queues a scenario carries. Erasing an
+ * account marks it deleted before it looks for the reader's scenarios, so a
+ * write either lands before that and is found, or is refused here. A check
+ * before the write would leave a gap for a request that is already running.
+ */
+function accountNotDeleted(tableName: string, userId: string): TransactItems[number] {
+  return {
+    ConditionCheck: {
       TableName: tableName,
-      Item: {
-        PK: bookUserPk(item.userId),
-        SK: scenarioSubmissionSk(item.bookId, item.chapterNumber, item.submissionId),
-        entity: "BOOK_USER_SCENARIO_SUBMISSION",
-        ...item,
+      Key: { PK: bookUserPk(userId), SK: accountStatusSk() },
+      ConditionExpression: "attribute_not_exists(#status) OR #status <> :deletedStatus",
+      ExpressionAttributeNames: { "#status": "status" },
+      ExpressionAttributeValues: { ":deletedStatus": "deleted" },
+    },
+  };
+}
+
+/**
+ * Write all items or none. Returns the index of the first refused condition, or
+ * null when the write landed. A conflict with a concurrent write has written
+ * nothing and is tried again.
+ */
+async function writeTogether(items: TransactItems): Promise<number | null> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      await ddbDoc.send(new TransactWriteCommand({ TransactItems: items }));
+      return null;
+    } catch (error: unknown) {
+      const reasons = transactionCancellationReasons(error);
+      const refused = reasons?.findIndex((r) => r.Code === "ConditionalCheckFailed") ?? -1;
+      if (refused >= 0) return refused;
+      if (reasons === null || attempt === SCENARIO_WRITE_ATTEMPTS) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 25 * attempt));
+    }
+  }
+}
+
+function submissionRow(item: BookUserScenarioSubmissionItem) {
+  return {
+    PK: bookUserPk(item.userId),
+    SK: scenarioSubmissionSk(item.bookId, item.chapterNumber, item.submissionId),
+    entity: "BOOK_USER_SCENARIO_SUBMISSION",
+    ...item,
+  };
+}
+
+function lookupRow(item: BookScenarioLookupItem) {
+  return {
+    PK: scenarioLookupPk(item.submissionId),
+    SK: scenarioLookupSk(),
+    entity: "BOOK_SCENARIO_LOOKUP",
+    ...item,
+  };
+}
+
+function approvedRow(item: BookApprovedScenarioItem) {
+  return {
+    PK: approvedScenarioPk(item.bookId, item.chapterNumber),
+    SK: approvedScenarioSk(item.approvedAt, item.submissionId),
+    entity: "BOOK_SCENARIO_APPROVED",
+    ...item,
+  };
+}
+
+/**
+ * Store a new submission with its lookup row and, by outcome, its published copy
+ * or its place in the review queue. Refused for a deleted account.
+ */
+export async function saveNewScenario(
+  tableName: string,
+  rows: {
+    submission: BookUserScenarioSubmissionItem;
+    lookup: BookScenarioLookupItem;
+    approved?: BookApprovedScenarioItem;
+    moderation?: BookScenarioModerationItem;
+  }
+): Promise<void> {
+  const items: TransactItems = [
+    accountNotDeleted(tableName, rows.submission.userId),
+    { Put: { TableName: tableName, Item: submissionRow(rows.submission) } },
+    { Put: { TableName: tableName, Item: lookupRow(rows.lookup) } },
+  ];
+  if (rows.approved) items.push({ Put: { TableName: tableName, Item: approvedRow(rows.approved) } });
+  if (rows.moderation) {
+    items.push({
+      Put: {
+        TableName: tableName,
+        Item: {
+          PK: scenarioModerationPk("PENDING"),
+          SK: scenarioModerationSk(rows.moderation.queuedAt, rows.moderation.submissionId),
+          entity: "BOOK_SCENARIO_MODERATION_QUEUE",
+          ...rows.moderation,
+        },
       },
-    })
-  );
+    });
+  }
+  if ((await writeTogether(items)) !== null) {
+    throw new BookApiError(
+      403,
+      "account_deleted",
+      "This account has been deleted and is no longer accessible."
+    );
+  }
+}
+
+/**
+ * Store an admin's decision on a submission: the submission and its lookup row,
+ * the published copy added or removed, and the review-queue row removed.
+ *
+ * Both rows must still exist, so a decision can never bring back a submission
+ * that was erased meanwhile ("not_found"). Publishing also needs an account that
+ * is not deleted ("account_deleted"); a rejection does not, so a published
+ * scenario can always be taken down.
+ */
+export async function saveScenarioReview(
+  tableName: string,
+  rows: {
+    submission: BookUserScenarioSubmissionItem;
+    lookup: BookScenarioLookupItem;
+    /** The queue position of a submission that was waiting for review. */
+    queuedAt?: string | undefined;
+    publish?: BookApprovedScenarioItem | undefined;
+    /** `approvedAt` of the published copy to take down. */
+    unpublishApprovedAt?: string | undefined;
+  }
+): Promise<"saved" | "not_found" | "account_deleted"> {
+  const { submission, lookup } = rows;
+  const items: TransactItems = [
+    {
+      Put: {
+        TableName: tableName,
+        Item: submissionRow(submission),
+        ConditionExpression: "attribute_exists(PK)",
+      },
+    },
+    {
+      Put: {
+        TableName: tableName,
+        Item: lookupRow(lookup),
+        ConditionExpression: "attribute_exists(PK)",
+      },
+    },
+  ];
+  if (rows.publish) {
+    items.push(accountNotDeleted(tableName, submission.userId), {
+      Put: { TableName: tableName, Item: approvedRow(rows.publish) },
+    });
+  }
+  if (rows.unpublishApprovedAt) {
+    items.push({
+      Delete: {
+        TableName: tableName,
+        Key: {
+          PK: approvedScenarioPk(submission.bookId, submission.chapterNumber),
+          SK: approvedScenarioSk(rows.unpublishApprovedAt, submission.submissionId),
+        },
+      },
+    });
+  }
+  if (rows.queuedAt) {
+    items.push({
+      Delete: {
+        TableName: tableName,
+        Key: {
+          PK: scenarioModerationPk("PENDING"),
+          SK: scenarioModerationSk(rows.queuedAt, submission.submissionId),
+        },
+      },
+    });
+  }
+  const refused = await writeTogether(items);
+  if (refused === null) return "saved";
+  return refused < 2 ? "not_found" : "account_deleted";
 }
 
 export async function getUserScenarioSubmission(
@@ -154,23 +319,6 @@ export async function listUserScenarioSubmissions(
   return items.filter((item): item is BookUserScenarioSubmissionItem => item !== null);
 }
 
-export async function putScenarioLookup(
-  tableName: string,
-  item: BookScenarioLookupItem
-): Promise<void> {
-  await ddbDoc.send(
-    new PutCommand({
-      TableName: tableName,
-      Item: {
-        PK: scenarioLookupPk(item.submissionId),
-        SK: scenarioLookupSk(),
-        entity: "BOOK_SCENARIO_LOOKUP",
-        ...item,
-      },
-    })
-  );
-}
-
 export async function getScenarioLookup(
   tableName: string,
   submissionId: string
@@ -207,39 +355,6 @@ export async function getScenarioLookup(
     approvedAt: readStr(item.approvedAt),
     updatedAt: readStr(item.updatedAt) || "",
   };
-}
-
-export async function putScenarioModerationItem(
-  tableName: string,
-  item: BookScenarioModerationItem
-): Promise<void> {
-  await ddbDoc.send(
-    new PutCommand({
-      TableName: tableName,
-      Item: {
-        PK: scenarioModerationPk("PENDING"),
-        SK: scenarioModerationSk(item.queuedAt, item.submissionId),
-        entity: "BOOK_SCENARIO_MODERATION_QUEUE",
-        ...item,
-      },
-    })
-  );
-}
-
-export async function deleteScenarioModerationItem(
-  tableName: string,
-  submissionId: string,
-  queuedAt: string
-): Promise<void> {
-  await ddbDoc.send(
-    new DeleteCommand({
-      TableName: tableName,
-      Key: {
-        PK: scenarioModerationPk("PENDING"),
-        SK: scenarioModerationSk(queuedAt, submissionId),
-      },
-    })
-  );
 }
 
 export async function listPendingScenarioModerationItems(
@@ -287,41 +402,6 @@ export async function listPendingScenarioModerationItems(
     } satisfies BookScenarioModerationItem;
   });
   return items.filter((item): item is BookScenarioModerationItem => item !== null);
-}
-
-export async function putApprovedScenario(
-  tableName: string,
-  item: BookApprovedScenarioItem
-): Promise<void> {
-  await ddbDoc.send(
-    new PutCommand({
-      TableName: tableName,
-      Item: {
-        PK: approvedScenarioPk(item.bookId, item.chapterNumber),
-        SK: approvedScenarioSk(item.approvedAt, item.submissionId),
-        entity: "BOOK_SCENARIO_APPROVED",
-        ...item,
-      },
-    })
-  );
-}
-
-export async function deleteApprovedScenario(
-  tableName: string,
-  bookId: string,
-  chapterNumber: number,
-  approvedAt: string,
-  submissionId: string
-): Promise<void> {
-  await ddbDoc.send(
-    new DeleteCommand({
-      TableName: tableName,
-      Key: {
-        PK: approvedScenarioPk(bookId, chapterNumber),
-        SK: approvedScenarioSk(approvedAt, submissionId),
-      },
-    })
-  );
 }
 
 export async function listApprovedScenariosForChapter(
