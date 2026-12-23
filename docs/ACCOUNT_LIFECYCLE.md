@@ -84,7 +84,7 @@ The reply is `{ success, redirectTo }` in every case after step 1: the account i
 `eraseUserData` (`account-erasure.ts`) serves both self-service deletion and the admin tool:
 
 1. Rows outside the user's partition, found through rows inside it: quiz attempts, pair invites, risk events, referral code, Apple transaction map, published scenarios with their lookup and moderation-queue rows, the partner's half of an active reading pair.
-2. Stripe customer object and its reverse map.
+2. Stripe customer object, its reverse map and the marks of trial-ending emails sent to it.
 3. The user's partition `BOOKUSER#<userId>`, but only when everything in 1 and 2 is gone. Otherwise the rows that lead to the remainder stay for a repeat; everything else is still deleted.
 4. The analytics partition `USER#<userId>` (snapshot and events).
 5. Spoken-name greeting clips in the content bucket (`book-content/audio-segments/names/<userId>-<timeOfDay>.…mp3`; `erasure-greeting-audio.ts`). The bucket is versioned, so every stored version and delete marker is deleted by version id. Both server roles hold the delete and list-versions rights this needs, limited to that prefix.
@@ -92,7 +92,7 @@ The reply is `{ success, redirectTo }` in every case after step 1: the account i
 
 A failed step never stops the others. It marks the result `partial` and adds a line to `residualWarnings` that names the error only, never the user id or a clip name. A permanent record is written to `BOOKERASURE#LOG`, outside the user's partition and without a plaintext identifier.
 
-**What stays, on purpose:** billing events (tax), moderation reports for and against the user (365 days), the erasure log, gift and license code rows, audit rows of admin plan changes, requests from the public book-request form, the email suppression list, other users' own rows that hold the opaque user id (blocks, notifications, pair history), and operational failures (18 months). Database backups age out after 35 days. Periods: [DATA-RETENTION.md](./DATA-RETENTION.md).
+**What stays, on purpose:** billing events (tax), moderation reports for and against the user (365 days), the erasure log, gift and license code rows, audit rows of admin plan changes with the reason the admin typed, requests from the public book-request form, the email suppression list, other users' own rows that hold the opaque user id (blocks, notifications, pair history), and operational failures (18 months). Some rows with a short life expire by themselves: the account status row (24 hours), the marker that an admin's bulk notice was sent (2 days), the daily reader marker (8 days) and cached Ask answers, which hold the question but no user id (30 days). Database backups age out after 35 days. Periods: [DATA-RETENTION.md](./DATA-RETENTION.md).
 
 **Known residual:** risk events and referral codes written before their reverse pointers existed cannot be found and are not deleted.
 

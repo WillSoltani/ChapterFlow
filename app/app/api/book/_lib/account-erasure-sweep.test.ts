@@ -177,6 +177,9 @@ function seedAccount() {
   userRow("PROFILE", { displayName: "Ada" });
   userRow(keys.entitlementSk(), { plan: "PRO", stripeCustomerId: CUSTOMER });
   put({ PK: MAP_PK, SK: keys.stripeCustomerSk(), userId: READER });
+  for (const trialEnd of [1_790_000_000, 1_795_000_000]) {
+    put({ PK: keys.trialEndingEmailPk(CUSTOMER), SK: keys.trialEndingEmailSk(trialEnd), customerId: CUSTOMER });
+  }
 
   userRow(keys.quizStateSk("book#with-hash", 3));
   put({ PK: keys.quizAttemptPk(READER, "book#with-hash", 3), SK: "ATTEMPT#1", userId: READER });
@@ -222,10 +225,9 @@ function seedKeptRecords() {
   put({ PK: keys.billingEventPk(), SK: "2026-11-01#refund", userId: READER, amountCents: 500 });
 }
 
-/** What still names the reader, apart from the tombstone and the kept records. */
+/** What still names the reader or their Stripe customer, apart from the tombstone and the kept records. */
 function leftovers() {
-  return fake.table
-    .mentioning(READER)
+  return [...new Set([...fake.table.mentioning(READER), ...fake.table.mentioning(CUSTOMER)])]
     .filter((row) => row.SK !== keys.accountStatusSk())
     .filter((row) => !row.PK.startsWith("BOOKMODERATION#") && row.PK !== keys.billingEventPk())
     .map((row) => `${row.PK} | ${row.SK}`);
@@ -285,6 +287,7 @@ const OUTSIDE_TARGETS: [string, (pk: string) => boolean][] = [
   ["a scenario in the moderation queue", (pk) => pk === keys.scenarioModerationPk("PENDING")],
   ["a scenario lookup", (pk) => pk.startsWith("BOOKSCENARIO#LOOKUP#")],
   ["a quiz attempt", (pk) => pk.startsWith("QUIZATTEMPT#")],
+  ["the mark of a trial email", (pk) => pk === keys.trialEndingEmailPk(CUSTOMER)],
   ["a purchase map", (pk) => pk.startsWith("APPLETXN#") || pk.includes("APPLE")],
 ];
 for (const [name, matches] of OUTSIDE_TARGETS) {
@@ -315,6 +318,8 @@ test("a Stripe failure keeps only the rows that lead to the customer, and a repe
   assert.equal(first.partial, true);
   assert.deepEqual(leftovers().sort(), [
     `${MAP_PK} | ${keys.stripeCustomerSk()}`,
+    `${keys.trialEndingEmailPk(CUSTOMER)} | ${keys.trialEndingEmailSk(1_790_000_000)}`,
+    `${keys.trialEndingEmailPk(CUSTOMER)} | ${keys.trialEndingEmailSk(1_795_000_000)}`,
     `${keys.bookUserPk(READER)} | ${keys.entitlementSk()}`,
   ].sort());
 

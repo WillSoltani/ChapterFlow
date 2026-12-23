@@ -708,6 +708,20 @@ test("the deletion copy says what is deleted at once, what stays and for how lon
   );
   assertBlock(privacy, [/deletion took place/i, /one-way code/i], "the hashed erasure log stays");
   assertBlock(privacy, [/backups/i, /up to 35 days/i], "database backups age out");
+  assertBlock(privacy, [/^Notes of plan changes/, /account identifier/i, /the change and the reason for it/i], "manual plan changes");
+  assertBlock(
+    privacy,
+    [/account is closed, for 24 hours/i, /daily readers/i, /up to 8 days/i, /Ask the Book/, /without your account identifier/i, /up to 30 days/i],
+    "short-lived technical records",
+  );
+
+  // The data-rights page says that section 6 gives a period for every record that stays.
+  const intro = privacy.findIndex((block) => /^These records stay after a deletion/.test(block));
+  const outro = privacy.findIndex((block) => /^Stripe and Apple keep their own records/.test(block));
+  assert.ok(intro >= 0 && outro > intro + 5, "the list of records that stay was not found");
+  for (const record of privacy.slice(intro + 1, outro)) {
+    assert.match(record, /no fixed end date|\bup to \d+ (days|months)|\bfor as long as\b/i, `no period given: ${record}`);
+  }
 
   // No text may still say that data is kept until somebody asks by email.
   const texts: [string, string][] = [

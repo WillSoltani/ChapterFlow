@@ -162,9 +162,12 @@ export default function PrivacyPolicyPage() {
             <li>Safety reports, those you filed and those about you, as evidence of abuse, for up to 365 days.</li>
             <li>Operational records of failed payment or deletion steps, so we can correct them, for up to 18 months, and server logs for about one month.</li>
             <li>A record that the deletion took place. It holds a one-way code instead of your account identifier and has no fixed end date.</li>
-            <li>Gift and license codes you bought or used, so a code can&apos;t be used twice, and entries that belong to other readers&apos; accounts, such as a block they placed or a notification they received. These hold only your account identifier, which no longer leads to an account.</li>
-            <li>Notes of plan changes our team made to your account by hand, which hold only your account identifier, and book requests you sent through our public form, with the email address you gave. They have no fixed end date.</li>
-            <li>If email to you bounced or was reported as spam, your address on our do-not-send list, so we don&apos;t write to it again.</li>
+            <li>Gift and license codes you bought or used, so a code can&apos;t be used twice. They hold your account identifier, which no longer leads to an account, and have no fixed end date.</li>
+            <li>Entries that belong to other readers&apos; accounts, such as a block they placed or a notification they received. They hold your account identifier and stay for as long as those accounts keep them.</li>
+            <li>Notes of plan changes our team made to your account by hand: your account identifier, the change and the reason for it. They have no fixed end date.</li>
+            <li>Book requests you sent through our public form, with the email address you gave. They have no fixed end date.</li>
+            <li>If email to you bounced or was reported as spam, your address on our do-not-send list, so we don&apos;t write to it again. It has no fixed end date.</li>
+            <li>Technical records that expire by themselves: a marker that your account is closed, for 24 hours; markers with your account identifier that count a book&apos;s daily readers or prevent a notice from being sent twice, for up to 8 days; and questions you asked in Ask the Book, stored with their answers but without your account identifier, for up to 30 days. Their removal can take a few days longer.</li>
             <li>Automatic database backups, which expire after up to 35 days.</li>
           </ul>
           <p>

@@ -20,6 +20,7 @@ import {
   quizAttemptPkFromQuizStateSk,
   stripeCustomerPk,
   stripeCustomerSk,
+  trialEndingEmailPk,
   pairInvitePk,
   pairInviteSk,
   erasureLogPk,
@@ -333,8 +334,9 @@ async function sweepUserRecords(ctx: SweepContext): Promise<SweepOutcome> {
       retainedSks.add(entitlementSk());
       problems.push("The Stripe customer could not be deleted — see ops failures.");
     } else {
-      await removeOutside("Stripe-customer map", () => [
+      await removeOutside("Stripe-customer", async () => [
         { PK: stripeCustomerPk(stripeCustomerId), SK: stripeCustomerSk() },
+        ...asKeys(await queryAllItems(tableName, trialEndingEmailPk(stripeCustomerId))),
       ]);
     }
   }
@@ -373,7 +375,8 @@ async function sweepUserRecords(ctx: SweepContext): Promise<SweepOutcome> {
  * partition and every record it leads to (quiz attempts, scenarios including the
  * published ones, risk/referral/invite/purchase records), their analytics
  * partition, every stored version of their spoken-name greeting clips in the
- * content bucket, the Stripe customer (and reverse map), and the Cognito user.
+ * content bucket, the Stripe customer (with its reverse map and trial-email
+ * marks), and the Cognito user.
  * Irreversible.
  *
  * REPEATABLE. Every step can run again, and `sweepUserRecords` never deletes a
