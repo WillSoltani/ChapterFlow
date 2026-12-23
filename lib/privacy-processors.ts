@@ -94,9 +94,11 @@ export const PRIVACY_PROCESSORS: readonly PrivacyProcessor[] = [
     id: "elevenlabs",
     pageNames: ["ElevenLabs"],
     role: "Text-to-speech for audio narration",
-    // audio/route.ts sends narration text and getUserGreetingScript(userName, …)
-    // ("Good morning, <display name>.") to api.elevenlabs.io.
-    dataSent: "Narration text and, for the personal greeting, your display name",
+    // audio/route.ts sends narration text to api.elevenlabs.io. The stitched
+    // stream the website plays also sends getUserGreetingScript(userName, …)
+    // ("Good morning, <display name>."); ?mode=plan, which the iOS app plays,
+    // carries no name.
+    dataSent: "Narration text and, for the personal greeting on the website, your display name",
     condition: "Only when you play audio narration",
     surfaces: ["server"],
     evidence: "code",

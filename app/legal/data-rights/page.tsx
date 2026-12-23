@@ -42,10 +42,10 @@ export default function DataRightsPage() {
           <p>
             Download your data anytime from Settings in JSON, CSV, or Markdown format. The export includes your
             profile, settings, entitlement, reading progress and history, completed chapters, quiz and badge
-            records, saved books, and Insight Points. Any usage analytics and approximate-location telemetry we
-            hold for you (collected while &quot;Share Usage Analytics&quot; is enabled) are included too: the JSON and
-            Markdown exports contain your analytics snapshot (approximate location and device) and your most recent
-            activity. For your complete event history beyond the most recent 200 events, email{" "}
+            records, saved books, and Insight Points. The product records described in section 1 of our Privacy Policy
+            are included too, with any usage analytics and approximate-location telemetry we hold for you (collected
+            while &quot;Share Usage Analytics&quot; is enabled): the JSON and Markdown exports contain a summary and
+            your most recent activity. For your complete event history beyond the most recent 200 events, email{" "}
             <a href={`mailto:${SUPPORT_EMAIL}`} className="underline" style={{ color: "var(--accent-cyan)" }}>{SUPPORT_EMAIL}</a>.
           </p>
         </section>

@@ -455,7 +455,76 @@ test("privacy policy states IP-derived coarse location, both geolocation provide
   // Conditional processors (OD-12, OD-15).
   assertBlock(blocks, [/Google/, /if you choose/i], "Google sign-in is conditional");
   assertBlock(blocks, [/Sentry/, /not linked to your account/i], "Sentry crash reports not linked to the account");
-  assertBlock(blocks, [/ElevenLabs/, /display name/i], "ElevenLabs receives the greeting name");
+  assertBlock(
+    blocks,
+    [/^ElevenLabs:/, /On our website, a short greeting containing your display name/, /iOS app doesn.t send your name/],
+    "ElevenLabs receives the greeting name from the website only",
+  );
+});
+
+/**
+ * Everything the server writes to the analytics table, by the function that
+ * writes it, and the words that disclose it. "optional" writes happen only under
+ * Share Usage Analytics; every other one happens without asking it.
+ */
+const ANALYTICS_WRITERS: Record<string, "optional" | RegExp> = {
+  analyticsTrackBeacon: "optional",
+  analyticsTrackReadingSession: "optional",
+  analyticsSetUserLocale: "optional",
+  analyticsTrackQuizAttempt: /quiz attempts and results/,
+  analyticsTrackQuizInteraction: /steps in the reader and in quizzes/,
+  analyticsTrackReaderFunnel: /steps in the reader and in quizzes/,
+  analyticsTrackBookCompleted: /books finished/,
+  analyticsTrackCommitment: /plans you make to apply a chapter/,
+  analyticsTrackScenario: /scenarios you submit/,
+  analyticsTrackFlowPointsTransaction: /Insight Points you earn or spend/,
+  analyticsTrackReferral: /referrals/,
+  analyticsTrackOnboarding: /your email address and the goals, interests and books you choose/,
+  analyticsTrackBadge: /badges/,
+  analyticsTrackSubscription: /subscription changes/,
+  analyticsTrackLicenseAttempt: /license codes you try to redeem/,
+};
+
+test("the privacy policy names what is recorded with the account without the optional analytics setting", async () => {
+  const writers = new Set<string>();
+  for (const file of listSourceFiles()) {
+    if (file.endsWith("_lib/analytics-repo.ts")) continue;
+    for (const [, name] of readFileSync(join(ROOT, file), "utf8").matchAll(/\b(analytics(?:Track|Set)\w+)\(/g)) {
+      writers.add(name!);
+    }
+  }
+  assert.deepEqual([...writers].sort(), Object.keys(ANALYTICS_WRITERS).sort(), "classify every analytics writer the code calls");
+
+  const blocks = toBlocks(await renderPage("app/legal/privacy/page.tsx"));
+  const disclosed = Object.values(ANALYTICS_WRITERS).filter((entry): entry is RegExp => entry !== "optional");
+  assertBlock(blocks, [/^Product records:/, /iOS app/, /with your account/, /whether or not Share Usage Analytics is on/, ...disclosed], "product records");
+  const optional = assertBlock(blocks, [/^Optional analytics data:/, /off by default/i, /reading sessions/], "optional analytics");
+  assert.doesNotMatch(optional, /quiz|badges|Insight Points/i, "the setting does not control these");
+  assertBlock(blocks, [/^Usage analytics:/, /product records/i, /not part of this setting/], "the setting's own description");
+});
+
+test("the privacy policy says how announcement recipients are chosen and reached", async () => {
+  const blocks = toBlocks(await renderPage("app/legal/privacy/page.tsx"));
+  assertBlock(
+    blocks,
+    [
+      /who gets an announcement/,
+      /plan, reading activity, or the country/,
+      /push notification only if you turned promotional notifications on/,
+      /by email only if email is on/,
+      /in the app unless in-app notifications are off/,
+      /third-party advertising/,
+    ],
+    "announcements",
+  );
+  // The facts behind it: an announcement is sent as promotional, and only the
+  // push channel asks for the promotional opt-in.
+  const source = (path: string) => readFileSync(join(ROOT, path), "utf8");
+  assert.match(source("app/app/api/book/admin/segments/[segmentId]/notify/route.ts"), /promotional: true/);
+  const channels = source("app/app/api/book/_lib/notifications-repo.ts");
+  assert.match(channels, /channels\?\.inApp !== false/);
+  assert.match(channels, /channels\?\.email === true/);
+  assert.match(source("app/app/api/book/_lib/push-fanout-core.ts"), /promotional === true && !input\.prefs\.marketingPushOptIn/);
 });
 
 // --- N ------------------------------------------------------------------------
