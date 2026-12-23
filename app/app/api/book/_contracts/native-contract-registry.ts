@@ -2677,7 +2677,7 @@ nativeContractOperationDefinitions.push(
       kind: "response_mismatch",
       reason: "Backend returns text/event-stream SSE tokens while the native API client decodes one JSON BookAskResponse.",
       evidence: [
-        "app/app/api/book/books/[bookId]/ask/route.ts:429-436 returns text/event-stream",
+        "app/app/api/book/books/[bookId]/ask/route.ts:416-423 returns text/event-stream",
         "Packages/AIFeature/Sources/AIFeature/Repository/LiveAIRepository.swift:24 decodes BookAskResponse",
       ],
       candidate: {

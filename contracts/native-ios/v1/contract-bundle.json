@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "868998dffe40252b1f7c8bdfb8afe2a01211d6ec757d09e9c2eefd42bbd18d84",
+    "generatorTreeDigest": "ca0d7ce62d35241638ba83342e5d108db334c54aeca7ca3329ce0a74dfa91fca",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -1450,7 +1450,7 @@
           {
             "path": "app/app/api/book/_lib/ensure-book-started.ts",
             "role": "request_validator",
-            "sourceSha256": "d2e2876f308900a8c26f65bb672d5ed88c2d6f7e0e5ae1add800ac08a9c68cdd"
+            "sourceSha256": "98bf30d542f456633d79afe2d0095f8776da33675b1abccb8a0e72e236984cd2"
           },
           {
             "path": "app/app/api/book/_lib/ensure-book-started-core.ts",
@@ -1809,7 +1809,7 @@
           {
             "path": "app/app/api/book/_lib/ensure-book-started.ts",
             "role": "request_validator",
-            "sourceSha256": "d2e2876f308900a8c26f65bb672d5ed88c2d6f7e0e5ae1add800ac08a9c68cdd"
+            "sourceSha256": "98bf30d542f456633d79afe2d0095f8776da33675b1abccb8a0e72e236984cd2"
           },
           {
             "path": "app/app/api/book/_lib/ensure-book-started-core.ts",
@@ -9079,7 +9079,7 @@
           {
             "path": "app/app/api/book/_lib/ensure-book-started.ts",
             "role": "response_builder",
-            "sourceSha256": "d2e2876f308900a8c26f65bb672d5ed88c2d6f7e0e5ae1add800ac08a9c68cdd"
+            "sourceSha256": "98bf30d542f456633d79afe2d0095f8776da33675b1abccb8a0e72e236984cd2"
           },
           {
             "path": "app/app/api/book/_lib/ensure-book-started-core.ts",
@@ -11890,7 +11890,7 @@
         "kind": "response_mismatch",
         "reason": "Backend returns text/event-stream SSE tokens while the native API client decodes one JSON BookAskResponse.",
         "evidence": [
-          "app/app/api/book/books/[bookId]/ask/route.ts:429-436 returns text/event-stream",
+          "app/app/api/book/books/[bookId]/ask/route.ts:416-423 returns text/event-stream",
           "Packages/AIFeature/Sources/AIFeature/Repository/LiveAIRepository.swift:24 decodes BookAskResponse"
         ],
         "resolution": {
@@ -11909,7 +11909,7 @@
             {
               "path": "app/app/api/book/books/[bookId]/ask/route.ts",
               "role": "route",
-              "sourceSha256": "dff59b58cd3e9df3a041f954366069798b19263fe510d9d3e955e5eb9077e3d0"
+              "sourceSha256": "6927d5c36ed5d31fa6b420b62b5fd92e31a0a1dec83650669a86d0dd36854c93"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
@@ -15463,7 +15463,7 @@
           {
             "path": "app/app/api/book/me/entitlements/route.ts",
             "role": "route",
-            "sourceSha256": "cdfc60a6425f59e41a33e1144b042a4f5694fe2c16f7606e5885a5e2ef78c548"
+            "sourceSha256": "7f0b38c6b83d06b756b44ad26ba1edf3b66aca08bb945d720d2ad21622925437"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",
