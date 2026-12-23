@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
             <li><strong style={{ color: "var(--text-heading)" }}>Preferences:</strong> Your display settings, learning mode, reading goals, and notification preferences.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Gamification data:</strong> Insight Points balance, badge progress, streak data, and scenario submissions.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Safety records:</strong> If you block another reader, we store the block with your account. If you report someone, we store your report (the reason, any details you write, and what you reported) so a moderator can review it. Reports are kept for up to 365 days and are not deleted when the reporting account is deleted, so evidence of abuse cannot be erased by the person who filed it.</li>
-            <li><strong style={{ color: "var(--text-heading)" }}>Device information:</strong> A hashed device identifier and coarse network information used solely for abuse prevention.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Device information:</strong> A randomly generated device identifier and coarse network information, used solely for abuse prevention.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Push notifications:</strong> If you allow notifications on your iPhone, iPad or browser, we store that device&apos;s push token so we can deliver them. Promotional push notifications need a separate opt-in: we send them only if you turn that setting on.</li>
             <li>
               <strong style={{ color: "var(--text-heading)" }}>Payment information:</strong> Purchases made on our website are processed by Stripe. We store your Stripe customer ID and subscription status; your card details go to Stripe and never reach our servers.
@@ -99,7 +99,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li><strong style={{ color: "var(--text-heading)" }}>Authentication cookies:</strong> Secure, httpOnly cookies for your session tokens, plus a client-readable session expiry cookie for proactive session management.</li>
-            <li><strong style={{ color: "var(--text-heading)" }}>Device cookie:</strong> A hashed device identifier for abuse prevention.</li>
+            <li><strong style={{ color: "var(--text-heading)" }}>Device cookie:</strong> A randomly generated device identifier for abuse prevention.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Referral cookie:</strong> Tracks referral attribution when you sign up through a friend&apos;s link.</li>
             <li><strong style={{ color: "var(--text-heading)" }}>Local storage:</strong> Your reading preferences, onboarding state, reader progress, theme selection, and chapter state are stored locally on your device for performance.</li>
           </ul>

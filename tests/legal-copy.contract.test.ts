@@ -761,6 +761,12 @@ test("the four versioned pages say which version covers which accounts", async (
 
 // --- Q ------------------------------------------------------------------------
 
+test("the privacy policy describes the device identifier as the Cookie Policy does", async () => {
+  const privacy = toBlocks(await renderPage("app/legal/privacy/page.tsx"));
+  assertBlock(privacy, [/^Device information:/, /randomly generated device identifier/i, /solely for abuse prevention/i], "what is collected");
+  assertBlock(privacy, [/^Device cookie:/, /randomly generated device identifier/i, /abuse prevention/i], "the cookie holds the identifier itself");
+});
+
 test("the deletion copy says what is deleted at once, what stays and for how long", async () => {
   const privacy = toBlocks(await renderPage("app/legal/privacy/page.tsx"));
   assertBlock(
