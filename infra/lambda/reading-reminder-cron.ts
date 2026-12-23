@@ -55,6 +55,7 @@ import { processStreakAtRisk } from "./lib/streak-at-risk";
 import { processWeeklyDigest } from "./lib/weekly-digest";
 import { processWelcomeBackNudge } from "./lib/welcome-back-nudge";
 import { processCommitmentFollowup } from "./lib/commitment-followup";
+import { isAccountDeleted } from "./lib/account-status";
 import { REMINDER_CONCURRENCY, runWithConcurrency } from "./lib/concurrency";
 import { readingReminderEmail } from "./lib/email-templates/reading-reminder";
 import {
@@ -173,6 +174,8 @@ async function processReminderUser(
     const profile = rows.find((r) => r.SK === "PROFILE");
     const name = (profile?.displayName as string) ?? "Reader";
     const email = profile?.email as string | undefined;
+
+    if (await isAccountDeleted(ddb, tableName, pk)) return "skipped";
 
     // Send in-app notification.
     const notifId = crypto.randomUUID();

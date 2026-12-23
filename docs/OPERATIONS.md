@@ -79,9 +79,11 @@ policy — see [SLOS.md](./SLOS.md).
 - **App / analytics table throttling** — any throttled DynamoDB op in a 5-min
   window.
 - **`ChapterFlow/Ops → OpsFailure`** — an operational failure was recorded
-  (Stripe cancellation / customer delete, Cognito delete, or partial account
-  erasure; the `kind` dimension says which). Follow up in the admin Ops dashboard
-  (Operational failures panel) → `/app/api/book/admin/ops-failures`.
+  (Stripe cancellation / customer delete, Cognito delete, or an account erasure
+  that did not finish; the `kind` dimension says which). Follow up in the admin
+  Ops dashboard (Operational failures panel) → `/app/api/book/admin/ops-failures`.
+  An `account_erase` row's **Retry** repeats the erasure. Such a row can also be
+  there without an alarm, when the function was stopped in the middle.
 
 **Frontend stack** (`infra/lib/chapterflow-frontend-stack.ts`):
 

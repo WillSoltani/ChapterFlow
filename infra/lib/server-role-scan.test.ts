@@ -196,9 +196,10 @@ test("admin Function URL lambda carries ORIGIN_VERIFY_SECRET env + wrapper when 
   assert.equal(verifyHeader.HeaderValue, ORIGIN_SECRET);
 });
 
-// Hard erasure (admin function only) removes every stored version of a reader's
-// spoken-name greeting clips from the versioned content bucket. Only the admin
-// role may delete or list versions there, and only under the clip prefix.
+// Account erasure removes every stored version of a reader's spoken-name
+// greeting clips from the versioned content bucket. Self-service deletion runs it
+// in the public server function and an operator runs it in the admin function, so
+// both roles hold the same two statements, limited to the clip prefix.
 const CONTENT_BUCKET = "chapterflow-content-dev";
 const GREETING_PREFIX = "book-content/audio-segments/names/*";
 
@@ -222,42 +223,76 @@ function deleteOrListActions(statement: Record<string, unknown>): string[] {
   );
 }
 
-test("admin role may delete greeting clip versions and list versions under the clip prefix only", () => {
+const ERASING_ROLES = [
+  ["public server role", "LambdaRole"],
+  ["admin role", "AdminRole"],
+] as const;
+
+for (const [name, prefix] of ERASING_ROLES) {
+  test(`${name} may delete greeting clip versions and list versions under the clip prefix only`, () => {
+    const { resources } = synthFrontendTemplate();
+    const statements = statementsForRole(resources, prefix);
+
+    const deletes = statements.filter(({ Sid }) => Sid === "GreetingAudioDelete");
+    assert.equal(deletes.length, 1, `${name} holds the GreetingAudioDelete statement once`);
+    assert.deepEqual(deletes[0], {
+      Sid: "GreetingAudioDelete",
+      Effect: "Allow",
+      Action: ["s3:DeleteObject", "s3:DeleteObjectVersion"],
+      Resource: contentBucketResource(`/${GREETING_PREFIX}`),
+    });
+
+    const lists = statements.filter(({ Sid }) => Sid === "GreetingAudioListVersions");
+    assert.equal(lists.length, 1, `${name} holds the GreetingAudioListVersions statement once`);
+    assert.deepEqual(lists[0], {
+      Sid: "GreetingAudioListVersions",
+      Effect: "Allow",
+      Action: "s3:ListBucketVersions",
+      Resource: contentBucketResource(""),
+      Condition: { StringLike: { "s3:prefix": [GREETING_PREFIX] } },
+    });
+  });
+
+  test(`no other ${name} statement grants delete or list on the content bucket`, () => {
+    const { resources } = synthFrontendTemplate();
+    const others = statementsForRole(resources, prefix).filter(
+      ({ Sid }) => Sid !== "GreetingAudioDelete" && Sid !== "GreetingAudioListVersions",
+    );
+    const onContent = others.filter(touchesContentBucket);
+    assert.ok(onContent.length > 0, `the ${name} reads the content bucket`);
+    for (const statement of onContent) {
+      assert.deepEqual(deleteOrListActions(statement), [], `statement ${String(statement.Sid)}`);
+    }
+    // A wildcard action or resource would reach the bucket without naming it.
+    for (const statement of others) {
+      const s3Actions = (asList(statement.Action) as string[]).filter(
+        (action) => action === "*" || action.startsWith("s3:"),
+      );
+      if (!s3Actions.length) continue;
+      assert.ok(!s3Actions.some((action) => action.includes("*")), `statement ${String(statement.Sid)}`);
+      assert.ok(!asList(statement.Resource).includes("*"), `statement ${String(statement.Sid)}`);
+    }
+  });
+}
+
+// Everything the erasure sends to DynamoDB and Cognito, by the statement that
+// allows it for the public role. The Stripe and Apple calls need no IAM.
+test("public server role allows every table and user-pool call the account erasure makes", () => {
+  // The user-pool statement exists only when the pool is known at synth.
+  const previous = process.env.COGNITO_USER_POOL_ID;
+  process.env.COGNITO_USER_POOL_ID = "us-east-1_FIXTURE";
   const { resources } = synthFrontendTemplate();
-  const statements = statementsForRole(resources, "AdminRole");
-
-  const del = statements.find(({ Sid }) => Sid === "AdminGreetingAudioDelete");
-  assert.ok(del, "admin role is missing the AdminGreetingAudioDelete statement");
-  assert.equal(del.Effect, "Allow");
-  assert.deepEqual([...(asList(del.Action) as string[])].sort(), ["s3:DeleteObject", "s3:DeleteObjectVersion"]);
-  assert.deepEqual(asList(del.Resource), [contentBucketResource(`/${GREETING_PREFIX}`)]);
-  assert.equal(del.Condition, undefined);
-
-  const list = statements.find(({ Sid }) => Sid === "AdminGreetingAudioListVersions");
-  assert.ok(list, "admin role is missing the AdminGreetingAudioListVersions statement");
-  assert.equal(list.Effect, "Allow");
-  assert.deepEqual(asList(list.Action), ["s3:ListBucketVersions"]);
-  assert.deepEqual(asList(list.Resource), [contentBucketResource("")]);
-  assert.deepEqual(list.Condition, { StringLike: { "s3:prefix": [GREETING_PREFIX] } });
-});
-
-test("no other admin statement grants delete or list on the content bucket", () => {
-  const { resources } = synthFrontendTemplate();
-  const statements = statementsForRole(resources, "AdminRole");
-  const others = statements.filter(
-    ({ Sid }) => Sid !== "AdminGreetingAudioDelete" && Sid !== "AdminGreetingAudioListVersions",
-  );
-  for (const statement of others.filter(touchesContentBucket)) {
-    assert.deepEqual(deleteOrListActions(statement), [], `statement ${String(statement.Sid)}`);
-  }
-});
-
-test("public server role has no delete or list action on the content bucket", () => {
-  const { resources } = synthFrontendTemplate();
+  if (previous === undefined) delete process.env.COGNITO_USER_POOL_ID;
+  else process.env.COGNITO_USER_POOL_ID = previous;
   const statements = statementsForRole(resources, "LambdaRole");
-  const onContent = statements.filter(touchesContentBucket);
-  assert.ok(onContent.length > 0, "the server role reads the content bucket");
-  for (const statement of onContent) {
-    assert.deepEqual(deleteOrListActions(statement), [], `statement ${String(statement.Sid)}`);
+  const allowed = (sid: string) =>
+    asList(statements.find(({ Sid }) => Sid === sid)?.Action ?? []) as string[];
+  for (const action of ["Query", "GetItem", "PutItem", "UpdateItem", "DeleteItem", "BatchWriteItem"]) {
+    assert.ok(allowed("AppDynamoDbAccess").includes(`dynamodb:${action}`), action);
   }
+  for (const action of ["ListUsers", "AdminDeleteUser", "AdminUserGlobalSignOut"]) {
+    assert.ok(allowed("CognitoAdminUserErasure").includes(`cognito-idp:${action}`), action);
+  }
+  assert.ok(allowed("CloudWatchMetricsWrite").includes("cloudwatch:PutMetricData"));
+  assert.ok(allowed("SsmConfigAccess").includes("ssm:GetParameter"));
 });

@@ -17,6 +17,7 @@ import {
 } from "@/app/app/api/book/_lib/abuse";
 import { readClientIp } from "@/app/app/api/book/_lib/client-ip";
 import { BookApiError } from "@/app/app/api/book/_lib/errors";
+import { PRO_BENEFITS } from "@/app/app/api/book/_lib/pro-benefits";
 import {
   decideReadOnlyBookAccess,
   resolveSeededProgress,
@@ -208,11 +209,7 @@ export async function ensureUserBookStarted(params: {
             unlockedBooksCount,
             freeBookSlots,
             price: MONTHLY_PRICE_PER_MONTH,
-            benefits: [
-              "Unlock unlimited books",
-              "Keep progress synced across devices",
-              "Get access to future advanced modes",
-            ],
+            benefits: PRO_BENEFITS,
           }
         );
       }

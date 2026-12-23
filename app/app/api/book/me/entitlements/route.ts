@@ -9,6 +9,7 @@ import {
   getBookTableName,
 } from "@/app/app/api/book/_lib/env";
 import { getUserEntitlement } from "@/app/app/api/book/_lib/repo";
+import { PRO_BENEFITS } from "@/app/app/api/book/_lib/pro-benefits";
 import { PRICING_TIER_DISPLAY, type PricingTierDisplay } from "@/lib/pricing";
 
 export const runtime = "nodejs";
@@ -53,11 +54,7 @@ export async function GET(req: Request) {
       paywall: {
         price,
         pricingTiers,
-        benefits: [
-          "Unlock unlimited books",
-          "Continue progress across devices",
-          "Get advanced learning modes as they ship",
-        ],
+        benefits: PRO_BENEFITS,
       },
     });
   });

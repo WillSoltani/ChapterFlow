@@ -146,9 +146,13 @@ type World = {
   devices?: Array<Record<string, unknown>>;
   commitments?: Array<Record<string, unknown>>;
   failNotifWrite?: boolean;
+  /** The stored account status; absent means an active account. */
+  accountStatus?: string;
 };
 
 type Recorded = {
+  /** Every row written, whatever its kind. */
+  writes: number;
   notifWrites: Array<Record<string, unknown>>;
   deviceQueries: string[];
   deletes: Array<Record<string, unknown>>;
@@ -156,7 +160,7 @@ type Recorded = {
 
 function mockWorld(world: World): Recorded {
   const pk = `BOOKUSER#${world.userId}`;
-  const rec: Recorded = { notifWrites: [], deviceQueries: [], deletes: [] };
+  const rec: Recorded = { writes: 0, notifWrites: [], deviceQueries: [], deletes: [] };
   ddbMock.on(ScanCommand).resolves({
     Items: [{ PK: pk, userId: world.userId, settings: world.settings }],
   });
@@ -168,6 +172,7 @@ function mockWorld(world: World): Recorded {
     if (sk === "STREAK") return { Item: world.streak };
     if (sk === "PROFILE") return { Item: { displayName: "Ada" } };
     if (sk === "ENGAGEMENT") return { Item: { points: 5 } };
+    if (sk === "ACCOUNT_STATUS" && world.accountStatus) return { Item: { status: world.accountStatus } };
     return {};
   });
   ddbMock.on(QueryCommand).callsFake(async (input: { ExpressionAttributeValues: Record<string, string> }) => {
@@ -185,11 +190,13 @@ function mockWorld(world: World): Recorded {
     return {};
   };
   ddbMock.on(PutCommand).callsFake(async (input: { Item: Record<string, unknown> }) => {
+    rec.writes += 1;
     if (String(input.Item.SK).startsWith("NOTIF#")) return recordNotif(input.Item);
     return {};
   });
   ddbMock.on(UpdateCommand).callsFake(
     async (input: { Key: { SK: string }; ExpressionAttributeValues: Record<string, unknown> }) => {
+      rec.writes += 1;
       if (String(input.Key.SK).startsWith("NOTIF#")) {
         const v = input.ExpressionAttributeValues;
         return recordNotif({ SK: input.Key.SK, type: v[":type"], title: v[":title"], body: v[":body"] });
@@ -311,6 +318,17 @@ for (const type of NUDGE_TYPES) {
       assert.equal(apnsForType[0]?.apnsToken, IOS_DEVICE.apnsToken);
       assert.equal(apnsForType[0]?.message.title, inApp[0]?.title);
     }
+  });
+}
+
+// The run reads its list of readers first and works through it for minutes. An
+// account that is deleted meanwhile must get nothing: no row, no push, no email.
+for (const type of NUDGE_TYPES) {
+  test(`C: ${type} writes and sends nothing for an account that was deleted`, async () => {
+    const { rec, t } = await runNudge(type, { accountStatus: "deleted" });
+    assert.equal(rec.writes, 0, "no in-app row and no marker in the erased account");
+    assert.equal(t.apns.length + t.web.length, 0);
+    assert.equal(sesMock.calls().length, 0);
   });
 }
 

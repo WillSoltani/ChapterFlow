@@ -230,7 +230,7 @@ function appDynamoStatement(resources: Resources, rolePrefix: string): Record<st
   return statement;
 }
 
-test("transaction entry discovery is non-vacuous: it finds the four Apple ConditionCheck sites", () => {
+test("transaction entry discovery is non-vacuous: it finds the Apple and scenario ConditionCheck sites", () => {
   const { sites, unknownKinds } = discoverTransactEntrySites();
   const conditionChecks = sites
     .filter(({ kind }) => kind === "ConditionCheck")
@@ -241,6 +241,7 @@ test("transaction entry discovery is non-vacuous: it finds the four Apple Condit
     "app/app/api/book/_lib/apple-entitlement-write-core.ts:99",
     "app/app/api/book/_lib/apple-transaction-claim-core.ts:127",
     "app/app/api/book/_lib/apple-transaction-claim-core.ts:29",
+    "app/app/api/book/_lib/scenario-repo.ts:52",
   ]);
   // Put/Update/Delete entries exist too (flow points, pairs, moderation, ...),
   // so the scan is seeing more than the Apple cores.

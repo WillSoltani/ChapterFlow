@@ -13,6 +13,9 @@ import {
 } from "./apple-auth-core";
 import { logger } from "@/lib/logging/logger";
 
+/** Longest wait for one answer from Apple, so a hung call cannot use up the request. */
+const APPLE_REVOKE_TIMEOUT_MS = 5_000;
+
 /**
  * Resolve the four Apple key values from env/SSM (shared with B3's Apple IAP
  * config). Returns null if any is unset — the caller then skips the revoke as
@@ -84,13 +87,17 @@ export async function revokeAppleIdentityOnDelete(
   log: (event: string, fields: Record<string, unknown>) => void = defaultLog
 ): Promise<AppleRevokeOutcome> {
   try {
-    const { hasApple } = await lookupAppleIdentity(userSub);
+    // A stored token proves the Apple identity by itself. That matters for a
+    // repeat: an earlier erasure may have deleted the Cognito user already.
+    const refreshToken = await getAppleRefreshToken(tableName, userSub);
+    const hasAppleIdentity = refreshToken ? true : (await lookupAppleIdentity(userSub)).hasApple;
     const config = await resolveAppleAuthConfig();
     return await runAppleRevoke({
-      hasAppleIdentity: hasApple,
+      hasAppleIdentity,
       config,
-      getRefreshToken: () => getAppleRefreshToken(tableName, userSub),
-      fetchImpl: (url, init) => fetch(url, init),
+      getRefreshToken: async () => refreshToken,
+      fetchImpl: (url, init) =>
+        fetch(url, { ...init, signal: AbortSignal.timeout(APPLE_REVOKE_TIMEOUT_MS) }),
       now: () => Date.now(),
       log,
     });

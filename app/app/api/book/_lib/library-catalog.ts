@@ -26,6 +26,22 @@ import type { BookCatalogItem } from "./types";
 
 const LIBRARY_CATALOG_KEY = "book-content/library/catalog.json";
 
+/**
+ * Titles whose cover rights are on file. The catalog answers carry a
+ * `coverImage` for these ids only; for every other title a client draws its own
+ * cover. An id may be here only when its row in docs/legal/CONTENT-RIGHTS.md has
+ * a cleared status and names the evidence (tests/content-rights-register.test.ts).
+ */
+export const CLEARED_COVER_BOOK_IDS: readonly string[] = [];
+
+export function clearedCoverImage(
+  bookId: string,
+  coverImage: string | undefined,
+  cleared: readonly string[] = CLEARED_COVER_BOOK_IDS
+): string | undefined {
+  return cleared.includes(bookId) ? coverImage : undefined;
+}
+
 function chapterCode(number: number): string {
   return `CH.${String(Math.max(1, Math.floor(number))).padStart(2, "0")}`;
 }
@@ -73,10 +89,13 @@ function buildLibraryCatalogBook(params: {
     // the content bucket is BLOCK_ALL with no public read). Callers that don't
     // resolve an app base URL (pair-repo chapter-count map, health probe) don't
     // render covers, so coverImage is simply omitted for them.
-    coverImage:
+    // A title without cleared cover rights gets none; clients draw their own.
+    coverImage: clearedCoverImage(
+      catalog.bookId,
       extra?.coverAssetKey && appBaseUrl
         ? buildCoverUrl(appBaseUrl, extra.coverAssetKey)
-        : undefined,
+        : undefined
+    ),
     category: catalog.categories[0] ?? "General",
     categories: catalog.categories,
     difficulty: safeDifficulty(extra?.difficulty, catalog.variantFamily),

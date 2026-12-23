@@ -186,6 +186,8 @@ const stripeStub = {
   charges: {
     retrieve: async (id: string) => chargeRetrieveImpl(id),
   },
+  // Every customer in this file exists at Stripe. Deleted ones: deleted-account.test.ts.
+  customers: { retrieve: async (id: string) => ({ id }) },
 };
 
 Module._load = function patchedLoad(
@@ -223,6 +225,7 @@ Module._load = function patchedLoad(
 
   if (request === "@/app/app/api/book/_lib/repo") {
     return {
+      getAccountStatus: async () => null,
       getUserIdByStripeCustomer: async (_t: string, customerId: string) =>
         customerToUser.get(customerId) ?? null,
       claimStripeWebhookEvent: async () => claimResult,

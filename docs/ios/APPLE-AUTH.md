@@ -17,13 +17,14 @@ implemented server-side in this web repo; the iOS app only triggers them.
 ### What happens
 
 `POST /book/me/account/delete` ([route](../../app/app/api/book/me/account/delete/route.ts)),
-after committing the soft-delete and revoking Cognito sessions, calls
+after marking the account deleted and revoking Cognito sessions, calls
 [`revokeAppleIdentityOnDelete`](../../app/app/api/book/_lib/apple-auth.ts):
 
 1. Resolve the Cognito user by `sub` (a federated user's `Username` is
    `SignInWithApple_<id>`, so we look up via a `sub` filter) and check whether it
    has a linked Apple identity — via the `identities` attribute **or** the
-   `SignInWithApple_` username prefix.
+   `SignInWithApple_` username prefix. A stored Apple token proves the same, so
+   a repeat still works when an earlier attempt already deleted the Cognito user.
 2. If **no Apple identity** → skip (`apple_revoke_skip reason=no_apple_identity`).
 3. Load the stored Apple **refresh token** (see [§1.3](#13-where-the-apple-token-comes-from)).
    If none is held → skip (`reason=no_token`).
@@ -35,7 +36,7 @@ The revoke request construction and skip decisions are pure and unit-tested in
 
 ### Best-effort but observable
 
-The revoke runs **after** the authoritative soft-delete has committed and
+The revoke runs **after** the account is marked deleted and
 **never** blocks or fails the deletion. Every outcome emits a greppable
 CloudWatch marker:
 
@@ -65,8 +66,9 @@ Revoking a token requires **holding** one. This is the crux:
   [`putAppleRefreshToken`](../../app/app/api/book/_lib/apple-token-store.ts)
   (item `PK=BOOKUSER#<sub>, SK=APPLE#IDENTITY`), and deletion then revokes it.
 
-The token item lives under the user's partition, so account **erasure** already
-sweeps it away with the rest of the user's data.
+The token item lives under the user's partition, and the erasure that follows in
+the same request deletes it with the rest of the user's data. It is kept only
+while the revoke has failed, so a repeat can revoke it.
 
 ### 1.4 Env config (`APPLE_*`, shared with B3)
 

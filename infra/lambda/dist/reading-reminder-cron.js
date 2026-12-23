@@ -7524,12 +7524,12 @@ __export(reading_reminder_cron_exports, {
   runReminderCron: () => runReminderCron
 });
 module.exports = __toCommonJS(reading_reminder_cron_exports);
-var import_lib_dynamodb7 = require("@aws-sdk/lib-dynamodb");
+var import_lib_dynamodb8 = require("@aws-sdk/lib-dynamodb");
 var import_client_dynamodb = require("@aws-sdk/client-dynamodb");
 var import_client_sesv22 = require("@aws-sdk/client-sesv2");
 
 // lambda/lib/streak-at-risk.ts
-var import_lib_dynamodb2 = require("@aws-sdk/lib-dynamodb");
+var import_lib_dynamodb3 = require("@aws-sdk/lib-dynamodb");
 
 // lambda/lib/email-compliance.ts
 var import_node_crypto = __toESM(require("node:crypto"));
@@ -7728,6 +7728,19 @@ function emailChannelConsented(notifications) {
   return notifications?.channels?.email === true;
 }
 
+// lambda/lib/account-status.ts
+var import_lib_dynamodb2 = require("@aws-sdk/lib-dynamodb");
+async function isAccountDeleted(ddb2, tableName2, pk) {
+  const res = await ddb2.send(
+    new import_lib_dynamodb2.GetCommand({
+      TableName: tableName2,
+      Key: { PK: pk, SK: "ACCOUNT_STATUS" },
+      ConsistentRead: true
+    })
+  );
+  return res.Item?.status === "deleted";
+}
+
 // lambda/lib/concurrency.ts
 var REMINDER_CONCURRENCY = 8;
 async function runWithConcurrency(items, limit, task) {
@@ -7770,7 +7783,7 @@ async function processStreakAtRisk(ddb2, ses2, tableName2, config, userItems, pu
     const userId = item.PK.replace("BOOKUSER#", "");
     try {
       const streakResult = await ddb2.send(
-        new import_lib_dynamodb2.GetCommand({
+        new import_lib_dynamodb3.GetCommand({
           TableName: tableName2,
           Key: { PK: item.PK, SK: "STREAK" }
         })
@@ -7786,7 +7799,7 @@ async function processStreakAtRisk(ddb2, ses2, tableName2, config, userItems, pu
       }
       const dedupKey = `NUDGE_SENT#streak_at_risk#${today}`;
       const dedupResult = await ddb2.send(
-        new import_lib_dynamodb2.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: dedupKey } })
+        new import_lib_dynamodb3.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: dedupKey } })
       );
       if (dedupResult.Item) {
         return "skipped";
@@ -7801,12 +7814,13 @@ async function processStreakAtRisk(ddb2, ses2, tableName2, config, userItems, pu
       if (hoursRemaining > 8) {
         return "skipped";
       }
+      if (await isAccountDeleted(ddb2, tableName2, item.PK)) return "skipped";
       const notifId = crypto.randomUUID();
       const now = (/* @__PURE__ */ new Date()).toISOString();
       const title = `Your ${streak.currentStreak}-day streak is at risk`;
       const body = `You have ${hoursRemaining} hours to complete a chapter and keep your streak alive.`;
       await ddb2.send(
-        new import_lib_dynamodb2.PutCommand({
+        new import_lib_dynamodb3.PutCommand({
           TableName: tableName2,
           Item: {
             PK: item.PK,
@@ -7832,7 +7846,7 @@ async function processStreakAtRisk(ddb2, ses2, tableName2, config, userItems, pu
       if (emailChannelConsented(notifications)) {
         try {
           const profileResult = await ddb2.send(
-            new import_lib_dynamodb2.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "PROFILE" } })
+            new import_lib_dynamodb3.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "PROFILE" } })
           );
           const email = profileResult.Item?.email;
           const name = profileResult.Item?.displayName ?? "Reader";
@@ -7858,7 +7872,7 @@ async function processStreakAtRisk(ddb2, ses2, tableName2, config, userItems, pu
       }
       const ttl = Math.floor(Date.now() / 1e3) + 2 * 86400;
       await ddb2.send(
-        new import_lib_dynamodb2.PutCommand({
+        new import_lib_dynamodb3.PutCommand({
           TableName: tableName2,
           Item: { PK: item.PK, SK: dedupKey, entity: "NUDGE_DEDUP", createdAt: (/* @__PURE__ */ new Date()).toISOString(), ttl }
         })
@@ -7876,7 +7890,7 @@ async function processStreakAtRisk(ddb2, ses2, tableName2, config, userItems, pu
 }
 
 // lambda/lib/weekly-digest.ts
-var import_lib_dynamodb3 = require("@aws-sdk/lib-dynamodb");
+var import_lib_dynamodb4 = require("@aws-sdk/lib-dynamodb");
 
 // lambda/lib/email-templates/weekly-digest.ts
 function weeklyDigestEmail(params) {
@@ -7910,13 +7924,13 @@ async function processWeeklyDigest(ddb2, ses2, tableName2, config, userItems, pu
     try {
       const dedupKey = `NUDGE_SENT#weekly_digest#${weekKey}`;
       const dedupResult = await ddb2.send(
-        new import_lib_dynamodb3.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: dedupKey } })
+        new import_lib_dynamodb4.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: dedupKey } })
       );
       if (dedupResult.Item) {
         return "skipped";
       }
       const loopsResult = await ddb2.send(
-        new import_lib_dynamodb3.QueryCommand({
+        new import_lib_dynamodb4.QueryCommand({
           TableName: tableName2,
           KeyConditionExpression: "PK = :pk AND begins_with(SK, :prefix)",
           FilterExpression: "completedAt >= :weekAgo",
@@ -7929,24 +7943,25 @@ async function processWeeklyDigest(ddb2, ses2, tableName2, config, userItems, pu
       );
       const chaptersCompleted = loopsResult.Items?.length ?? 0;
       const streakResult = await ddb2.send(
-        new import_lib_dynamodb3.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "STREAK" } })
+        new import_lib_dynamodb4.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "STREAK" } })
       );
       const currentStreak = streakResult.Item?.currentStreak ?? 0;
       const engResult = await ddb2.send(
-        new import_lib_dynamodb3.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "ENGAGEMENT" } })
+        new import_lib_dynamodb4.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "ENGAGEMENT" } })
       );
       const ipBalance = engResult.Item?.points ?? 0;
       const profileResult = await ddb2.send(
-        new import_lib_dynamodb3.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "PROFILE" } })
+        new import_lib_dynamodb4.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "PROFILE" } })
       );
       const email = profileResult.Item?.email;
       const name = profileResult.Item?.displayName ?? "Reader";
+      if (await isAccountDeleted(ddb2, tableName2, item.PK)) return "skipped";
       const notifId = crypto.randomUUID();
       const now = (/* @__PURE__ */ new Date()).toISOString();
       const title = "Your week in review";
       const body = `${chaptersCompleted} chapters completed \xB7 ${currentStreak}-day streak \xB7 ${ipBalance} IP`;
       await ddb2.send(
-        new import_lib_dynamodb3.PutCommand({
+        new import_lib_dynamodb4.PutCommand({
           TableName: tableName2,
           Item: {
             PK: item.PK,
@@ -7965,7 +7980,7 @@ async function processWeeklyDigest(ddb2, ses2, tableName2, config, userItems, pu
       );
       const ttl = Math.floor(Date.now() / 1e3) + 8 * 86400;
       await ddb2.send(
-        new import_lib_dynamodb3.PutCommand({
+        new import_lib_dynamodb4.PutCommand({
           TableName: tableName2,
           Item: { PK: item.PK, SK: dedupKey, entity: "NUDGE_DEDUP", createdAt: now, ttl }
         })
@@ -8010,7 +8025,7 @@ async function processWeeklyDigest(ddb2, ses2, tableName2, config, userItems, pu
 }
 
 // lambda/lib/welcome-back-nudge.ts
-var import_lib_dynamodb4 = require("@aws-sdk/lib-dynamodb");
+var import_lib_dynamodb5 = require("@aws-sdk/lib-dynamodb");
 
 // lambda/lib/email-templates/welcome-back.ts
 function welcomeBackEmail(params) {
@@ -8039,7 +8054,7 @@ async function processWelcomeBackNudge(ddb2, ses2, tableName2, config, userItems
     const userId = item.PK.replace("BOOKUSER#", "");
     try {
       const streakResult = await ddb2.send(
-        new import_lib_dynamodb4.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "STREAK" } })
+        new import_lib_dynamodb5.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "STREAK" } })
       );
       const lastActiveDate = streakResult.Item?.lastActiveDate;
       if (!lastActiveDate) {
@@ -8053,22 +8068,23 @@ async function processWelcomeBackNudge(ddb2, ses2, tableName2, config, userItems
       }
       const dedupKey = `NUDGE_SENT#welcome_back`;
       const dedupResult = await ddb2.send(
-        new import_lib_dynamodb4.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: dedupKey } })
+        new import_lib_dynamodb5.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: dedupKey } })
       );
       if (dedupResult.Item) {
         return "skipped";
       }
       const progressResult = await ddb2.send(
-        new import_lib_dynamodb4.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "PROFILE" } })
+        new import_lib_dynamodb5.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "PROFILE" } })
       );
       const email = progressResult.Item?.email;
       const name = progressResult.Item?.displayName ?? "Reader";
+      if (await isAccountDeleted(ddb2, tableName2, item.PK)) return "skipped";
       const notifId = crypto.randomUUID();
       const now = (/* @__PURE__ */ new Date()).toISOString();
       const title = `We saved your spot, ${name}`;
       const body = `It's been ${daysSinceActive} days. Jump back in and earn 30 Insight Points.`;
       await ddb2.send(
-        new import_lib_dynamodb4.PutCommand({
+        new import_lib_dynamodb5.PutCommand({
           TableName: tableName2,
           Item: {
             PK: item.PK,
@@ -8087,7 +8103,7 @@ async function processWelcomeBackNudge(ddb2, ses2, tableName2, config, userItems
       );
       const ttl = Math.floor(Date.now() / 1e3) + 30 * 86400;
       await ddb2.send(
-        new import_lib_dynamodb4.PutCommand({
+        new import_lib_dynamodb5.PutCommand({
           TableName: tableName2,
           Item: { PK: item.PK, SK: dedupKey, entity: "NUDGE_DEDUP", createdAt: now, ttl }
         })
@@ -8126,7 +8142,7 @@ async function processWelcomeBackNudge(ddb2, ses2, tableName2, config, userItems
 }
 
 // lambda/lib/commitment-followup.ts
-var import_lib_dynamodb5 = require("@aws-sdk/lib-dynamodb");
+var import_lib_dynamodb6 = require("@aws-sdk/lib-dynamodb");
 
 // lambda/lib/email-templates/commitment-followup.ts
 function commitmentFollowupEmail(params) {
@@ -8162,7 +8178,7 @@ async function processCommitmentFollowup(ddb2, ses2, tableName2, config, userIte
     let rows;
     try {
       const res = await ddb2.send(
-        new import_lib_dynamodb5.QueryCommand({
+        new import_lib_dynamodb6.QueryCommand({
           TableName: tableName2,
           KeyConditionExpression: "PK = :pk AND begins_with(SK, :prefix)",
           ExpressionAttributeValues: { ":pk": item.PK, ":prefix": "COMMITMENT#" }
@@ -8183,7 +8199,7 @@ async function processCommitmentFollowup(ddb2, ses2, tableName2, config, userIte
     if (emailAllowed) {
       try {
         const profile = await ddb2.send(
-          new import_lib_dynamodb5.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "PROFILE" } })
+          new import_lib_dynamodb6.GetCommand({ TableName: tableName2, Key: { PK: item.PK, SK: "PROFILE" } })
         );
         email = profile.Item?.email;
         name = profile.Item?.displayName ?? "Reader";
@@ -8196,8 +8212,12 @@ async function processCommitmentFollowup(ddb2, ses2, tableName2, config, userIte
       const now = (/* @__PURE__ */ new Date()).toISOString();
       const ttl = Math.floor(nowMs / 1e3) + 30 * 86400;
       try {
+        if (await isAccountDeleted(ddb2, tableName2, item.PK)) {
+          skipped++;
+          continue;
+        }
         await ddb2.send(
-          new import_lib_dynamodb5.PutCommand({
+          new import_lib_dynamodb6.PutCommand({
             TableName: tableName2,
             Item: { PK: item.PK, SK: dedupKey, entity: "NUDGE_DEDUP", createdAt: now, ttl },
             ConditionExpression: "attribute_not_exists(SK)"
@@ -8222,7 +8242,7 @@ async function processCommitmentFollowup(ddb2, ses2, tableName2, config, userIte
         const body = `Time to reflect on the action you committed to: "${planPreview}"`;
         const metadata = { commitmentId: c.commitmentId, bookId: c.bookId };
         await ddb2.send(
-          new import_lib_dynamodb5.PutCommand({
+          new import_lib_dynamodb6.PutCommand({
             TableName: tableName2,
             Item: {
               PK: item.PK,
@@ -8241,7 +8261,7 @@ async function processCommitmentFollowup(ddb2, ses2, tableName2, config, userIte
           })
         );
         await ddb2.send(
-          new import_lib_dynamodb5.UpdateCommand({
+          new import_lib_dynamodb6.UpdateCommand({
             TableName: tableName2,
             Key: { PK: item.PK, SK: `COMMITMENT#${c.commitmentId}` },
             UpdateExpression: "SET notificationSentAt = :now",
@@ -8313,7 +8333,7 @@ Open ChapterFlow: ${cta}`,
 }
 
 // lambda/lib/cron-push.ts
-var import_lib_dynamodb6 = require("@aws-sdk/lib-dynamodb");
+var import_lib_dynamodb7 = require("@aws-sdk/lib-dynamodb");
 var import_client_ssm2 = require("@aws-sdk/client-ssm");
 var import_web_push = __toESM(require_src2());
 
@@ -8943,7 +8963,7 @@ async function pruneCronDevice(ddb2, tableName2, pk, row) {
   if (typeof row.SK !== "string" || !row.SK.startsWith("DEVICE#")) return false;
   const condition = typeof row.lastSeenAt === "string" ? { ConditionExpression: "lastSeenAt = :seen", ExpressionAttributeValues: { ":seen": row.lastSeenAt } } : { ConditionExpression: "attribute_exists(SK) AND attribute_not_exists(lastSeenAt)" };
   try {
-    await ddb2.send(new import_lib_dynamodb6.DeleteCommand({ TableName: tableName2, Key: { PK: pk, SK: row.SK }, ...condition }));
+    await ddb2.send(new import_lib_dynamodb7.DeleteCommand({ TableName: tableName2, Key: { PK: pk, SK: row.SK }, ...condition }));
     return true;
   } catch (err) {
     if (err?.name === "ConditionalCheckFailedException") return false;
@@ -9003,7 +9023,7 @@ function createCronPusher(params) {
           {
             loadDevices: async () => {
               const res = await ddb2.send(
-                new import_lib_dynamodb6.QueryCommand({
+                new import_lib_dynamodb7.QueryCommand({
                   TableName: tableName2,
                   KeyConditionExpression: "PK = :pk AND begins_with(SK, :prefix)",
                   ExpressionAttributeValues: { ":pk": request.pk, ":prefix": "DEVICE#" },
@@ -9049,7 +9069,7 @@ function createCronPusher(params) {
 
 // lambda/reading-reminder-cron.ts
 var tableName = process.env.BOOK_TABLE_NAME;
-var ddb = import_lib_dynamodb7.DynamoDBDocumentClient.from(new import_client_dynamodb.DynamoDBClient({}), {
+var ddb = import_lib_dynamodb8.DynamoDBDocumentClient.from(new import_client_dynamodb.DynamoDBClient({}), {
   marshallOptions: { removeUndefinedValues: true }
 });
 var ses = new import_client_sesv22.SESv2Client({});
@@ -9069,7 +9089,7 @@ async function batchGetByKeys(keys, projection) {
   let pending = keys;
   for (let attempt = 0; attempt < 4 && pending.length > 0; attempt++) {
     const res = await ddb.send(
-      new import_lib_dynamodb7.BatchGetCommand({
+      new import_lib_dynamodb8.BatchGetCommand({
         RequestItems: {
           [tableName]: { Keys: pending, ProjectionExpression: projection }
         }
@@ -9107,10 +9127,11 @@ async function processReminderUser(user, today, emailConfig, push) {
     const profile = rows.find((r) => r.SK === "PROFILE");
     const name = profile?.displayName ?? "Reader";
     const email = profile?.email;
+    if (await isAccountDeleted(ddb, tableName, pk)) return "skipped";
     const notifId = crypto.randomUUID();
     const now = (/* @__PURE__ */ new Date()).toISOString();
     await ddb.send(
-      new import_lib_dynamodb7.UpdateCommand({
+      new import_lib_dynamodb8.UpdateCommand({
         TableName: tableName,
         Key: { PK: pk, SK: `NOTIF#${now}#${notifId}` },
         UpdateExpression: "SET entity = :e, userId = :uid, notificationId = :nid, #type = :type, title = :title, body = :body, channel = :ch, readAt = :null, createdAt = :now",
@@ -9150,7 +9171,7 @@ async function processReminderUser(user, today, emailConfig, push) {
       }
     }
     await ddb.send(
-      new import_lib_dynamodb7.PutCommand({
+      new import_lib_dynamodb8.PutCommand({
         TableName: tableName,
         Item: {
           PK: pk,
@@ -9187,7 +9208,7 @@ async function runReminderCron(options = {}) {
   const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
   do {
     const scan = await ddb.send(
-      new import_lib_dynamodb7.ScanCommand({
+      new import_lib_dynamodb8.ScanCommand({
         TableName: tableName,
         FilterExpression: "entity = :entity",
         ExpressionAttributeValues: { ":entity": "BOOK_USER_SETTINGS" },

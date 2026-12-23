@@ -26,6 +26,12 @@ import {
   appleOriginalTransactionPk,
   appleOriginalTransactionSk,
   appleOriginalTransactionPointerSk,
+  approvedScenarioPk,
+  scenarioLookupPk,
+  scenarioLookupSk,
+  scenarioModerationPk,
+  scenarioModerationSk,
+  scenarioRefFromSubmissionSk,
   accountStatusSk,
   type AppleStorageLane,
 } from "./keys";
@@ -179,14 +185,44 @@ export function targetKeysFromUserItems(items: Record<string, unknown>[]): DdbKe
 }
 
 /**
+ * Where a user's scenario submissions are copied outside their partition: one
+ * lookup row per submission, one moderation-queue row while it is pending, and
+ * the published text in the partition of its chapter. The first two have known
+ * keys. A published row is keyed by its approval time, which a moderator sets, so
+ * the caller queries the chapter partitions listed here for the user's rows.
+ */
+export function scenarioTargetsFromUserItems(items: Record<string, unknown>[]): {
+  keys: DdbKey[];
+  publishedPartitions: string[];
+} {
+  const keys: DdbKey[] = [];
+  const published = new Set<string>();
+  for (const item of items) {
+    const ref = scenarioRefFromSubmissionSk(typeof item.SK === "string" ? item.SK : "");
+    if (!ref) continue;
+    keys.push({ PK: scenarioLookupPk(ref.submissionId), SK: scenarioLookupSk() });
+    if (typeof item.createdAt === "string") {
+      keys.push({
+        PK: scenarioModerationPk("PENDING"),
+        SK: scenarioModerationSk(item.createdAt, ref.submissionId),
+      });
+    }
+    published.add(approvedScenarioPk(ref.bookId, ref.chapterNumber));
+  }
+  return { keys, publishedPartitions: [...published] };
+}
+
+/**
  * Main-partition deletion gate. If any pointer target is unresolved, retain the
  * entire partition so its reverse pointers survive for an operator retry. Once
  * targets are gone, delete every well-formed row except the short-lived deleted
- * account tombstone that blocks stale tokens and racing claims.
+ * account tombstone that blocks stale tokens and racing claims, and except any
+ * `retainedSks` the caller still needs to finish an outside service on a retry.
  */
 export function mainPartitionKeysAfterPointerCleanup(
   items: Record<string, unknown>[],
   pointerTargetsComplete: boolean,
+  retainedSks: ReadonlySet<string> = new Set(),
 ): DdbKey[] {
   if (!pointerTargetsComplete) return [];
   return items
@@ -194,7 +230,8 @@ export function mainPartitionKeysAfterPointerCleanup(
       (item) =>
         typeof item.PK === "string" &&
         typeof item.SK === "string" &&
-        item.SK !== accountStatusSk(),
+        item.SK !== accountStatusSk() &&
+        !retainedSks.has(item.SK),
     )
     .map((item) => ({ PK: item.PK as string, SK: item.SK as string }));
 }

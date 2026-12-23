@@ -21,11 +21,8 @@ import {
   getUserEngagement,
   listApprovedScenariosForChapter,
   listUserScenarioSubmissions,
-  putApprovedScenario,
-  putScenarioLookup,
-  putScenarioModerationItem,
-  putUserScenarioSubmission,
   reserveScenarioSubmitSlot,
+  saveNewScenario,
 } from "@/app/app/api/book/_lib/repo";
 import { awardFlowPoints } from "@/app/app/api/book/_lib/flow-points-repo";
 import { validateScenario, type ScenarioValidationResult } from "@/app/app/api/book/_lib/ai-service";
@@ -313,11 +310,14 @@ export async function POST(
     };
 
     // ── Write to DB (3 paths) ────────────────────────────────────────────────
+    // The review above can take seconds. If the account was deleted meanwhile the
+    // write is refused as a whole, and nothing below it runs.
     if (initialStatus === "approved") {
       // Auto-approved: write submission + approved scenario + lookup (skip moderation queue)
-      await Promise.all([
-        putUserScenarioSubmission(tableName, submissionItem),
-        putApprovedScenario(tableName, {
+      await saveNewScenario(tableName, {
+        submission: submissionItem,
+        lookup: lookupItem,
+        approved: {
           submissionId,
           userId: user.sub,
           bookId,
@@ -331,9 +331,8 @@ export async function POST(
           approvedAt: createdAt,
           createdAt,
           updatedAt: createdAt,
-        }),
-        putScenarioLookup(tableName, lookupItem),
-      ]);
+        },
+      });
 
       // Award flow points
       const pointsResult = await awardFlowPoints(tableName, {
@@ -373,10 +372,7 @@ export async function POST(
 
     } else if (initialStatus === "rejected") {
       // Auto-rejected: write submission + lookup (skip moderation queue + approved scenario)
-      await Promise.all([
-        putUserScenarioSubmission(tableName, submissionItem),
-        putScenarioLookup(tableName, lookupItem),
-      ]);
+      await saveNewScenario(tableName, { submission: submissionItem, lookup: lookupItem });
 
       // Notification — fire-and-forget
       createNotification(tableName, {
@@ -404,11 +400,11 @@ export async function POST(
         ...submissionItem,
         queuedAt: createdAt,
       };
-      await Promise.all([
-        putUserScenarioSubmission(tableName, submissionItem),
-        putScenarioModerationItem(tableName, moderationItem),
-        putScenarioLookup(tableName, lookupItem),
-      ]);
+      await saveNewScenario(tableName, {
+        submission: submissionItem,
+        lookup: lookupItem,
+        moderation: moderationItem,
+      });
 
       // Track manual-review backlog inflow (rate + coarse cause). Complements the
       // on-demand depth gauge in admin/metrics/moderation. Fire-and-forget.

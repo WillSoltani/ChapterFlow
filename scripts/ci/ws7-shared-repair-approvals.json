@@ -995,6 +995,98 @@
       ]
     },
     {
+      "recordId": "fd71324a8db4ae7ed13c35b559ff67546d2b90b700096723ac2c70c8697ad541",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/ddb-batch-delete.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": null,
+      "repairedBlobSha256": "d232c38049a35bea13e42c24501885d2237c15f02eaf784450166c5dd6662ccd",
+      "evidenceRefs": [
+        "Owner approval 2026-12-23 (WillSoltani) for the shared files changed in this pull request",
+        "c6354e989 fix(account): erase the account's data when a user deletes it"
+      ]
+    },
+    {
+      "recordId": "e986e575bf6903c9960924047725e0e3553d8a3a93d4760bc6541613bd0358fa",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/erasure-pointers-core.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": null,
+      "repairedBlobSha256": "e84c53e800f6822a9b42009ce70fc1d2338354999f786dfba9ab5478cea8a7c8",
+      "evidenceRefs": [
+        "Owner approval 2026-12-23 (WillSoltani) for the shared files changed in this pull request",
+        "c6354e989 fix(account): erase the account's data when a user deletes it",
+        "84f7310c0 fix(account): erase trial-email marks and give every kept record a period"
+      ]
+    },
+    {
+      "recordId": "8e1567eff033389cbc7fc55e6e5e6ae56599033e9370a9cd6e7a882e07516f23",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/keys.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "40134f4dbef8ca04aedb72bf04bb4796ba9612ec821174b9987aaa050fd58a9b",
+      "repairedBlobSha256": "17bf1d1d36d9d453389469c7e87d333dc5bdb230f17d6eaa28df0651f5f4b8ff",
+      "evidenceRefs": [
+        "Owner approval 2026-12-23 (WillSoltani) for the shared files changed in this pull request",
+        "c6354e989 fix(account): erase the account's data when a user deletes it"
+      ]
+    },
+    {
+      "recordId": "4b709bcf48144f7ac9f13754028d002cb257354a7dfc01c104f064b7bff1bb5d",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/library-catalog.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "6a7004ad6b776bc843bb4865c604de3960237c5ac7112535a96fa8b5b2ce9bd1",
+      "repairedBlobSha256": "d49c3fd88b8317827addd2d020284469010ceae4713b467a0b7afc63e2c047e7",
+      "evidenceRefs": [
+        "Owner approval 2026-12-23 (WillSoltani) for the shared files changed in this pull request",
+        "4e1b82788 feat(catalog): send a cover only for titles with cleared cover rights",
+        "3574cb443 refactor(catalog): keep the cleared-cover list in library-catalog.ts"
+      ]
+    },
+    {
+      "recordId": "a638bb07d9c8a99c998796bf625be3d2be1f4195a4b07f8b7e7b523a5731e25b",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/scenario-repo.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": null,
+      "repairedBlobSha256": "6d5f805e6ac4b6b123f8f95ea99d7602f8410ce5acb5056599194409a651a884",
+      "evidenceRefs": [
+        "Owner approval 2026-12-23 (WillSoltani) for the shared files changed in this pull request",
+        "ca8464b12 fix(account): publish no scenario after its author's account is deleted"
+      ]
+    },
+    {
+      "recordId": "dc39d8a60b9fc60fa4f739d49393a065e3d30ece22d02b6663ddf1450575e11c",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/types.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "6dfba82ce52ca6725e2eaf0580ec8fec66c3ee75e33262d5f6c1869cfd33b5dd",
+      "repairedBlobSha256": "1b780d5d20c45f8949220a9304215393283dc06d6b4c074024c343c3b77fc7dd",
+      "evidenceRefs": [
+        "Owner approval 2026-12-23 (WillSoltani) for the shared files changed in this pull request",
+        "c6354e989 fix(account): erase the account's data when a user deletes it"
+      ]
+    },
+    {
       "recordId": "a41c0da938774c2ef1510ab5484d0ca89ea090a5b8f78414c5c5cd5f0239555c",
       "changeId": "v26-site-batches-2026-12-19-and-20",
       "purpose": "shared-maintenance",

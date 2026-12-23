@@ -73,6 +73,7 @@ import type { RefreshResult } from "./components/RefreshPreferencesModal";
 
 // Constants
 import { READING_PROFILES, DAILY_GOAL_OPTIONS, MOTIVATION_OPTIONS } from "./constants/profiles";
+import { accountDeleteError } from "./lib/account-delete-core";
 import { effectiveReadingProfile } from "./lib/reading-profile-core";
 import {
   QUIZ_STYLE_TO_INTENSITY,
@@ -1609,7 +1610,7 @@ export function BookSettingsClient({
               id="email-channel"
               highlighted={isMatch("email-channel")}
               label="Email"
-              description="Lets ChapterFlow email you reminders, the weekly summary and welcome-back notes."
+              description="Lets ChapterFlow email you reminders, the weekly summary, welcome-back notes and announcements."
             >
               <ToggleSwitch
                 checked={emailConsent === true}
@@ -1815,7 +1816,7 @@ export function BookSettingsClient({
               id="analytics"
               highlighted={isMatch("analytics")}
               label="Share usage analytics"
-              description="Off by default. Help improve ChapterFlow by sharing device, performance, and navigation data, plus an approximate (city-level) location. We never sell this data or use it for ads. See our Privacy Policy for details."
+              description="Off by default. Help improve ChapterFlow by sharing device, performance, and navigation data, plus an approximate (city-level) location. We never sell this data or use it for third-party advertising. See our Privacy Policy for details."
             >
               <ToggleSwitch
                 checked={hydrated ? preferences.privacy.analyticsParticipation : false}
@@ -1976,7 +1977,7 @@ export function BookSettingsClient({
                     // Force a fresh login and return to settings to retry.
                     redirectToReauth("/book/settings");
                   } else {
-                    throw new Error(`Delete failed (${res.status})`);
+                    throw accountDeleteError(res.status);
                   }
                 }}
                 reducedMotion={reducedMotion}
