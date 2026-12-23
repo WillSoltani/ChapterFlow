@@ -68,7 +68,7 @@ The reply is `{ success, redirectTo }` in every case after step 1: the account i
 | The client times out and repeats | The repeat is accepted while the sign-in is less than 10 minutes old, also after the Cognito user is gone, and continues where the first request stopped. Later than that it answers `401 reauth_required`, and the ops row from step 2 is the way to finish. |
 | Two deletes run at the same time | Both finish; each delete is a no-op when the other was first. |
 | A heavy account | The erasure starts no new delete 30 seconds after the request began, and the reply is sent after 40 at the latest (the function stops at 45, the iOS client at 60). A repeat or the admin erase continues. |
-| A Stripe event arrives during or after | It is acknowledged and writes nothing (`stripe-deleted-account.ts`). Refunds and disputes are still recorded as billing events. |
+| A Stripe event arrives during or after | It is acknowledged and writes nothing (`stripe-deleted-account.ts`). Refunds and disputes are still recorded as billing events. This holds only for an account whose data is erased: one that an admin closed with the lifecycle action still follows its subscription. |
 | An App Store notification arrives during or after | Its transaction requires that the account status is not `deleted`, and the map that leads to the user is gone. |
 | The reminder job runs during or after | It asks for the account status before its first write for each reader and skips a deleted one. |
 | A late write lands in the erased partition | The erasure ends with one more pass over the partition, and a status row stays for 24 hours so late requests are still refused. |
@@ -124,5 +124,5 @@ The app code works without these, but the alerting + erasure aren't fully live u
 ## Reversal & recovery
 
 - **Deactivated** users self-reactivate by signing in.
-- **Deleted** users cannot be recovered: their data is erased. The admin `reactivate` action only changes the status row; it is useful for accounts an admin closed with the lifecycle action, which erases nothing.
+- **Deleted** users cannot be recovered: their data is erased. The admin `reactivate` action only changes the status row; it is useful for accounts an admin closed with the lifecycle action, which erases nothing. While such an account is closed its plan still changes with its Stripe subscription, so a reactivated account has the plan it pays for.
 - Accounts deleted before deletion erased data still hold it. The admin erase removes it.

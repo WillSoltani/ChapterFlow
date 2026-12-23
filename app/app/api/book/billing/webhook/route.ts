@@ -124,8 +124,7 @@ export async function POST(req: Request) {
     }
 
     const deletedAccountPort = {
-      accountStatus: async (userId: string) =>
-        (await getAccountStatus(tableName, userId))?.status ?? null,
+      accountStatus: (userId: string) => getAccountStatus(tableName, userId),
       customerDeleted: async (id: string) =>
         (await stripe.customers.retrieve(id)).deleted === true,
     };
@@ -136,15 +135,17 @@ export async function POST(req: Request) {
         metadata?: { userId?: string } | null;
       };
       const customerId = event.type === "customer.deleted" ? object.id : (object.customer ?? null);
-      const metadataUserId = object.metadata?.userId;
+      const mappedUserId = customerId
+        ? await getUserIdByStripeCustomer(tableName, customerId)
+        : null;
       if (
         await isDeletedAccountEvent(deletedAccountPort, {
-          userId: await resolveUserIdForEvent(tableName, customerId, metadataUserId),
+          userId: object.metadata?.userId ?? mappedUserId,
           customerId,
-          userIdFromEvent: Boolean(metadataUserId),
+          customerMapped: mappedUserId !== null,
         })
       ) {
-        // The account was deleted: nothing to update, and nothing to retry.
+        // The account's data is erased: nothing to update, and nothing to retry.
         logger.info("stripe_webhook_deleted_account", { eventType: event.type });
         await completeStripeWebhookEvent(tableName, event.id);
         return bookOk({ received: true });
@@ -573,9 +574,13 @@ export async function POST(req: Request) {
           isoFromUnix(chargeCreatedUnix) ??
           new Date().toISOString(),
       });
-      // A deleted account has no access left to revoke: the finance row above is
+      // An erased account has no access left to revoke: the finance row above is
       // the complete outcome.
-      const accountDeleted = await isDeletedAccountEvent(deletedAccountPort, { userId, customerId });
+      const accountDeleted = await isDeletedAccountEvent(deletedAccountPort, {
+        userId,
+        customerId,
+        customerMapped: userId !== null,
+      });
       const disputeOutcome = accountDeleted
         ? "record_only"
         : classifyDisputeResolution(customerId, userId);
@@ -616,7 +621,7 @@ export async function POST(req: Request) {
         await setEntitlementDisputeMarker(tableName, userId as string, true);
       }
       // disputeOutcome === "record_only": the charge genuinely carries no customer,
-      // or its account was deleted. The finance row above is the complete
+      // or its account was erased. The finance row above is the complete
       // outcome; fall through to completeStripeWebhookEvent (retrying is futile).
     } else if (event.type === "charge.dispute.closed") {
       // A dispute resolved. If we WON, the chargeback was reversed in our favor,
@@ -635,7 +640,10 @@ export async function POST(req: Request) {
         const userId = customerId
           ? await getUserIdByStripeCustomer(tableName, customerId)
           : null;
-        if (userId && !(await isDeletedAccountEvent(deletedAccountPort, { userId, customerId }))) {
+        if (
+          userId &&
+          !(await isDeletedAccountEvent(deletedAccountPort, { userId, customerId, customerMapped: true }))
+        ) {
           await updateUserEntitlementFromStripe(tableName, {
             userId,
             // Leave the plan as-is (FREE/canceled from the downgrade); only

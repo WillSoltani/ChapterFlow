@@ -7,10 +7,12 @@ import { installRouteHarness } from "@/tests/_lib/route-harness";
 // so Stripe sends events for it while the erasure runs and afterwards. They must
 // be acknowledged (or Stripe retries for three days and the webhook alarm fires)
 // and must never write billing data back into the erased account. Refunds and
-// disputes still reach the finance records.
+// disputes still reach the finance records. An account that keeps its data keeps
+// getting its events, also when an admin closed it.
 
 const fake = {
-  status: null as string | null,
+  /** Why the account is closed, or null for an account that is open. */
+  closedReason: null as string | null,
   mappedUser: null as string | null,
   customer: "deleted" as "deleted" | "active" | "error",
   writes: [] as string[],
@@ -50,7 +52,8 @@ const harness = installRouteHarness({
   },
   "@/app/app/api/book/_lib/repo": {
     getUserIdByStripeCustomer: async () => fake.mappedUser,
-    getAccountStatus: async () => (fake.status ? { status: fake.status } : null),
+    getAccountStatus: async () =>
+      fake.closedReason ? { status: "deleted", statusReason: fake.closedReason } : null,
     claimStripeWebhookEvent: async () => "claimed",
     completeStripeWebhookEvent: async () => {
       fake.completed += 1;
@@ -73,7 +76,7 @@ before(async () => {
 after(() => harness.restore());
 beforeEach(() => {
   Object.assign(fake, {
-    status: null,
+    closedReason: null,
     mappedUser: null,
     customer: "deleted",
     writes: [],
@@ -104,13 +107,15 @@ const ACCOUNT_EVENTS: [string, Record<string, unknown>][] = [
 ];
 
 for (const [type, object] of ACCOUNT_EVENTS) {
-  test(`${type} during the deletion is acknowledged and writes nothing`, async () => {
-    fake.status = "deleted";
-    fake.mappedUser = "reader";
-    assert.equal((await send(type, object)).status, 200);
-    assert.deepEqual(fake.writes, []);
-    assert.equal(fake.completed, 1);
-  });
+  for (const reason of ["user_requested", "hard_erasure_in_progress", "hard_erasure_completed"]) {
+    test(`${type} during the deletion (${reason}) is acknowledged and writes nothing`, async () => {
+      fake.closedReason = reason;
+      fake.mappedUser = "reader";
+      assert.equal((await send(type, object)).status, 200);
+      assert.deepEqual(fake.writes, []);
+      assert.equal(fake.completed, 1);
+    });
+  }
 
   test(`${type} after the deletion is acknowledged and writes nothing`, async () => {
     // The status row and the customer map are gone; only Stripe still knows.
@@ -148,8 +153,40 @@ test("a refund and a dispute after the deletion are recorded once and not retrie
   assert.deepEqual(fake.writes, []);
 });
 
+// The admin lifecycle action closes an account and cancels its subscription but
+// erases nothing, and the account can be reactivated: it must not come back with
+// a plan nobody pays for, or without the mark a chargeback leaves.
+for (const reason of ["admin_deleted", "admin_deleted: asked by phone"]) {
+  test(`an account closed by an admin (${reason}) still follows its subscription`, async () => {
+    fake.closedReason = reason;
+    fake.mappedUser = "reader";
+    fake.customer = "active";
+    assert.equal((await send("customer.subscription.deleted", subscription)).status, 200);
+    assert.deepEqual(fake.writes, ["map", "entitlement", "analytics"]);
+  });
+
+  test(`an account closed by an admin (${reason}) still gets and loses the dispute mark`, async () => {
+    fake.closedReason = reason;
+    fake.mappedUser = "reader";
+    assert.equal((await send("charge.dispute.created", { id: "dp_1", charge: "ch_1", amount: 500 })).status, 200);
+    assert.deepEqual(fake.writes, ["entitlement", "dispute-marker"]);
+    assert.equal((await send("charge.dispute.closed", { id: "dp_1", charge: "ch_1", status: "won" })).status, 200);
+    assert.deepEqual(fake.writes, ["entitlement", "dispute-marker", "entitlement", "dispute-marker"]);
+  });
+}
+
+test("an open account whose customer was removed in Stripe loses its plan", async () => {
+  // Our customers carry the user id, so the event names the reader by itself.
+  const metadata = { userId: "reader" };
+  fake.mappedUser = "reader";
+  assert.equal((await send("customer.subscription.deleted", { ...subscription, metadata })).status, 200);
+  assert.deepEqual(fake.writes, ["map", "entitlement", "analytics"]);
+  assert.equal((await send("customer.deleted", { id: "cus_1", metadata })).status, 200);
+  assert.deepEqual(fake.writes, ["map", "entitlement", "analytics", "entitlement"]);
+});
+
 test("a dispute opened or closed during the deletion does not touch the entitlement", async () => {
-  fake.status = "deleted";
+  fake.closedReason = "hard_erasure_in_progress";
   fake.mappedUser = "reader";
   assert.equal((await send("charge.dispute.created", { id: "dp_1", charge: "ch_1", amount: 500 })).status, 200);
   assert.equal((await send("charge.dispute.closed", { id: "dp_1", charge: "ch_1", status: "won" })).status, 200);
