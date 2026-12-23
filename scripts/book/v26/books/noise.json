@@ -1,0 +1,181 @@
+{
+  "bookId": "noise",
+  "title": "Noise: A Flaw in Human Judgment",
+  "author": "Daniel Kahneman, Olivier Sibony, Cass R. Sunstein",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Decision Making",
+    "Behavioral Economics"
+  ],
+  "tags": [
+    "bias",
+    "judgment",
+    "decision-making",
+    "noise",
+    "cognitive-science",
+    "behavioral-economics"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Crime and Noisy Punishment"
+    },
+    {
+      "number": 2,
+      "title": "A Noisy System"
+    },
+    {
+      "number": 3,
+      "title": "Singular Decisions"
+    },
+    {
+      "number": 4,
+      "title": "Matters of Judgment"
+    },
+    {
+      "number": 5,
+      "title": "Measuring Error"
+    },
+    {
+      "number": 6,
+      "title": "The Analysis of Noise"
+    },
+    {
+      "number": 7,
+      "title": "Occasion Noise"
+    },
+    {
+      "number": 8,
+      "title": "How Groups Amplify Noise"
+    },
+    {
+      "number": 9,
+      "title": "Judgments and Models"
+    },
+    {
+      "number": 10,
+      "title": "Noiseless Rules"
+    },
+    {
+      "number": 11,
+      "title": "Objective Ignorance"
+    },
+    {
+      "number": 12,
+      "title": "The Valley of the Normal"
+    },
+    {
+      "number": 13,
+      "title": "Heuristics, Biases, and Noise"
+    },
+    {
+      "number": 14,
+      "title": "The Matching Operation"
+    },
+    {
+      "number": 15,
+      "title": "Scales"
+    },
+    {
+      "number": 16,
+      "title": "Patterns"
+    },
+    {
+      "number": 17,
+      "title": "The Sources of Noise"
+    },
+    {
+      "number": 18,
+      "title": "Better Judges for Better Judgments"
+    },
+    {
+      "number": 19,
+      "title": "Debiasing and Decision Hygiene"
+    },
+    {
+      "number": 20,
+      "title": "Sequencing Information in Forensic Science"
+    },
+    {
+      "number": 21,
+      "title": "Selection and Aggregation in Forecasting"
+    },
+    {
+      "number": 22,
+      "title": "Guidelines in Medicine"
+    },
+    {
+      "number": 23,
+      "title": "Defining the Scale in Performance Ratings"
+    },
+    {
+      "number": 24,
+      "title": "Structure in Hiring"
+    },
+    {
+      "number": 25,
+      "title": "The Mediating Assessments Protocol"
+    },
+    {
+      "number": 26,
+      "title": "The Costs of Noise Reduction"
+    },
+    {
+      "number": 27,
+      "title": "Dignity"
+    },
+    {
+      "number": 28,
+      "title": "Rules or Standards?"
+    }
+  ],
+  "briefPath": "../briefs/noise.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 140,
+  "runDir": "~/cf-wt/v26-plan/runs/noise",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

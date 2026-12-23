@@ -1,0 +1,150 @@
+{
+  "bookId": "the-let-them-theory",
+  "title": "The Let Them Theory",
+  "author": "Mel Robbins",
+  "bookType": "how-to",
+  "categories": [
+    "Self Improvement",
+    "Psychology",
+    "Relationships",
+    "Communication"
+  ],
+  "tags": [
+    "boundaries",
+    "letting go",
+    "emotional regulation",
+    "control",
+    "stress management",
+    "relationships"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Stop Wasting Your Life on Things You Can't Control"
+    },
+    {
+      "number": 2,
+      "title": "Getting Started: Let Them + Let Me"
+    },
+    {
+      "number": 3,
+      "title": "Shocker: Life Is Stressful"
+    },
+    {
+      "number": 4,
+      "title": "Let Them Stress You Out"
+    },
+    {
+      "number": 5,
+      "title": "Let Them Think Bad Thoughts about You"
+    },
+    {
+      "number": 6,
+      "title": "How to Love Difficult People"
+    },
+    {
+      "number": 7,
+      "title": "When Grown-Ups Throw Tantrums"
+    },
+    {
+      "number": 8,
+      "title": "The Right Decision Often Feels Wrong"
+    },
+    {
+      "number": 9,
+      "title": "Yes, Life Isn't Fair"
+    },
+    {
+      "number": 10,
+      "title": "How to Make Comparison Your Teacher"
+    },
+    {
+      "number": 11,
+      "title": "The Truth No One Told You about Adult Friendship"
+    },
+    {
+      "number": 12,
+      "title": "Why Some Friendships Naturally Fade"
+    },
+    {
+      "number": 13,
+      "title": "How to Create the Best Friendships of Your Life"
+    },
+    {
+      "number": 14,
+      "title": "People Only Change When They Feel Like It"
+    },
+    {
+      "number": 15,
+      "title": "Unlock the Power of Your Influence"
+    },
+    {
+      "number": 16,
+      "title": "The More You Rescue, The More They Sink"
+    },
+    {
+      "number": 17,
+      "title": "How to Provide Support the Right Way"
+    },
+    {
+      "number": 18,
+      "title": "Let Them Show You Who They Are"
+    },
+    {
+      "number": 19,
+      "title": "How to Take Your Relationship to the Next Level"
+    },
+    {
+      "number": 20,
+      "title": "How Every Ending Is a Beautiful Beginning"
+    }
+  ],
+  "briefPath": "../briefs/the-let-them-theory.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 110,
+  "runDir": "~/cf-wt/v26-plan/runs/the-let-them-theory",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

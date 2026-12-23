@@ -1,0 +1,105 @@
+{
+  "bookId": "the-subtle-art-of-not-giving-a-fck",
+  "title": "The Subtle Art of Not Giving a F*ck",
+  "author": "Mark Manson",
+  "bookType": "argument",
+  "categories": [
+    "Self Improvement",
+    "Psychology",
+    "Philosophy"
+  ],
+  "tags": [
+    "values",
+    "responsibility",
+    "adversity",
+    "acceptance",
+    "happiness",
+    "priorities"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Don't Try"
+    },
+    {
+      "number": 2,
+      "title": "Happiness Is a Problem"
+    },
+    {
+      "number": 3,
+      "title": "You Are Not Special"
+    },
+    {
+      "number": 4,
+      "title": "The Value of Suffering"
+    },
+    {
+      "number": 5,
+      "title": "You Are Always Choosing"
+    },
+    {
+      "number": 6,
+      "title": "You're Wrong About Everything (But So Am I)"
+    },
+    {
+      "number": 7,
+      "title": "Failure Is the Way Forward"
+    },
+    {
+      "number": 8,
+      "title": "The Importance of Saying No"
+    },
+    {
+      "number": 9,
+      "title": "And Then You Die"
+    }
+  ],
+  "briefPath": "../briefs/the-subtle-art-of-not-giving-a-fck.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/the-subtle-art-of-not-giving-a-fck",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

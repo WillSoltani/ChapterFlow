@@ -1,0 +1,150 @@
+{
+  "bookId": "unreasonable-hospitality",
+  "title": "Unreasonable Hospitality",
+  "author": "Will Guidara",
+  "bookType": "memoir",
+  "categories": [
+    "Leadership",
+    "Management",
+    "Business",
+    "Strategy"
+  ],
+  "tags": [
+    "hospitality",
+    "customer experience",
+    "team culture",
+    "service excellence",
+    "restaurants",
+    "generosity"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Welcome to the Hospitality Economy"
+    },
+    {
+      "number": 2,
+      "title": "Making Magic in a World That Could Use More of It"
+    },
+    {
+      "number": 3,
+      "title": "The Extraordinary Power of Intention"
+    },
+    {
+      "number": 4,
+      "title": "Lessons in Enlightened Hospitality"
+    },
+    {
+      "number": 5,
+      "title": "Restaurant-Smart vs. Corporate-Smart"
+    },
+    {
+      "number": 6,
+      "title": "Pursuing a True Partnership"
+    },
+    {
+      "number": 7,
+      "title": "Setting Expectations"
+    },
+    {
+      "number": 8,
+      "title": "Breaking Rules and Building a Team"
+    },
+    {
+      "number": 9,
+      "title": "Working with Purpose, on Purpose"
+    },
+    {
+      "number": 10,
+      "title": "Creating a Culture of Collaboration"
+    },
+    {
+      "number": 11,
+      "title": "Pushing Toward Excellence"
+    },
+    {
+      "number": 12,
+      "title": "Relationships Are Simple. Simple Is Hard."
+    },
+    {
+      "number": 13,
+      "title": "Leveraging Affirmation"
+    },
+    {
+      "number": 14,
+      "title": "Restoring Balance"
+    },
+    {
+      "number": 15,
+      "title": "The Best Offense Is Offense"
+    },
+    {
+      "number": 16,
+      "title": "Earning Informality"
+    },
+    {
+      "number": 17,
+      "title": "Learning to Be Unreasonable"
+    },
+    {
+      "number": 18,
+      "title": "Improvisational Hospitality"
+    },
+    {
+      "number": 19,
+      "title": "Scaling a Culture"
+    },
+    {
+      "number": 20,
+      "title": "Back to Basics"
+    }
+  ],
+  "briefPath": "../briefs/unreasonable-hospitality.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 110,
+  "runDir": "~/cf-wt/v26-plan/runs/unreasonable-hospitality",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

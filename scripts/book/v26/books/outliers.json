@@ -1,0 +1,113 @@
+{
+  "bookId": "outliers",
+  "title": "Outliers",
+  "author": "Malcolm Gladwell",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Learning",
+    "Business"
+  ],
+  "tags": [
+    "success",
+    "opportunity",
+    "culture",
+    "practice",
+    "achievement",
+    "social science"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Roseto Mystery"
+    },
+    {
+      "number": 2,
+      "title": "The Matthew Effect"
+    },
+    {
+      "number": 3,
+      "title": "The 10,000-Hour Rule"
+    },
+    {
+      "number": 4,
+      "title": "The Trouble with Geniuses, Part 1"
+    },
+    {
+      "number": 5,
+      "title": "The Trouble with Geniuses, Part 2"
+    },
+    {
+      "number": 6,
+      "title": "The Three Lessons of Joe Flom"
+    },
+    {
+      "number": 7,
+      "title": "Harlan, Kentucky"
+    },
+    {
+      "number": 8,
+      "title": "The Ethnic Theory of Plane Crashes"
+    },
+    {
+      "number": 9,
+      "title": "Rice Paddies and Math Tests"
+    },
+    {
+      "number": 10,
+      "title": "Marita's Bargain"
+    },
+    {
+      "number": 11,
+      "title": "A Jamaican Story"
+    }
+  ],
+  "briefPath": "../briefs/outliers.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/outliers",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

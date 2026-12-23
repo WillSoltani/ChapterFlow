@@ -1,0 +1,126 @@
+{
+  "bookId": "start-with-why",
+  "title": "Start With Why",
+  "author": "Simon Sinek",
+  "bookType": "argument",
+  "categories": [
+    "Leadership",
+    "Business",
+    "Communication",
+    "Entrepreneurship"
+  ],
+  "tags": [
+    "purpose",
+    "why",
+    "Golden Circle",
+    "leadership",
+    "brand trust",
+    "inspiration"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Assume You Know"
+    },
+    {
+      "number": 2,
+      "title": "Carrots and Sticks"
+    },
+    {
+      "number": 3,
+      "title": "The Golden Circle"
+    },
+    {
+      "number": 4,
+      "title": "This Is Not Opinion, This Is Biology"
+    },
+    {
+      "number": 5,
+      "title": "Clarity, Discipline and Consistency"
+    },
+    {
+      "number": 6,
+      "title": "The Emergence of Trust"
+    },
+    {
+      "number": 7,
+      "title": "How a Tipping Point Tips"
+    },
+    {
+      "number": 8,
+      "title": "Start with WHY, but Know HOW"
+    },
+    {
+      "number": 9,
+      "title": "Know WHY. Know HOW. Then WHAT?"
+    },
+    {
+      "number": 10,
+      "title": "Communication Is Not About Speaking, It's About Listening"
+    },
+    {
+      "number": 11,
+      "title": "When WHY Goes Fuzzy"
+    },
+    {
+      "number": 12,
+      "title": "Split Happens"
+    },
+    {
+      "number": 13,
+      "title": "The Origins of a WHY"
+    },
+    {
+      "number": 14,
+      "title": "The New Competition"
+    }
+  ],
+  "briefPath": "../briefs/start-with-why.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 80,
+  "runDir": "~/cf-wt/v26-plan/runs/start-with-why",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

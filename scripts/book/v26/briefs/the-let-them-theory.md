@@ -1,0 +1,5 @@
+THE BOOK: The Let Them Theory by Mel Robbins (2024), a how-to book about giving up control of other people. Say Let Them to what others think and do, then Let Me to what you will do next, and put your time and energy there.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on a person, worry or reaction that takes up their energy, with Robbins's reason for it.
+- The evidence is her own stories (her son's prom night and others) and the plain cases and expert advice she gives. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the two steps in one everyday case.
+- There is no source text here, so no quotations: put the book's terms (Let Them, Let Me, the frame of reference, the great scattering of adult friendship, the ABC loop for influence) in your own words and explain each in the sentence where it first appears.
+- Tell Robbins's advice as she gives it. Add no limit of your own.

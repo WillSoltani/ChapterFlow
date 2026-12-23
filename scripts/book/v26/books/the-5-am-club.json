@@ -1,0 +1,137 @@
+{
+  "bookId": "the-5-am-club",
+  "title": "The 5 AM Club",
+  "author": "Robin Sharma",
+  "bookType": "how-to",
+  "categories": [
+    "Self Improvement",
+    "Productivity",
+    "Leadership"
+  ],
+  "tags": [
+    "morning routine",
+    "habit formation",
+    "peak performance",
+    "personal mastery",
+    "discipline",
+    "focus"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Dangerous Deed"
+    },
+    {
+      "number": 2,
+      "title": "A Daily Philosophy on Becoming Legendary"
+    },
+    {
+      "number": 3,
+      "title": "An Unexpected Encounter with a Surprising Stranger"
+    },
+    {
+      "number": 4,
+      "title": "Letting Go of Mediocrity and All That's Ordinary"
+    },
+    {
+      "number": 5,
+      "title": "A Bizarre Adventure into Morning Mastery"
+    },
+    {
+      "number": 6,
+      "title": "A Flight to Peak Productivity, Virtuosity and Undefeatability"
+    },
+    {
+      "number": 7,
+      "title": "Preparation for a Transformation Begins in Paradise"
+    },
+    {
+      "number": 8,
+      "title": "The 5 AM Method: The Morning Routine of World-Builders"
+    },
+    {
+      "number": 9,
+      "title": "A Framework for the Expression of Greatness"
+    },
+    {
+      "number": 10,
+      "title": "The 4 Focuses of History-Makers"
+    },
+    {
+      "number": 11,
+      "title": "Navigating the Tides of Life"
+    },
+    {
+      "number": 12,
+      "title": "The 5 AM Club Discovers The Habit Installation Protocol"
+    },
+    {
+      "number": 13,
+      "title": "The 5 AM Club Learns The 20/20/20 Formula"
+    },
+    {
+      "number": 14,
+      "title": "The 5 AM Club Grasps the Essentialness of Sleep"
+    },
+    {
+      "number": 15,
+      "title": "The 5 AM Club Is Mentored on The 10 Tactics of Lifelong Genius"
+    },
+    {
+      "number": 16,
+      "title": "The 5 AM Club Embraces The Twin Cycles of Elite Performance"
+    },
+    {
+      "number": 17,
+      "title": "The 5 AM Club Members Become Heroes of Their Lives"
+    }
+  ],
+  "briefPath": "../briefs/the-5-am-club.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 90,
+  "runDir": "~/cf-wt/v26-plan/runs/the-5-am-club",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}
