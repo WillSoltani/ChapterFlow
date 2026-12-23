@@ -22,6 +22,9 @@ export function getCognitoClient(): CognitoIdentityProviderClient {
   return cognitoClient;
 }
 
+/** `error.name` handed to `onError` when the user pool has no user for the sub. */
+export const NO_COGNITO_USER = "NoCognitoUser";
+
 /**
  * Best-effort server-side session revocation for a user (#5, Tier 2).
  *
@@ -69,7 +72,11 @@ export async function revokeUserSessions(
     if (!username) {
       // No matching user (already deleted, or a brand-new race). Nothing to
       // revoke; report for operator follow-up but don't fail the flow.
-      await onError?.(new Error("No matching Cognito user for this sub — sessions NOT revoked."));
+      await onError?.(
+        Object.assign(new Error("No matching Cognito user for this sub — sessions NOT revoked."), {
+          name: NO_COGNITO_USER,
+        })
+      );
       return false;
     }
     await cognito.send(

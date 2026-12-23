@@ -12,6 +12,8 @@
 //    Store; /legal/conduct exists and is listed.
 // O  the effective date on Terms, Privacy, Conduct and Refund derives from
 //    LEGAL_TERMS_VERSION.
+// Q  every text that describes account deletion says what the code does: what is
+//    deleted at once, what stays, why, and for how long.
 // P  those four pages say, directly under the date, which version covers which
 //    accounts before the date arrives; no other legal page says it.
 //
@@ -25,6 +27,7 @@ import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { RETENTION_DAYS_18_MONTHS, RETENTION_DAYS_MODERATION_REPORT } from "../app/app/api/book/_lib/keys";
 import { LEGAL_TERMS_VERSION, SUPPORT_EMAIL } from "../lib/legal-entity";
 import { formatLegalEffectiveDate } from "../lib/legal-urls";
 import { buildCspBaseDirectives } from "../lib/csp";
@@ -452,7 +455,76 @@ test("privacy policy states IP-derived coarse location, both geolocation provide
   // Conditional processors (OD-12, OD-15).
   assertBlock(blocks, [/Google/, /if you choose/i], "Google sign-in is conditional");
   assertBlock(blocks, [/Sentry/, /not linked to your account/i], "Sentry crash reports not linked to the account");
-  assertBlock(blocks, [/ElevenLabs/, /display name/i], "ElevenLabs receives the greeting name");
+  assertBlock(
+    blocks,
+    [/^ElevenLabs:/, /On our website, a short greeting containing your display name/, /iOS app doesn.t send your name/],
+    "ElevenLabs receives the greeting name from the website only",
+  );
+});
+
+/**
+ * Everything the server writes to the analytics table, by the function that
+ * writes it, and the words that disclose it. "optional" writes happen only under
+ * Share Usage Analytics; every other one happens without asking it.
+ */
+const ANALYTICS_WRITERS: Record<string, "optional" | RegExp> = {
+  analyticsTrackBeacon: "optional",
+  analyticsTrackReadingSession: "optional",
+  analyticsSetUserLocale: "optional",
+  analyticsTrackQuizAttempt: /quiz attempts and results/,
+  analyticsTrackQuizInteraction: /steps in the reader and in quizzes/,
+  analyticsTrackReaderFunnel: /steps in the reader and in quizzes/,
+  analyticsTrackBookCompleted: /books finished/,
+  analyticsTrackCommitment: /plans you make to apply a chapter/,
+  analyticsTrackScenario: /scenarios you submit/,
+  analyticsTrackFlowPointsTransaction: /Insight Points you earn or spend/,
+  analyticsTrackReferral: /referrals/,
+  analyticsTrackOnboarding: /your email address and the goals, interests and books you choose/,
+  analyticsTrackBadge: /badges/,
+  analyticsTrackSubscription: /subscription changes/,
+  analyticsTrackLicenseAttempt: /attempts to redeem a license code/,
+};
+
+test("the privacy policy names what is recorded with the account without the optional analytics setting", async () => {
+  const writers = new Set<string>();
+  for (const file of listSourceFiles()) {
+    if (file.endsWith("_lib/analytics-repo.ts")) continue;
+    for (const [, name] of readFileSync(join(ROOT, file), "utf8").matchAll(/\b(analytics(?:Track|Set)\w+)\(/g)) {
+      writers.add(name!);
+    }
+  }
+  assert.deepEqual([...writers].sort(), Object.keys(ANALYTICS_WRITERS).sort(), "classify every analytics writer the code calls");
+
+  const blocks = toBlocks(await renderPage("app/legal/privacy/page.tsx"));
+  const disclosed = Object.values(ANALYTICS_WRITERS).filter((entry): entry is RegExp => entry !== "optional");
+  assertBlock(blocks, [/^Product records:/, /iOS app/, /with your account/, /whether or not Share Usage Analytics is on/, ...disclosed], "product records");
+  const optional = assertBlock(blocks, [/^Optional analytics data:/, /off by default/i, /reading sessions/], "optional analytics");
+  assert.doesNotMatch(optional, /quiz|badges|Insight Points/i, "the setting does not control these");
+  assertBlock(blocks, [/^Usage analytics:/, /product records/i, /not part of this setting/], "the setting's own description");
+});
+
+test("the privacy policy says how announcement recipients are chosen and reached", async () => {
+  const blocks = toBlocks(await renderPage("app/legal/privacy/page.tsx"));
+  assertBlock(
+    blocks,
+    [
+      /who gets an announcement/,
+      /plan, reading activity, or the country/,
+      /push notification only if you turned promotional notifications on/,
+      /by email only if email is on/,
+      /in the app unless in-app notifications are off/,
+      /third-party advertising/,
+    ],
+    "announcements",
+  );
+  // The facts behind it: an announcement is sent as promotional, and only the
+  // push channel asks for the promotional opt-in.
+  const source = (path: string) => readFileSync(join(ROOT, path), "utf8");
+  assert.match(source("app/app/api/book/admin/segments/[segmentId]/notify/route.ts"), /promotional: true/);
+  const channels = source("app/app/api/book/_lib/notifications-repo.ts");
+  assert.match(channels, /channels\?\.inApp !== false/);
+  assert.match(channels, /channels\?\.email === true/);
+  assert.match(source("app/app/api/book/_lib/push-fanout-core.ts"), /promotional === true && !input\.prefs\.marketingPushOptIn/);
 });
 
 // --- N ------------------------------------------------------------------------
@@ -685,4 +757,75 @@ test("the four versioned pages say which version covers which accounts", async (
     const source = readFileSync(join(ROOT, path), "utf8");
     assert.doesNotMatch(source, /LegalVersionNotice|This version applies/, `${path} must not carry the version notice`);
   }
+});
+
+// --- Q ------------------------------------------------------------------------
+
+test("the privacy policy describes the device identifier as the Cookie Policy does", async () => {
+  const privacy = toBlocks(await renderPage("app/legal/privacy/page.tsx"));
+  assertBlock(privacy, [/^Device information:/, /randomly generated device identifier/i, /solely for abuse prevention/i], "what is collected");
+  assertBlock(privacy, [/^Device cookie:/, /randomly generated device identifier/i, /abuse prevention/i], "the cookie holds the identifier itself");
+});
+
+test("the deletion copy says what is deleted at once, what stays and for how long", async () => {
+  const privacy = toBlocks(await renderPage("app/legal/privacy/page.tsx"));
+  assertBlock(
+    privacy,
+    [/delete your account/i, /right away/i, /notes/i, /reading progress/i, /scenarios you wrote, including published ones/i, /usage analytics/i, /can.t be undone/i],
+    "what is deleted at once",
+  );
+  assertBlock(privacy, [/refunds and payment disputes/i, /tax and accounting/i, /no fixed end date/i], "billing records stay");
+  assertBlock(privacy, [new RegExp(`up to ${RETENTION_DAYS_MODERATION_REPORT} days`), /reports/i], "reports stay");
+  assertBlock(
+    privacy,
+    [new RegExp(`up to ${Math.round(RETENTION_DAYS_18_MONTHS / 30.44)} months`), /operational records/i],
+    "operational records stay",
+  );
+  assertBlock(privacy, [/deletion took place/i, /one-way code/i], "the hashed erasure log stays");
+  assertBlock(privacy, [/backups/i, /up to 35 days/i], "database backups age out");
+  assertBlock(privacy, [/^Notes of plan changes/, /account identifier/i, /the change and the reason for it/i], "manual plan changes");
+  assertBlock(
+    privacy,
+    [/account is closed, for 24 hours/i, /daily readers/i, /up to 8 days/i, /Ask the Book/, /without your account identifier/i, /up to 30 days/i],
+    "short-lived technical records",
+  );
+
+  // The data-rights page says that section 6 gives a period for every record that stays.
+  const intro = privacy.findIndex((block) => /^These records stay after a deletion/.test(block));
+  const outro = privacy.findIndex((block) => /^Stripe and Apple keep their own records/.test(block));
+  assert.ok(intro >= 0 && outro > intro + 5, "the list of records that stay was not found");
+  for (const record of privacy.slice(intro + 1, outro)) {
+    assert.match(record, /no fixed end date|\bup to \d+ (days|months)|\bfor as long as\b/i, `no period given: ${record}`);
+  }
+
+  // No text may still say that data is kept until somebody asks by email.
+  const texts: [string, string][] = [
+    ["app/legal/privacy/page.tsx", toText(await renderPage("app/legal/privacy/page.tsx"))],
+    ["app/legal/data-rights/page.tsx", toText(await renderPage("app/legal/data-rights/page.tsx"))],
+    ["app/legal/terms/page.tsx", toText(await renderPage("app/legal/terms/page.tsx"))],
+    [
+      "app/book/settings/components/DangerZone.tsx",
+      readFileSync(join(ROOT, "app/book/settings/components/DangerZone.tsx"), "utf8").replace(/\s+/g, " "),
+    ],
+  ];
+  for (const [name, text] of texts) {
+    assert.doesNotMatch(
+      text,
+      /complete erasure|full erasure|marked (as )?deleted|become non-functional|retained per our Privacy Policy/i,
+      name,
+    );
+  }
+  const dataRights = toBlocks(await renderPage("app/legal/data-rights/page.tsx"));
+  assertBlock(dataRights, [/^Delete from Settings/, /right away/i, /can.t be undone/i, /section 6/i], "data rights: delete");
+  const terms = toBlocks(await renderPage("app/legal/terms/page.tsx"));
+  assertBlock(terms, [/right away and can.t be undone\. A few records stay, as our Privacy Policy explains\./], "terms: delete");
+});
+
+test("the legal pages say which export holds the individual product records", () => {
+  // exportToMarkdown prints the snapshot and a count of the events, never the events.
+  const policy = readFileSync("app/legal/privacy/page.tsx", "utf8").replace(/\s+/g, " ");
+  const rights = readFileSync("app/legal/data-rights/page.tsx", "utf8").replace(/\s+/g, " ");
+  assert.match(policy, /the JSON export includes the individual product records and usage analytics; the Markdown export includes a summary/);
+  assert.match(rights, /the JSON export contains a summary and the individual records, and the Markdown export contains the summary/);
+  assert.doesNotMatch(rights, /most recent 200 events/);
 });

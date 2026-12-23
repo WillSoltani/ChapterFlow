@@ -7,6 +7,7 @@ import { SESv2Client } from "@aws-sdk/client-sesv2";
 import { streakAtRiskEmail } from "./email-templates/streak-at-risk";
 import { sendCompliantEmail, type EmailConfig } from "./email-compliance";
 import { emailChannelConsented } from "./email-consent";
+import { isAccountDeleted } from "./account-status";
 import { REMINDER_CONCURRENCY, runWithConcurrency } from "./concurrency";
 import type { CronPushSink } from "./cron-push";
 
@@ -118,6 +119,8 @@ export async function processStreakAtRisk(
       if (hoursRemaining > 8) {
         return "skipped";
       }
+
+      if (await isAccountDeleted(ddb, tableName, item.PK)) return "skipped";
 
       // Write in-app notification
       const notifId = crypto.randomUUID();

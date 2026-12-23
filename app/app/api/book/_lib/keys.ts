@@ -100,6 +100,22 @@ export function scenarioSubmissionSk(
   return `SCENARIO#${bookId}#${padChapterNumber(chapterNumber)}#${submissionId}`;
 }
 
+/**
+ * Inverse of `scenarioSubmissionSk`: the book, chapter and id a submission row
+ * was written under, or `null` for any other row. The book id is captured
+ * greedily, so one that contains "#" still round-trips. Account erasure uses it
+ * to find the copies that live outside the user's partition.
+ */
+export function scenarioRefFromSubmissionSk(
+  sk: string
+): { bookId: string; chapterNumber: number; submissionId: string } | null {
+  const match = /^SCENARIO#(.+)#(\d+)#([^#]+)$/.exec(sk);
+  if (!match) return null;
+  const [, bookId, chapter, submissionId] = match;
+  if (!bookId || !submissionId) return null;
+  return { bookId, chapterNumber: Number(chapter), submissionId };
+}
+
 export function scenarioModerationPk(status: "PENDING"): string {
   return `BOOKSCENARIO#${status}`;
 }

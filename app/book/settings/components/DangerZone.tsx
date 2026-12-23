@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { LogOut, Trash2, X, Loader2 } from "lucide-react";
 import { Button } from "@/app/book/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
+import { AccountDeleteRefusedError } from "../lib/account-delete-core";
 
 type DangerZoneProps = {
   onDeactivate: () => Promise<void>;
@@ -25,6 +26,9 @@ export function DangerZone({ onDeactivate, onDelete, highlightedIds }: DangerZon
   const [deleteStep, setDeleteStep] = useState<1 | 2>(1);
   const [loading, setLoading] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  // Once an attempt ended without a clear answer, a later refusal no longer
+  // proves that the account is still active.
+  const deleteUnconfirmed = useRef(false);
   const [deactivateError, setDeactivateError] = useState<string | null>(null);
 
   function handleStartDelete() {
@@ -46,11 +50,14 @@ export function DangerZone({ onDeactivate, onDelete, highlightedIds }: DangerZon
         // returns without redirecting, fall through and reset state.
         setDeleteModal(false);
         setConfirmText("");
-      } catch {
-        // Backend failure: keep the destructive modal open and surface an
-        // inline error so the user knows the deletion did NOT happen.
+      } catch (error) {
+        // Keep the modal open with an inline error, and claim only what the
+        // reply proves.
+        if (!(error instanceof AccountDeleteRefusedError)) deleteUnconfirmed.current = true;
         setDeleteError(
-          "We couldn't delete your account. Your account is still active — please try again.",
+          deleteUnconfirmed.current
+            ? "We couldn't confirm that your account was deleted. Please try again."
+            : "We couldn't delete your account. Your account is still active — please try again.",
         );
       } finally {
         setLoading(false);
@@ -111,8 +118,7 @@ export function DangerZone({ onDeactivate, onDelete, highlightedIds }: DangerZon
             <div>
               <span className="text-(--cf-danger-text)">Delete account</span>
               <p className="text-xs text-(--cf-text-3)">
-                Permanently closes your account — you won&apos;t be able to sign back in. Data
-                is retained per our Privacy Policy; email support to request full erasure.
+                Permanently deletes your account and your data. This can&apos;t be undone.
               </p>
             </div>
           </button>
@@ -206,8 +212,9 @@ export function DangerZone({ onDeactivate, onDelete, highlightedIds }: DangerZon
                 App Store billing.
               </p>
               <p className="mt-3 text-xs text-(--cf-text-3)">
-                Your data is retained per our Privacy Policy and is no longer used in the
-                product. To request complete erasure, contact support after deleting.
+                Your data is deleted right away and can&apos;t be recovered, including scenarios
+                you published. A few records stay, such as records of refunds; our Privacy
+                Policy lists them.
               </p>
               <div className="mt-5 flex gap-2.5">
                 <Button

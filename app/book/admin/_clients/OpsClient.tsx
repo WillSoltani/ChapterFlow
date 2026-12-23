@@ -9,6 +9,7 @@ import { ErrorAlert } from "@/app/book/admin/_components/ErrorAlert";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { KPITileSkeleton, TableSkeleton } from "@/app/book/admin/_components/Skeleton";
 import { StatBox } from "@/app/book/admin/_components/StatBox";
+import { handleReauthRequired } from "@/app/book/_lib/book-api";
 
 type IngestionJob = {
   jobId: string;
@@ -101,6 +102,27 @@ export function OpsClient() {
     }
   };
 
+  // An account erasure that did not finish is repeated with the admin erase; a
+  // clean run removes its entry, so the list only has to reload.
+  const repeatErase = async (failure: OpsFailure) => {
+    setActioningRef(failure.ref);
+    setActionError(null);
+    try {
+      const { result } = await adminPost<{ result: { partial: boolean; residualWarnings: string[] } }>(
+        `/users/${encodeURIComponent(failure.userId)}/erase`,
+        { confirm: "ERASE" },
+      );
+      if (result.partial) setActionError(`Not finished yet: ${result.residualWarnings.join(" ")}`);
+      reload();
+    } catch (err) {
+      // The erase asks for a recent sign-in.
+      if (handleReauthRequired(err, "/book/admin/ops")) return;
+      setActionError(err instanceof Error ? err.message : "Action failed");
+    } finally {
+      setActioningRef(null);
+    }
+  };
+
   useEffect(() => {
     reload();
   }, []);
@@ -168,10 +190,18 @@ export function OpsClient() {
                     <div className="flex shrink-0 items-center gap-2">
                       <button
                         type="button"
-                        disabled={actioningRef === f.ref || !f.subscriptionId}
-                        onClick={() => runFailureAction(f.ref, "retry")}
+                        disabled={actioningRef === f.ref || (!f.subscriptionId && f.kind !== "account_erase")}
+                        onClick={() =>
+                          f.kind === "account_erase" ? repeatErase(f) : runFailureAction(f.ref, "retry")
+                        }
                         className="inline-flex items-center gap-1 rounded-lg border border-(--cf-border) bg-(--cf-surface) px-2.5 py-1 text-cf-label-sm font-medium text-(--cf-text-1) transition hover:bg-(--cf-surface-muted) disabled:opacity-50"
-                        title={f.subscriptionId ? "Re-attempt the Stripe cancellation" : "No subscription id to retry"}
+                        title={
+                          f.kind === "account_erase"
+                            ? "Repeat the erasure of this deleted account"
+                            : f.subscriptionId
+                              ? "Re-attempt the Stripe cancellation"
+                              : "No subscription id to retry"
+                        }
                       >
                         {actioningRef === f.ref ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />

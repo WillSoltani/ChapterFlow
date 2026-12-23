@@ -207,7 +207,7 @@ export function buildFixtures(persona: Persona) {
         { interval: "annual", price: "$5.99", label: "$5.99 CAD/month, billed annually", annualTotal: "$71.88", period: "year" },
         { interval: "annual_upfront", price: "$59.99", label: "$59.99 CAD/year", period: "year" },
       ],
-      benefits: ["Unlock unlimited books", "Continue progress across devices", "Get advanced learning modes as they ship"],
+      benefits: ["Read every book, with no free-book limit", "Listen to narrated chapters", "Ask up to 20 questions a day instead of 5"],
     },
   };
 

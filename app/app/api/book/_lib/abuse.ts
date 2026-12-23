@@ -132,6 +132,7 @@ export async function recordRiskSignals(
   const signals = buildSignals(req, deviceId);
   const createdAt = new Date().toISOString();
 
+  // Every check looks events up by hash, so the identifier itself is never stored.
   const writes: Promise<void>[] = [
     recordRiskEvent(tableName, {
       scope: "device",
@@ -140,7 +141,6 @@ export async function recordRiskSignals(
       userId: user.sub,
       createdAt,
       emailVerified: user.emailVerified === true,
-      deviceId,
     }),
   ];
 
@@ -153,7 +153,6 @@ export async function recordRiskSignals(
         userId: user.sub,
         createdAt,
         emailVerified: user.emailVerified === true,
-        deviceId,
       })
     );
   }
@@ -167,7 +166,6 @@ export async function recordRiskSignals(
         userId: user.sub,
         createdAt,
         emailVerified: user.emailVerified === true,
-        deviceId,
       })
     );
   }

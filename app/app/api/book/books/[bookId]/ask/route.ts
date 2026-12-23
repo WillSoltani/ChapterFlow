@@ -16,6 +16,7 @@ import {
 } from "@/app/app/api/book/_lib/ai-ask-repo";
 import { createHash } from "crypto";
 import { getUserEntitlement } from "@/app/app/api/book/_lib/repo";
+import { ASK_QUESTIONS_PER_DAY } from "@/app/app/api/book/_lib/pro-benefits";
 import { getServerBookPackage } from "@/app/app/api/book/_lib/book-package-source";
 import { runAuthorizedChapterHydration } from "@/app/app/api/book/_lib/initial-chapter-content-core";
 import { logger } from "@/lib/logging/logger";
@@ -106,7 +107,7 @@ export async function POST(req: Request, ctx: Params) {
 
     const entitlement = await getUserEntitlement(tableName, user.sub);
     const isPro = entitlement?.plan === "PRO";
-    const limit = isPro ? 20 : 5;
+    const limit = isPro ? ASK_QUESTIONS_PER_DAY.pro : ASK_QUESTIONS_PER_DAY.free;
 
     // Same entitlement rule the reader uses: Pro, or one of the reader's
     // unlocked books. Checked before any content is loaded or question counted.

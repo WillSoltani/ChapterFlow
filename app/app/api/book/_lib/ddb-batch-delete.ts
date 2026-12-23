@@ -8,7 +8,10 @@ export type DdbKey = { PK: string; SK: string };
 /**
  * Delete a list of (PK, SK) keys from a single table in chunks of 25 (the
  * DynamoDB BatchWriteItem limit), retrying `UnprocessedItems` a few times within
- * each chunk.
+ * each chunk with a short, growing pause between the tries.
+ *
+ * `shouldStop` is asked before each chunk. Once it answers true no further chunk
+ * is sent and the keys that are left count as `unprocessed`.
  *
  * Returns BOTH the count actually deleted and the count that survived all retries
  * (still in the table). A non-zero `unprocessed` means the delete is INCOMPLETE —
@@ -21,11 +24,16 @@ export type DdbKey = { PK: string; SK: string };
  */
 export async function batchDeleteKeys(
   tableName: string,
-  keys: DdbKey[]
+  keys: DdbKey[],
+  shouldStop: () => boolean = () => false
 ): Promise<{ deleted: number; unprocessed: number }> {
   let deleted = 0;
   let unprocessed = 0;
   for (let i = 0; i < keys.length; i += 25) {
+    if (shouldStop()) {
+      unprocessed += keys.length - i;
+      break;
+    }
     const chunk = keys.slice(i, i + 25);
     let requestItems: Record<string, { DeleteRequest: { Key: DdbKey } }[]> = {
       [tableName]: chunk.map((Key) => ({ DeleteRequest: { Key } })),
@@ -37,6 +45,7 @@ export async function batchDeleteKeys(
         remaining = 0;
         break;
       }
+      if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 50 * 2 ** (attempt - 1)));
       const res = await ddbDoc.send(new BatchWriteCommand({ RequestItems: requestItems }));
       const leftover = (res.UnprocessedItems ?? {}) as typeof requestItems;
       remaining = leftover[tableName]?.length ?? 0;

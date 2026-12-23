@@ -1126,7 +1126,7 @@ nativeContractOperationDefinitions.push(
       kind: "response_mismatch",
       reason: "With mode=plan the backend returns the raw AudioNarrationPlan, while native decodes AudioNarrationResponse {plan}.",
       evidence: [
-        "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts:549 returns JSON.stringify(result.plan)",
+        "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts:467 returns JSON.stringify(result.plan)",
         "Packages/Models/Sources/Models/Audio/AudioNarrationPlan.swift requires the plan wrapper",
       ],
       candidate: {
@@ -2677,7 +2677,7 @@ nativeContractOperationDefinitions.push(
       kind: "response_mismatch",
       reason: "Backend returns text/event-stream SSE tokens while the native API client decodes one JSON BookAskResponse.",
       evidence: [
-        "app/app/api/book/books/[bookId]/ask/route.ts:429-436 returns text/event-stream",
+        "app/app/api/book/books/[bookId]/ask/route.ts:416-423 returns text/event-stream",
         "Packages/AIFeature/Sources/AIFeature/Repository/LiveAIRepository.swift:24 decodes BookAskResponse",
       ],
       candidate: {
@@ -2734,7 +2734,7 @@ nativeContractOperationDefinitions.push(
       reason: "Native sends {}; backend requires {confirm:\"DELETE\"} plus recent authentication.",
       evidence: [
         "Packages/Networking/Sources/Networking/Endpoint+Account.swift:20-26 Endpoint.deleteAccount sends an empty JSON object",
-        "app/app/api/book/me/account/delete/route.ts:31-60 POST calls requireUser and requireRecentAuth, then requires confirm=DELETE",
+        "app/app/api/book/me/account/delete/route.ts:41-69 POST calls requireUser and requireRecentAuth, then requires confirm=DELETE",
         "app/app/api/_lib/auth.ts:131-199 requireUser and requireRecentAuth define the identity and recency gates",
         "app/app/api/book/_lib/account-guard.ts:13-27 documents account delete as an intentional requireActiveBookUser bypass",
       ],

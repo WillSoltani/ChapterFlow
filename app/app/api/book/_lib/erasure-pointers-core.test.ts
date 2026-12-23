@@ -7,6 +7,7 @@ import {
   buildAppleTransactionPointer,
   targetKeyFromPointer,
   targetKeysFromUserItems,
+  scenarioTargetsFromUserItems,
   mainPartitionKeysAfterPointerCleanup,
   isErasurePointerEntity,
 } from "./erasure-pointers-core";
@@ -23,6 +24,13 @@ import {
   pairInviteSk,
   appleOriginalTransactionPk,
   appleOriginalTransactionSk,
+  approvedScenarioPk,
+  scenarioLookupPk,
+  scenarioLookupSk,
+  scenarioModerationPk,
+  scenarioModerationSk,
+  scenarioRefFromSubmissionSk,
+  scenarioSubmissionSk,
 } from "./keys";
 
 const USER = "user-sub-123";
@@ -296,4 +304,50 @@ test("a moderation report is NOT reachable from the reporter's partition sweep",
     false,
   );
   assert.equal(isErasurePointerEntity(queueRow.entity), false);
+});
+
+// ─── Scenario submissions ────────────────────────────────────────────────────
+
+test("a submission key gives back its book, chapter and id, and no other key does", () => {
+  for (const ref of [
+    { bookId: "deep-work", chapterNumber: 3, submissionId: "abc-123" },
+    { bookId: "a#b", chapterNumber: 120, submissionId: "x" },
+  ]) {
+    const sk = scenarioSubmissionSk(ref.bookId, ref.chapterNumber, ref.submissionId);
+    assert.deepEqual(scenarioRefFromSubmissionSk(sk), ref);
+  }
+  for (const sk of ["PROFILE", "PROGRESS#deep-work", "SCENARIO#deep-work", "SCENARIO#deep-work#x#id", ""]) {
+    assert.equal(scenarioRefFromSubmissionSk(sk), null, sk);
+  }
+});
+
+test("scenario submissions lead to every copy outside the user's partition", () => {
+  const createdAt = "2026-01-01T00:00:00.000Z";
+  const row = (id: string, chapter: number, extra = {}) => ({
+    PK: bookUserPk(USER),
+    SK: scenarioSubmissionSk("deep-work", chapter, id),
+    ...extra,
+  });
+  const targets = scenarioTargetsFromUserItems([
+    row("one", 1, { createdAt }),
+    row("two", 1),
+    row("three", 2, { createdAt }),
+    { PK: bookUserPk(USER), SK: "PROFILE" },
+  ]);
+  assert.deepEqual(targets.publishedPartitions, [approvedScenarioPk("deep-work", 1), approvedScenarioPk("deep-work", 2)]);
+  assert.deepEqual(targets.keys, [
+    { PK: scenarioLookupPk("one"), SK: scenarioLookupSk() },
+    { PK: scenarioModerationPk("PENDING"), SK: scenarioModerationSk(createdAt, "one") },
+    { PK: scenarioLookupPk("two"), SK: scenarioLookupSk() },
+    { PK: scenarioLookupPk("three"), SK: scenarioLookupSk() },
+    { PK: scenarioModerationPk("PENDING"), SK: scenarioModerationSk(createdAt, "three") },
+  ]);
+});
+
+test("a row an outside service still needs is kept even when every target is gone", () => {
+  const rows = ["PROFILE", "ENTITLEMENT"].map((SK) => ({ PK: bookUserPk(USER), SK }));
+  assert.deepEqual(
+    mainPartitionKeysAfterPointerCleanup(rows, true, new Set(["ENTITLEMENT"])).map((key) => key.SK),
+    ["PROFILE"],
+  );
 });

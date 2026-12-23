@@ -35,12 +35,17 @@ test enforces this).
 (`lib/book-covers.ts` `getBookCoverCandidates`, under `public/`). If none of them exists, it says
 `no repo cover file`. It records which file ships, not where the file came from. The repo records no
 per-file provenance or licence for covers. `public/book-covers/README.md` notes that the catalog covers
-were originally shipped as traced SVGs. Under OD-22, where the rights to a publisher cover are unclear,
-the app shows its generated cover instead. That swap needs the evidence first, so no cover changes
-until the owner rules.
+were originally shipped as traced SVGs.
 
-**Current state.** Every row is `UNRESOLVED` with evidence `none`. The per-title evidence and any cover
-swap are deferred to the owner (OD-22).
+**Covers in the API.** The catalog answers send a stored cover (`coverImage`) only for the ids listed in
+`app/app/api/book/_lib/library-catalog.ts`. An id may be on that list only when its row here has the
+status `LICENSED`, `LEGAL_REVIEW_CLEARED` or `PUBLIC_DOMAIN` and names its evidence (the test enforces
+this). For every other title the iOS app shows its generated cover. The website uses the files
+in the cover-source column first, so there the list matters only for a title without a repo cover file.
+
+**Current state.** Every row is `UNRESOLVED` with evidence `none`. The list of titles
+with a cleared cover is empty. A title is added to the list only together with its evidence in this
+register.
 
 ## Register
 

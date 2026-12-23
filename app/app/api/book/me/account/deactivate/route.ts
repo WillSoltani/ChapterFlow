@@ -2,7 +2,7 @@ import "server-only";
 import { requireUser } from "@/app/app/api/_lib/auth";
 import { bookOk, withBookApiErrors } from "@/app/app/api/book/_lib/http";
 import { getBookTableName } from "@/app/app/api/book/_lib/env";
-import { getUserEntitlement, setAccountStatus } from "@/app/app/api/book/_lib/repo";
+import { getAccountStatus, getUserEntitlement, setAccountStatus } from "@/app/app/api/book/_lib/repo";
 import { getStripeClient } from "@/app/app/api/book/_lib/stripe-service";
 import {
   captureStripeCancelFailure,
@@ -25,6 +25,12 @@ export async function POST(req: Request) {
   return withBookApiErrors(req, async () => {
     const user = await requireUser();
     const tableName = await getBookTableName();
+
+    // A deletion is final. Without this a stale tab or a repeated tap could turn
+    // a deleted account into a deactivated one, which the next request reopens.
+    if ((await getAccountStatus(tableName, user.sub))?.status === "deleted") {
+      return bookOk({ success: true, redirectTo: "/auth/logout" });
+    }
 
     // Capture current plan info before deactivation
     const entitlement = await getUserEntitlement(tableName, user.sub);

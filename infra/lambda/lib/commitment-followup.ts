@@ -9,6 +9,7 @@ import { SESv2Client } from "@aws-sdk/client-sesv2";
 import { commitmentFollowupEmail } from "./email-templates/commitment-followup";
 import { sendCompliantEmail, type EmailConfig } from "./email-compliance";
 import { emailChannelConsented } from "./email-consent";
+import { isAccountDeleted } from "./account-status";
 import { REMINDER_CONCURRENCY, runWithConcurrency } from "./concurrency";
 import type { CronPushSink } from "./cron-push";
 
@@ -160,6 +161,10 @@ export async function processCommitmentFollowup(
       // A claim failure here is NOT a delivery error; only a NON-conditional
       // failure counts toward `errors`.
       try {
+        if (await isAccountDeleted(ddb, tableName, item.PK)) {
+          skipped++;
+          continue;
+        }
         await ddb.send(
           new PutCommand({
             TableName: tableName,

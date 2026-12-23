@@ -2,6 +2,7 @@ import "server-only";
 import { withBookApiErrors, bookOk, bookErr } from "@/app/app/api/book/_lib/http";
 import { getBookTableName, getBookAnalyticsTableName } from "@/app/app/api/book/_lib/env";
 import {
+  getAccountStatus,
   getUserIdByStripeCustomer,
   claimStripeWebhookEvent,
   completeStripeWebhookEvent,
@@ -19,6 +20,7 @@ import {
 import { BookApiError } from "@/app/app/api/book/_lib/errors";
 import { isStripeSignatureVerificationError } from "@/app/app/api/book/_lib/webhook-signature-core";
 import { mapSubscriptionStatus } from "@/app/app/api/book/_lib/subscription-status";
+import { isDeletedAccountEvent } from "@/app/app/api/book/_lib/stripe-deleted-account";
 import { classifyDisputeResolution } from "@/app/app/api/book/_lib/dispute-event-core";
 import { buildRefundRecords, type RefundCharge } from "@/app/app/api/book/_lib/refund-events";
 import { extractBillingDetails } from "@/app/app/api/book/_lib/billing-details";
@@ -42,6 +44,14 @@ async function resolveUserIdForEvent(
   if (metadataUserId) return metadataUserId;
   if (!customerId) return null;
   return getUserIdByStripeCustomer(tableName, customerId);
+}
+
+/**
+ * Events that change an account's billing state. Refunds and disputes are not
+ * among them: those are finance records first and are kept for every customer.
+ */
+function isAccountBillingEvent(type: string): boolean {
+  return /^(checkout\.session|customer\.subscription|invoice)\.|^customer\.deleted$/.test(type);
 }
 
 // §6.1 amended — The referral_pro_inviter 600 IP payout has been REMOVED
@@ -111,6 +121,35 @@ export async function POST(req: Request) {
       // marking the event delivered — acknowledging here would permanently drop
       // an event whose first delivery failed mid-processing.
       return bookErr(req, 409, "webhook_in_progress", "Event is already being processed; please retry.");
+    }
+
+    const deletedAccountPort = {
+      accountStatus: (userId: string) => getAccountStatus(tableName, userId),
+      customerDeleted: async (id: string) =>
+        (await stripe.customers.retrieve(id)).deleted === true,
+    };
+    if (isAccountBillingEvent(event.type)) {
+      const object = event.data.object as {
+        id: string;
+        customer?: string | null;
+        metadata?: { userId?: string } | null;
+      };
+      const customerId = event.type === "customer.deleted" ? object.id : (object.customer ?? null);
+      const mappedUserId = customerId
+        ? await getUserIdByStripeCustomer(tableName, customerId)
+        : null;
+      if (
+        await isDeletedAccountEvent(deletedAccountPort, {
+          userId: object.metadata?.userId ?? mappedUserId,
+          customerId,
+          customerMapped: mappedUserId !== null,
+        })
+      ) {
+        // The account's data is erased: nothing to update, and nothing to retry.
+        logger.info("stripe_webhook_deleted_account", { eventType: event.type });
+        await completeStripeWebhookEvent(tableName, event.id);
+        return bookOk({ received: true });
+      }
     }
 
     // checkout.session.completed fires for synchronous payment methods (cards).
@@ -535,7 +574,16 @@ export async function POST(req: Request) {
           isoFromUnix(chargeCreatedUnix) ??
           new Date().toISOString(),
       });
-      const disputeOutcome = classifyDisputeResolution(customerId, userId);
+      // An erased account has no access left to revoke: the finance row above is
+      // the complete outcome.
+      const accountDeleted = await isDeletedAccountEvent(deletedAccountPort, {
+        userId,
+        customerId,
+        customerMapped: userId !== null,
+      });
+      const disputeOutcome = accountDeleted
+        ? "record_only"
+        : classifyDisputeResolution(customerId, userId);
       if (disputeOutcome === "retry") {
         // The charge HAS a customer but the customer→user map has not propagated
         // yet (it is written by the first PRO event on this same webhook surface,
@@ -573,7 +621,7 @@ export async function POST(req: Request) {
         await setEntitlementDisputeMarker(tableName, userId as string, true);
       }
       // disputeOutcome === "record_only": the charge genuinely carries no customer,
-      // so no user can ever be resolved. The finance row above is the complete
+      // or its account was erased. The finance row above is the complete
       // outcome; fall through to completeStripeWebhookEvent (retrying is futile).
     } else if (event.type === "charge.dispute.closed") {
       // A dispute resolved. If we WON, the chargeback was reversed in our favor,
@@ -592,7 +640,10 @@ export async function POST(req: Request) {
         const userId = customerId
           ? await getUserIdByStripeCustomer(tableName, customerId)
           : null;
-        if (userId) {
+        if (
+          userId &&
+          !(await isDeletedAccountEvent(deletedAccountPort, { userId, customerId, customerMapped: true }))
+        ) {
           await updateUserEntitlementFromStripe(tableName, {
             userId,
             // Leave the plan as-is (FREE/canceled from the downgrade); only

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { GetCommand, PutCommand, QueryCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
+import { DeleteCommand, GetCommand, PutCommand, QueryCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { ddbDoc } from "@/app/app/api/_lib/aws";
 import { BookApiError } from "./errors";
 import { nowIso, opsFailurePk, opsFailureSk, ttlEpochSeconds, RETENTION_DAYS_18_MONTHS } from "./keys";
@@ -55,6 +55,18 @@ export async function recordOpsFailure(
   tableName: string,
   input: RecordOpsFailureInput
 ): Promise<string | null> {
+  const persisted = await persistOpsFailure(tableName, input);
+  // Always emit the alarm metric — even if persistence failed, the operator
+  // must be paged. A single `OpsFailure` metric (dimensioned by kind) backs the
+  // CloudWatch alarm, so every failure kind is covered by one alarm.
+  await putOpsMetric("OpsFailure", 1, { kind: input.kind });
+  return persisted;
+}
+
+async function persistOpsFailure(
+  tableName: string,
+  input: RecordOpsFailureInput
+): Promise<string | null> {
   const createdAt = nowIso();
   const id = crypto.randomUUID();
   const ref = opsFailureSk(createdAt, id);
@@ -94,11 +106,81 @@ export async function recordOpsFailure(
       err: error,
     });
   }
-  // Always emit the alarm metric — even if persistence failed, the operator
-  // must be paged. A single `OpsFailure` metric (dimensioned by kind) backs the
-  // CloudWatch alarm, so every failure kind is covered by one alarm.
-  await putOpsMetric("OpsFailure", 1, { kind: input.kind });
   return persisted;
+}
+
+/**
+ * Record, BEFORE a self-service deletion starts to erase, that an erasure is due.
+ * If the function stops part-way nothing else would say so; this row stays in the
+ * admin Ops dashboard until `closeAccountErase` removes it. No alarm yet: the row
+ * is normally gone a few seconds later. Never throws.
+ */
+export async function openAccountErase(tableName: string, userId: string): Promise<string | null> {
+  return persistOpsFailure(tableName, {
+    kind: "account_erase",
+    context: "account_delete",
+    userId,
+    errorMessage: "The erasure started and has not reported back. Repeat it with the admin erase.",
+  });
+}
+
+/** The erasure did not finish: say why on its row and raise the alarm. Never throws. */
+export async function failAccountErase(
+  tableName: string,
+  ref: string | null,
+  userId: string,
+  reason: string
+): Promise<void> {
+  const errorMessage = `${reason} Repeat it with the admin erase.`.slice(0, 1000);
+  if (ref) {
+    try {
+      await ddbDoc.send(
+        new UpdateCommand({
+          TableName: tableName,
+          Key: { PK: opsFailurePk(), SK: ref },
+          UpdateExpression: "SET errorMessage = :reason",
+          ConditionExpression: "attribute_exists(PK)",
+          ExpressionAttributeValues: { ":reason": errorMessage },
+        })
+      );
+      await putOpsMetric("OpsFailure", 1, { kind: "account_erase" });
+      return;
+    } catch (error) {
+      logger.error("account_erase_record_update_failed", { err: error });
+    }
+  }
+  await recordOpsFailure(tableName, {
+    kind: "account_erase",
+    context: "account_delete",
+    userId,
+    errorMessage,
+  });
+}
+
+/**
+ * The erasure finished: remove its rows, those of earlier attempts for the same
+ * user included. They are deleted rather than marked resolved, because they hold
+ * the user id that was just erased. Never throws.
+ */
+export async function closeAccountErase(
+  tableName: string,
+  ref: string | null,
+  userId: string
+): Promise<void> {
+  try {
+    const refs = new Set<string>(ref ? [ref] : []);
+    for (const failure of await listRecentOpsFailures(tableName, { limit: 200 })) {
+      if (failure.kind === "account_erase" && failure.userId === userId) refs.add(failure.ref);
+    }
+    for (const SK of refs) {
+      await ddbDoc.send(
+        new DeleteCommand({ TableName: tableName, Key: { PK: opsFailurePk(), SK } })
+      );
+    }
+  } catch (error) {
+    // The rows stay visible; repeating the erase clears them.
+    logger.error("account_erase_record_close_failed", { err: error });
+  }
 }
 
 /**

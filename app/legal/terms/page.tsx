@@ -238,8 +238,10 @@ export default function TermsOfServicePage() {
           </p>
           <p className="mt-3">
             You may deactivate your account at any time from Settings. Deactivation preserves your data and you
-            can reactivate by signing back in. You may also permanently delete your account from Settings. Deleted
-            accounts become non-functional. Alternatively, you can contact{" "}
+            can reactivate by signing back in. You may also permanently delete your account from Settings.
+            Deletion removes your data right away and can&apos;t be undone. A few records stay, as our{" "}
+            <a href="/legal/privacy" className="underline" style={{ color: "var(--accent-cyan)" }}>Privacy Policy</a>{" "}
+            explains. Alternatively, you can contact{" "}
             <a href={`mailto:${SUPPORT_EMAIL}`} className="underline" style={{ color: "var(--accent-cyan)" }}>{SUPPORT_EMAIL}</a>{" "}
             for account-related requests.
           </p>

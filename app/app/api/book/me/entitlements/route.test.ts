@@ -4,6 +4,7 @@ import {
   installRouteHarness,
   makeSpy,
 } from "@/tests/_lib/route-harness";
+import { PRO_BENEFITS } from "@/app/app/api/book/_lib/pro-benefits";
 
 let authError: Error | null = null;
 let currentEntitlement: unknown = null;
@@ -99,4 +100,10 @@ test("PRO entitlement -> 200 body reflects PRO/active", async () => {
   assert.equal(body.entitlement?.plan, "PRO");
   assert.equal(body.entitlement?.proStatus, "active");
   assert.equal(body.entitlement?.proSource, "stripe");
+});
+
+test("the paywall lists the shared Pro benefits, in order", async () => {
+  const res = await GET(entitlementsRequest());
+  const body = (await res.json()) as { paywall?: { benefits?: string[] } };
+  assert.deepEqual(body.paywall?.benefits, [...PRO_BENEFITS]);
 });

@@ -22,8 +22,8 @@ for account-deletion vs erasure mechanics see
   in [`keys.ts`](../app/app/api/book/_lib/keys.ts); the single ttl-vs-durable
   source of truth is `retentionPolicyFor(entity)` in the same file (pinned by
   [`keys.retention.test.ts`](../app/app/api/book/_lib/keys.retention.test.ts)).
-- **On-request erasure** — swept by [`account-erasure.ts`](../app/app/api/book/_lib/account-erasure.ts)
-  when a user deletes their account or requests erasure (GDPR/CCPA).
+- **Erasure on deletion** — run by [`account-erasure.ts`](../app/app/api/book/_lib/account-erasure.ts)
+  when a user deletes their account, or by an admin on request (GDPR/CCPA).
 - **Indefinite** — retained until an explicit operator/legal action; no automatic
   deletion.
 
@@ -38,8 +38,8 @@ for account-deletion vs erasure mechanics see
 | Record class (`entity`) | Store | Retention | Mechanism | Notes |
 |---|---|---|---|---|
 | Analytics **EVENT** rows (`BOOK_ANALYTICS_EVENT`) | analytics table | ~18 months | **DynamoDB TTL** | Append-only event stream (`putEvent` in `analytics-repo.ts`); unbounded growth. |
-| Analytics **SNAPSHOT** (`BOOK_ANALYTICS_SNAPSHOT`) | analytics table | Indefinite (until erasure) | On-request erasure | Durable per-user rollup. Written via `UpdateCommand` and **never** carries `ttl`. NOT the same as the event stream. |
-| Operational failures (`BOOK_OPS_FAILURE`) | app table | ~18 months | **DynamoDB TTL** | High-volume ops log; no compliance value once acted on. |
+| Analytics **SNAPSHOT** (`BOOK_ANALYTICS_SNAPSHOT`) | analytics table | Indefinite (until erasure) | Erasure on deletion | Durable per-user rollup. Written via `UpdateCommand` and **never** carries `ttl`. NOT the same as the event stream. |
+| Operational failures (`BOOK_OPS_FAILURE`) | app table | ~18 months | **DynamoDB TTL** | High-volume ops log; no compliance value once acted on. Holds the raw user id. The `account_erase` row is deleted when the erasure completes. |
 | Share events (`BOOK_USER_SHARE_EVENT`) | app table | ~18 months | **DynamoDB TTL** | Engagement telemetry. |
 | Rate-limit / dedup counters (export limit, nudge dedup, Ask cache, pairing invites) | app table | Hours–days | **DynamoDB TTL** | Ephemeral; ttl set at write time by their own writers (pre-existing). |
 | Stripe webhook idempotency marker (`BOOK_STRIPE_WEBHOOK_EVENT`) | app table | PROCESSING lease ttl'd; **DONE retained forever** | DynamoDB TTL (lease only) | Owned by #10's claim-lease (`claimStripeWebhookEvent`/`completeStripeWebhookEvent`). The DONE flip **REMOVEs** the ttl. Retention (#16) must never stamp/alter this marker. |
@@ -50,9 +50,20 @@ for account-deletion vs erasure mechanics see
 | Moderation reports (`BOOK_MODERATION_REPORT`) | app table | **365 days** | **DynamoDB TTL** | User-filed safety reports. Keyed **outside** the reporter's partition (`BOOKMODERATION#QUEUE#<STATUS>`), so a reporter erasing their account does **not** delete them — see the policy note below. Written by `moderation-repo.ts`. |
 | Moderation report locator (`BOOK_MODERATION_REPORT_LOOKUP`) | app table | **365 days** | **DynamoDB TTL** | reportId → (status, createdAt) pointer used by the admin PATCH. Same period as the report it points at, pinned by `keys.retention.test.ts`. |
 | Daily report counter (`BOOK_MODERATION_REPORT_COUNT`) | app table | 3 days | **DynamoDB TTL** (writer-set) | Rate-limit counter; ttl set by `enforceDailyUserLimit`, same class as `BOOK_EXPORT_COUNT`. |
-| User blocks (`BOOK_USER_BLOCK`) | app table | Account lifetime | On-request erasure | A block is durable and carries **no** ttl — a safety block that silently lapsed would be worse than one never placed. Stored in the **blocker's** partition (`BLOCK#<blockedUserId>`), so the erasure partition sweep removes the blocks that account placed. |
-| Spoken-name greeting clips (`book-content/audio-segments/names/`) | content bucket (S3) | Account lifetime | On-request erasure | Generated on first listen; hold the reader's spoken display name and are keyed by the user id. Erasure deletes every stored version ([`erasure-greeting-audio.ts`](../app/app/api/book/_lib/erasure-greeting-audio.ts)). Kept on soft delete. |
-| Core user data — entitlement, progress, profile, settings, book/chapter state, quiz state, notes, FSRS cards | app table | Account lifetime | On-request erasure | Retained while the account is active, deactivated, **or deleted** — account deletion is a soft status flip (`setAccountStatus → "deleted"`) that preserves this data and only makes the account non-functional. It is removed **only** by on-request erasure ([`account-erasure.ts`](../app/app/api/book/_lib/account-erasure.ts)), never by the delete action itself. |
+| User blocks (`BOOK_USER_BLOCK`) | app table | Account lifetime | Erasure on deletion | A block is durable and carries **no** ttl — a safety block that silently lapsed would be worse than one never placed. Stored in the **blocker's** partition (`BLOCK#<blockedUserId>`), so the erasure partition sweep removes the blocks that account placed. |
+| Spoken-name greeting clips (`book-content/audio-segments/names/`) | content bucket (S3) | Account lifetime | Erasure on deletion | Generated on first listen; hold the reader's spoken display name and are keyed by the user id. Erasure deletes every stored version ([`erasure-greeting-audio.ts`](../app/app/api/book/_lib/erasure-greeting-audio.ts)). |
+| Core user data — entitlement, progress, profile, settings, book/chapter state, quiz state, notes, FSRS cards | app table | Account lifetime | Erasure on deletion | Retained while the account is active or deactivated. Deleting the account erases it in the same request ([`account-erasure.ts`](../app/app/api/book/_lib/account-erasure.ts)); an erasure that could not finish leaves an `account_erase` operational failure for an admin to repeat. |
+| Published scenarios (`BOOK_SCENARIO_APPROVED`), their lookup and moderation-queue rows | app table | Account lifetime | Erasure on deletion | Stored under the chapter, not the user. Found through the submission rows in the user's partition, which stay until these are gone. |
+| Daily reader marker (`BOOK_DAILY_READER_MARKER`) | app table | 8 days | **DynamoDB TTL** | Counts a reader once per book and day. Stored under the book; its key holds the user id. |
+| Bulk-notice marker (`ADMIN_NOTIFY_DEDUP`) | app table | 2 days | **DynamoDB TTL** | Sends an admin's bulk notice to a reader only once; holds the user id. |
+| Cached Ask answers (`AI_CACHED_ANSWER`) | app table | 30 days | **DynamoDB TTL** | Stored under the book; hold the question text and the answer, no user id. |
+| Trial-ending email marks (`BOOK_TRIAL_ENDING_EMAIL`) | app table | Account lifetime | Erasure on deletion | One per Stripe customer and trial, so the notice is sent once. Deleted together with the Stripe customer. |
+| Tombstone of a deleted account (`BOOK_ACCOUNT_STATUS`, status `deleted`) | app table | 24 hours after a complete erasure | **DynamoDB TTL** | Refuses late requests with a token that is still valid. |
+| Gift and license codes | app table | **Retained** | Indefinite | Hold the opaque user id of the giver or redeemer, so a code works once. |
+| Admin audit rows (`ADMIN_AUDIT`) | app table | **Retained** | Indefinite | Filed under the acting admin. A plan change made by hand holds the target user's opaque id, the plan before and after, and the reason the admin typed. |
+| Public book requests (`BOOK_REQUEST`) | app table | **Retained** | Indefinite | Sent without an account; hold the email address the sender typed. |
+| Email suppression (`BOOK_EMAIL_SUPPRESSION`) | app table | **Retained** | Indefinite | Addresses that bounced or complained; keyed by address, not by account. |
+| Database backups (point-in-time recovery) | DynamoDB | 35 days | AWS default window | Production only. |
 
 ## TTL defaults summary
 

@@ -1,12 +1,15 @@
 # Legal pages and owned public URLs
 
-**Copy status: APPROVED 2026-12-18 by WillSoltani (OD-21).** The owner approved the Terms of Service,
+**Copy status: APPROVED 2026-12-23 by WillSoltani (OD-21).** The owner approved the Terms of Service,
 Privacy Policy, Refund & Cancellation Policy and Code of Conduct, the text of the pages listed below, as
-written on 2026-12-17, and on 2026-12-18 the sentence under each effective date that says which version covers which accounts
-(`app/legal/LegalVersionNotice.tsx`). W2-BE-WEB-LEGAL drafted the pages; none of it is legal advice. The
-commit that recorded this approval also set the final `LEGAL_TERMS_VERSION` (see "Changing the legal text"
-below). After any later change to the text, put the new approval date and name on this line in the same
-commit that sets the new version.
+written on 2026-12-17; on 2026-12-18 the sentence under each effective date that says which version covers
+which accounts (`app/legal/LegalVersionNotice.tsx`); and on 2026-12-23 the later changes to the Terms of
+Service, the Privacy Policy and the Data rights page: what deleting an account erases, which records stay,
+and what is recorded with an account. W2-BE-WEB-LEGAL drafted the pages; none of it is legal advice. The
+commit that recorded the 2026-12-18 approval set the final `LEGAL_TERMS_VERSION` (see "Changing the legal
+text" below); the changes to the Terms and the Privacy Policy approved on 2026-12-23 take effect on that
+same date, so it did not move. The Data rights page types its own date. After any later change to the text,
+put the new approval date and name on this line in the same commit that sets the new version.
 
 ## Owned URLs
 

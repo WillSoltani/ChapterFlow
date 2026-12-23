@@ -42,10 +42,11 @@ export default function DataRightsPage() {
           <p>
             Download your data anytime from Settings in JSON, CSV, or Markdown format. The export includes your
             profile, settings, entitlement, reading progress and history, completed chapters, quiz and badge
-            records, saved books, and Insight Points. Any usage analytics and approximate-location telemetry we
-            hold for you (collected while &quot;Share Usage Analytics&quot; is enabled) are included too: the JSON and
-            Markdown exports contain your analytics snapshot (approximate location and device) and your most recent
-            activity. For your complete event history beyond the most recent 200 events, email{" "}
+            records, saved books, and Insight Points. The product records described in section 1 of our Privacy Policy
+            are included too, with any usage analytics and approximate-location telemetry we hold for you (collected
+            while &quot;Share Usage Analytics&quot; is enabled): the JSON export contains a summary and
+            the individual records, and the Markdown export contains the summary. If an export is marked as incomplete,
+            ask us for the rest at{" "}
             <a href={`mailto:${SUPPORT_EMAIL}`} className="underline" style={{ color: "var(--accent-cyan)" }}>{SUPPORT_EMAIL}</a>.
           </p>
         </section>
@@ -70,9 +71,10 @@ export default function DataRightsPage() {
               account. Your data is preserved and you can reactivate by signing back in.
             </li>
             <li>
-              <strong style={{ color: "var(--text-heading)" }}>Delete</strong> from Settings to permanently close
-              your account. A deleted account is marked deleted and becomes non-functional. To request complete
-              erasure of your underlying data, email{" "}
+              <strong style={{ color: "var(--text-heading)" }}>Delete</strong> from Settings to permanently delete
+              your account and your data. This happens right away and can&apos;t be undone. A few records stay, such
+              as records of refunds; section 6 of our Privacy Policy lists them and says how long each is kept. If
+              you can&apos;t sign in, email{" "}
               <a href={`mailto:${SUPPORT_EMAIL}`} className="underline" style={{ color: "var(--accent-cyan)" }}>{SUPPORT_EMAIL}</a>.
             </li>
           </ul>
@@ -96,8 +98,8 @@ export default function DataRightsPage() {
           <p>
             We keep your data for as long as your account is active and as needed for the purposes described in our
             Privacy Policy, or as required to meet legal, tax, and accounting obligations. When you delete your
-            account it is marked deleted and is no longer used in the product; residual backend records are
-            retained only where necessary for those purposes and are then removed.
+            account, your data is deleted right away; section 6 of our Privacy Policy lists the records that stay
+            and for how long.
           </p>
         </section>
 

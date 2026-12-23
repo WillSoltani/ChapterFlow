@@ -860,124 +860,126 @@ test("stream: missing greeting clips are generated and all three writes complete
   assertNoUnexpectedCalls();
 });
 
-test("mode=plan: a missing greeting clip is generated and stored before the response", async () => {
+// The manifest is what the native app plays. It carries no greeting with the
+// reader's name, so the name is never sent to speech for it, whatever is stored.
+for (const [clips, greetings] of [
+  ["absent", { greetingsAbsent: true }],
+  ["stored", { greetingsAbsent: false }],
+] as const) {
+  test(`mode=plan: no greeting by name and no name sent to speech (greeting clips ${clips})`, async () => {
+    useSpeechKey();
+    resetFakes(greetings);
+
+    const res = await callRoute(1, { plan: true });
+
+    assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
+    assert.deepEqual([...fake.speechTexts].sort(), [SUMMARY_ONE, TAKEAWAYS_ONE].sort());
+    assert.ok(!res.text.includes(READER_NAME));
+    assert.ok(!res.text.includes(GREETING_PREFIX));
+    assert.ok(fake.writes.every((key) => !key.startsWith(GREETING_PREFIX)));
+    // The rest of the narration is unchanged and starts with the general greeting.
+    assert.equal(res.planTypes?.[0], "greeting");
+    assert.ok(res.planTypes?.includes("summary") && res.planTypes.includes("takeaways"));
+    assert.ok(!res.planTypes?.includes("userGreeting"));
+    assertNoPersonalData(res);
+    assertNoUnexpectedCalls();
+  });
+}
+
+test("mode=plan: a listen whose body clips are stored uses no daily unit", async () => {
   useSpeechKey();
   resetFakes({
     presentBodyKeys: [bodyKey(1, "summary"), bodyKey(1, "takeaways")],
     greetingsAbsent: true,
+    dailyCount: AUDIO_GENERATION_DAILY_LIMIT,
   });
 
   const res = await callRoute(1, { plan: true });
 
   assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
-  assert.ok(res.planTypes?.includes("userGreeting"));
-  assert.equal(res.writesAtResponse.length, 1);
-  assert.ok(greetingKeys().includes(res.writesAtResponse[0]!));
-  assert.equal(fake.dailyUnitWrites, 1);
+  assert.deepEqual(fake.speechTexts, []);
+  assert.equal(fake.dailyUnitWrites, 0);
+  assertNoUnexpectedCalls();
+});
+
+test("stream: a greeting clip stored for another name is not used", async () => {
+  useSpeechKey();
+  const otherClips = greetingKeys("Someone Else");
+  resetFakes({
+    presentBodyKeys: [bodyKey(1, "summary"), bodyKey(1, "takeaways")],
+    presentGreetingKeys: [...oldStyleGreetingKeys(), ...otherClips],
+  });
+  const myGreetings = TIMES_OF_DAY.map((tod) => getUserGreetingScript(READER_NAME, tod));
+
+  const res = await callRoute(1);
+
+  assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
+  assert.ok(fake.speechTexts.length > 0);
+  assert.ok(fake.speechTexts.every((t) => myGreetings.includes(t)));
+  assert.deepEqual([...res.writesAtResponse].sort(), greetingKeys().sort());
+  assert.ok(res.text.includes("speech-"));
+  for (const key of [...otherClips, ...oldStyleGreetingKeys()]) {
+    assert.ok(!res.text.includes(clipBytes(key)), `answer carries the clip ${key}`);
+  }
   assertNoPersonalData(res);
   assertNoUnexpectedCalls();
 });
 
-for (const plan of [false, true]) {
-  const path = plan ? "mode=plan" : "stream";
-
-  test(`${path}: a greeting clip stored for another name is not used`, async () => {
-    useSpeechKey();
-    const otherName = "Someone Else";
-    const otherClips = greetingKeys(otherName);
-    resetFakes({
-      presentBodyKeys: [bodyKey(1, "summary"), bodyKey(1, "takeaways")],
-      presentGreetingKeys: [...oldStyleGreetingKeys(), ...otherClips],
-    });
-    const mine = greetingKeys();
-    const myGreetings = TIMES_OF_DAY.map((tod) => getUserGreetingScript(READER_NAME, tod));
-
-    const res = await callRoute(1, { plan });
-
-    assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
-    assert.ok(fake.speechTexts.length > 0);
-    assert.ok(fake.speechTexts.every((t) => myGreetings.includes(t)));
-    if (plan) {
-      assert.equal(res.writesAtResponse.length, 1);
-      const written = res.writesAtResponse[0]!;
-      assert.ok(mine.includes(written));
-      assert.equal(res.planKeys?.userGreeting, written);
-      assert.ok(myGreetings.includes(res.planTexts?.userGreeting ?? ""));
-    } else {
-      assert.deepEqual([...res.writesAtResponse].sort(), [...mine].sort());
-      assert.ok(res.text.includes("speech-"));
-      for (const key of [...otherClips, ...oldStyleGreetingKeys()]) {
-        assert.ok(!res.text.includes(clipBytes(key)), `answer carries the clip ${key}`);
-      }
-    }
-    assertNoPersonalData(res);
-    assertNoUnexpectedCalls();
+test("stream: daily limit reached, greeting missing, body clips stored → 200 without the greeting", async () => {
+  useSpeechKey();
+  resetFakes({
+    presentBodyKeys: [bodyKey(1, "summary"), bodyKey(1, "takeaways")],
+    greetingsAbsent: true,
+    dailyCount: AUDIO_GENERATION_DAILY_LIMIT,
   });
 
-  test(`${path}: daily limit reached, greeting missing, body clips stored → 200 without the greeting`, async () => {
-    useSpeechKey();
-    resetFakes({
-      presentBodyKeys: [bodyKey(1, "summary"), bodyKey(1, "takeaways")],
-      greetingsAbsent: true,
-      dailyCount: AUDIO_GENERATION_DAILY_LIMIT,
-    });
+  const res = await callRoute(1);
 
-    const res = await callRoute(1, { plan });
+  assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
+  assert.equal(fake.speechTexts.length, 0);
+  assert.deepEqual(res.writesAtResponse, []);
+  assert.ok(!res.text.includes(GREETING_PREFIX));
+  assert.ok(res.text.includes(clipBytes(bodyKey(1, "summary"))));
+  assertNoUnexpectedCalls();
+});
 
-    assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
-    assert.equal(fake.speechTexts.length, 0);
-    assert.deepEqual(res.writesAtResponse, []);
-    if (plan) {
-      assert.ok(res.planTypes);
-      assert.ok(!res.planTypes.includes("userGreeting"));
-      assert.ok(res.planTypes.includes("summary"));
-    } else {
-      assert.ok(!res.text.includes(GREETING_PREFIX));
-      assert.ok(res.text.includes(clipBytes(bodyKey(1, "summary"))));
-    }
-    assertNoUnexpectedCalls();
+test("stream: the greeting speech call fails → 200 without the greeting", async () => {
+  useSpeechKey();
+  resetFakes({
+    presentBodyKeys: [bodyKey(1, "summary"), bodyKey(1, "takeaways")],
+    greetingsAbsent: true,
+    speechFailure: () => ({ status: 503 }),
   });
 
-  test(`${path}: the greeting speech call fails → 200 without the greeting`, async () => {
-    useSpeechKey();
-    resetFakes({
-      presentBodyKeys: [bodyKey(1, "summary"), bodyKey(1, "takeaways")],
-      greetingsAbsent: true,
-      speechFailure: () => ({ status: 503 }),
-    });
+  const res = await callRoute(1);
 
-    const res = await callRoute(1, { plan });
+  assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
+  assert.deepEqual(res.writesAtResponse, []);
+  assertNoPersonalData(res);
+  assertNoUnexpectedCalls();
+});
 
-    assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
-    assert.deepEqual(res.writesAtResponse, []);
-    if (plan) assert.ok(!res.planTypes?.includes("userGreeting"));
-    assertNoPersonalData(res);
-    assertNoUnexpectedCalls();
+test("stream: the greeting write fails → 200, failure logged with the time of day only", async () => {
+  useSpeechKey();
+  resetFakes({
+    presentBodyKeys: [bodyKey(1, "summary"), bodyKey(1, "takeaways")],
+    greetingsAbsent: true,
+    failWrites: true,
   });
 
-  test(`${path}: the greeting write fails → 200, failure logged with the time of day only`, async () => {
-    useSpeechKey();
-    resetFakes({
-      presentBodyKeys: [bodyKey(1, "summary"), bodyKey(1, "takeaways")],
-      greetingsAbsent: true,
-      failWrites: true,
-    });
+  const res = await callRoute(1);
 
-    const res = await callRoute(1, { plan });
-
-    assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
-    assert.deepEqual(res.writesAtResponse, []);
-    if (plan) assert.ok(!res.planTypes?.includes("userGreeting"));
-    const failed = logsOf(res, "audio_s3_cache_write_failed");
-    assert.equal(failed.length, plan ? 1 : 3);
-    for (const entry of failed) {
-      assert.equal(entry.segment, "userGreeting");
-      assert.ok(["morning", "afternoon", "evening"].includes(String(entry.timeOfDay)));
-    }
-    assertNoPersonalData(res);
-    assertNoUnexpectedCalls();
-  });
-}
+  assert.equal(res.status, 200, `got ${res.status} ${res.errorCode ?? ""}`);
+  assert.deepEqual(res.writesAtResponse, []);
+  const failed = logsOf(res, "audio_s3_cache_write_failed");
+  assert.equal(failed.length, 3);
+  for (const entry of failed) {
+    assert.equal(entry.segment, "userGreeting");
+    assert.ok(["morning", "afternoon", "evening"].includes(String(entry.timeOfDay)));
+  }
+  assertNoPersonalData(res);
+  assertNoUnexpectedCalls();
+});
 
 // ── Chapter without summary text ─────────────────────────────────────────────
 

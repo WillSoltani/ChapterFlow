@@ -668,7 +668,11 @@ export type OpsFailureKind =
   // Sign in with Apple token revocation on account delete failed for an
   // Apple-linked user that held a revocable token — Apple's /auth/revoke errored
   // after retries. Operator follow-up (App Review requires the token be revoked).
-  | "apple_token_revoke";
+  | "apple_token_revoke"
+  // The erasure that follows a self-service account deletion did not finish: a
+  // store refused, the time limit was reached, or the function stopped part-way.
+  // The account itself is closed. Repeating the admin erase finishes the job.
+  | "account_erase";
 
 /**
  * A recorded operational failure that a human operator should follow up on.

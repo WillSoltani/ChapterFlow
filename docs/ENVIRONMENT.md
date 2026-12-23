@@ -325,18 +325,23 @@ the Sign-in-with-Apple Services ID and is never an IAP fallback.
    **Product ID** (e.g. `chapterflow.pro.monthly`) — the native app buys these,
    and the `productId` is persisted on the entitlement (`appleProductId`).
 2. **App Store Server Notifications V2.** In *App Information → App Store Server
-   Notifications*, set the **Production V2** URL to
-   `https://<prod-apex>/app/api/book/me/billing/apple/notifications` and the
-   **Sandbox V2** URL to
-   `https://<staging-host>/app/api/book/me/billing/apple/notifications`. Never
-   point Sandbox notifications at Production: the Production webhook remains
-   strictly Production-only even when the TestFlight direct-verification lane
-   is enabled, so Sandbox envelopes receive `transaction_environment_mismatch`.
-   Staging uses its own table and Primary map namespace; it cannot mutate the
-   isolated Production QA/TestFlight rows. Production TestFlight QA state is
-   therefore refreshed by authenticated StoreKit transaction verification and
-   fails closed at signed expiry, not by Sandbox notifications. Apple posts
-   `{ signedPayload }`; each deployment's webhook uses Apple's official verifier
+   Notifications*, set both the **Production V2** and the **Sandbox V2** URL to
+   `https://<prod-apex>/app/api/book/me/billing/apple/notifications`. There is no
+   staging host, so the Production deployment receives both kinds:
+   - *Production-signed* notifications update the normal (Primary) rows.
+   - *Sandbox-signed* notifications are accepted only while
+     `APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED=1`. The payload must pass Apple's
+     Sandbox verifier and the same bundle, product and subscription-group
+     policy. A change is written only when the purchase already has a claim in
+     the isolated `TestFlightSandbox` lane, which only an allowlisted account's
+     authenticated verify can create, and it is written to that lane, never to a
+     Primary row. Without such a claim the notification is acknowledged with
+     `unmapped_transaction` and nothing is written.
+   - With the flag off, a Sandbox notification is rejected with HTTP 400 and
+     nothing is written. The `TestFlightSandbox` rows are not read either, so
+     they grant nothing.
+
+   Apple posts `{ signedPayload }`; the webhook uses Apple's official verifier
    and applies subscription, renewal, billing retry/grace, extension,
    expiration, refund, and refund-reversal transitions. Out-of-order deliveries
    are rejected by the `signedDate` high-water mark.
@@ -350,8 +355,9 @@ the Sign-in-with-Apple Services ID and is never an IAP fallback.
    `IOS_STOREKIT_PRODUCT_IDS`, and `IOS_APP_STORE_URL` in each GitHub
    Environment. `prod` accepts signed `Production` transactions by default;
    `dev`/`staging` accept signed `Sandbox` transactions on their ordinary
-   Primary storage keys. The narrow Production TestFlight exception below is
-   direct-verification-only and uses separately namespaced rows.
+   Primary storage keys. The narrow Production TestFlight exception below covers
+   direct verification and Sandbox notifications, and uses separately namespaced
+   rows.
 5. **Bind purchases to the initiating account.** The authenticated Cognito
    `sub` must be an RFC UUID and the native app must pass it through StoreKit's
    `.appAccountToken` purchase option. First claims without an exact signed

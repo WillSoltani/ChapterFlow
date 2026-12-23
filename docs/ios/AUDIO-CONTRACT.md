@@ -122,7 +122,7 @@ silence segment despite the code comment; `SILENCE_S3_KEY` is exported but unuse
 
 | # | Segment | S3 key pattern | Present when | Auto-generated on miss? |
 |---|---------|----------------|--------------|--------------------------|
-| 1 | Per-user greeting | `book-content/audio-segments/names/{userId}-{tod}.{h16}.mp3` | `userName` is known | ✅ yes (ElevenLabs; the stream generates all 3 TODs, `mode=plan` the current one) |
+| 1 | Per-user greeting | `book-content/audio-segments/names/{userId}-{tod}.{h16}.mp3` | `userName` is known; never in `mode=plan` | ✅ yes (ElevenLabs; all 3 TODs) |
 | 2 | Contextual greeting | `book-content/audio-segments/greetings/{greetingId}.mp3` | always | ❌ must be pre-generated |
 | 3 | Book intro (title + author) | `book-content/audio-segments/books/{bookId}.mp3` | always | ❌ pre-generated |
 | 4 | Score callout | `book-content/audio-segments/scores/{scoreId}.mp3` | `plan.scoreId != null` | ❌ pre-generated |
@@ -143,7 +143,8 @@ silence segment despite the code comment; `SILENCE_S3_KEY` is exported but unuse
   new text is generated on the next listen. Clips stored under earlier names are not read.
 - **The per-user greeting clip is named the same way**, with `{h16}` computed over the greeting text
   ([`userGreetingS3Key`](../../app/app/api/book/_lib/audio-narration-core.ts)), so a changed display
-  name gives a new clip name. Clips stored under earlier names are not read.
+  name gives a new clip name. Clips stored under earlier names are not read. Only the stream uses
+  this clip; the `mode=plan` manifest never does.
 - **Skip behavior:** any narration segment whose S3 object is missing **and** cannot be generated is
   **silently dropped** from the stitch. So the number of segments in the output is **not fixed** —
   a chapter with an un-pre-generated `scores`/`books` clip simply omits it. Only if *every*
@@ -224,8 +225,8 @@ equivalent by reading the decoded element's `duration`. Do not try to infer dura
 mixed stitch.
 
 > **`?mode=plan` (§8b)** exposes per-segment `contentLength` for every segment and a
-> `durationSeconds` estimate for the four 128 kbps-CBR segments (`userGreeting`, `summary`,
-> `takeaways`, `recap`) only — consistent with the caveat above, it omits `durationSeconds` for the
+> `durationSeconds` estimate for the three 128 kbps-CBR segments (`summary`, `takeaways`,
+> `recap`) only — consistent with the caveat above, it omits `durationSeconds` for the
 > unguaranteed-bitrate pre-generated clips. Even there, prefer the exact on-device `AVAsset.duration`
 > when precision matters.
 
@@ -251,7 +252,9 @@ player is untouched.
 
 `mode=plan` shares this route's **entire** preamble: same auth (§2), same **Pro** entitlement, same
 `tone`/`variant` validation (§1), the same personalized `buildSegmentPlan`, and the same
-generate-missing-on-first-play behavior (§4, §6 cold-start). Only the response shape differs.
+generate-missing-on-first-play behavior (§4, §6 cold-start). Two things differ: the response shape,
+and that the manifest never has a greeting with the reader's name. The name is not used for a
+manifest at all, so it is not sent to ElevenLabs.
 
 ```jsonc
 // GET .../audio?tone=direct&variant=medium&mode=plan
@@ -265,15 +268,14 @@ generate-missing-on-first-play behavior (§4, §6 cold-start). Only the response
   "expiresAt": "2026-07-02T18:00:00.000Z",   // nominal presigned-URL expiry: request time + 6h
   "segments": [
     {
-      "segmentId": "greeting-user-evening",       // stable, unique within this manifest
-      "type": "userGreeting",
-      "url": "https://<bucket>.s3.<region>.amazonaws.com/book-content/audio-segments/names/<userId>-evening.<h16>.mp3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=21600&X-Amz-Signature=…",
-      "contentLength": 40213,                     // exact bytes of the S3 object
-      "durationSeconds": 2.5,                      // present only on 128kbps-CBR segments (bytes/16000)
-      "text": "Good evening, Ada.",               // caption; omitted for body segments
+      "segmentId": "summary",                     // stable, unique within this manifest
+      "type": "summary",
+      "url": "https://<bucket>.s3.<region>.amazonaws.com/book-content/audio/crucial-conversations/ch0004.summary.<h16>.mp3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=21600&X-Amz-Signature=…",
+      "contentLength": 1840213,                   // exact bytes of the S3 object
+      "durationSeconds": 115.01,                  // present only on 128kbps-CBR segments (bytes/16000)
       "rangeSupported": true
     }
-    // …greeting, bookIntro, score, chapterNumber, summary, transition, takeaways, recap, closing
+    // in play order: greeting, bookIntro, score, chapterNumber, summary, transition, takeaways, recap, closing
   ]
 }
 ```
@@ -292,27 +294,26 @@ generate-missing-on-first-play behavior (§4, §6 cold-start). Only the response
 | Field | Type | Notes |
 |-------|------|-------|
 | `segmentId` | string | Names a **slot** in the narration (e.g. `summary`), unique within the manifest. Not globally unique — scope it by `bookId`+`chapterNumber`+`tone`+`variant`. It does **not** identify the audio bytes: a body slot's audio changes when the chapter text changes while its `segmentId` stays the same. Key cached bytes by the `url` path without the query string. |
-| `type` | enum | One of: `userGreeting`, `greeting`, `bookIntro`, `score`, `chapterNumber`, `summary`, `transition`, `takeaways`, `recap`, `closing`. At most one of each per manifest. |
+| `type` | enum | One of: `greeting`, `bookIntro`, `score`, `chapterNumber`, `summary`, `transition`, `takeaways`, `recap`, `closing`. At most one of each per manifest. Manifests sent before this rule could start with `userGreeting`; a client keeps accepting it. |
 | `url` | string | **Presigned S3 `GET`** signed with the route's IAM role (`X-Amz-Expires=21600` = 6h). Points straight at the private content bucket — no proxy. Natively **Range-capable** (see below). **Opaque:** do not parse it. A body segment's URL points at a clip named by the chapter text (§4), so it changes when that text changes; the `segmentId` (`summary`, `takeaways`, `recap`) does not. |
 | `contentLength` | number | Exact byte length of the S3 object (S3 `HEAD` for pre-existing objects; known directly for freshly generated ones). |
-| `durationSeconds` | number? | Present **only** for the four ElevenLabs-generated 128 kbps-CBR segments (`userGreeting`, `summary`, `takeaways`, `recap`), as a byte-derived estimate (`contentLength / 16000`, ±~1 frame). **Omitted** for the pre-generated `audio-segments/*` clips (unguaranteed bitrate — see §7). Prefer the exact on-device `AVAsset.duration` when you need precision. |
-| `text` | string? | Short caption/script for the narration segments (`userGreeting`, `greeting`, `bookIntro`, `score`, `chapterNumber`, `transition`, `closing`). **Omitted** for the long-form body segments (`summary`, `takeaways`, `recap`) — that copy already lives in the reader. |
+| `durationSeconds` | number? | Present **only** for the three ElevenLabs-generated 128 kbps-CBR segments (`summary`, `takeaways`, `recap`), as a byte-derived estimate (`contentLength / 16000`, ±~1 frame). **Omitted** for the pre-generated `audio-segments/*` clips (unguaranteed bitrate — see §7). Prefer the exact on-device `AVAsset.duration` when you need precision. |
+| `text` | string? | Short caption/script for the narration segments (`greeting`, `bookIntro`, `score`, `chapterNumber`, `transition`, `closing`). **Omitted** for the long-form body segments (`summary`, `takeaways`, `recap`) — that copy already lives in the reader. |
 | `rangeSupported` | `true` | Always `true`: every `url` is a native S3 object. |
 
-**Segment order + `segmentId` scheme** (mirrors §4 exactly):
+**Segment order + `segmentId` scheme** (mirrors §4, without its first row):
 
 | # | `type` | `segmentId` | Present when |
 |---|--------|-------------|--------------|
-| 1 | `userGreeting` | `greeting-user-{morning\|afternoon\|evening}` | `userName` is known |
-| 2 | `greeting` | `greeting-{greetingId}` (e.g. `greeting-ctx-weekend`, `greeting-generic-03`) | always |
-| 3 | `bookIntro` | `book-intro` | always |
-| 4 | `score` | `score-{bucket}` (e.g. `score-90`, `score-100-improved`, `score-first-chapter`) | `plan.scoreId != null` |
-| 5 | `chapterNumber` | `chapter-number-{n}` | always |
-| 6 | `summary` | `summary` | always (a chapter without summary text answers `404 no_audio`) |
-| 7 | `transition` | `transition-{transitionId}` | always |
-| 8 | `takeaways` | `takeaways` | chapter has text for it |
-| 9 | `recap` | `recap` | chapter has text for it (current books: absent) |
-| 10 | `closing` | `closing-{closingId}` | always |
+| 1 | `greeting` | `greeting-{greetingId}` (e.g. `greeting-ctx-weekend`, `greeting-generic-03`) | always |
+| 2 | `bookIntro` | `book-intro` | always |
+| 3 | `score` | `score-{bucket}` (e.g. `score-90`, `score-100-improved`, `score-first-chapter`) | `plan.scoreId != null` |
+| 4 | `chapterNumber` | `chapter-number-{n}` | always |
+| 5 | `summary` | `summary` | always (a chapter without summary text answers `404 no_audio`) |
+| 6 | `transition` | `transition-{transitionId}` | always |
+| 7 | `takeaways` | `takeaways` | chapter has text for it |
+| 8 | `recap` | `recap` | chapter has text for it (current books: absent) |
+| 9 | `closing` | `closing-{closingId}` | always |
 
 **Range / seeking.** Unlike the stitched stream (§5), each `url` is a **stable, individually
 addressable** S3 object, and S3 serves `Range` natively (`Accept-Ranges: bytes`; a `Range` request
@@ -321,9 +322,8 @@ seek freely — the seek is served by S3, not re-stitched. (`rangeSupported` is 
 and verified end-to-end by the opt-in integration test `app/app/api/book/_lib/audio-plan.itest.ts`.)
 
 **Generation & errors** (same semantics as the stream — §3, §4):
-- Missing **body** segments the chapter has text for (`summary`/`takeaways`/`recap`) and the **user
-  greeting** are generated on the fly (ElevenLabs) and **durably** written to S3 *before* their URL
-  is signed, so the URL is immediately fetchable. First play of an un-pre-generated chapter is
+- Missing **body** segments the chapter has text for (`summary`/`takeaways`/`recap`) are generated
+  on the fly (ElevenLabs) and **durably** written to S3 *before* their URL is signed, so the URL is immediately fetchable. First play of an un-pre-generated chapter is
   therefore **slow** (cold-start TTS) — show a generating state, use a generous timeout.
 - Missing **pre-generated** clips (`greeting`/`bookIntro`/`score`/`chapterNumber`/`transition`/`closing`)
   are **dropped** from the manifest (never generated), exactly as the stream skips them.
@@ -331,8 +331,7 @@ and verified end-to-end by the opt-in integration test `app/app/api/book/_lib/au
   (no speech key, speech failed, or the clip could not be stored; §3). The manifest is never
   returned with a body segment missing. A body segment without text has no descriptor at all.
 - A missing body segment that needs generation when the daily allowance is used up → `429 rate_limited`.
-  A missing **user greeting** in that case is simply dropped. Each chapter manifest that generates
-  anything uses one unit, so downloading a whole book whose chapters are not yet generated can reach
+  Each chapter manifest that generates anything uses one unit, so downloading a whole book whose chapters are not yet generated can reach
   the allowance (20 per day) partway through.
 - **Zero** surviving segments → `404 no_audio`; a chapter without summary text → `404 no_audio`.
 - All other errors match §3 (auth errors answer `401`).
@@ -352,8 +351,7 @@ and verified end-to-end by the opt-in integration test `app/app/api/book/_lib/au
   any context-triggered clip are stable across refreshes for the same user state + chapter text +
   tone + variant + time of day. **Treat each freshly fetched manifest as authoritative** and key any
   per-segment byte cache by each segment's `url` path without the query string (it changes when the
-  audio behind a slot changes), not by `segmentId`. The `userGreeting` URL path also changes when
-  the reader's display name changes, so a byte cache keyed by URL path picks up the new greeting.
+  audio behind a slot changes), not by `segmentId`.
 - **Republished narration and offline downloads.** When a chapter's text is republished, its body
   clips get new names and new URLs on the next manifest; the old clips are not changed. A client
   that keeps a complete offline download of a chapter keeps playing the old narration until it
@@ -388,4 +386,4 @@ work), cacheable, and refreshable by re-`GET`ting `?mode=plan`.
 6. To replay, just re-`GET` (no URL expiry). Do not cache the stitched body as a stable chapter
    asset — it's `no-cache` and non-deterministic.
 
-_Last updated: 2026-11-26 (body clips and the per-user greeting clip named by content; 503/404 rules; error table and `mode` param corrected; cache by URL path, not `segmentId`)._
+_Last updated: 2026-12-23 (`mode=plan` carries no greeting with the reader's name)._
