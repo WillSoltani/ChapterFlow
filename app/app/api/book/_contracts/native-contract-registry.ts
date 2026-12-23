@@ -2734,7 +2734,7 @@ nativeContractOperationDefinitions.push(
       reason: "Native sends {}; backend requires {confirm:\"DELETE\"} plus recent authentication.",
       evidence: [
         "Packages/Networking/Sources/Networking/Endpoint+Account.swift:20-26 Endpoint.deleteAccount sends an empty JSON object",
-        "app/app/api/book/me/account/delete/route.ts:31-60 POST calls requireUser and requireRecentAuth, then requires confirm=DELETE",
+        "app/app/api/book/me/account/delete/route.ts:41-69 POST calls requireUser and requireRecentAuth, then requires confirm=DELETE",
         "app/app/api/_lib/auth.ts:131-199 requireUser and requireRecentAuth define the identity and recency gates",
         "app/app/api/book/_lib/account-guard.ts:13-27 documents account delete as an intentional requireActiveBookUser bypass",
       ],

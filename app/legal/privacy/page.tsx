@@ -148,12 +148,28 @@ export default function PrivacyPolicyPage() {
           </p>
           <p className="mb-3">
             If you deactivate your account, your data is preserved and your account becomes inactive until you sign back in.
-            If you delete your account, it is marked as deleted and becomes permanently non-functional; we retain your
-            backend data for legal-compliance, security, and fraud-prevention purposes, but it is no longer used in the
-            product. To fully erase or de-identify your personal data, request erasure as described below.
           </p>
+          <p className="mb-3">
+            If you delete your account, on our website or in the iOS app, we delete your data right away: your sign-in
+            and profile, reading progress, notes, bookmarks, captures, reflections, quiz results, points, badges and
+            preferences, the scenarios you wrote, including published ones, your usage analytics, your push tokens, the
+            audio greeting that speaks your name, and your customer record at Stripe. If a part of this fails, the
+            failure is recorded and our team finishes the deletion. Deletion can&apos;t be undone.
+          </p>
+          <p className="mb-3">These records stay after a deletion:</p>
+          <ul className="list-disc pl-6 space-y-2 mb-3">
+            <li>Records of refunds and payment disputes, for tax and accounting. They have no fixed end date.</li>
+            <li>Safety reports, those you filed and those about you, as evidence of abuse, for up to 365 days.</li>
+            <li>Operational records of failed payment or deletion steps, so we can correct them, for up to 18 months, and server logs for about one month.</li>
+            <li>A record that the deletion took place. It holds a one-way code instead of your account identifier and has no fixed end date.</li>
+            <li>Gift and license codes you bought or used, so a code can&apos;t be used twice, and entries that belong to other readers&apos; accounts, such as a block they placed or a notification they received. These hold only your account identifier, which no longer leads to an account.</li>
+            <li>Notes of plan changes our team made to your account by hand, which hold only your account identifier, and book requests you sent through our public form, with the email address you gave. They have no fixed end date.</li>
+            <li>If email to you bounced or was reported as spam, your address on our do-not-send list, so we don&apos;t write to it again.</li>
+            <li>Automatic database backups, which expire after up to 35 days.</li>
+          </ul>
           <p>
-            To request complete erasure of your data, contact us at{" "}
+            Stripe and Apple keep their own records of purchases you made through them. If you can&apos;t sign in to
+            delete your account, contact us at{" "}
             <a href="mailto:support@chapterflow.ca" className="underline" style={{ color: "var(--accent-cyan)" }}>support@chapterflow.ca</a>.
           </p>
         </section>

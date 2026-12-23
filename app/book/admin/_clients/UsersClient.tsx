@@ -769,6 +769,7 @@ function EraseSummaryView({ summary }: { summary: Record<string, unknown> }) {
         <StatBox label="Quiz partitions" value={asString(s.quizAttemptPartitions)} />
         <StatBox label="Analytics deleted" value={asString(s.analyticsItemsDeleted)} />
         <StatBox label="Pair invites deleted" value={asString(s.pairInviteItemsDeleted)} />
+        <StatBox label="Scenario items deleted" value={asString(s.scenarioItemsDeleted)} />
         <StatBox label="Unprocessed items" value={asString(s.unprocessedItems)} />
         <StatBox label="Stripe customer" value={asString(s.stripeCustomer)} />
         <StatBox label="Cognito user" value={asString(s.cognitoUser)} />

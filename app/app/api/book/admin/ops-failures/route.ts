@@ -81,8 +81,9 @@ export async function POST(req: Request) {
     }
 
     // action === "retry" — only the two cancellation kinds are retryable here.
-    // Erasure-side failures (stripe_customer_delete, cognito_delete) are not
-    // re-attempted through this path; resolve them after handling out-of-band.
+    // Erasure-side failures (account_erase, stripe_customer_delete,
+    // cognito_delete) are not re-attempted through this path: repeating the
+    // admin erase (POST /admin/users/[userId]/erase) finishes all of them.
     if (failure.kind !== "stripe_cancel" && failure.kind !== "stripe_cancel_at_period_end") {
       throw new BookApiError(
         422,

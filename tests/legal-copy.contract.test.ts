@@ -12,6 +12,8 @@
 //    Store; /legal/conduct exists and is listed.
 // O  the effective date on Terms, Privacy, Conduct and Refund derives from
 //    LEGAL_TERMS_VERSION.
+// Q  every text that describes account deletion says what the code does: what is
+//    deleted at once, what stays, why, and for how long.
 // P  those four pages say, directly under the date, which version covers which
 //    accounts before the date arrives; no other legal page says it.
 //
@@ -25,6 +27,7 @@ import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { RETENTION_DAYS_18_MONTHS, RETENTION_DAYS_MODERATION_REPORT } from "../app/app/api/book/_lib/keys";
 import { LEGAL_TERMS_VERSION, SUPPORT_EMAIL } from "../lib/legal-entity";
 import { formatLegalEffectiveDate } from "../lib/legal-urls";
 import { buildCspBaseDirectives } from "../lib/csp";
@@ -685,4 +688,44 @@ test("the four versioned pages say which version covers which accounts", async (
     const source = readFileSync(join(ROOT, path), "utf8");
     assert.doesNotMatch(source, /LegalVersionNotice|This version applies/, `${path} must not carry the version notice`);
   }
+});
+
+// --- Q ------------------------------------------------------------------------
+
+test("the deletion copy says what is deleted at once, what stays and for how long", async () => {
+  const privacy = toBlocks(await renderPage("app/legal/privacy/page.tsx"));
+  assertBlock(
+    privacy,
+    [/delete your account/i, /right away/i, /notes/i, /reading progress/i, /scenarios you wrote, including published ones/i, /usage analytics/i, /can.t be undone/i],
+    "what is deleted at once",
+  );
+  assertBlock(privacy, [/refunds and payment disputes/i, /tax and accounting/i, /no fixed end date/i], "billing records stay");
+  assertBlock(privacy, [new RegExp(`up to ${RETENTION_DAYS_MODERATION_REPORT} days`), /reports/i], "reports stay");
+  assertBlock(
+    privacy,
+    [new RegExp(`up to ${Math.round(RETENTION_DAYS_18_MONTHS / 30.44)} months`), /operational records/i],
+    "operational records stay",
+  );
+  assertBlock(privacy, [/deletion took place/i, /one-way code/i], "the hashed erasure log stays");
+  assertBlock(privacy, [/backups/i, /up to 35 days/i], "database backups age out");
+
+  // No text may still say that data is kept until somebody asks by email.
+  const texts: [string, string][] = [
+    ["app/legal/privacy/page.tsx", toText(await renderPage("app/legal/privacy/page.tsx"))],
+    ["app/legal/data-rights/page.tsx", toText(await renderPage("app/legal/data-rights/page.tsx"))],
+    ["app/legal/terms/page.tsx", toText(await renderPage("app/legal/terms/page.tsx"))],
+    [
+      "app/book/settings/components/DangerZone.tsx",
+      readFileSync(join(ROOT, "app/book/settings/components/DangerZone.tsx"), "utf8").replace(/\s+/g, " "),
+    ],
+  ];
+  for (const [name, text] of texts) {
+    assert.doesNotMatch(
+      text,
+      /complete erasure|full erasure|marked (as )?deleted|become non-functional|retained per our Privacy Policy/i,
+      name,
+    );
+  }
+  const dataRights = toBlocks(await renderPage("app/legal/data-rights/page.tsx"));
+  assertBlock(dataRights, [/^Delete from Settings/, /right away/i, /can.t be undone/i, /section 6/i], "data rights: delete");
 });

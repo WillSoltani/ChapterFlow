@@ -1,6 +1,7 @@
 import "server-only";
 
 import {
+  DeleteCommand,
   QueryCommand,
   PutCommand,
   UpdateCommand,
@@ -14,6 +15,8 @@ import { getServerEnv } from "@/app/app/api/_lib/server-env";
 import { getCognitoClient } from "./cognito-admin";
 import {
   bookUserPk,
+  entitlementSk,
+  pairActiveSk,
   quizAttemptPkFromQuizStateSk,
   stripeCustomerPk,
   stripeCustomerSk,
@@ -28,14 +31,18 @@ import {
   targetKeysFromUserItems,
   isErasurePointerEntity,
   mainPartitionKeysAfterPointerCleanup,
+  scenarioTargetsFromUserItems,
 } from "./erasure-pointers-core";
 import { hashErasureSubject } from "./erasure-audit-core";
 import { batchDeleteKeys, type DdbKey } from "./ddb-batch-delete";
 import { getStripeClient } from "./stripe-service";
-import { getUserEntitlement, setAccountStatus } from "./repo";
+import { setAccountStatus } from "./repo";
 import { recordOpsFailure } from "./ops-failure-repo";
 import { putOpsMetric } from "./cloudwatch-metrics";
 import { eraseUserGreetingAudio } from "./erasure-greeting-audio";
+import { revokeAppleIdentityOnDelete } from "./apple-auth";
+import type { AppleRevokeOutcome } from "./apple-auth-core";
+import { APPLE_IDENTITY_SK } from "./apple-token-store";
 import { logger } from "@/lib/logging/logger";
 
 /** Outcome of a per-store erasure step. */
@@ -52,11 +59,13 @@ export type ErasureResult = {
   pairInviteItemsDeleted: number;
   /** Externally-keyed items (risk/referral/pair/Apple) deleted via pointers. */
   pointerTargetItemsDeleted: number;
+  /** Copies of the user's scenarios outside their partition, published ones included. */
+  scenarioItemsDeleted: number;
   /** Spoken-name greeting clips in the content bucket, every stored version. */
   greetingAudio: StepOutcome;
   stripeCustomer: StepOutcome;
   cognitoUser: StepOutcome;
-  /** Items that survived all BatchWrite retries — they were NOT deleted. */
+  /** Items that survived the last pass — they were NOT deleted. */
   unprocessedItems: number;
   /** True if any step failed or left undeleted items. The erasure was incomplete. */
   partial: boolean;
@@ -64,10 +73,45 @@ export type ErasureResult = {
   residualWarnings: string[];
 };
 
+export type EraseOptions = {
+  /**
+   * Epoch milliseconds after which no further delete batch is started. What is
+   * left is reported as partial; running the erasure again continues from there.
+   */
+  deadlineAtMs?: number;
+  /**
+   * The outcome when the caller has already tried to revoke the user's Apple
+   * token in this request. Leave it out and the erasure tries itself.
+   */
+  appleRevoke?: AppleRevokeOutcome["status"];
+};
+
+/** How many outside partitions are read and emptied at the same time. */
+const OUTSIDE_PARTITION_CONCURRENCY = 8;
+
+/** Stripe's client waits 80 seconds by default, longer than a request may run. */
+export const STRIPE_REQUEST_LIMITS = { timeout: 8_000, maxNetworkRetries: 1 };
+
+const TIME_LIMIT_PROBLEM =
+  "The time limit was reached before every record was deleted. Run the erasure again to finish.";
+
+/**
+ * A name for the permanent audit and the logs. Never the message: it can quote a
+ * key, and keys hold the user id.
+ */
+function errorName(error: unknown): string {
+  const e = error as { code?: unknown; name?: unknown } | null;
+  const name = typeof e?.code === "string" ? e.code : e?.name;
+  return typeof name === "string" && /^[A-Za-z0-9_.-]{1,64}$/.test(name) ? name : "unknown";
+}
+
+const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
 /** Query EVERY item under a single partition key (handles pagination). */
 async function queryAllItems(
   tableName: string,
-  pk: string
+  pk: string,
+  ownedBy?: string
 ): Promise<Record<string, unknown>[]> {
   const items: Record<string, unknown>[] = [];
   let ExclusiveStartKey: Record<string, unknown> | undefined;
@@ -76,7 +120,8 @@ async function queryAllItems(
       new QueryCommand({
         TableName: tableName,
         KeyConditionExpression: "PK = :pk",
-        ExpressionAttributeValues: { ":pk": pk },
+        ExpressionAttributeValues: { ":pk": pk, ...(ownedBy ? { ":userId": ownedBy } : {}) },
+        ...(ownedBy ? { FilterExpression: "userId = :userId" } : {}),
         ConsistentRead: true,
         ExclusiveStartKey,
       })
@@ -91,6 +136,19 @@ function asKeys(items: Record<string, unknown>[]): DdbKey[] {
   return items
     .filter((it) => typeof it.PK === "string" && typeof it.SK === "string")
     .map((it) => ({ PK: it.PK as string, SK: it.SK as string }));
+}
+
+/** Run `step` for every entry, at most `limit` at a time. */
+async function forEachLimited<T>(
+  entries: readonly T[],
+  limit: number,
+  step: (entry: T) => Promise<void>
+): Promise<void> {
+  let next = 0;
+  const worker = async () => {
+    while (next < entries.length) await step(entries[next++] as T);
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, entries.length) }, worker));
 }
 
 /**
@@ -129,212 +187,345 @@ function pairInviteKeysFromUserItems(items: Record<string, unknown>[]): DdbKey[]
   return [...codes].map((code) => ({ PK: pairInvitePk(code), SK: pairInviteSk() }));
 }
 
+/** Running totals over every pass of one erasure. */
+type Counts = {
+  mainItemsDeleted: number;
+  quizAttemptPartitions: number;
+  quizAttemptItemsDeleted: number;
+  pairInviteItemsDeleted: number;
+  pointerTargetItemsDeleted: number;
+  scenarioItemsDeleted: number;
+};
+
+type SweepContext = {
+  tableName: string;
+  userId: string;
+  counts: Counts;
+  shouldStop: () => boolean;
+  deleteStripeCustomer: (stripeCustomerId: string) => Promise<StepOutcome>;
+  revokeAppleToken: () => Promise<"done" | "failed">;
+};
+
+type SweepOutcome = {
+  /** Why rows are left. Empty when nothing but the account status row remains. */
+  problems: string[];
+  unprocessedItems: number;
+  /** Rows kept on purpose so a repeat can finish an outside service. */
+  retainedSks: ReadonlySet<string>;
+};
+
+/**
+ * One pass over the user's records in the app table.
+ *
+ * The user's own partition is what leads to everything stored elsewhere, so the
+ * order is fixed: read the partition, delete every outside record it leads to,
+ * and only when ALL of those are gone delete the partition. A pass that fails or
+ * stops anywhere leaves the rows a repeat needs. A Stripe or Apple failure keeps
+ * only the one row that names the customer or holds the token; everything else
+ * still goes.
+ */
+async function sweepUserRecords(ctx: SweepContext): Promise<SweepOutcome> {
+  const { tableName, userId, counts, shouldStop } = ctx;
+  const problems: string[] = [];
+  const retainedSks = new Set<string>();
+  let unprocessedItems = 0;
+  let outsideComplete = true;
+
+  let items: Record<string, unknown>[];
+  try {
+    items = await queryAllItems(tableName, bookUserPk(userId));
+  } catch (e) {
+    return {
+      problems: [`Main partition inventory failed: ${errorName(e)}`],
+      unprocessedItems,
+      retainedSks,
+    };
+  }
+
+  /** Delete outside records; anything that stays keeps the user's rows too. */
+  const removeOutside = async (label: string, readKeys: () => DdbKey[] | Promise<DdbKey[]>) => {
+    try {
+      if (shouldStop()) {
+        outsideComplete = false;
+        return 0;
+      }
+      const keys = await readKeys();
+      if (!keys.length) return 0;
+      const r = await batchDeleteKeys(tableName, keys, shouldStop);
+      if (r.unprocessed) {
+        outsideComplete = false;
+        unprocessedItems += r.unprocessed;
+        problems.push(`${r.unprocessed} ${label} item(s) were NOT deleted.`);
+      }
+      return r.deleted;
+    } catch (e) {
+      outsideComplete = false;
+      problems.push(`Deleting ${label} items failed: ${errorName(e)}`);
+      return 0;
+    }
+  };
+
+  // 1. Outside records, in no particular order.
+  const quizPks = quizAttemptPksFromUserItems(userId, items);
+  counts.quizAttemptPartitions = Math.max(counts.quizAttemptPartitions, quizPks.length);
+  await forEachLimited(quizPks, OUTSIDE_PARTITION_CONCURRENCY, async (pk) => {
+    counts.quizAttemptItemsDeleted += await removeOutside("quiz-attempt", async () =>
+      asKeys(await queryAllItems(tableName, pk))
+    );
+  });
+
+  counts.pairInviteItemsDeleted += await removeOutside("pair-invite", () =>
+    pairInviteKeysFromUserItems(items)
+  );
+  // Risk/fraud events (device/network fingerprint keys), referral-code and
+  // pair-invite reverse indexes and Apple purchase maps, reconstructed
+  // byte-exactly from the reverse pointers in the user partition (#4a).
+  counts.pointerTargetItemsDeleted += await removeOutside("pointer-referenced", () =>
+    targetKeysFromUserItems(items)
+  );
+
+  // Scenarios: other readers see the published ones, so these are the copies
+  // that matter most.
+  const scenarios = scenarioTargetsFromUserItems(items);
+  await forEachLimited(
+    scenarios.publishedPartitions,
+    OUTSIDE_PARTITION_CONCURRENCY,
+    async (pk) => {
+      counts.scenarioItemsDeleted += await removeOutside("published scenario", async () =>
+        asKeys(await queryAllItems(tableName, pk, userId))
+      );
+    }
+  );
+  counts.scenarioItemsDeleted += await removeOutside(
+    "scenario lookup or queue",
+    () => scenarios.keys
+  );
+
+  // A reading partner still holds this user in their single partner slot, which
+  // would block a new partner and keep nudges coming here. Conditional, because
+  // the partner may have paired with somebody else since.
+  const partnerId = items.find((it) => it.SK === pairActiveSk())?.partnerId;
+  if (typeof partnerId === "string" && partnerId) {
+    try {
+      await ddbDoc.send(
+        new DeleteCommand({
+          TableName: tableName,
+          Key: { PK: bookUserPk(partnerId), SK: pairActiveSk() },
+          ConditionExpression: "partnerId = :userId",
+          ExpressionAttributeValues: { ":userId": userId },
+        })
+      );
+    } catch (e) {
+      if (errorName(e) !== "ConditionalCheckFailedException") {
+        outsideComplete = false;
+        problems.push(`Releasing the reading partner failed: ${errorName(e)}`);
+      }
+    }
+  }
+
+  // 2. Outside services. Each is reachable through one row only.
+  const stripeCustomerId = items.find((it) => it.SK === entitlementSk())?.stripeCustomerId;
+  if (typeof stripeCustomerId === "string" && stripeCustomerId) {
+    const outcome = await ctx.deleteStripeCustomer(stripeCustomerId);
+    if (outcome === "failed") {
+      // The reverse map stays as well: billing events for a customer that still
+      // exists must keep finding this account.
+      retainedSks.add(entitlementSk());
+      problems.push("The Stripe customer could not be deleted — see ops failures.");
+    } else {
+      await removeOutside("Stripe-customer map", () => [
+        { PK: stripeCustomerPk(stripeCustomerId), SK: stripeCustomerSk() },
+      ]);
+    }
+  }
+  if (items.some((it) => it.SK === APPLE_IDENTITY_SK && it.appleRefreshToken)) {
+    if ((await ctx.revokeAppleToken()) === "failed") {
+      retainedSks.add(APPLE_IDENTITY_SK);
+      problems.push("The Sign in with Apple token could not be revoked — see ops failures.");
+    }
+  }
+
+  // 3. The user's own partition, last.
+  if (outsideComplete) {
+    try {
+      const r = await batchDeleteKeys(
+        tableName,
+        mainPartitionKeysAfterPointerCleanup(items, true, retainedSks),
+        shouldStop
+      );
+      counts.mainItemsDeleted += r.deleted;
+      unprocessedItems += r.unprocessed;
+      if (r.unprocessed) {
+        problems.push(`${r.unprocessed} main-table item(s) were NOT deleted.`);
+      }
+    } catch (e) {
+      problems.push(`Main partition erase failed: ${errorName(e)}`);
+    }
+  } else {
+    problems.push("Main partition retained for retry because outside records are left.");
+  }
+  if (problems.length && shouldStop()) problems.push(TIME_LIMIT_PROBLEM);
+  return { problems, unprocessedItems, retainedSks };
+}
+
 /**
  * Permanently erase ALL of a user's data we can reach: the user's main-table
- * partition, their derived quiz-attempt partitions, their analytics partition,
- * every stored version of their spoken-name greeting clips in the content
- * bucket, the Stripe customer (and reverse map), and the Cognito user.
+ * partition and every record it leads to (quiz attempts, scenarios including the
+ * published ones, risk/referral/invite/purchase records), their analytics
+ * partition, every stored version of their spoken-name greeting clips in the
+ * content bucket, the Stripe customer (and reverse map), and the Cognito user.
  * Irreversible.
  *
- * Best-effort on the greeting clips: a storage failure there is reported in
- * `residualWarnings` (error name only, never the user id or clip name) and
- * marks the erasure partial; a re-run retries it.
+ * REPEATABLE. Every step can run again, and `sweepUserRecords` never deletes a
+ * row that still leads to something undeleted. So a run that failed, reached
+ * `deadlineAtMs` or was cut off part-way is finished by running it again, and two
+ * runs at the same time end in the same state.
  *
- * Best-effort on external systems (Stripe/Cognito): a failure there is recorded
- * as an ops-failure (and a CloudWatch metric) and reported in the result rather
- * than aborting — partial completion is surfaced via `residualWarnings`, never
+ * Best-effort on external systems: a failure there is recorded as an ops-failure
+ * (and a CloudWatch metric) and reported in the result rather than aborting —
+ * partial completion is surfaced via `partial` and `residualWarnings`, never
  * hidden. Returns a summary suitable for an admin audit display.
  */
 export async function eraseUserData(
   tableName: string,
   analyticsTable: string | undefined,
   userId: string,
-  erasedBy: string
+  erasedBy: string,
+  opts: EraseOptions = {}
 ): Promise<ErasureResult> {
   const residualWarnings: string[] = [];
   let partial = false;
-  let unprocessedItems = 0;
-  const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));
   // Mark the erasure incomplete and record why. Used for any step failure.
   const fail = (msg: string) => {
     partial = true;
     residualWarnings.push(msg);
   };
+  const shouldStop = () => opts.deadlineAtMs !== undefined && Date.now() >= opts.deadlineAtMs;
 
   // A minimal deleted-status tombstone closes the race between an in-flight
   // authenticated purchase claim and hard erasure. The atomic Apple claim
   // condition-checks this item; account guards also block already-issued ID
-  // tokens after Cognito deletion. It is the only raw-sub item deliberately
-  // retained; a 24-hour TTL is armed only after Cognito deletion is confirmed.
+  // tokens after Cognito deletion, and the billing webhook and the reminder job
+  // check it before they write. It is the only raw-sub item deliberately
+  // retained; a 24-hour TTL is armed only after everything else is gone.
   await setAccountStatus(tableName, userId, "deleted", {
     statusReason: "hard_erasure_in_progress",
     changedBy: erasedBy,
   });
 
-  // Capture external identifiers BEFORE we delete the partition that holds them.
-  const entitlement = await getUserEntitlement(tableName, userId).catch(() => null);
-  const stripeCustomerId = entitlement?.stripeCustomerId;
-
-  // 1. Inventory the main partition. Do NOT delete pointer rows yet: their
-  //    external targets must be confirmed deleted first so a retry never loses
-  //    its only reachability path.
-  let mainItemsDeleted = 0;
-  let mainItems: Record<string, unknown>[] = [];
-  let mainInventoryComplete = false;
-  let quizPks: string[] = [];
-  let pairInviteKeys: DdbKey[] = [];
-  // External targets (risk/referral/pair records and Apple transaction maps) reconstructed
-  // byte-exactly from reverse-pointer items in the user partition (#4a).
-  let pointerTargetKeys: DdbKey[] = [];
-  try {
-    mainItems = await queryAllItems(tableName, bookUserPk(userId));
-    mainInventoryComplete = true;
-    quizPks = quizAttemptPksFromUserItems(userId, mainItems);
-    pairInviteKeys = pairInviteKeysFromUserItems(mainItems);
-    pointerTargetKeys = targetKeysFromUserItems(mainItems);
-  } catch (e) {
-    fail(`Main partition inventory failed: ${errMsg(e)}`);
-  }
-
-  // 2. Quiz-attempt partitions (each keyed by QUIZATTEMPT#<userId>#<bookId>#<ch>).
-  let quizAttemptItemsDeleted = 0;
-  for (const pk of quizPks) {
-    try {
-      const attempts = await queryAllItems(tableName, pk);
-      const r = await batchDeleteKeys(tableName, asKeys(attempts));
-      quizAttemptItemsDeleted += r.deleted;
-      unprocessedItems += r.unprocessed;
-      if (r.unprocessed) fail(`${r.unprocessed} quiz-attempt item(s) in ${pk} were NOT deleted.`);
-    } catch (e) {
-      fail(`Quiz-attempt erase failed for ${pk}: ${errMsg(e)}`);
-    }
-  }
-
-  // 3. Pair-invite reverse-index items (best-effort).
-  let pairInviteItemsDeleted = 0;
-  if (pairInviteKeys.length) {
-    try {
-      const r = await batchDeleteKeys(tableName, pairInviteKeys);
-      pairInviteItemsDeleted = r.deleted;
-      unprocessedItems += r.unprocessed;
-    } catch (e) {
-      fail(`Pair-invite erase failed: ${errMsg(e)}`);
-    }
-  }
-
-  // 3b. Externally-keyed targets reached via reverse-pointers (#4a): risk/fraud
-  //     events (device/network fingerprint keys), referral-code reverse-index,
-  //     and pair-invite/Apple reverse-index. Delete targets BEFORE pointers.
-  let pointerTargetItemsDeleted = 0;
-  let pointerTargetsComplete = mainInventoryComplete;
-  if (pointerTargetKeys.length) {
-    try {
-      const r = await batchDeleteKeys(tableName, pointerTargetKeys);
-      pointerTargetItemsDeleted = r.deleted;
-      unprocessedItems += r.unprocessed;
-      if (r.unprocessed) {
-        pointerTargetsComplete = false;
-        fail(`${r.unprocessed} pointer-referenced external item(s) were NOT deleted.`);
-      }
-    } catch (e) {
-      pointerTargetsComplete = false;
-      fail(`Pointer-referenced (risk/referral/pair) erase failed: ${errMsg(e)}`);
-    }
-  }
-
-  // 3c. Only after every pointer target is gone may we delete the user-owned
-  // pointer rows and remaining personal data. Preserve the short-lived deleted
-  // status tombstone so stale tokens and racing atomic claims stay blocked.
-  if (pointerTargetsComplete) {
-    try {
-      const mainKeys = mainPartitionKeysAfterPointerCleanup(mainItems, true);
-      const r = await batchDeleteKeys(tableName, mainKeys);
-      mainItemsDeleted = r.deleted;
-      unprocessedItems += r.unprocessed;
-      if (r.unprocessed) {
-        fail(
-          `${r.unprocessed} main-table item(s) survived retries and were NOT deleted.`,
-        );
-      }
-    } catch (e) {
-      fail(`Main partition erase failed: ${errMsg(e)}`);
-    }
-  } else {
-    fail(
-      "Main partition retained for retry because pointer-target erasure was incomplete.",
-    );
-  }
-
-  // 4. Stripe-customer reverse map.
-  if (stripeCustomerId) {
-    try {
-      await batchDeleteKeys(tableName, [
-        { PK: stripeCustomerPk(stripeCustomerId), SK: stripeCustomerSk() },
-      ]);
-    } catch (e) {
-      fail(`Stripe-customer map erase failed: ${errMsg(e)}`);
-    }
-  }
-
-  // 5. Analytics partition (snapshot + all events).
-  let analyticsItemsDeleted = 0;
-  if (analyticsTable) {
-    try {
-      const analyticsItems = await queryAllItems(analyticsTable, `USER#${userId}`);
-      const r = await batchDeleteKeys(analyticsTable, asKeys(analyticsItems));
-      analyticsItemsDeleted = r.deleted;
-      unprocessedItems += r.unprocessed;
-      if (r.unprocessed) fail(`${r.unprocessed} analytics item(s) survived retries and were NOT deleted.`);
-    } catch (e) {
-      fail(`Analytics erase failed: ${errMsg(e)}`);
-    }
-  } else {
-    fail("Analytics table not configured — analytics data was NOT erased.");
-  }
-
-  // 5b. Spoken-name greeting clips in the content bucket (every stored version
-  //     and delete marker). Never throws and never stops the erasure. The
-  //     warning and log line carry the error name only: the audit is permanent
-  //     and must not hold the user id, which the clip name contains.
-  let greetingAudio: StepOutcome;
-  try {
-    const greeting = await eraseUserGreetingAudio(userId);
-    greetingAudio = greeting.outcome;
-    if (greeting.outcome === "failed") {
-      fail(greeting.warning ?? "Spoken-name audio clips were NOT fully removed from storage.");
-      logger.error("account_erase_greeting_audio_failed", { errorName: greeting.errorName });
-    }
-  } catch {
-    // The step promises never to throw; guard anyway so a surprise cannot stop
-    // an irreversible erasure half-way. The caught error is not reported: its
-    // message or name could carry the clip name.
-    greetingAudio = "failed";
-    fail("Spoken-name audio clips were NOT fully removed from storage (unknown). Run the erasure again to retry.");
-    logger.error("account_erase_greeting_audio_failed", { errorName: "unknown" });
-  }
-
-  // 6. Stripe customer object (best-effort).
+  // The outside services are asked at most once per run, however many passes the
+  // table sweep needs.
   let stripeCustomer: StepOutcome = "skipped";
-  if (stripeCustomerId) {
+  const deleteStripeCustomer = async (stripeCustomerId: string): Promise<StepOutcome> => {
+    if (stripeCustomer !== "skipped") return stripeCustomer;
     try {
       const stripe = await getStripeClient();
-      await stripe.customers.del(stripeCustomerId);
+      await stripe.customers.del(stripeCustomerId, {}, STRIPE_REQUEST_LIMITS);
       stripeCustomer = "deleted";
     } catch (error) {
-      stripeCustomer = "failed";
-      fail(`Stripe customer ${stripeCustomerId} could not be deleted — see ops failures.`);
-      await recordOpsFailure(tableName, {
-        kind: "stripe_customer_delete",
-        context: "account_erase",
-        userId,
-        stripeCustomerId,
-        errorCode: (error as { code?: string })?.code,
-        errorMessage: errMsg(error),
-      });
+      if (errorName(error) === "resource_missing") {
+        // Gone already: an earlier run got this far.
+        stripeCustomer = "deleted";
+      } else {
+        stripeCustomer = "failed";
+        await recordOpsFailure(tableName, {
+          kind: "stripe_customer_delete",
+          context: "account_erase",
+          userId,
+          stripeCustomerId,
+          errorCode: (error as { code?: string })?.code,
+          errorMessage: errorMessage(error),
+        });
+      }
     }
-  }
+    return stripeCustomer;
+  };
 
-  // 7. Cognito user (best-effort). userId is the Cognito `sub`; resolve the
+  let appleRevoke = opts.appleRevoke;
+  const revokeAppleToken = async (): Promise<"done" | "failed"> => {
+    if (appleRevoke === undefined) {
+      const outcome = await revokeAppleIdentityOnDelete(tableName, userId);
+      appleRevoke = outcome.status;
+      if (outcome.status === "failed") {
+        await recordOpsFailure(tableName, {
+          kind: "apple_token_revoke",
+          context: "account_erase",
+          userId,
+          errorMessage: outcome.error,
+        });
+      }
+    }
+    return appleRevoke === "failed" ? "failed" : "done";
+  };
+
+  // 1. The user's records in the app table.
+  const counts: Counts = {
+    mainItemsDeleted: 0,
+    quizAttemptPartitions: 0,
+    quizAttemptItemsDeleted: 0,
+    pairInviteItemsDeleted: 0,
+    pointerTargetItemsDeleted: 0,
+    scenarioItemsDeleted: 0,
+  };
+  const sweepContext: SweepContext = {
+    tableName,
+    userId,
+    counts,
+    shouldStop,
+    deleteStripeCustomer,
+    revokeAppleToken,
+  };
+
+  // 2. Analytics partition (snapshot + all events).
+  let analyticsItemsDeleted = 0;
+  let analyticsUnprocessed = 0;
+  const eraseAnalytics = async () => {
+    if (!analyticsTable) {
+      fail("Analytics table not configured — analytics data was NOT erased.");
+      return;
+    }
+    try {
+      const analyticsItems = await queryAllItems(analyticsTable, `USER#${userId}`);
+      const r = await batchDeleteKeys(analyticsTable, asKeys(analyticsItems), shouldStop);
+      analyticsItemsDeleted = r.deleted;
+      analyticsUnprocessed = r.unprocessed;
+      if (r.unprocessed) fail(`${r.unprocessed} analytics item(s) were NOT deleted.`);
+    } catch (e) {
+      fail(`Analytics erase failed: ${errorName(e)}`);
+    }
+  };
+
+  // 3. Spoken-name greeting clips in the content bucket (every stored version
+  //    and delete marker). Never throws and never stops the erasure. The
+  //    warning and log line carry the error name only: the audit is permanent
+  //    and must not hold the user id, which the clip name contains.
+  let greetingAudio: StepOutcome = "failed";
+  const eraseGreetingAudio = async () => {
+    try {
+      const greeting = await eraseUserGreetingAudio(userId);
+      greetingAudio = greeting.outcome;
+      if (greeting.outcome === "failed") {
+        fail(greeting.warning ?? "Spoken-name audio clips were NOT fully removed from storage.");
+        logger.error("account_erase_greeting_audio_failed", { errorName: greeting.errorName });
+      }
+    } catch {
+      // The step promises never to throw; guard anyway so a surprise cannot stop
+      // an irreversible erasure half-way. The caught error is not reported: its
+      // message or name could carry the clip name.
+      greetingAudio = "failed";
+      fail("Spoken-name audio clips were NOT fully removed from storage (unknown). Run the erasure again to retry.");
+      logger.error("account_erase_greeting_audio_failed", { errorName: "unknown" });
+    }
+  };
+
+  // The three stores do not depend on each other.
+  const [firstSweep] = await Promise.all([
+    sweepUserRecords(sweepContext),
+    eraseAnalytics(),
+    eraseGreetingAudio(),
+  ]);
+
+  // 4. Cognito user (best-effort). userId is the Cognito `sub`; resolve the
   //    Username via a sub filter, then AdminDeleteUser. The sub is interpolated
   //    into a SCIM filter, so strip anything that isn't valid in a sub
   //    (UUID chars) to prevent filter injection.
@@ -354,16 +545,17 @@ export async function eraseUserData(
       );
       const username = listed.Users?.[0]?.Username;
       if (username) {
-        await cognito.send(
-          new AdminDeleteUserCommand({ UserPoolId: userPoolId, Username: username })
-        );
+        await cognito
+          .send(new AdminDeleteUserCommand({ UserPoolId: userPoolId, Username: username }))
+          .catch((error: unknown) => {
+            // A second erasure deleted it between the two calls.
+            if (errorName(error) !== "UserNotFoundException") throw error;
+          });
         cognitoUser = "deleted";
-        cognitoDeletionConfirmed = true;
       } else {
-        cognitoUser = "skipped";
-        cognitoDeletionConfirmed = true;
         residualWarnings.push("No matching Cognito user found for this sub (already deleted?).");
       }
+      cognitoDeletionConfirmed = true;
     } catch (error) {
       cognitoUser = "failed";
       fail("Cognito user could not be deleted — see ops failures.");
@@ -372,18 +564,32 @@ export async function eraseUserData(
         context: "account_erase",
         userId,
         errorCode: (error as { code?: string })?.code,
-        errorMessage: errMsg(error),
+        errorMessage: errorMessage(error),
       });
     }
   } else {
     fail("COGNITO_USER_POOL_ID not configured — Cognito user was NOT deleted.");
   }
 
-  // Keep the tombstone indefinitely if Cognito deletion failed or could not be
-  // attempted: a surviving refresh token must never recreate erased data after
-  // a TTL reaps the gate. Once Cognito is confirmed absent, 24 hours safely
-  // covers already-issued token lifetime and minimizes raw-sub retention.
-  if (cognitoDeletionConfirmed) {
+  // 5. Last pass. A request, webhook or reminder that was already running when
+  //    the account closed may have written since the first pass, and anything the
+  //    first pass could not delete gets its second chance here. Only what is left
+  //    now counts.
+  let lastSweep = firstSweep;
+  if (!shouldStop()) {
+    const left = await queryAllItems(tableName, bookUserPk(userId)).catch(() => null);
+    const isExpected = (it: Record<string, unknown>) =>
+      it.SK === accountStatusSk() || firstSweep.retainedSks.has(String(it.SK));
+    if (left && !left.every(isExpected)) lastSweep = await sweepUserRecords(sweepContext);
+  }
+  for (const problem of lastSweep.problems) fail(problem);
+
+  // The deleted status may expire only when nothing it protects is left. A
+  // surviving Cognito user must never sign back in to a fresh account, and rows
+  // that wait for a repeat must stay closed to the reminder job and the billing
+  // webhook. Then 24 hours safely covers already-issued tokens and minimizes
+  // raw-sub retention.
+  if (cognitoDeletionConfirmed && lastSweep.problems.length === 0) {
     try {
       await ddbDoc.send(
         new UpdateCommand({
@@ -407,11 +613,11 @@ export async function eraseUserData(
     } catch (error) {
       // Failure is safe (the no-TTL tombstone remains), but operator follow-up
       // is required to minimize retained identity data.
-      fail(`Erasure tombstone TTL could not be armed: ${errMsg(error)}`);
+      fail(`Erasure tombstone TTL could not be armed: ${errorName(error)}`);
     }
   } else {
     residualWarnings.push(
-      "Deleted-account security tombstone retained without TTL until Cognito deletion is reconciled.",
+      "Deleted-account security tombstone retained without TTL until the erasure is complete.",
     );
   }
 
@@ -464,16 +670,12 @@ export async function eraseUserData(
     userId,
     erasedAt,
     erasedBy,
-    mainItemsDeleted,
-    quizAttemptPartitions: quizPks.length,
-    quizAttemptItemsDeleted,
+    ...counts,
     analyticsItemsDeleted,
-    pairInviteItemsDeleted,
-    pointerTargetItemsDeleted,
     greetingAudio,
     stripeCustomer,
     cognitoUser,
-    unprocessedItems,
+    unprocessedItems: lastSweep.unprocessedItems + analyticsUnprocessed,
     partial,
     residualWarnings,
   };
@@ -502,7 +704,7 @@ export async function eraseUserData(
       })
     );
   } catch (error) {
-    logger.error("erasure_audit_write_failed", { subjectHash: subjectHash.hash, message: errMsg(error) });
+    logger.error("erasure_audit_write_failed", { subjectHash: subjectHash.hash, message: errorMessage(error) });
   }
 
   // A partial erasure is an operational condition that needs follow-up — page it.

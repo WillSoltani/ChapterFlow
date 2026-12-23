@@ -390,6 +390,30 @@ export class ChapterFlowFrontendStack extends cdk.Stack {
         }),
       );
 
+      // Account erasure removes every stored version of a reader's spoken-name
+      // greeting clips from the versioned content bucket. Self-service deletion
+      // runs it in the public server, an operator in the admin function. Nothing
+      // else is ever deleted from this bucket, so the grant stops at the clip
+      // prefix; listing versions is the only way to find them. Pinned by
+      // server-role-scan.test.ts.
+      role.addToPolicy(
+        new iam.PolicyStatement({
+          sid: "GreetingAudioDelete",
+          actions: ["s3:DeleteObject", "s3:DeleteObjectVersion"],
+          resources: [`${contentBucketArn}/book-content/audio-segments/names/*`],
+        }),
+      );
+      role.addToPolicy(
+        new iam.PolicyStatement({
+          sid: "GreetingAudioListVersions",
+          actions: ["s3:ListBucketVersions"],
+          resources: [contentBucketArn],
+          conditions: {
+            StringLike: { "s3:prefix": ["book-content/audio-segments/names/*"] },
+          },
+        }),
+      );
+
       // S3 access — static assets + cache bucket
       role.addToPolicy(
         new iam.PolicyStatement({
@@ -465,9 +489,9 @@ export class ChapterFlowFrontendStack extends cdk.Stack {
         );
       }
 
-      // Cognito admin access — the admin "erase user" tool resolves a user by
-      // sub (ListUsers) and removes them from the pool (AdminDeleteUser) as part
-      // of a GDPR-style complete erasure. AdminUserGlobalSignOut additionally
+      // Cognito admin access — account erasure (self-service deletion and the
+      // admin "erase user" tool) resolves a user by sub (ListUsers) and removes
+      // them from the pool (AdminDeleteUser). AdminUserGlobalSignOut additionally
       // revokes a user's outstanding refresh tokens server-side on self-delete /
       // deactivate (step-up auth, #5 Tier 2) so a stolen refresh token dies
       // immediately. Scoped to the configured pool.
@@ -476,8 +500,8 @@ export class ChapterFlowFrontendStack extends cdk.Stack {
       // so a "*" resource here would grant AdminDeleteUser on the PROD user pool from
       // a dev/staging role. We therefore add this statement ONLY when this env's pool
       // id is known at synth (prod always has it — bin/app.ts asserts it). A non-prod
-      // synth without COGNITO_USER_POOL_ID gets NO Cognito grant at all, so the
-      // admin-erasure tool there fails closed with AccessDenied in that env instead of
+      // synth without COGNITO_USER_POOL_ID gets NO Cognito grant at all, so
+      // account erasure there fails closed with AccessDenied in that env instead of
       // reaching the prod pool.
       //
       // DEPLOY ORDER (HIGH if mis-ordered): ship this IAM grant BEFORE the
@@ -536,28 +560,6 @@ export class ChapterFlowFrontendStack extends cdk.Stack {
       ],
     });
     addAppRuntimePolicies(adminRole, { includeAppScan: true });
-
-    // Hard erasure removes every stored version of a reader's spoken-name
-    // greeting clips from the versioned content bucket. Only the admin function
-    // runs erasure, so only this role may delete there, and only under the clip
-    // prefix. The public server role keeps get/put only.
-    adminRole.addToPolicy(
-      new iam.PolicyStatement({
-        sid: "AdminGreetingAudioDelete",
-        actions: ["s3:DeleteObject", "s3:DeleteObjectVersion"],
-        resources: [`${contentBucketArn}/book-content/audio-segments/names/*`],
-      }),
-    );
-    adminRole.addToPolicy(
-      new iam.PolicyStatement({
-        sid: "AdminGreetingAudioListVersions",
-        actions: ["s3:ListBucketVersions"],
-        resources: [contentBucketArn],
-        conditions: {
-          StringLike: { "s3:prefix": ["book-content/audio-segments/names/*"] },
-        },
-      }),
-    );
 
     // -------------------------------------------------------------------
     // Common Lambda environment variables

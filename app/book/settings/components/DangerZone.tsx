@@ -111,8 +111,7 @@ export function DangerZone({ onDeactivate, onDelete, highlightedIds }: DangerZon
             <div>
               <span className="text-(--cf-danger-text)">Delete account</span>
               <p className="text-xs text-(--cf-text-3)">
-                Permanently closes your account — you won&apos;t be able to sign back in. Data
-                is retained per our Privacy Policy; email support to request full erasure.
+                Permanently deletes your account and your data. This can&apos;t be undone.
               </p>
             </div>
           </button>
@@ -206,8 +205,9 @@ export function DangerZone({ onDeactivate, onDelete, highlightedIds }: DangerZon
                 App Store billing.
               </p>
               <p className="mt-3 text-xs text-(--cf-text-3)">
-                Your data is retained per our Privacy Policy and is no longer used in the
-                product. To request complete erasure, contact support after deleting.
+                Your data is deleted right away and can&apos;t be recovered, including scenarios
+                you published. A few records stay, such as records of refunds; our Privacy
+                Policy lists them.
               </p>
               <div className="mt-5 flex gap-2.5">
                 <Button

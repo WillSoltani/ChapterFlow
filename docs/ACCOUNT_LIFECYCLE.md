@@ -36,7 +36,7 @@ The decision is factored into a pure `decideAccountAccess(status)` for unit test
 | --- | --- |
 | `POST me/account/delete` | self-service delete must work |
 | `POST me/account/deactivate` | self-service deactivate must work |
-| `GET me/export` | data portability (must work post-delete) |
+| `GET me/export` | data portability while deactivated; after a deletion there is nothing left to export |
 | `GET me/entitlements` | subscription info |
 
 Non-book `auth/session` and `me` already degrade gracefully and are left as-is. The 5 public/no-auth routes (catalog, book detail, concept-graph, search-index, Stripe webhook) are untouched.
@@ -46,22 +46,55 @@ Non-book `auth/session` and `me` already degrade gracefully and are left as-is. 
 ## Self-service flows
 
 - **Deactivate** (`me/account/deactivate`): status → `deactivated`; Stripe sub set to `cancel_at_period_end`. Reversible — signing back in reactivates.
-- **Delete** (`me/account/delete`, requires body `{confirm:"DELETE"}`): status → `deleted` (soft); Stripe sub cancelled immediately. **Soft-delete**: data is retained per the Privacy Policy and the account becomes permanently inaccessible (only an admin can reverse). Complete erasure is on request (see below). UI: `app/book/settings/components/DangerZone.tsx`.
+- **Delete** (`me/account/delete`, requires body `{confirm:"DELETE"}` and a sign-in within the last 10 minutes): closes the account and erases its data in the same request. See [Self-service deletion](#self-service-deletion). UI: `app/book/settings/components/DangerZone.tsx` and the iOS app.
 - **Export** (`me/export?format=json|csv|markdown`): full personal data export, wired in `ExportModal.tsx`. (Note: does not yet include the analytics table — tracked separately.)
+
+### Self-service deletion
+
+`me/account/delete/route.ts` works in this order:
+
+1. Status → `deleted`. From here every other route answers `403 account_deleted`. If this write fails the request fails, and nothing else has happened.
+2. An ops row of kind `account_erase` is written, before any delete, so that a function stopped half-way still leaves something an admin can find.
+3. Cognito sessions are revoked, the Apple token is revoked, the Stripe subscription is cancelled. These read rows that step 4 removes.
+4. `eraseUserData` runs (the steps are listed under [Complete erasure](#complete-erasure)).
+5. The ops row is removed when the erasure is complete. Otherwise it gets the reason and the `OpsFailure` metric fires.
+
+The reply is `{ success, redirectTo }` in every case after step 1: the account is closed, whatever happens to the erasure.
+
+| Situation | What happens |
+| --- | --- |
+| The erasure fails or is partial | The reply is a success; one unresolved `account_erase` row and the ops alarm remain. |
+| The function is stopped half-way | The row from step 2 remains (no alarm: nothing was left running to raise it). Every delete can be repeated, and rows that lead to data outside the user's partition go last, so a repeat finds all of it. |
+| The client times out and repeats | The repeat is accepted while the sign-in is less than 10 minutes old, also after the Cognito user is gone, and continues where the first request stopped. Later than that it answers `401 reauth_required`, and the ops row from step 2 is the way to finish. |
+| Two deletes run at the same time | Both finish; each delete is a no-op when the other was first. |
+| A heavy account | The erasure starts no new delete 30 seconds after the request began, and the reply is sent after 40 at the latest (the function stops at 45, the iOS client at 60). A repeat or the admin erase continues. |
+| A Stripe event arrives during or after | It is acknowledged and writes nothing (`stripe-deleted-account.ts`). Refunds and disputes are still recorded as billing events. |
+| An App Store notification arrives during or after | Its transaction requires that the account status is not `deleted`, and the map that leads to the user is gone. |
+| The reminder job runs during or after | It asks for the account status before its first write for each reader and skips a deleted one. |
+| A late write lands in the erased partition | The erasure ends with one more pass over the partition, and a status row stays for 24 hours so late requests are still refused. |
 
 ## Admin tooling
 
 - **View** current status + history in the user-detail drawer (`UsersClient.tsx`); `GET admin/users/[userId]` now returns `accountStatus`, `accountStatusChangedAt`, `accountStatusHistory`.
 - **Lifecycle actions** — `POST admin/users/[userId]/account-status` `{ action: "reactivate" | "deactivate" | "delete", reason? }`. Pure status transitions (no Stripe/data side effects); records `changedBy: admin:<id>`.
-- **Complete erasure** — `POST admin/users/[userId]/erase` `{ confirm: "ERASE" }`. **Irreversible.** Cascades (`account-erasure.ts`):
-  1. main partition `BOOKUSER#<userId>` (all personal data)
-  2. derived `QUIZATTEMPT#<userId>#…` partitions
-  3. analytics partition `USER#<userId>` (snapshot + events)
-  4. spoken-name greeting clips in the content bucket (`book-content/audio-segments/names/<userId>-<timeOfDay>.…mp3`, the "Good evening, <name>." audio; `erasure-greeting-audio.ts`). The bucket is versioned, so every stored version and delete marker is deleted by version id rather than leaving the audio as a hidden old version. Only the admin role holds the delete and list-versions rights this needs, limited to that prefix.
-  5. Stripe customer object + reverse map
-  6. Cognito user (resolve `Username` by `sub` filter → `AdminDeleteUser`)
-  Stripe/Cognito steps are best-effort: a failure is recorded as an ops-failure (+ CloudWatch metric) and surfaced in the returned summary's `residualWarnings`, never hidden. The greeting-clip step is best-effort too: a storage error or its 10-second limit adds a `residualWarnings` entry naming the error only (never the user id or clip name), marks the erasure `partial` (which raises the ops metric), and the erasure continues; running the erasure again retries it. A soft delete keeps the clips, like the rest of the account's data. A permanent record is written to `BOOKERASURE#LOG` (outside the deleted user partition).
-  - **Known residuals** (no `userId` GSI in the single-table design): risk/fraud events keyed by device fingerprint, and any referral-code reverse index, are **not** auto-erased.
+- **Repeat an erasure** — `POST admin/users/[userId]/erase` `{ confirm: "ERASE" }`. **Irreversible.** The Ops dashboard offers it on every `account_erase` row; a complete run removes the row.
+
+## Complete erasure
+
+`eraseUserData` (`account-erasure.ts`) serves both self-service deletion and the admin tool:
+
+1. Rows outside the user's partition, found through rows inside it: quiz attempts, pair invites, risk events, referral code, Apple transaction map, published scenarios with their lookup and moderation-queue rows, the partner's half of an active reading pair.
+2. Stripe customer object and its reverse map.
+3. The user's partition `BOOKUSER#<userId>`, but only when everything in 1 and 2 is gone. Otherwise the rows that lead to the remainder stay for a repeat; everything else is still deleted.
+4. The analytics partition `USER#<userId>` (snapshot and events).
+5. Spoken-name greeting clips in the content bucket (`book-content/audio-segments/names/<userId>-<timeOfDay>.…mp3`; `erasure-greeting-audio.ts`). The bucket is versioned, so every stored version and delete marker is deleted by version id. Both server roles hold the delete and list-versions rights this needs, limited to that prefix.
+6. The Cognito user (resolve `Username` by `sub` filter → `AdminDeleteUser`).
+
+A failed step never stops the others. It marks the result `partial` and adds a line to `residualWarnings` that names the error only, never the user id or a clip name. A permanent record is written to `BOOKERASURE#LOG`, outside the user's partition and without a plaintext identifier.
+
+**What stays, on purpose:** billing events (tax), moderation reports for and against the user (365 days), the erasure log, gift and license code rows, audit rows of admin plan changes, requests from the public book-request form, the email suppression list, other users' own rows that hold the opaque user id (blocks, notifications, pair history), and operational failures (18 months). Database backups age out after 35 days. Periods: [DATA-RETENTION.md](./DATA-RETENTION.md).
+
+**Known residual:** risk events and referral codes written before their reverse pointers existed cannot be found and are not deleted.
 
 ## Operational alerting (Stripe / erasure failures)
 
@@ -69,9 +102,9 @@ Stripe cancellation failures during delete/deactivate are **no longer swallowed*
 
 1. `console.error("stripe_cancellation_failed", …)`
 2. records a `BOOK_OPS_FAILURE` item (partition `BOOKOPSFAILURE`) for in-app follow-up
-3. `recordOpsFailure` emits a single unified CloudWatch metric `ChapterFlow/Ops · OpsFailure` (dimensioned by `kind`) — emitted for every failure kind (stripe cancellation, stripe customer delete, cognito delete) and for a partial erasure, so one alarm covers them all. Emitted even if the DynamoDB persist fails.
+3. `recordOpsFailure` emits a single unified CloudWatch metric `ChapterFlow/Ops · OpsFailure` (dimensioned by `kind`) — emitted for every failure kind (stripe cancellation, stripe customer delete, cognito delete) and for an incomplete erasure, so one alarm covers them all. Emitted even if the DynamoDB persist fails.
 
-Surfaced in the **admin Ops dashboard** (`OpsClient.tsx`): an "Operational failures" panel lists unresolved items with **Retry** (re-attempts the Stripe call for cancellation kinds only; `resource_missing` counts as success) and **Resolve** (mark handled). Backed by `GET/POST admin/ops-failures`.
+Surfaced in the **admin Ops dashboard** (`OpsClient.tsx`): an "Operational failures" panel lists unresolved items with **Retry** (re-attempts the Stripe call for cancellation kinds, `resource_missing` counts as success; repeats the whole erasure for `account_erase`) and **Resolve** (mark handled). Backed by `GET/POST admin/ops-failures`.
 
 A backend **CloudWatch alarm** (`OpsFailure ≥ 1` in 5 min) and the existing table-throttle alarms publish to the **`ChapterFlowOpsAlerts` SNS topic**.
 
@@ -83,6 +116,7 @@ The app code works without these, but the alerting + erasure aren't fully live u
 2. **IAM** (auto-added in CDK, needs deploy):
    - server Lambda: `cloudwatch:PutMetricData` (namespace-scoped to `ChapterFlow/Ops`).
    - server Lambda: `cognito-idp:ListUsers` + `cognito-idp:AdminDeleteUser` (scoped to `COGNITO_USER_POOL_ID` when set at synth).
+   - server and admin Lambdas: `s3:DeleteObject`, `s3:DeleteObjectVersion` and `s3:ListBucketVersions` on the content bucket, limited to the greeting-clip prefix. Without it, a deletion leaves the clips and reports an incomplete erasure.
 3. **`COGNITO_USER_POOL_ID`** must be set in the server runtime env for Cognito erasure.
 4. New dependency: **`@aws-sdk/client-cognito-identity-provider`**.
 5. Deploy both stacks: `npm --prefix infra run build` then `cdk deploy` (backend + frontend).
@@ -90,5 +124,5 @@ The app code works without these, but the alerting + erasure aren't fully live u
 ## Reversal & recovery
 
 - **Deactivated** users self-reactivate by signing in.
-- **Deleted** users are reactivated only by an admin via the lifecycle action (`reactivate`).
-- **Erased** users cannot be recovered — that is the point.
+- **Deleted** users cannot be recovered: their data is erased. The admin `reactivate` action only changes the status row; it is useful for accounts an admin closed with the lifecycle action, which erases nothing.
+- Accounts deleted before deletion erased data still hold it. The admin erase removes it.
