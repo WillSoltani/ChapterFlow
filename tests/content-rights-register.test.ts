@@ -10,6 +10,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { CLEARED_COVER_BOOK_IDS } from "../app/app/api/book/_lib/cleared-covers";
 import { getBookCoverCandidates } from "../lib/book-covers";
 
 const ROOT = process.cwd();
@@ -18,6 +19,8 @@ const REGISTER = join(ROOT, "docs/legal/CONTENT-RIGHTS.md");
 /** The closed status set. UNRESOLVED is the default until the owner supplies evidence. */
 const STATUSES = ["UNRESOLVED", "LICENSED", "LEGAL_REVIEW_CLEARED", "PUBLIC_DOMAIN", "WITHDRAWN"] as const;
 const NO_EVIDENCE = "none";
+/** The statuses that say the rights to a title are on file. */
+const CLEARED_STATUSES = ["LICENSED", "LEGAL_REVIEW_CLEARED", "PUBLIC_DOMAIN"];
 
 function catalogIds(): { metadata: Set<string>; packages: Set<string>; union: string[] } {
   const metadataList = JSON.parse(readFileSync(join(ROOT, "lib/books-catalog.metadata.json"), "utf8")) as Array<{ id: string }>;
@@ -101,4 +104,30 @@ test("content-rights register cover sources match the repo's cover files", () =>
       assert.match(cell, /^no repo cover file/, `${id}: no cover file exists, so the cell must say so, got ${JSON.stringify(cell)}`);
     }
   }
+});
+
+/** Why `id` may not be on the cleared-cover list, or null when it may. */
+function coverProblem(id: string, rows: Row[]): string | null {
+  const row = rows.find((candidate) => unticked(candidate["book id"] ?? "") === id);
+  if (!row) return `${id}: no row in the register`;
+  const status = unticked(row["legal-basis status"] ?? "");
+  if (!CLEARED_STATUSES.includes(status)) return `${id}: status is ${status}`;
+  const evidence = row["evidence reference"] ?? "";
+  return !evidence || evidence === NO_EVIDENCE ? `${id}: no evidence named` : null;
+}
+
+test("the API sends a cover only for a title the register clears, with evidence", () => {
+  const { rows } = registerRows();
+  assert.equal(new Set(CLEARED_COVER_BOOK_IDS).size, CLEARED_COVER_BOOK_IDS.length, "no id twice");
+  assert.deepEqual(CLEARED_COVER_BOOK_IDS.map((id) => coverProblem(id, rows)).filter(Boolean), []);
+
+  // The rule itself, on made-up rows, so it is checked while the list is empty.
+  const row = (status: string, evidence: string): Row[] => [
+    { "book id": "`a-book`", "legal-basis status": `\`${status}\``, "evidence reference": evidence },
+  ];
+  assert.equal(coverProblem("a-book", row("LICENSED", "licence-1")), null);
+  assert.match(coverProblem("a-book", row("LICENSED", "none")) ?? "", /no evidence/);
+  assert.match(coverProblem("a-book", row("UNRESOLVED", "note-1")) ?? "", /UNRESOLVED/);
+  assert.match(coverProblem("a-book", row("WITHDRAWN", "note-1")) ?? "", /WITHDRAWN/);
+  assert.match(coverProblem("other", row("LICENSED", "licence-1")) ?? "", /no row/);
 });

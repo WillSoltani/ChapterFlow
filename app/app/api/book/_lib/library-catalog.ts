@@ -11,6 +11,7 @@ import type {
 import { boilerplateSynopsis } from "@/lib/library-catalog-stub";
 import { logger } from "@/lib/logging/logger";
 import { buildCoverUrl } from "./app-base-url-core";
+import { clearedCoverImage } from "./cleared-covers";
 import { getPublishedBookManifest } from "./content-service";
 import { BookApiError } from "./errors";
 import {
@@ -73,10 +74,13 @@ function buildLibraryCatalogBook(params: {
     // the content bucket is BLOCK_ALL with no public read). Callers that don't
     // resolve an app base URL (pair-repo chapter-count map, health probe) don't
     // render covers, so coverImage is simply omitted for them.
-    coverImage:
+    // A title without cleared cover rights gets none; clients draw their own.
+    coverImage: clearedCoverImage(
+      catalog.bookId,
       extra?.coverAssetKey && appBaseUrl
         ? buildCoverUrl(appBaseUrl, extra.coverAssetKey)
-        : undefined,
+        : undefined
+    ),
     category: catalog.categories[0] ?? "General",
     categories: catalog.categories,
     difficulty: safeDifficulty(extra?.difficulty, catalog.variantFamily),
