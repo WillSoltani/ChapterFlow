@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "5a2dcb063e6f087586dd65ca8f06f9f0d8ab296b96cf27a85b46c6cf83182687",
+    "generatorTreeDigest": "868998dffe40252b1f7c8bdfb8afe2a01211d6ec757d09e9c2eefd42bbd18d84",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -1938,7 +1938,7 @@
         "kind": "response_mismatch",
         "reason": "With mode=plan the backend returns the raw AudioNarrationPlan, while native decodes AudioNarrationResponse {plan}.",
         "evidence": [
-          "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts:549 returns JSON.stringify(result.plan)",
+          "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts:467 returns JSON.stringify(result.plan)",
           "Packages/Models/Sources/Models/Audio/AudioNarrationPlan.swift requires the plan wrapper"
         ],
         "resolution": {
@@ -1957,7 +1957,7 @@
             {
               "path": "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts",
               "role": "route",
-              "sourceSha256": "8092b2de9487eea99f18a465a23f015548a75c80c52710a691175439da23e815"
+              "sourceSha256": "7945171a95d246d55c5b5d01f10a093d760b6509780f6529877593f0eb351636"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",

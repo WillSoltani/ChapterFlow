@@ -1126,7 +1126,7 @@ nativeContractOperationDefinitions.push(
       kind: "response_mismatch",
       reason: "With mode=plan the backend returns the raw AudioNarrationPlan, while native decodes AudioNarrationResponse {plan}.",
       evidence: [
-        "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts:549 returns JSON.stringify(result.plan)",
+        "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts:467 returns JSON.stringify(result.plan)",
         "Packages/Models/Sources/Models/Audio/AudioNarrationPlan.swift requires the plan wrapper",
       ],
       candidate: {

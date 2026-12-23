@@ -350,12 +350,14 @@ async function handleAudioGet(req: Request, ctx: Params): Promise<NextResponse<u
           : Promise.resolve(null),
       ]);
 
-    // Resolve user name with fallbacks (profile → Cognito → email → null)
-    const identity = resolveBookIdentity(
-      user,
-      profile?.profile as Record<string, unknown> | undefined,
-    );
-    const userName = identity.displayName || null;
+    // The stream greets the reader by name (profile → Cognito → email → null).
+    // The mode=plan manifest does not: without a name there is no such segment,
+    // so the name is never sent to speech for it.
+    const isPlan = url.searchParams.get("mode") === "plan";
+    const userName = isPlan
+      ? null
+      : resolveBookIdentity(user, profile?.profile as Record<string, unknown> | undefined)
+          .displayName || null;
     const now = new Date();
     const dayOfWeek = now.getDay();
     const hour = now.getHours();
@@ -419,8 +421,8 @@ async function handleAudioGet(req: Request, ctx: Params): Promise<NextResponse<u
     // this route's ENTIRE preamble above — same auth, entitlement, param
     // validation, user context, and `buildSegmentPlan` — and only the response
     // shape differs: per-segment presigned Range-capable URLs instead of one
-    // stitched MP3. The default (no `mode`) stream path below is left untouched.
-    if (url.searchParams.get("mode") === "plan") {
+    // stitched MP3, without the greeting by name. The default (no `mode`) stream path below is left untouched.
+    if (isPlan) {
       const descriptors = getSegmentDescriptors(plan, narrationCtx, bodyKeys);
       const result = await buildAudioPlan(
         descriptors,
@@ -431,23 +433,11 @@ async function handleAudioGet(req: Request, ctx: Params): Promise<NextResponse<u
             getSignedUrl(s3, new GetObjectCommand({ Bucket: bucket, Key: key }), {
               expiresIn: PLAN_URL_TTL_SECONDS,
             }),
-          // Generate the only on-the-fly-generatable segments (the three TTS
-          // bodies + the user greeting) when missing, awaiting the durable S3
-          // write so the presigned URL is immediately valid. A clip that was
-          // not stored has no object to link, so it counts as not produced.
+          // Generate the only segments a manifest can generate (the three TTS
+          // bodies) when missing, awaiting the durable S3 write so the
+          // presigned URL is immediately valid. A clip that was not stored has
+          // no object to link, so it counts as not produced.
           generate: async (d) => {
-            if (d.type === "userGreeting") {
-              if (!elevenLabsKey || !userName) return null;
-              if (!(await reserveForGreeting())) return null;
-              const clip = await generateGreetingClip(
-                bucket,
-                d.key,
-                narrationCtx.timeOfDay,
-                getUserGreetingScript(userName, narrationCtx.timeOfDay),
-                elevenLabsKey,
-              );
-              return clip.audio && clip.stored ? clip.audio.length : null;
-            }
             if (d.type === "summary" || d.type === "takeaways" || d.type === "recap") {
               const chunks = bodyChunks[d.type];
               if (!elevenLabsKey || !chunks) return null;
