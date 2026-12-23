@@ -444,7 +444,8 @@ test("ACCT-15: a failed delete keeps the dialog open with its error", async () =
 
   assert.equal(calls.filter((c) => c.url.endsWith("/me/account/delete")).length, 1, "the delete was sent");
   const open = view.getByRole("dialog");
-  assert.match(within(open).getByRole("alert").textContent ?? "", /couldn't delete/);
+  // The mocked server answers 503, which does not prove that nothing happened.
+  assert.match(within(open).getByRole("alert").textContent ?? "", /couldn't confirm that your account was deleted/);
 });
 
 test("ACCT-15: a failed deactivate keeps the dialog open with its error", async () => {
