@@ -1147,6 +1147,21 @@
         "book-packages/the-subtle-art-of-not-giving-a-fck.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-subtle-art-of-not-giving-a-fck"
       ]
+    },
+    {
+      "recordId": "5a5984e76241e2feafaf7f266a9aa009f2d4ac22c3134b48d66d16e007f12ee3",
+      "changeId": "v26-site-everything-is-fcked-2026-12-24",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "f4e76814529005594208e39848e08811d24af6b0949ac5885f63fa7a96b7ecd8",
+      "repairedBlobSha256": "ffb274f0fd68cc6faae95683c235beb4c0814e780328a7b2f2503a5197d22e2e",
+      "evidenceRefs": [
+        "book-packages/everything-is-fcked.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for everything-is-fcked"
+      ]
     }
   ]
 }

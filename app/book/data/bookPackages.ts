@@ -139,6 +139,7 @@ import auto_the_art_of_thinking_clearly_Json from "@/book-packages/the-art-of-th
 import auto_outliers_Json from "@/book-packages/outliers.v21.json";
 import auto_dare_to_lead_Json from "@/book-packages/dare-to-lead.v21.json";
 import auto_the_subtle_art_of_not_giving_a_fck_Json from "@/book-packages/the-subtle-art-of-not-giving-a-fck.v21.json";
+import auto_everything_is_fcked_Json from "@/book-packages/everything-is-fcked.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1491,6 +1492,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Mark Manson's nine chapters on choosing what deserves your care, from the problems worth having to better values, taking responsibility, saying no and keeping your own death in view.",
     pages: 160,
   },
+  "everything-is-fcked": {
+    icon: "⚖️",
+    coverImage: getBookCoverPath("everything-is-fcked"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Mark Manson's nine chapters on why hope is so fragile, how feelings steer reason, what growing up asks of us, and why learning to bear some pain is what keeps a person steady and free.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2163,4 +2172,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_subtle_art_of_not_giving_a_fck_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-subtle-art-of-not-giving-a-fck"] = (tone) => normalizeAnyPackage(auto_the_subtle_art_of_not_giving_a_fck_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "everything-is-fcked" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_everything_is_fcked_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["everything-is-fcked"] = (tone) => normalizeAnyPackage(auto_everything_is_fcked_Json, tone);
 }
