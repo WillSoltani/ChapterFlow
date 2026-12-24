@@ -1177,6 +1177,21 @@
         "book-packages/range.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for range"
       ]
+    },
+    {
+      "recordId": "c87d2a38049aef567abdedbc456d39dd55bd7af146c57db68542d92dc6cc68d5",
+      "changeId": "v26-site-rework-2026-12-24",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "de414d96f4f77fe1a689b20bc81f900808a4ca8180c03af16daf82b086c60a0e",
+      "repairedBlobSha256": "4d946a37ac87553843e6487d93f7b14fe5015f8c45edc5c4404ef1d867eaaf49",
+      "evidenceRefs": [
+        "book-packages/rework.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for rework"
+      ]
     }
   ]
 }
