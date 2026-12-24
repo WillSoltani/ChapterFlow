@@ -19,9 +19,14 @@ function externalImageLoader({ src }: { src: string }): string {
 const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "behave",
   "decisive",
+  "everything-is-fcked",
   "multipliers",
+  "range",
+  "rework",
+  "the-art-of-thinking-clearly",
   "the-first-90-days",
   "the-now-habit",
+  "the-subtle-art-of-not-giving-a-fck",
 ]);
 
 /**

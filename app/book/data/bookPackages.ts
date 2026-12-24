@@ -134,6 +134,14 @@ import auto_high_output_management_Json from "@/book-packages/high-output-manage
 import auto_multipliers_Json from "@/book-packages/multipliers.v21.json";
 import auto_the_culture_code_Json from "@/book-packages/the-culture-code.v21.json";
 import auto_radical_candor_Json from "@/book-packages/radical-candor.v21.json";
+import auto_ego_is_the_enemy_Json from "@/book-packages/ego-is-the-enemy.v21.json";
+import auto_the_art_of_thinking_clearly_Json from "@/book-packages/the-art-of-thinking-clearly.v21.json";
+import auto_outliers_Json from "@/book-packages/outliers.v21.json";
+import auto_dare_to_lead_Json from "@/book-packages/dare-to-lead.v21.json";
+import auto_the_subtle_art_of_not_giving_a_fck_Json from "@/book-packages/the-subtle-art-of-not-giving-a-fck.v21.json";
+import auto_everything_is_fcked_Json from "@/book-packages/everything-is-fcked.v21.json";
+import auto_range_Json from "@/book-packages/range.v21.json";
+import auto_rework_Json from "@/book-packages/rework.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1446,6 +1454,70 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
     synopsis:
       "A modern reading of Scott H. Young's fourteen chapters on self-directed skill acquisition, directness, feedback, retention, experimentation, and designing learning projects that survive real proof.",
   },
+  "ego-is-the-enemy": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("ego-is-the-enemy"),
+    difficulty: "Hard",
+    synopsis:
+      "Ryan Holiday argues that ego, the voice that tells you that you matter more than you do, works against you at every stage: when you aspire, when you succeed, and when you fail. Learn to keep it in check.",
+    pages: 163,
+  },
+  "the-art-of-thinking-clearly": {
+    icon: "🫀",
+    coverImage: getBookCoverPath("the-art-of-thinking-clearly"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Rolf Dobelli's ninety-nine short chapters on the errors of thought, from survivorship bias and sunk costs to social proof and the illusion of control, each with a plain fix.",
+    pages: 682,
+  },
+  outliers: {
+    icon: "🧠",
+    coverImage: getBookCoverPath("outliers"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Malcolm Gladwell's case that success comes from more than talent: birth dates, hours of practice, family, culture and lucky timing, told through hockey players, lawyers, pilots and rice farmers.",
+    pages: 160,
+  },
+  "dare-to-lead": {
+    icon: "🗣️",
+    coverImage: getBookCoverPath("dare-to-lead"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Brené Brown's guide to brave leadership: staying in hard conversations, setting clear limits, living by two core values, building trust in small moments and getting back up after a fall.",
+    pages: 160,
+  },
+  "the-subtle-art-of-not-giving-a-fck": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("the-subtle-art-of-not-giving-a-fck"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Mark Manson's nine chapters on choosing what deserves your care, from the problems worth having to better values, taking responsibility, saying no and keeping your own death in view.",
+    pages: 160,
+  },
+  "everything-is-fcked": {
+    icon: "⚖️",
+    coverImage: getBookCoverPath("everything-is-fcked"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Mark Manson's nine chapters on why hope is so fragile, how feelings steer reason, what growing up asks of us, and why learning to bear some pain is what keeps a person steady and free.",
+    pages: 160,
+  },
+  range: {
+    icon: "💡",
+    coverImage: getBookCoverPath("range"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of David Epstein's case for breadth: why trying many things first, learning slowly, borrowing ideas from distant fields and knowing when to drop a familiar tool often beat an early head start.",
+    pages: 160,
+  },
+  rework: {
+    icon: "⏱️",
+    coverImage: getBookCoverPath("rework"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Jason Fried and David Heinemeier Hansson's short, blunt advice on work: start small, do less, skip the long plan, cut meetings, say no by default and grow only when you need to.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2083,4 +2155,60 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_radical_candor_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["radical-candor"] = (tone) => normalizeAnyPackage(auto_radical_candor_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "ego-is-the-enemy" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_ego_is_the_enemy_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["ego-is-the-enemy"] = (tone) => normalizeAnyPackage(auto_ego_is_the_enemy_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-art-of-thinking-clearly" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_art_of_thinking_clearly_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-art-of-thinking-clearly"] = (tone) => normalizeAnyPackage(auto_the_art_of_thinking_clearly_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "outliers" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_outliers_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["outliers"] = (tone) => normalizeAnyPackage(auto_outliers_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "dare-to-lead" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_dare_to_lead_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["dare-to-lead"] = (tone) => normalizeAnyPackage(auto_dare_to_lead_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-subtle-art-of-not-giving-a-fck" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_subtle_art_of_not_giving_a_fck_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-subtle-art-of-not-giving-a-fck"] = (tone) => normalizeAnyPackage(auto_the_subtle_art_of_not_giving_a_fck_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "everything-is-fcked" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_everything_is_fcked_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["everything-is-fcked"] = (tone) => normalizeAnyPackage(auto_everything_is_fcked_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "range" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_range_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["range"] = (tone) => normalizeAnyPackage(auto_range_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "rework" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_rework_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["rework"] = (tone) => normalizeAnyPackage(auto_rework_Json, tone);
 }

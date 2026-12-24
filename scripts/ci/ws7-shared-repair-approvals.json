@@ -1085,6 +1085,35 @@
         "Owner approval 2026-12-23 (WillSoltani) for the shared files changed in this pull request",
         "c6354e989 fix(account): erase the account's data when a user deletes it"
       ]
+    },
+    {
+      "recordId": "64bbdbb2a6dbcb34f7ab9515608e2efe63b4aa315b5f9a26b06f8fdb599ab7eb",
+      "changeId": "v26-site-batches-2026-12-19-20-and-23",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "428636e908a0aa1fad38434384116f52dc8ecb0e06adeca8818fe2bc41fc72d7",
+      "repairedBlobSha256": "4d946a37ac87553843e6487d93f7b14fe5015f8c45edc5c4404ef1d867eaaf49",
+      "evidenceRefs": [
+        "book-packages/ego-is-the-enemy.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for ego-is-the-enemy",
+        "book-packages/the-art-of-thinking-clearly.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-art-of-thinking-clearly",
+        "book-packages/outliers.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for outliers",
+        "book-packages/dare-to-lead.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for dare-to-lead",
+        "book-packages/the-subtle-art-of-not-giving-a-fck.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-subtle-art-of-not-giving-a-fck",
+        "book-packages/everything-is-fcked.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for everything-is-fcked",
+        "book-packages/range.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for range",
+        "book-packages/rework.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for rework"
+      ]
     }
   ]
 }
