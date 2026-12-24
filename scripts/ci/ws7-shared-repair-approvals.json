@@ -1117,6 +1117,21 @@
         "book-packages/outliers.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for outliers"
       ]
+    },
+    {
+      "recordId": "7d3571c308175c6db4c490f54895f665e97af8d3a64e3c45f16873710aa3d108",
+      "changeId": "v26-site-dare-to-lead-2026-12-24",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "9278bce7c3f16257261107ae3751f22e30079f88a8c40d5d56c7b9d0d365eb1a",
+      "repairedBlobSha256": "fa5c6483e2bf839bdecd8c4f34b006215c81facd3ad0c892c980568761b57454",
+      "evidenceRefs": [
+        "book-packages/dare-to-lead.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for dare-to-lead"
+      ]
     }
   ]
 }

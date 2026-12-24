@@ -137,6 +137,7 @@ import auto_radical_candor_Json from "@/book-packages/radical-candor.v21.json";
 import auto_ego_is_the_enemy_Json from "@/book-packages/ego-is-the-enemy.v21.json";
 import auto_the_art_of_thinking_clearly_Json from "@/book-packages/the-art-of-thinking-clearly.v21.json";
 import auto_outliers_Json from "@/book-packages/outliers.v21.json";
+import auto_dare_to_lead_Json from "@/book-packages/dare-to-lead.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1473,6 +1474,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Malcolm Gladwell's case that success comes from more than talent: birth dates, hours of practice, family, culture and lucky timing, told through hockey players, lawyers, pilots and rice farmers.",
     pages: 160,
   },
+  "dare-to-lead": {
+    icon: "🗣️",
+    coverImage: getBookCoverPath("dare-to-lead"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Brené Brown's guide to brave leadership: staying in hard conversations, setting clear limits, living by two core values, building trust in small moments and getting back up after a fall.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2131,4 +2140,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_outliers_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["outliers"] = (tone) => normalizeAnyPackage(auto_outliers_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "dare-to-lead" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_dare_to_lead_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["dare-to-lead"] = (tone) => normalizeAnyPackage(auto_dare_to_lead_Json, tone);
 }
