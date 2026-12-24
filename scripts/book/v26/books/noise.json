@@ -19,115 +19,143 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Crime and Noisy Punishment"
+      "title": "Crime and Noisy Punishment",
+      "keys": "Do not assume the person deciding your case would decide it the same way as anyone else in the same chair: check how far judges who should agree actually agree. The authors call this unwanted scatter noise, meaning random variability in judgments that should be identical. Federal judges given the same facts handed down wildly different sentences, and sentences also shifted with irrelevant things such as time of day, the weather, a local team's loss or the defendant's birthday. Sentencing guidelines, fixed ranges that tied a sentence to the crime and the record, cut this scatter. When the guidelines became advisory, the scatter grew again. The authors call the old system unjust because the sentence depended on which judge you drew. Reversal: none. Story the author tells: Judge Marvin Frankel argued in the 1970s that sentencing was lawless, and a study then gave many federal judges the same hypothetical cases and found enormous gaps, with one heroin dealer drawing anywhere from one year to ten. Congress responded with the Sentencing Reform Act and its guidelines, which narrowed the gaps until a later Supreme Court ruling made them advisory and the gaps widened."
     },
     {
       "number": 2,
-      "title": "A Noisy System"
+      "title": "A Noisy System",
+      "keys": "Run a noise audit, meaning give the same realistic cases to many professionals who do the same job and measure how far apart their answers are. Leaders consistently guess the gap is small and are wrong. The authors call the variability inside an organization system noise, the scatter among people who are supposed to be interchangeable. They call the comfortable belief that colleagues agree the illusion of agreement, and they say it persists because each person sees their own judgment as simply correct and assumes competent peers would see the same. Every gap costs money or fairness, because a client's outcome becomes a lottery over who handles the file. Reversal: none. Story the author tells: At a large insurance company, executives expected two underwriters pricing the same policy to differ by about 10 percent. The audit found the median gap was 55 percent for underwriters and 43 percent for claims adjusters."
     },
     {
       "number": 3,
-      "title": "Singular Decisions"
+      "title": "Singular Decisions",
+      "keys": "Treat a one-time decision as if it were one of many: noise is present even when the decision is made only once. The authors call these singular decisions, unique choices like a major strategic bet that are never repeated. They argue that a singular decision is just a recurrent decision that happens a single time, so the same factors that scatter repeated judgments are at work. You cannot measure that noise directly, but you can ask how a different competent person, or you on another day, would have decided. Because the scatter is invisible, the same noise-reducing practices used for repeated judgments should be applied here. Reversal: none. Story the author tells: In 2014, as Ebola spread in West Africa, President Obama and his team had to decide how the United States would respond, with no real precedent to guide them. The authors use this as their example of a singular decision."
     },
     {
       "number": 4,
-      "title": "Matters of Judgment"
+      "title": "Matters of Judgment",
+      "keys": "Treat your judgment as a measurement made with your mind as the instrument, and expect that instrument to be imprecise. The authors define judgment as the area where informed people are expected to disagree somewhat, but only within limits, what they call bounded disagreement. They separate predictive judgments, which can in principle be checked against an outcome, from evaluative judgments, which cannot. They warn that people stop thinking when they feel an internal signal that the judgment is complete, a sense of coherence that is not proof of accuracy. Since many outcomes are never learned, judge the quality of the process rather than waiting on the outcome. Reversal: none. Story the author tells: The authors ask readers to judge the chances that a fictional CEO candidate, Michael Gambardi, will succeed in his first two years, and then point out that readers will never learn the answer and that their estimates differ."
     },
     {
       "number": 5,
-      "title": "Measuring Error"
+      "title": "Measuring Error",
+      "keys": "Count noise as an error to fix just as you would bias. The authors measure total error as mean squared error, the average of squared misses, and show it splits into bias squared plus noise squared, their error equation. Bias is the average miss in one direction, and noise is the scatter of individual judgments around their own average. Under this rule, reducing noise reduces total error as much as reducing bias by the same amount. You can measure noise without knowing the true answer, because it is only the disagreement among judgments of the same thing. Reversal: none. Story the author tells: Amy Simkin, head of forecasting at a made-up company called GoodSell, runs a noise audit of her forecasters' market-share predictions and finds them scattered by about 10 percentage points. When the actual results come in, the bias can be measured too and turns out to be about the same size as the noise, so the forecasts carry both bias and noise."
     },
     {
       "number": 6,
-      "title": "The Analysis of Noise"
+      "title": "The Analysis of Noise",
+      "keys": "Break the scatter in your system into its parts before you try to fix it. The authors split system noise into level noise, meaning some judges are harsher or more generous across the board, and pattern noise, meaning judges react differently to particular cases. They write it as system noise squared equals level noise squared plus pattern noise squared. In the sentencing data, level noise and pattern noise were about equal in size, so evening out judges' average severity would have removed only about half of the disagreement. Reversal: none. Story the author tells: In a study, 208 federal judges each sentenced the same 16 made-up defendants, with an average sentence of about seven years. Differences in the judges' general harshness explained about half of the scatter, and the rest came from judges reacting differently to particular cases."
     },
     {
       "number": 7,
-      "title": "Occasion Noise"
+      "title": "Occasion Noise",
+      "keys": "Make your judgment twice, separated by time, and average the two, or force yourself to assume your first answer is wrong and estimate again. The authors call occasion noise the variability in one person's judgments of the same case on different occasions. Mood, fatigue, weather and the cases seen just before all shift a professional's call. Averaging your own repeated estimates works like a small crowd inside you, because the errors of the separate estimates partly cancel. Reversal: none. Story the author tells: In a study, people answered general knowledge questions, gave a second answer later, and the average of their two answers beat either answer alone, with a larger gain when the second answer came about three weeks later. The authors also report fingerprint examiners and doctors reaching different conclusions on the same material at different times."
     },
     {
       "number": 8,
-      "title": "How Groups Amplify Noise"
+      "title": "How Groups Amplify Noise",
+      "keys": "Collect each person's judgment independently before the group discusses it. The authors show that groups can amplify noise rather than cancel it, because early or confident voices sway everyone else. They call this social influence, and they describe information cascades, where people follow earlier speakers, and group polarization, where discussion pushes a group further toward where it was already leaning. A small accident of who spoke first can therefore decide the group's outcome. Reversal: none. Story the author tells: In the Music Lab experiment, people downloaded songs from unknown bands in separate online worlds where they could see what others had downloaded, and the same song could be a hit in one world and a flop in another depending on early downloads. The authors also describe mock juries whose deliberation drove dollar awards to greater extremes."
     },
     {
       "number": 9,
-      "title": "Judgments and Models"
+      "title": "Judgments and Models",
+      "keys": "Use a simple model, even a model of your own judgment, instead of trusting the judgment itself. The authors call this the contest of clinical judgment versus mechanical prediction, and they say mechanical prediction usually wins. A model of the judge, a formula fitted to a person's own past decisions, beats the person it copies. The authors say it works because it removes noise: the model applies the judge's policy consistently, while the judge's subtle case-by-case variations are mostly noise. Reversal: none. Story the author tells: Paul Meehl reviewed studies comparing clinicians with simple formulas and found formulas did as well or better, and later work by Lewis Goldberg showed that models built from clinicians' own judgments outperformed those clinicians."
     },
     {
       "number": 10,
-      "title": "Noiseless Rules"
+      "title": "Noiseless Rules",
+      "keys": "Prefer noise-free rules, even crude ones, over holistic judgment. The authors describe improper linear models, rules that give equal weight to sensible predictors, and say they often predict about as well as carefully fitted models and beat human judges. They also describe simple rules using a handful of variables, and machine learning models trained on large data sets. All of these are free of noise, giving the same answer to the same case every time. People still resist algorithms and lose trust in them after seeing them err, even when they are more accurate than humans. Reversal: none. Story the author tells: Researchers trained a machine learning model on a large set of bail decisions in New York and found it could flag high-risk defendants better than judges, so that crime could fall at the same jail rate or detentions could fall without more crime."
     },
     {
       "number": 11,
-      "title": "Objective Ignorance"
+      "title": "Objective Ignorance",
+      "keys": "Accept that many outcomes cannot be predicted well by anyone, and stop treating your confidence as evidence. The authors call objective ignorance the unpredictability that comes from information nobody has and events nobody can foresee. They call denial of ignorance the habit of trusting one's own judgment while rejecting models that admit their limits. Models do only modestly better than humans because objective ignorance caps everyone, but modestly better is still better. Reversal: none. Story the author tells: Philip Tetlock tracked many experts' long-range political forecasts and found them barely more accurate than chance."
     },
     {
       "number": 12,
-      "title": "The Valley of the Normal"
+      "title": "The Valley of the Normal",
+      "keys": "Think statistically about what you are judging, not only in stories of cause and effect. The authors call the valley of the normal the zone where, after the fact, almost any outcome looks ordinary and explainable. Causal thinking makes events seem predictable in hindsight, which hides how little we could have predicted beforehand. Statistical thinking, seeing a case as one of a category, reveals how wide the range of possible outcomes really is. Reversal: none. Story the author tells: In the Fragile Families Challenge, many research teams used rich data on thousands of families followed from birth to predict outcomes such as a child's grades or a family's eviction, and even the best predictions were poor."
     },
     {
       "number": 13,
-      "title": "Heuristics, Biases, and Noise"
+      "title": "Heuristics, Biases, and Noise",
+      "keys": "Delay your overall impression until you have looked at all the evidence. The authors show that familiar mental biases create noise as well as bias, because people do not share them to the same degree or in the same way. They name substitution, answering an easier question in place of the hard one; conclusion bias, settling on an answer and then bending the evidence to it; and excessive coherence, letting a first impression color everything that comes after. When these errors differ among judges, the result is scatter. Reversal: none. Story the author tells: In a classic experiment by Solomon Asch, people judged a person described with the same six traits more favorably when the positive traits came first than when they came last."
     },
     {
       "number": 14,
-      "title": "The Matching Operation"
+      "title": "The Matching Operation",
+      "keys": "Rank and compare cases rather than rating each one on an absolute scale, and pull extreme predictions back toward the average. The authors call matching the mind's habit of making a judgment as extreme on one scale as the evidence seems on another. Matching produces predictions that ignore how weak the link is between evidence and outcome, which is the failure to regress. Absolute judgments also break down quickly, since people can reliably sort things into only a few categories, while comparisons are far more consistent. Reversal: none. Story the author tells: Readers learn that a girl named Julie read fluently at age four and are asked to predict her college grades, and most give a high prediction that matches the early reading without regression."
     },
     {
       "number": 15,
-      "title": "Scales"
+      "title": "Scales",
+      "keys": "Give judges a shared, anchored scale, or ask them to rank cases instead of naming numbers. The authors show that people can agree on how outrageous something is yet disagree hugely when converting that feeling into an unbounded scale such as dollars. They attribute much noise to scale ambiguity, meaning each person reads the scale differently. Rankings of the same cases agree far more than the dollar figures do. Reversal: none. Story the author tells: In a study of mock jurors judging punitive damages cases, people largely agreed on how outrageous each defendant's conduct was and how much punishment was deserved, but their dollar awards scattered widely."
     },
     {
       "number": 16,
-      "title": "Patterns"
+      "title": "Patterns",
+      "keys": "Recognize that your personal way of seeing particular cases adds noise to the system. The authors split pattern noise into stable pattern noise, a judge's lasting, idiosyncratic reactions to certain kinds of cases, and transient pattern noise, which is occasion noise. They compare stable pattern noise to personality: people respond differently to the same situation in consistent, individual ways. These idiosyncrasies are what make a judge distinctive, and from the system's point of view they are error. Reversal: none. Story the author tells: none recalled with confidence."
     },
     {
       "number": 17,
-      "title": "The Sources of Noise"
+      "title": "The Sources of Noise",
+      "keys": "Assume noise is large and look for it. The authors break system noise into three parts, level noise, stable pattern noise and occasion noise, whose squares add up to the square of system noise. Across their evidence, pattern noise tends to be the largest component. They say noise goes unnoticed because people think in causal stories about single cases, and noise only shows up statistically, across many judgments. Reversal: none. Story the author tells: none recalled with confidence."
     },
     {
       "number": 18,
-      "title": "Better Judges for Better Judgments"
+      "title": "Better Judges for Better Judgments",
+      "keys": "Choose better judges: people with skill, not just a confident manner. The authors say better judgment is linked to general intelligence and to a cognitive style they call actively open-minded thinking, actively searching for information that contradicts your current view. They distinguish real experts, whose accuracy can be checked against outcomes, from respect-experts, whose authority rests on the respect of peers and clients. Respect-experts may sound sure and coherent without being accurate. Reversal: none. Story the author tells: none recalled with confidence."
     },
     {
       "number": 19,
-      "title": "Debiasing and Decision Hygiene"
+      "title": "Debiasing and Decision Hygiene",
+      "keys": "Practice decision hygiene, routines that prevent errors before they happen, alongside efforts to correct known biases. The authors separate ex post debiasing, correcting a judgment after it is made, from ex ante debiasing, changing the environment through nudges or training people to spot biases through boosting. They suggest appointing a decision observer, someone who watches a group's process with a bias checklist. They compare decision hygiene to handwashing: you do it without knowing which specific germ you are stopping. They say it is needed because noise is invisible in any single case and cannot be fixed by looking for a particular error. Reversal: none. Story the author tells: none recalled with confidence."
     },
     {
       "number": 20,
-      "title": "Sequencing Information in Forensic Science"
+      "title": "Sequencing Information in Forensic Science",
+      "keys": "Control the order in which information reaches the person judging, and keep irrelevant information from them. The authors describe sequential unmasking: a forensic examiner first analyzes and documents the crime-scene evidence before seeing the suspect's material or any other case details. They also urge blind verification, where a second examiner checks the work without knowing the first one's conclusion. They say this works because context, such as knowing a suspect confessed, sways what an expert thinks they see. Reversal: none. Story the author tells: After the 2004 Madrid train bombings, FBI examiners matched a fingerprint to Brandon Mayfield, an Oregon lawyer, and later checkers confirmed it, but Spanish police identified another man and the FBI had to admit its error. In follow-up research by Itiel Dror, examiners shown prints they had previously judged, but given context suggesting otherwise, often reversed themselves."
     },
     {
       "number": 21,
-      "title": "Selection and Aggregation in Forecasting"
+      "title": "Selection and Aggregation in Forecasting",
+      "keys": "Select the best forecasters and combine several independent forecasts. The authors name selection, picking people with proven accuracy, and aggregation, averaging independent judgments, as major tools for cutting noise; training and working in teams also help. They describe the BIN model, which splits forecasting gains into reductions in bias, gains in information and reductions in noise. Using this model, researchers found that the interventions improved accuracy mostly by reducing noise. Reversal: none. Story the author tells: In Philip Tetlock's Good Judgment Project, a government-funded forecasting tournament, ordinary volunteers who were consistently accurate, called superforecasters, outperformed other forecasters."
     },
     {
       "number": 22,
-      "title": "Guidelines in Medicine"
+      "title": "Guidelines in Medicine",
+      "keys": "Use guidelines that break a diagnosis into a few specific, scored parts. The authors show that doctors often disagree with each other and with themselves on the same scans, slides or patients. They say well-designed guidelines reduce this noise by directing every clinician to the same cues in the same way. Reversal: The authors say guidelines that rely on vague criteria, as in psychiatric diagnosis, leave much of the noise in place. Story the author tells: Virginia Apgar created a score for newborns that rates five signs, including heart rate and breathing, from 0 to 2, and it became the standard way to judge a baby's condition right after birth."
     },
     {
       "number": 23,
-      "title": "Defining the Scale in Performance Ratings"
+      "title": "Defining the Scale in Performance Ratings",
+      "keys": "Define the performance rating scale with concrete anchors so every rater reads it the same way. The authors say ratings often reveal more about the rater than the person being rated. They note that adding more raters, such as in 360-degree feedback, helps only when judgments are independent, and rating inflation can still swamp it. They are critical of forced ranking because it imposes a distribution that may not fit the real group. Their remedy is frame-of-reference training and case scales, which tie each rating level to a concrete description or example. Reversal: none. Story the author tells: none recalled with confidence."
     },
     {
       "number": 24,
-      "title": "Structure in Hiring"
+      "title": "Structure in Hiring",
+      "keys": "Structure hiring interviews: decide in advance what to assess, have interviewers rate each part independently, and delay the overall judgment until the end. The authors say unstructured interviews predict job performance poorly and are noisy, because interviewers form quick impressions and then look for confirmation. Their three steps are decomposition, splitting the job into separate attributes; independent assessment, rating each attribute on its own evidence; and delayed holistic judgment, forming an overall view only after the separate ratings. They say this works because it stops one impression from coloring every part. Reversal: none. Story the author tells: Google moved to structured interviews with predefined attributes and independent ratings and had a committee make the final call from those ratings."
     },
     {
       "number": 25,
-      "title": "The Mediating Assessments Protocol"
+      "title": "The Mediating Assessments Protocol",
+      "keys": "For a major decision, apply the mediating assessments protocol. The authors define mediating assessments as separate, fact-based evaluations of each key attribute of an option, made before anyone forms an overall view. Their steps are: agree on the attributes in advance; have each assessed independently, using comparisons with relevant cases where possible; discuss each assessment separately; and allow an intuitive overall judgment only at the end. They say it works because it limits excessive coherence and keeps the group's judgments independent. Reversal: none. Story the author tells: The authors follow Mapco, a made-up company, as its board weighs a large acquisition using the protocol, taking up the separate assessments one at a time and forming its overall judgment only at the end."
     },
     {
       "number": 26,
-      "title": "The Costs of Noise Reduction"
+      "title": "The Costs of Noise Reduction",
+      "keys": "Weigh what it costs to reduce noise before deciding how far to go. The authors acknowledge that noise reduction can be expensive, that rigid rules can introduce errors of their own, and that algorithms can carry bias. They argue these objections call for designing noise reduction carefully, not for accepting a lottery. Reversal: The authors say that when the cost of reducing noise is higher than the benefit, or a rule would create worse errors than the noise it removes, the noise may be worth tolerating. Story the author tells: none recalled with confidence."
     },
     {
       "number": 27,
-      "title": "Dignity"
+      "title": "Dignity",
+      "keys": "Respect people's wish to be judged as individuals, but do not use that wish to excuse arbitrary outcomes. The authors address the objection that rule-bound, noise-free procedures treat people as numbers and deny them dignity, the sense of being heard. They also take up the argument that noise allows values to change over time and lets new ideas emerge. They say noise itself is unfair, since it makes similar people's fate depend on chance. Reversal: The authors grant that dignity and room for evolving values are real reasons to accept some noise. Story the author tells: none recalled with confidence."
     },
     {
       "number": 28,
-      "title": "Rules or Standards?"
+      "title": "Rules or Standards?",
+      "keys": "Decide whether a judgment should be governed by a rule or a standard by comparing the costs of each. The authors define rules as precise directions that leave little to judgment, which cuts noise, and standards as open-ended guidance like reasonableness, which flexes to each case but invites noise. They say rules make sense when noise is costly and when the errors created by rigidity are small. Reversal: The authors say standards are the better choice when cases vary so much that a fixed rule would produce bad results or when a good rule cannot be written. Story the author tells: Facebook found its content moderators making inconsistent calls under broad community standards and wrote detailed internal rules to make their decisions more uniform."
     }
   ],
   "briefPath": "../briefs/noise.md",
