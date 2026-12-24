@@ -136,6 +136,7 @@ import auto_the_culture_code_Json from "@/book-packages/the-culture-code.v21.jso
 import auto_radical_candor_Json from "@/book-packages/radical-candor.v21.json";
 import auto_ego_is_the_enemy_Json from "@/book-packages/ego-is-the-enemy.v21.json";
 import auto_the_art_of_thinking_clearly_Json from "@/book-packages/the-art-of-thinking-clearly.v21.json";
+import auto_outliers_Json from "@/book-packages/outliers.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1464,6 +1465,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Rolf Dobelli's ninety-nine short chapters on the errors of thought, from survivorship bias and sunk costs to social proof and the illusion of control, each with a plain fix.",
     pages: 682,
   },
+  outliers: {
+    icon: "🧠",
+    coverImage: getBookCoverPath("outliers"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Malcolm Gladwell's case that success comes from more than talent: birth dates, hours of practice, family, culture and lucky timing, told through hockey players, lawyers, pilots and rice farmers.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2115,4 +2124,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_art_of_thinking_clearly_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-art-of-thinking-clearly"] = (tone) => normalizeAnyPackage(auto_the_art_of_thinking_clearly_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "outliers" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_outliers_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["outliers"] = (tone) => normalizeAnyPackage(auto_outliers_Json, tone);
 }

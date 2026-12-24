@@ -114,8 +114,8 @@
       "decision making",
       "perception"
     ],
-    "chapterCount": 6,
-    "estimatedMinutes": 72,
+    "chapterCount": 8,
+    "estimatedMinutes": 20,
     "icon": "🧩",
     "coverImage": "/book-covers/blink.webp",
     "difficulty": "Hard",
@@ -267,8 +267,8 @@
       "consumer behavior",
       "storytelling"
     ],
-    "chapterCount": 6,
-    "estimatedMinutes": 67,
+    "chapterCount": 7,
+    "estimatedMinutes": 19,
     "icon": "🎤",
     "coverImage": "/book-covers/contagious.webp",
     "difficulty": "Medium",
@@ -304,7 +304,7 @@
     "author": "Brené Brown",
     "categories": [
       "Psychology",
-      "Self-Help",
+      "Self Improvement",
       "Relationships"
     ],
     "category": "Psychology",
@@ -314,11 +314,10 @@
       "Courage",
       "Wholeheartedness",
       "Connection",
-      "Parenting",
-      "Leadership"
+      "Parenting"
     ],
-    "chapterCount": 7,
-    "estimatedMinutes": 88,
+    "chapterCount": 8,
+    "estimatedMinutes": 23,
     "icon": "🧠",
     "coverImage": "/book-covers/daring-greatly.webp",
     "difficulty": "Medium",
@@ -872,11 +871,10 @@
       "behavior design",
       "engagement",
       "triggers",
-      "rewards",
-      "user retention"
+      "rewards"
     ],
     "chapterCount": 8,
-    "estimatedMinutes": 95,
+    "estimatedMinutes": 22,
     "icon": "💡",
     "coverImage": "/book-covers/hooked.webp",
     "difficulty": "Medium",
@@ -1207,7 +1205,7 @@
     "author": "Carol S. Dweck",
     "categories": [
       "Psychology",
-      "Self-Help",
+      "Self Improvement",
       "Learning",
       "Relationships"
     ],
@@ -1218,12 +1216,10 @@
       "learning",
       "effort",
       "resilience",
-      "feedback",
-      "achievement",
-      "parenting"
+      "feedback"
     ],
     "chapterCount": 8,
-    "estimatedMinutes": 99,
+    "estimatedMinutes": 23,
     "icon": "🧪",
     "coverImage": "/book-covers/mindset.webp",
     "difficulty": "Medium",
@@ -1337,7 +1333,8 @@
     "author": "Daniel Kahneman, Olivier Sibony, Cass R. Sunstein",
     "categories": [
       "Psychology",
-      "Decision Making"
+      "Decision Making",
+      "Behavioral Economics"
     ],
     "category": "Psychology",
     "tags": [
@@ -1348,8 +1345,8 @@
       "cognitive-science",
       "behavioral-economics"
     ],
-    "chapterCount": 39,
-    "estimatedMinutes": 468,
+    "chapterCount": 28,
+    "estimatedMinutes": 75,
     "icon": "📉",
     "coverImage": "/book-covers/noise.webp",
     "difficulty": "Hard",
@@ -1406,6 +1403,31 @@
     "coverImage": "/book-covers/on-becoming-a-person.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of psychotherapy, personal growth, empathy, acceptance, and listening with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "outliers",
+    "title": "Outliers",
+    "author": "Malcolm Gladwell",
+    "categories": [
+      "Psychology",
+      "Learning",
+      "Business"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "success",
+      "opportunity",
+      "culture",
+      "practice",
+      "achievement",
+      "social science"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 27,
+    "icon": "🧠",
+    "coverImage": "/book-covers/outliers.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Malcolm Gladwell's case that success comes from more than talent: birth dates, hours of practice, family, culture and lucky timing, told through hockey players, lawyers, pilots and rice farmers."
   },
   {
     "id": "peak",
@@ -1735,7 +1757,7 @@
       "inspiration"
     ],
     "chapterCount": 14,
-    "estimatedMinutes": 168,
+    "estimatedMinutes": 36,
     "icon": "📣",
     "coverImage": "/book-covers/start-with-why.webp",
     "difficulty": "Medium",
@@ -1996,11 +2018,11 @@
     "title": "The 5 AM Club",
     "author": "Robin Sharma",
     "categories": [
-      "Self-Help",
+      "Self Improvement",
       "Productivity",
       "Leadership"
     ],
-    "category": "Self-Help",
+    "category": "Self Improvement",
     "tags": [
       "morning routine",
       "habit formation",
@@ -2009,8 +2031,8 @@
       "discipline",
       "focus"
     ],
-    "chapterCount": 18,
-    "estimatedMinutes": 182,
+    "chapterCount": 17,
+    "estimatedMinutes": 37,
     "icon": "🏔️",
     "coverImage": "/book-covers/the-5-am-club.webp",
     "difficulty": "Medium",
@@ -2021,24 +2043,22 @@
     "title": "The 7 Habits of Highly Effective People",
     "author": "Stephen R. Covey",
     "categories": [
-      "Self-Help",
+      "Self Improvement",
       "Leadership",
       "Productivity",
       "Relationships"
     ],
-    "category": "Self-Help",
+    "category": "Self Improvement",
     "tags": [
       "habits",
       "principles",
       "character",
       "effectiveness",
       "interdependence",
-      "trust",
-      "personal leadership",
-      "renewal"
+      "trust"
     ],
     "chapterCount": 11,
-    "estimatedMinutes": 133,
+    "estimatedMinutes": 29,
     "icon": "✅",
     "coverImage": "/book-covers/the-7-habits-of-highly-effective-people.webp",
     "difficulty": "Medium",
@@ -2655,23 +2675,22 @@
     "title": "The Let Them Theory",
     "author": "Mel Robbins",
     "categories": [
-      "Self-Help",
+      "Self Improvement",
       "Psychology",
       "Relationships",
       "Communication"
     ],
-    "category": "Self-Help",
+    "category": "Self Improvement",
     "tags": [
       "boundaries",
       "letting go",
       "emotional regulation",
       "control",
       "stress management",
-      "relationships",
-      "self-empowerment"
+      "relationships"
     ],
     "chapterCount": 20,
-    "estimatedMinutes": 200,
+    "estimatedMinutes": 41,
     "icon": "📣",
     "coverImage": "/book-covers/the-let-them-theory.webp",
     "difficulty": "Medium",
@@ -3135,7 +3154,7 @@
       "change"
     ],
     "chapterCount": 8,
-    "estimatedMinutes": 97,
+    "estimatedMinutes": 21,
     "icon": "💬",
     "coverImage": "/book-covers/the-tipping-point.webp",
     "difficulty": "Medium",
@@ -3385,11 +3404,10 @@
       "team culture",
       "service excellence",
       "restaurants",
-      "generosity",
-      "employee-first"
+      "generosity"
     ],
     "chapterCount": 20,
-    "estimatedMinutes": 200,
+    "estimatedMinutes": 41,
     "icon": "🎯",
     "coverImage": "/book-covers/unreasonable-hospitality.webp",
     "difficulty": "Hard",

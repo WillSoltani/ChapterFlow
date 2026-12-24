@@ -1102,6 +1102,21 @@
         "book-packages/the-art-of-thinking-clearly.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-art-of-thinking-clearly"
       ]
+    },
+    {
+      "recordId": "9278bce7c3f16257261107ae3751f22e30079f88a8c40d5d56c7b9d0d365eb1a",
+      "changeId": "v26-site-outliers-2026-12-24",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "a41c0da938774c2ef1510ab5484d0ca89ea090a5b8f78414c5c5cd5f0239555c",
+      "repairedBlobSha256": "166fd58439b24fe64ea10f05566d5f650d8bcbc45168c77d88ef7f878cad87b5",
+      "evidenceRefs": [
+        "book-packages/outliers.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for outliers"
+      ]
     }
   ]
 }
