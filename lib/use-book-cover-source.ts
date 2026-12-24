@@ -21,6 +21,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "decisive",
   "everything-is-fcked",
   "multipliers",
+  "range",
   "the-art-of-thinking-clearly",
   "the-first-90-days",
   "the-now-habit",

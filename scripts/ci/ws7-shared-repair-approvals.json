@@ -1162,6 +1162,21 @@
         "book-packages/everything-is-fcked.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for everything-is-fcked"
       ]
+    },
+    {
+      "recordId": "de414d96f4f77fe1a689b20bc81f900808a4ca8180c03af16daf82b086c60a0e",
+      "changeId": "v26-site-range-2026-12-24",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "5a5984e76241e2feafaf7f266a9aa009f2d4ac22c3134b48d66d16e007f12ee3",
+      "repairedBlobSha256": "e52918369fde5f6fc613f705d79c0c8048cecb99eea1df87f83ed9bfb184f58e",
+      "evidenceRefs": [
+        "book-packages/range.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for range"
+      ]
     }
   ]
 }

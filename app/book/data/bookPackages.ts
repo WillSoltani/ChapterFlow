@@ -140,6 +140,7 @@ import auto_outliers_Json from "@/book-packages/outliers.v21.json";
 import auto_dare_to_lead_Json from "@/book-packages/dare-to-lead.v21.json";
 import auto_the_subtle_art_of_not_giving_a_fck_Json from "@/book-packages/the-subtle-art-of-not-giving-a-fck.v21.json";
 import auto_everything_is_fcked_Json from "@/book-packages/everything-is-fcked.v21.json";
+import auto_range_Json from "@/book-packages/range.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1500,6 +1501,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Mark Manson's nine chapters on why hope is so fragile, how feelings steer reason, what growing up asks of us, and why learning to bear some pain is what keeps a person steady and free.",
     pages: 160,
   },
+  range: {
+    icon: "💡",
+    coverImage: getBookCoverPath("range"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of David Epstein's case for breadth: why trying many things first, learning slowly, borrowing ideas from distant fields and knowing when to drop a familiar tool often beat an early head start.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2179,4 +2188,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_everything_is_fcked_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["everything-is-fcked"] = (tone) => normalizeAnyPackage(auto_everything_is_fcked_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "range" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_range_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["range"] = (tone) => normalizeAnyPackage(auto_range_Json, tone);
 }
