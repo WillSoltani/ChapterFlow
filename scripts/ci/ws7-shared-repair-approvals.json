@@ -1132,6 +1132,21 @@
         "book-packages/dare-to-lead.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for dare-to-lead"
       ]
+    },
+    {
+      "recordId": "f4e76814529005594208e39848e08811d24af6b0949ac5885f63fa7a96b7ecd8",
+      "changeId": "v26-site-the-subtle-art-of-not-giving-a-fck-2026-12-24",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "7d3571c308175c6db4c490f54895f665e97af8d3a64e3c45f16873710aa3d108",
+      "repairedBlobSha256": "a84e64a3a0b50efd692b7a2b619c798058357919eefd4f4e83784b3eb27fb8f2",
+      "evidenceRefs": [
+        "book-packages/the-subtle-art-of-not-giving-a-fck.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-subtle-art-of-not-giving-a-fck"
+      ]
     }
   ]
 }

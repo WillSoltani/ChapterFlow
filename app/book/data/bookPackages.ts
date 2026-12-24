@@ -138,6 +138,7 @@ import auto_ego_is_the_enemy_Json from "@/book-packages/ego-is-the-enemy.v21.jso
 import auto_the_art_of_thinking_clearly_Json from "@/book-packages/the-art-of-thinking-clearly.v21.json";
 import auto_outliers_Json from "@/book-packages/outliers.v21.json";
 import auto_dare_to_lead_Json from "@/book-packages/dare-to-lead.v21.json";
+import auto_the_subtle_art_of_not_giving_a_fck_Json from "@/book-packages/the-subtle-art-of-not-giving-a-fck.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1482,6 +1483,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Brené Brown's guide to brave leadership: staying in hard conversations, setting clear limits, living by two core values, building trust in small moments and getting back up after a fall.",
     pages: 160,
   },
+  "the-subtle-art-of-not-giving-a-fck": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("the-subtle-art-of-not-giving-a-fck"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Mark Manson's nine chapters on choosing what deserves your care, from the problems worth having to better values, taking responsibility, saying no and keeping your own death in view.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2147,4 +2156,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_dare_to_lead_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["dare-to-lead"] = (tone) => normalizeAnyPackage(auto_dare_to_lead_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-subtle-art-of-not-giving-a-fck" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_subtle_art_of_not_giving_a_fck_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-subtle-art-of-not-giving-a-fck"] = (tone) => normalizeAnyPackage(auto_the_subtle_art_of_not_giving_a_fck_Json, tone);
 }
