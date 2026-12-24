@@ -115,6 +115,8 @@ register.
 | `predictably-irrational` | Predictably Irrational (Dan Ariely) | `UNRESOLVED` | none | `public/book-covers/predictably-irrational.avif`, `public/book-covers/predictably-irrational.webp` |
 | `quiet` | Quiet: The Power of Introverts in a World That Can't Stop Talking (Susan Cain) | `UNRESOLVED` | none | `public/book-covers/quiet.avif`, `public/book-covers/quiet.webp` |
 | `radical-candor` | Radical Candor (Kim Scott) | `UNRESOLVED` | none | `public/book-covers/radical-candor.avif`, `public/book-covers/radical-candor.webp` |
+| `range` | Range (David Epstein) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `rework` | Rework (Jason Fried and David Heinemeier Hansson) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `rich-dad-poor-dad` | Rich Dad Poor Dad (Robert T. Kiyosaki) | `UNRESOLVED` | none | `public/book-covers/rich-dad-poor-dad.avif`, `public/book-covers/rich-dad-poor-dad.webp` |
 | `seeking-wisdom` | Seeking Wisdom: From Darwin to Munger (Peter Bevelin) | `UNRESOLVED` | none | `public/book-covers/seeking-wisdom.avif`, `public/book-covers/seeking-wisdom.webp` |
 | `seven-powers` | 7 Powers: The Foundations of Business Strategy (Hamilton Helmer) | `UNRESOLVED` | none | `public/book-covers/seven-powers.avif`, `public/book-covers/seven-powers.webp` |
