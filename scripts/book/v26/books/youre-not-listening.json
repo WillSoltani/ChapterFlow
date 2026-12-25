@@ -1,0 +1,137 @@
+{
+  "bookId": "youre-not-listening",
+  "title": "You're Not Listening",
+  "author": "Kate Murphy",
+  "bookType": "argument",
+  "categories": [
+    "Communication",
+    "Relationships",
+    "Psychology"
+  ],
+  "tags": [
+    "listening",
+    "attention",
+    "curiosity",
+    "conversation",
+    "connection",
+    "loneliness"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Lost Art of Listening"
+    },
+    {
+      "number": 2,
+      "title": "That Syncing Feeling: The Neuroscience of Listening"
+    },
+    {
+      "number": 3,
+      "title": "Listening to Your Curiosity: What We Can Learn from Toddlers"
+    },
+    {
+      "number": 4,
+      "title": "I Know What You're Going to Say: Assumptions as Earplugs"
+    },
+    {
+      "number": 5,
+      "title": "The Tone-Deaf Response: Why People Would Rather Talk to Their Dog"
+    },
+    {
+      "number": 6,
+      "title": "Talking Like a Tortoise, Thinking Like a Hare: The Speech-Thought Differential"
+    },
+    {
+      "number": 7,
+      "title": "Listening to Opposing Views: Why It Feels Like Being Chased by a Bear"
+    },
+    {
+      "number": 8,
+      "title": "Focusing on What's Important: Listening in the Age of Big Data"
+    },
+    {
+      "number": 9,
+      "title": "Improvisational Listening: A Funny Thing Happened on the Way to Work"
+    },
+    {
+      "number": 10,
+      "title": "Conversational Sensitivity: What Terry Gross, LBJ, and Con Men Have in Common"
+    },
+    {
+      "number": 11,
+      "title": "Listening to Yourself: The Voluble Inner Voice"
+    },
+    {
+      "number": 12,
+      "title": "Supporting, Not Shifting, the Conversation"
+    },
+    {
+      "number": 13,
+      "title": "Hammers, Anvils, and Stirrups: Turning Sound Waves into Brain Waves"
+    },
+    {
+      "number": 14,
+      "title": "Addicted to Distraction"
+    },
+    {
+      "number": 15,
+      "title": "What Words Conceal and Silences Reveal"
+    },
+    {
+      "number": 16,
+      "title": "The Morality of Listening: Why Gossip Is Good for You"
+    },
+    {
+      "number": 17,
+      "title": "When to Stop Listening"
+    }
+  ],
+  "briefPath": "../briefs/youre-not-listening.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 90,
+  "runDir": "~/cf-wt/v26-plan/runs/youre-not-listening",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

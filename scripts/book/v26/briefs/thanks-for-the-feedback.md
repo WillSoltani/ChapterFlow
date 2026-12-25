@@ -1,0 +1,5 @@
+THE BOOK: Thanks for the Feedback by Douglas Stone and Sheila Heen (2014), a how-to book on receiving feedback well. The person receiving decides what gets in, so the skill to learn is handling the reactions that block useful feedback, even when it is unfair, badly timed or badly given.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on a piece of feedback they have received or could ask for, with the authors' reason for it.
+- The evidence is the workplace and family cases and the research they describe. Tell the ones they tell, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the skill in one everyday piece of feedback.
+- There is no source text here, so no quotations: put the book's terms (appreciation, coaching and evaluation, truth, relationship and identity triggers, blind spots, switchtracking, baseline, swing and sustain, the growth identity) in your own words and explain each in the sentence where it first appears.
+- Tell the authors' advice as they give it. Add no limit of your own.

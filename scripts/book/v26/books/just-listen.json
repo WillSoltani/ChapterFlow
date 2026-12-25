@@ -1,0 +1,189 @@
+{
+  "bookId": "just-listen",
+  "title": "Just Listen",
+  "author": "Mark Goulston",
+  "bookType": "how-to",
+  "categories": [
+    "Communication",
+    "Psychology",
+    "Relationships"
+  ],
+  "tags": [
+    "listening",
+    "persuasion",
+    "empathy",
+    "rapport",
+    "difficult people",
+    "conversation"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Who's Holding YOU Hostage?"
+    },
+    {
+      "number": 2,
+      "title": "A Little Science: How the Brain Goes from \"No\" to \"Yes\""
+    },
+    {
+      "number": 3,
+      "title": "Move Yourself from \"Oh F#@& to OK\""
+    },
+    {
+      "number": 4,
+      "title": "Rewire Yourself to Listen"
+    },
+    {
+      "number": 5,
+      "title": "Make the Other Person Feel \"Felt\""
+    },
+    {
+      "number": 6,
+      "title": "Be More Interested Than Interesting"
+    },
+    {
+      "number": 7,
+      "title": "Make People Feel Valuable"
+    },
+    {
+      "number": 8,
+      "title": "Help People to Exhale Emotionally and Mentally"
+    },
+    {
+      "number": 9,
+      "title": "Check Your Dissonance at the Door"
+    },
+    {
+      "number": 10,
+      "title": "When All Seems Lost—Bare Your Neck"
+    },
+    {
+      "number": 11,
+      "title": "Steer Clear of Toxic People"
+    },
+    {
+      "number": 12,
+      "title": "The Impossibility Question"
+    },
+    {
+      "number": 13,
+      "title": "The Magic Paradox"
+    },
+    {
+      "number": 14,
+      "title": "The Empathy Jolt"
+    },
+    {
+      "number": 15,
+      "title": "The Reverse Play, Empathy Jolt #2"
+    },
+    {
+      "number": 16,
+      "title": "\"Do You Really Believe That?\""
+    },
+    {
+      "number": 17,
+      "title": "The Power of \"Hmmm...\""
+    },
+    {
+      "number": 18,
+      "title": "The Stipulation Gambit"
+    },
+    {
+      "number": 19,
+      "title": "From Transaction to Transformation"
+    },
+    {
+      "number": 20,
+      "title": "Side by Side"
+    },
+    {
+      "number": 21,
+      "title": "Fill in the Blanks"
+    },
+    {
+      "number": 22,
+      "title": "Take It All the Way to \"No\""
+    },
+    {
+      "number": 23,
+      "title": "The Power Thank You and Power Apology"
+    },
+    {
+      "number": 24,
+      "title": "The Team from Hell"
+    },
+    {
+      "number": 25,
+      "title": "Climbing the Ladder"
+    },
+    {
+      "number": 26,
+      "title": "The Narcissist at the Table"
+    },
+    {
+      "number": 27,
+      "title": "Stranger in Town"
+    },
+    {
+      "number": 28,
+      "title": "The Human Explosion"
+    },
+    {
+      "number": 29,
+      "title": "Getting Through to Yourself"
+    },
+    {
+      "number": 30,
+      "title": "Six Degrees of Separation"
+    }
+  ],
+  "briefPath": "../briefs/just-listen.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 150,
+  "runDir": "~/cf-wt/v26-plan/runs/just-listen",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

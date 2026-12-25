@@ -1,0 +1,137 @@
+{
+  "bookId": "the-fine-art-of-small-talk",
+  "title": "The Fine Art of Small Talk",
+  "author": "Debra Fine",
+  "bookType": "how-to",
+  "categories": [
+    "Communication",
+    "Relationships",
+    "Self Improvement"
+  ],
+  "tags": [
+    "small talk",
+    "networking",
+    "conversation",
+    "shyness",
+    "rapport",
+    "social skills"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "What's the Big Deal About Small Talk?"
+    },
+    {
+      "number": 2,
+      "title": "Get Over Your Mom's Good Intentions"
+    },
+    {
+      "number": 3,
+      "title": "Take the Plunge: Start a Conversation!"
+    },
+    {
+      "number": 4,
+      "title": "Keep the Conversation Going!"
+    },
+    {
+      "number": 5,
+      "title": "Let's Give 'Em Something to Talk About"
+    },
+    {
+      "number": 6,
+      "title": "Hearing Aids and Listening Devices"
+    },
+    {
+      "number": 7,
+      "title": "Prevent Pregnant Pauses with Preparation"
+    },
+    {
+      "number": 8,
+      "title": "Conversational Clout"
+    },
+    {
+      "number": 9,
+      "title": "Crimes and Misdemeanors"
+    },
+    {
+      "number": 10,
+      "title": "Fumbling the Conversation Ball"
+    },
+    {
+      "number": 11,
+      "title": "The Graceful Exit"
+    },
+    {
+      "number": 12,
+      "title": "The Conversational Ball Is in Your Court!"
+    },
+    {
+      "number": 13,
+      "title": "Make the Most of Networking Events!"
+    },
+    {
+      "number": 14,
+      "title": "Surviving the Singles Scene"
+    },
+    {
+      "number": 15,
+      "title": "The Feel-Good Factor"
+    },
+    {
+      "number": 16,
+      "title": "Holiday Party Savvy"
+    },
+    {
+      "number": 17,
+      "title": "Carpe Diem"
+    }
+  ],
+  "briefPath": "../briefs/the-fine-art-of-small-talk.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 90,
+  "runDir": "~/cf-wt/v26-plan/runs/the-fine-art-of-small-talk",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

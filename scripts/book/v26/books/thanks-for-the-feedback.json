@@ -1,0 +1,122 @@
+{
+  "bookId": "thanks-for-the-feedback",
+  "title": "Thanks for the Feedback",
+  "author": "Douglas Stone, Sheila Heen",
+  "bookType": "how-to",
+  "categories": [
+    "Communication",
+    "Psychology",
+    "Learning",
+    "Leadership"
+  ],
+  "tags": [
+    "feedback",
+    "learning",
+    "listening",
+    "blind spots",
+    "identity",
+    "growth"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Three Triggers That Block Feedback"
+    },
+    {
+      "number": 2,
+      "title": "Separate Appreciation, Coaching, and Evaluation"
+    },
+    {
+      "number": 3,
+      "title": "First Understand: Shift from \"That's Wrong\" to \"Tell Me More\""
+    },
+    {
+      "number": 4,
+      "title": "See Your Blind Spots: Discover How You Come Across"
+    },
+    {
+      "number": 5,
+      "title": "Don't Switchtrack: Disentangle What from Who"
+    },
+    {
+      "number": 6,
+      "title": "Identify the Relationship System: Take Three Steps Back"
+    },
+    {
+      "number": 7,
+      "title": "Learn How Wiring and Temperament Affect Your Story"
+    },
+    {
+      "number": 8,
+      "title": "Dismantle Distortions: See Feedback at \"Actual Size\""
+    },
+    {
+      "number": 9,
+      "title": "Cultivate a Growth Identity: Sort Toward Coaching"
+    },
+    {
+      "number": 10,
+      "title": "How Good Do I Have to Be? Draw Boundaries When Enough Is Enough"
+    },
+    {
+      "number": 11,
+      "title": "Navigate the Conversation"
+    },
+    {
+      "number": 12,
+      "title": "Get Going: Five Ways to Take Action"
+    },
+    {
+      "number": 13,
+      "title": "Pull Together: Feedback in Organizations"
+    }
+  ],
+  "briefPath": "../briefs/thanks-for-the-feedback.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/thanks-for-the-feedback",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

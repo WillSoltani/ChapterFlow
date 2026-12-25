@@ -1,0 +1,125 @@
+{
+  "bookId": "nonviolent-communication",
+  "title": "Nonviolent Communication",
+  "author": "Marshall B. Rosenberg",
+  "bookType": "how-to",
+  "categories": [
+    "Communication",
+    "Relationships",
+    "Psychology"
+  ],
+  "tags": [
+    "empathy",
+    "needs",
+    "feelings",
+    "conflict",
+    "listening",
+    "compassion"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Giving From the Heart"
+    },
+    {
+      "number": 2,
+      "title": "Communication That Blocks Compassion"
+    },
+    {
+      "number": 3,
+      "title": "Observing Without Evaluating"
+    },
+    {
+      "number": 4,
+      "title": "Identifying and Expressing Feelings"
+    },
+    {
+      "number": 5,
+      "title": "Taking Responsibility for Our Feelings"
+    },
+    {
+      "number": 6,
+      "title": "Requesting That Which Would Enrich Life"
+    },
+    {
+      "number": 7,
+      "title": "Receiving Empathically"
+    },
+    {
+      "number": 8,
+      "title": "The Power of Empathy"
+    },
+    {
+      "number": 9,
+      "title": "Connecting Compassionately With Ourselves"
+    },
+    {
+      "number": 10,
+      "title": "Expressing Anger Fully"
+    },
+    {
+      "number": 11,
+      "title": "Conflict Resolution and Mediation"
+    },
+    {
+      "number": 12,
+      "title": "The Protective Use of Force"
+    },
+    {
+      "number": 13,
+      "title": "Liberating Ourselves and Counseling Others"
+    },
+    {
+      "number": 14,
+      "title": "Expressing Appreciation in Nonviolent Communication"
+    }
+  ],
+  "briefPath": "../briefs/nonviolent-communication.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 80,
+  "runDir": "~/cf-wt/v26-plan/runs/nonviolent-communication",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}
