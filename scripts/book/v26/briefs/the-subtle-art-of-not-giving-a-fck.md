@@ -1,0 +1,5 @@
+THE BOOK: The Subtle Art of Not Giving a F*ck by Mark Manson (2016), an argument book against forced positivity. You have a limited amount to care about, so choose better values, accept struggle and responsibility, and let the rest go.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on what they care about, avoid or blame, with Manson's reason for it.
+- The evidence is the stories he tells (Charles Bukowski, Hiroo Onoda, Dave Mustaine and Pete Best, William James, his own travels and his friend's death, and others). Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from his claim in one everyday case.
+- There is no source text here, so no quotations: put the book's terms (the feedback loop from hell, entitlement, good and bad values, the responsibility and fault distinction, the do something principle) in your own words and explain each in the sentence where it first appears.
+- Tell Manson's argument as he gives it. Add no limit of your own.

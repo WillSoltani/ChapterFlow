@@ -1,0 +1,5 @@
+THE BOOK: Start With Why by Simon Sinek (2009), an argument book about why some leaders and companies inspire. People do not buy what you do but why you do it, so leaders who start from a clear purpose win trust and loyalty that price and pressure cannot.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on how they lead, explain or choose their work, with Sinek's reason for it.
+- The evidence is the companies and people he describes (Apple, the Wright brothers and Samuel Langley, Martin Luther King Jr., Southwest Airlines and others). Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from his claim in one everyday case.
+- There is no source text here, so no quotations: put the book's terms (the Golden Circle of why, how and what, manipulation and inspiration, the law of diffusion, the celery test, the split) in your own words and explain each in the sentence where it first appears.
+- Tell Sinek's argument as he gives it. Add no limit of your own.

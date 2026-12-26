@@ -1,0 +1,5 @@
+THE BOOK: The Great Mental Models, Volume 1: General Thinking Concepts by Shane Parrish and Rhiannon Beaubien (2019), an argument book from the Farnam Street project. Each chapter explains one general thinking tool (such as the map is not the territory, circle of competence, first principles, second-order thinking, inversion, Occam's and Hanlon's razors), where it comes from, and how to use it to make better decisions.
+- The lesson is the chapter's model, put as one concrete move a reader can make this week at work or at home, with the authors' reason for it.
+- The evidence is the historical cases and stories they tell from science, business, war and exploration. Tell the ones they tell, in plain words and in the right order, naming only who the lesson needs, and never add a person, date, number or outcome the chapter does not give; if no case is recalled with confidence, show the model in one everyday case.
+- There is no source text here, so no quotations: put their terms in your own words except for the model names themselves, and explain each in the sentence where it first appears.
+- Tell the authors' argument as they give it. Add no limit of your own.

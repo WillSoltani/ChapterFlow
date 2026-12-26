@@ -1,0 +1,5 @@
+THE BOOK: Mindset: The New Psychology of Success by Carol S. Dweck (2006), an argument book from the psychologist who studied how beliefs about ability shape people. Those who think ability is fixed avoid challenge and hide mistakes; those who think it can grow seek challenge and learn from failure.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on a skill, setback or relationship, with Dweck's reason for it.
+- The evidence is her studies and the people she describes (children given puzzles and praise, athletes, business leaders, couples, teachers and others). Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from her claim in one everyday case.
+- There is no source text here, so no quotations: put the book's terms (the fixed mindset, the growth mindset, praise for ability and praise for effort or process) in your own words and explain each in the sentence where it first appears.
+- Tell Dweck's argument as she gives it. Add no limit of your own.

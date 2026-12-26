@@ -1,0 +1,5 @@
+THE BOOK: Ultralearning by Scott H. Young (2019), a how-to book from a writer who learned MIT's computer science curriculum in a year. Ultralearning is an aggressive, self-directed way to learn hard skills fast, built on nine principles.
+- The lesson is the chapter's principle, put as one concrete move a reader can make this week on a skill or subject they want to learn, with Young's reason for it.
+- The evidence is his own projects and the learners he tells (Eric Barone, who built a video game alone, Roger Craig on Jeopardy, language learners, a public speaker in training and others). Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, number or outcome the chapter does not give; if no case is recalled with confidence, show the principle on one everyday learning project.
+- There is no source text here, so no quotations: put his terms (ultralearning, metalearning, focus, directness, drill, retrieval, feedback, retention, intuition, experimentation) in your own words and explain each in the sentence where it first appears.
+- Tell Young's advice as he gives it. Add no limit of your own.

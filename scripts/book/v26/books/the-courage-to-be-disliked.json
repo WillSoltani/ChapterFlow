@@ -1,0 +1,94 @@
+{
+  "bookId": "the-courage-to-be-disliked",
+  "title": "The Courage to Be Disliked",
+  "author": "Ichiro Kishimi, Fumitake Koga",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Philosophy",
+    "Self Improvement"
+  ],
+  "tags": [
+    "Adlerian psychology",
+    "separation of tasks",
+    "freedom",
+    "relationships",
+    "courage",
+    "happiness"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Deny Trauma",
+      "keys": "Stop explaining your life by your past and ask what you are using your present state for, because the philosopher says anyone can change starting today. He sets teleology, reading behavior by the goal it serves now, against etiology, reading behavior as the effect of past causes, and takes the side of goals. He denies trauma: no experience decides your success or failure; you decide what it means and make out of it what suits your purpose. Feelings are tools you reach for, so anger is something you make in order to get your way, not something that overpowers you. Your lifestyle, your way of seeing yourself and the world, was chosen by you, so it can be chosen again. You stay as you are because you have decided not to change: change takes courage, and keeping the old lifestyle is easier even when it makes you unhappy. Reversal: none. Story the author tells: the young man's friend who has stayed shut in his room for years says his anxiety keeps him from going out, and the philosopher answers that he makes the anxiety in order not to go out, so he can stay in his room and keep his parents' attention."
+    },
+    {
+      "number": 2,
+      "title": "All Problems Are Interpersonal Relationship Problems",
+      "keys": "See that your troubles come from your relationships with others, and stop using your weak points as an excuse to avoid them. The young man dislikes himself, and the philosopher says he chooses to, because finding fault with himself keeps him out of relationships where he might get hurt. A feeling of inferiority is a subjective judgment that can push you to grow when you measure yourself against your ideal self, not against others. An inferiority complex is using that feeling as an excuse, of the form I have A so I cannot do B; a superiority complex is faking strength, by bragging or by boasting of one's own misfortune. Life is not a competition: once you see people as comrades rather than enemies, the world looks different, and when someone draws you into a power struggle, step out, since admitting you are wrong is not a defeat. He names three life tasks, the relationships of work, friendship and love, and the life lie, putting the blame on others to dodge those tasks. Adler's is a psychology of use, not of possession: what matters is what you do with what you have. Reversal: none. Story the author tells: the philosopher is about 155 cm tall and felt inferior about it, until a friend told him his height lets people relax around him."
+    },
+    {
+      "number": 3,
+      "title": "Discard Other People's Tasks",
+      "keys": "Do not seek recognition and do not live to meet other people's expectations, because living for approval means living someone else's life. His tool is the separation of tasks: for any problem, ask whose task it is by asking who finally takes on the result of the choice. Then do not step into other people's tasks and do not let them step into yours; a child's studying is the child's task, like a horse you can lead to water but cannot make drink. He rejects reward and punishment, because they teach people to act for approval. How others judge you is their task, not yours, so freedom means being disliked by other people, and you need the courage to be disliked. He says conflict comes from stepping into others' tasks or having yours stepped into, so separating them cuts relationship trouble at the root. Reversal: separating tasks is not neglect: a parent should still know what the child is doing, watch over them and offer help if they want it, without taking the task away from them. Story the author tells: Alexander the Great came to the knot tied at Gordium, which a prophecy said only the future ruler of Asia could untie, and he cut it with his sword. The philosopher uses this to show that tangled relationships call for a new approach, the separation of tasks."
+    },
+    {
+      "number": 4,
+      "title": "Where the Center of the World Is",
+      "keys": "Stop treating yourself as the center of the world and find your place by giving something to others. Community feeling, or social interest, is seeing others as comrades and feeling you have a place among them; you get there by turning from concern for yourself to concern for others. You are part of the whole, not its center, and belonging is earned by contributing, not waited for. If a relationship in a small community such as school or work goes wrong, listen to the voice of a larger community: if a relationship can be broken just because you objected, it was not worth keeping. Build horizontal relationships, equal but not identical, instead of vertical ones, and do not praise or rebuke, because both are judgments from above. Instead give encouragement, help that lets people take on their own tasks, such as saying thank you, because people gain courage when they feel useful to someone. Value people for their being, not their doing, so even someone who cannot act has worth just by existing. Reversal: none. Story the author tells: a mother praises the child who helped make dinner as a good helper, though she would never say that to her husband for the same help; the philosopher uses this to show that praise is a judgment passed from above."
+    },
+    {
+      "number": 5,
+      "title": "To Live in Earnest in the Here and Now",
+      "keys": "Stop living for some future day and put your full attention on what you are doing right now. Too much self-consciousness holds people back; the way out has three parts in his order: self-acceptance, accepting what cannot be changed and changing what can; confidence in others, trusting people without conditions rather than lending credit only against security; and contribution to others. These three need each other, and the feeling of contributing is enough for happiness, even if the feeling is only subjective. Whether others betray your trust is their task, not yours. Do not chase being special, whether especially good or especially bad, but have the courage to be ordinary. Life is not a line toward a summit but a string of moments, like a dance in which each moment is complete in itself, so if you live in the here and now, your past and future stop mattering. Life in general has no meaning; you give it one, with contribution to others as your guiding star. Reversal: none. Story the author tells: the philosopher tells of his mother falling ill suddenly while he was young, and of staying at her bedside, where he faced the question of what life means; he uses it to show that life in general has no meaning, and that you give it one."
+    }
+  ],
+  "briefPath": "../briefs/the-courage-to-be-disliked.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 30,
+  "runDir": "~/cf-wt/v26-plan/runs/the-courage-to-be-disliked",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

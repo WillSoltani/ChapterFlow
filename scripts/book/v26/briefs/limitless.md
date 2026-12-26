@@ -1,0 +1,5 @@
+THE BOOK: Limitless: Upgrade Your Brain, Learn Anything Faster, and Unlock Your Exceptional Life by Jim Kwik (2020), a how-to book from a brain coach who struggled to learn after a childhood head injury. Anyone can learn faster by working on three things together: mindset, motivation and methods.
+- The lesson is the chapter's claim, put as one concrete move a reader can make this week on how they learn, read, remember or think, with Kwik's reason for it.
+- The evidence is his own story and the methods and plain cases he gives. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the method on one everyday task.
+- There is no source text here, so no quotations: put his terms (the limitless model of mindset, motivation and methods, the lies of learning, small simple steps, flow, focus, memory and speed reading techniques) in your own words and explain each in the sentence where it first appears.
+- Tell Kwik's advice as he gives it. Add no limit of your own.
