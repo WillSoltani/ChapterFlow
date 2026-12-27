@@ -158,6 +158,7 @@ import auto_effortless_Json from "@/book-packages/effortless.v21.json";
 import auto_good_habits_bad_habits_Json from "@/book-packages/good-habits-bad-habits.v21.json";
 import auto_the_mountain_is_you_Json from "@/book-packages/the-mountain-is-you.v21.json";
 import auto_how_to_change_Json from "@/book-packages/how-to-change.v21.json";
+import auto_adult_children_of_emotionally_immature_parents_Json from "@/book-packages/adult-children-of-emotionally-immature-parents.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1662,6 +1663,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Katy Milkman's science of changing behavior: start at a fresh moment, work out what is really in your way, from temptation to forgetting, and pick the fix that fits that one obstacle.",
     pages: 160,
   },
+  "adult-children-of-emotionally-immature-parents": {
+    icon: "👁️",
+    coverImage: getBookCoverPath("adult-children-of-emotionally-immature-parents"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Lindsay Gibson's guide for people raised by self-absorbed or distant parents: see the pattern clearly, stop playing a role to be loved, and relate to them calmly on your own terms.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2467,4 +2476,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_how_to_change_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["how-to-change"] = (tone) => normalizeAnyPackage(auto_how_to_change_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "adult-children-of-emotionally-immature-parents" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_adult_children_of_emotionally_immature_parents_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["adult-children-of-emotionally-immature-parents"] = (tone) => normalizeAnyPackage(auto_adult_children_of_emotionally_immature_parents_Json, tone);
 }

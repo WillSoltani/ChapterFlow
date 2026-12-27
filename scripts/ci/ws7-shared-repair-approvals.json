@@ -1198,6 +1198,21 @@
         "book-packages/how-to-change.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for how-to-change"
       ]
+    },
+    {
+      "recordId": "0e882a586536cc8c14d01440bb4cede15054ca5761423f62136edc097b559714",
+      "changeId": "v26-site-adult-children-of-emotionally-immature-parents-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "77b8e836fc964717e6ab3d43cf88cf91f772047ed694b3662073eac12d86bfac",
+      "repairedBlobSha256": "d8d4bf1b7e4072842a4953fe046e77058692e42d1feecf976dbd73405606a6e5",
+      "evidenceRefs": [
+        "book-packages/adult-children-of-emotionally-immature-parents.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for adult-children-of-emotionally-immature-parents"
+      ]
     }
   ]
 }
