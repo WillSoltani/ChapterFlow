@@ -1453,6 +1453,21 @@
         "book-packages/the-four-agreements.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-four-agreements"
       ]
+    },
+    {
+      "recordId": "04b398d47ed39b925311aaeb3a9a9461f392bb94f397134e8e425c1b4a42b685",
+      "changeId": "v26-site-building-a-second-brain-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "c755b989adb687102a5dee4a0ae744401aff45597d5e64613079edd7422ca210",
+      "repairedBlobSha256": "3aa0b14e7db5b19cc8ed9c79cd4927a24037029affd654b0aa75956d62e4e9da",
+      "evidenceRefs": [
+        "book-packages/building-a-second-brain.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for building-a-second-brain"
+      ]
     }
   ]
 }

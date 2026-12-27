@@ -175,6 +175,7 @@ import auto_tao_te_ching_Json from "@/book-packages/tao-te-ching.v21.json";
 import auto_feel_good_productivity_Json from "@/book-packages/feel-good-productivity.v21.json";
 import auto_do_hard_things_Json from "@/book-packages/do-hard-things.v21.json";
 import auto_the_four_agreements_Json from "@/book-packages/the-four-agreements.v21.json";
+import auto_building_a_second_brain_Json from "@/book-packages/building-a-second-brain.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1815,6 +1816,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Don Miguel Ruiz's four promises to yourself: be careful and honest with your words, take nothing personally, ask instead of assuming, and do your best, whatever that is today.",
     pages: 160,
   },
+  "building-a-second-brain": {
+    icon: "✅",
+    coverImage: getBookCoverPath("building-a-second-brain"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Tiago Forte's system for notes: save only what strikes you, sort it by the project it helps, boil it down to the main point, and turn what you've kept into work you can share.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2739,4 +2748,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_four_agreements_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-four-agreements"] = (tone) => normalizeAnyPackage(auto_the_four_agreements_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "building-a-second-brain" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_building_a_second_brain_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["building-a-second-brain"] = (tone) => normalizeAnyPackage(auto_building_a_second_brain_Json, tone);
 }
