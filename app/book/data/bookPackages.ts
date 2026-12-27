@@ -154,6 +154,39 @@ import auto_the_fine_art_of_small_talk_Json from "@/book-packages/the-fine-art-o
 import auto_captivate_Json from "@/book-packages/captivate.v21.json";
 import auto_the_art_of_gathering_Json from "@/book-packages/the-art-of-gathering.v21.json";
 import auto_the_catalyst_Json from "@/book-packages/the-catalyst.v21.json";
+import auto_effortless_Json from "@/book-packages/effortless.v21.json";
+import auto_good_habits_bad_habits_Json from "@/book-packages/good-habits-bad-habits.v21.json";
+import auto_the_mountain_is_you_Json from "@/book-packages/the-mountain-is-you.v21.json";
+import auto_how_to_change_Json from "@/book-packages/how-to-change.v21.json";
+import auto_adult_children_of_emotionally_immature_parents_Json from "@/book-packages/adult-children-of-emotionally-immature-parents.v21.json";
+import auto_attached_Json from "@/book-packages/attached.v21.json";
+import auto_the_5_love_languages_Json from "@/book-packages/the-5-love-languages.v21.json";
+import auto_set_boundaries_find_peace_Json from "@/book-packages/set-boundaries-find-peace.v21.json";
+import auto_first_things_first_Json from "@/book-packages/first-things-first.v21.json";
+import auto_a_guide_to_the_good_life_Json from "@/book-packages/a-guide-to-the-good-life.v21.json";
+import auto_the_practice_Json from "@/book-packages/the-practice.v21.json";
+import auto_mating_in_captivity_Json from "@/book-packages/mating-in-captivity.v21.json";
+import auto_hold_me_tight_Json from "@/book-packages/hold-me-tight.v21.json";
+import auto_the_seven_principles_for_making_marriage_work_Json from "@/book-packages/the-seven-principles-for-making-marriage-work.v21.json";
+import auto_12_rules_for_life_Json from "@/book-packages/12-rules-for-life.v21.json";
+import auto_four_thousand_weeks_Json from "@/book-packages/four-thousand-weeks.v21.json";
+import auto_buy_back_your_time_Json from "@/book-packages/buy-back-your-time.v21.json";
+import auto_tao_te_ching_Json from "@/book-packages/tao-te-ching.v21.json";
+import auto_feel_good_productivity_Json from "@/book-packages/feel-good-productivity.v21.json";
+import auto_do_hard_things_Json from "@/book-packages/do-hard-things.v21.json";
+import auto_the_four_agreements_Json from "@/book-packages/the-four-agreements.v21.json";
+import auto_building_a_second_brain_Json from "@/book-packages/building-a-second-brain.v21.json";
+import auto_the_procrastination_equation_Json from "@/book-packages/the-procrastination-equation.v21.json";
+import auto_the_power_of_now_Json from "@/book-packages/the-power-of-now.v21.json";
+import auto_nicomachean_ethics_Json from "@/book-packages/nicomachean-ethics.v21.json";
+import auto_letters_from_a_stoic_Json from "@/book-packages/letters-from-a-stoic.v21.json";
+import auto_discipline_is_destiny_Json from "@/book-packages/discipline-is-destiny.v21.json";
+import auto_how_to_think_like_a_roman_emperor_Json from "@/book-packages/how-to-think-like-a-roman-emperor.v21.json";
+import auto_when_Json from "@/book-packages/when.v21.json";
+import auto_the_road_less_traveled_Json from "@/book-packages/the-road-less-traveled.v21.json";
+import auto_courage_is_calling_Json from "@/book-packages/courage-is-calling.v21.json";
+import auto_slow_productivity_Json from "@/book-packages/slow-productivity.v21.json";
+import auto_discourses_and_enchiridion_Json from "@/book-packages/discourses-and-enchiridion.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1626,6 +1659,270 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Jonah Berger's approach to changing minds: stop pushing and remove what stands in the way, from the urge to resist and love of the old way to big asks, doubt and too little proof.",
     pages: 160,
   },
+  effortless: {
+    icon: "🎯",
+    coverImage: getBookCoverPath("effortless"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Greg McKeown's answer to burnout: ask how important work could be easier, decide what done looks like, take the first obvious step, and build things once that keep paying you back.",
+    pages: 160,
+  },
+  "good-habits-bad-habits": {
+    icon: "✅",
+    coverImage: getBookCoverPath("good-habits-bad-habits"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Wendy Wood's research on habit: much of daily life runs on repetition and setting, not willpower, so change what's around you, add or remove friction, and repeat until it sticks.",
+    pages: 160,
+  },
+  "the-mountain-is-you": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("the-mountain-is-you"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Brianna Wiest's book on self-sabotage: see what need your worst habits are quietly meeting, listen to the feelings you avoid, and build small daily changes into a different life.",
+    pages: 160,
+  },
+  "how-to-change": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("how-to-change"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Katy Milkman's science of changing behavior: start at a fresh moment, work out what is really in your way, from temptation to forgetting, and pick the fix that fits that one obstacle.",
+    pages: 160,
+  },
+  "adult-children-of-emotionally-immature-parents": {
+    icon: "👁️",
+    coverImage: getBookCoverPath("adult-children-of-emotionally-immature-parents"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Lindsay Gibson's guide for people raised by self-absorbed or distant parents: see the pattern clearly, stop playing a role to be loved, and relate to them calmly on your own terms.",
+    pages: 160,
+  },
+  attached: {
+    icon: "📣",
+    coverImage: getBookCoverPath("attached"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Amir Levine and Rachel Heller's guide to adult attachment: learn whether you lean anxious, avoidant or secure, read a partner's signals early and ask plainly for the closeness you need.",
+    pages: 160,
+  },
+  "the-5-love-languages": {
+    icon: "💬",
+    coverImage: getBookCoverPath("the-5-love-languages"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Gary Chapman's guide to feeling loved: words, time, gifts, help and touch each speak to different people, so find out which one your partner hears and choose to use it every week.",
+    pages: 160,
+  },
+  "set-boundaries-find-peace": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("set-boundaries-find-peace"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Nedra Glover Tawwab's guide to healthy limits: notice where you feel drained or resentful, say what you need in one clear sentence, and hold the line when guilt or pushback comes.",
+    pages: 160,
+  },
+  "first-things-first": {
+    icon: "🗂️",
+    coverImage: getBookCoverPath("first-things-first"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Stephen Covey, Roger Merrill and Rebecca Merrill's guide to spending time on what matters: name your roles, put the important work into the week first, and let the urgent fit around it.",
+    pages: 160,
+  },
+  "a-guide-to-the-good-life": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("a-guide-to-the-good-life"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of William Irvine's introduction to Stoic practice: picture losing what you have so you value it, sort what you control from what you don't, and meet insults, grief and age with more calm.",
+    pages: 170,
+  },
+  "the-practice": {
+    icon: "💡",
+    coverImage: getBookCoverPath("the-practice"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Seth Godin's case for shipping creative work: treat it as a regular practice, make it for particular people, let go of the outcome, and stop waiting to feel inspired or be picked.",
+    pages: 160,
+  },
+  "mating-in-captivity": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("mating-in-captivity"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Esther Perel's look at desire in long relationships: closeness and longing pull in different ways, so keep some mystery, separateness and play alive with the person you know best.",
+    pages: 160,
+  },
+  "hold-me-tight": {
+    icon: "📣",
+    coverImage: getBookCoverPath("hold-me-tight"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Sue Johnson's guide to lasting bonds: spot the fight you keep repeating, name the fear underneath it, and reach for each other in talks that rebuild safety instead of scoring points.",
+    pages: 160,
+  },
+  "the-seven-principles-for-making-marriage-work": {
+    icon: "🗣️",
+    coverImage: getBookCoverPath("the-seven-principles-for-making-marriage-work"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of John Gottman and Nan Silver's research on couples: know each other's world, show fondness, answer small bids for attention, start hard talks gently and live well with problems that stay.",
+    pages: 160,
+  },
+  "12-rules-for-life": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("12-rules-for-life"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Jordan Peterson's twelve rules: stand up straight, look after yourself as you would someone in your care, measure yourself against yesterday, tell the truth and choose meaning over ease.",
+    pages: 160,
+  },
+  "four-thousand-weeks": {
+    icon: "⏱️",
+    coverImage: getBookCoverPath("four-thousand-weeks"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Oliver Burkeman's look at how short a life is: you'll never get everything done, so choose a few things that matter, let the rest go, and stop putting off living until you're on top of it.",
+    pages: 160,
+  },
+  "buy-back-your-time": {
+    icon: "🗂️",
+    coverImage: getBookCoverPath("buy-back-your-time"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Dan Martell's guide for busy founders: work out what an hour of yours is worth, hand off the tasks that drain you in the right order, and spend the hours you win back on what you do best.",
+    pages: 160,
+  },
+  "tao-te-ching": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("tao-te-ching"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Lao Tzu's eighty-one short chapters on the Way: yield instead of forcing, lead without taking credit, want less, and let quiet, low and simple things do what pushing never could.",
+    pages: 624,
+  },
+  "feel-good-productivity": {
+    icon: "🎯",
+    coverImage: getBookCoverPath("feel-good-productivity"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Ali Abdaal's case that feeling good helps you do more: bring play, confidence and people into your work, clear what makes you stall, and keep going without burning out.",
+    pages: 160,
+  },
+  "do-hard-things": {
+    icon: "👁️",
+    coverImage: getBookCoverPath("do-hard-things"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Steve Magness's rethink of toughness: drop the front, listen to what your body tells you, respond with care instead of reacting, and find a meaning that carries you through discomfort.",
+    pages: 160,
+  },
+  "the-four-agreements": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("the-four-agreements"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Don Miguel Ruiz's four promises to yourself: be careful and honest with your words, take nothing personally, ask instead of assuming, and do your best, whatever that is today.",
+    pages: 160,
+  },
+  "building-a-second-brain": {
+    icon: "✅",
+    coverImage: getBookCoverPath("building-a-second-brain"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Tiago Forte's system for notes: save only what strikes you, sort it by the project it helps, boil it down to the main point, and turn what you've kept into work you can share.",
+    pages: 160,
+  },
+  "the-procrastination-equation": {
+    icon: "📌",
+    coverImage: getBookCoverPath("the-procrastination-equation"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Piers Steel's research on delay: we put things off when we expect to fail, find the task dull or give in to impulse, and each cause has its own practical fix you can try this week.",
+    pages: 160,
+  },
+  "the-power-of-now": {
+    icon: "🏛️",
+    coverImage: getBookCoverPath("the-power-of-now"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Eckhart Tolle's guide to the present moment: notice the voice in your head without believing all of it, feel old pain without feeding it, and give your full attention to what is here.",
+    pages: 160,
+  },
+  "nicomachean-ethics": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("nicomachean-ethics"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Aristotle's great book on living well: happiness is something you do, good character grows from repeated acts, and the right response usually lies between too much and too little.",
+    pages: 160,
+  },
+  "letters-from-a-stoic": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("letters-from-a-stoic"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Seneca's letters to his friend Lucilius: guard your time, choose friends and books with care, practise wanting less, and prepare for loss and death so that you can live without fear.",
+    pages: 310,
+  },
+  "discipline-is-destiny": {
+    icon: "🏛️",
+    coverImage: getBookCoverPath("discipline-is-destiny"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Ryan Holiday's book on self-control: rule your body, your temper and your wants, do the small things well every day, and use your strength to be gentler with other people, not harder.",
+    pages: 394,
+  },
+  "how-to-think-like-a-roman-emperor": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("how-to-think-like-a-roman-emperor"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Donald Robertson's life of Marcus Aurelius as a course in Stoic skills: describe events without drama, question anger and worry early, and practise facing pain and loss with a steady mind.",
+    pages: 160,
+  },
+  when: {
+    icon: "🎯",
+    coverImage: getBookCoverPath("when"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Daniel Pink's book on timing: find the peak, slump and recovery in your day, match your work to them, take proper breaks, and use beginnings, midpoints and endings to your advantage.",
+    pages: 160,
+  },
+  "the-road-less-traveled": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("the-road-less-traveled"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of M. Scott Peck's book on growing up in spirit: accept that life is difficult, face problems with discipline and honesty, and treat love as work you choose for someone's growth, not a feeling.",
+    pages: 371,
+  },
+  "courage-is-calling": {
+    icon: "🚨",
+    coverImage: getBookCoverPath("courage-is-calling"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Ryan Holiday's book on courage: take fear apart until you can act on it, speak up when it costs you something, and see how the bravest acts are done for other people, not for yourself.",
+    pages: 458,
+  },
+  "slow-productivity": {
+    icon: "✅",
+    coverImage: getBookCoverPath("slow-productivity"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Cal Newport's plan for good work without burnout: take on fewer things at once, work at a natural pace with seasons of rest, and care about the quality of the few things you make.",
+    pages: 160,
+  },
+  "discourses-and-enchiridion": {
+    icon: "🏛️",
+    coverImage: getBookCoverPath("discourses-and-enchiridion"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Epictetus, the former slave who taught that some things are up to us and others are not: work on your own judgments and choices, and money, praise and bad luck lose their hold on you.",
+    pages: 787,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2403,4 +2700,235 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_catalyst_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-catalyst"] = (tone) => normalizeAnyPackage(auto_the_catalyst_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "effortless" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_effortless_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["effortless"] = (tone) => normalizeAnyPackage(auto_effortless_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "good-habits-bad-habits" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_good_habits_bad_habits_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["good-habits-bad-habits"] = (tone) => normalizeAnyPackage(auto_good_habits_bad_habits_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-mountain-is-you" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_mountain_is_you_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-mountain-is-you"] = (tone) => normalizeAnyPackage(auto_the_mountain_is_you_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-to-change" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_to_change_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-to-change"] = (tone) => normalizeAnyPackage(auto_how_to_change_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "adult-children-of-emotionally-immature-parents" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_adult_children_of_emotionally_immature_parents_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["adult-children-of-emotionally-immature-parents"] = (tone) => normalizeAnyPackage(auto_adult_children_of_emotionally_immature_parents_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "attached" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_attached_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["attached"] = (tone) => normalizeAnyPackage(auto_attached_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-5-love-languages" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_5_love_languages_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-5-love-languages"] = (tone) => normalizeAnyPackage(auto_the_5_love_languages_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "set-boundaries-find-peace" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_set_boundaries_find_peace_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["set-boundaries-find-peace"] = (tone) => normalizeAnyPackage(auto_set_boundaries_find_peace_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "first-things-first" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_first_things_first_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["first-things-first"] = (tone) => normalizeAnyPackage(auto_first_things_first_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "a-guide-to-the-good-life" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_a_guide_to_the_good_life_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["a-guide-to-the-good-life"] = (tone) => normalizeAnyPackage(auto_a_guide_to_the_good_life_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-practice" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_practice_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-practice"] = (tone) => normalizeAnyPackage(auto_the_practice_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "mating-in-captivity" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_mating_in_captivity_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["mating-in-captivity"] = (tone) => normalizeAnyPackage(auto_mating_in_captivity_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "hold-me-tight" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_hold_me_tight_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["hold-me-tight"] = (tone) => normalizeAnyPackage(auto_hold_me_tight_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-seven-principles-for-making-marriage-work" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_seven_principles_for_making_marriage_work_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-seven-principles-for-making-marriage-work"] = (tone) => normalizeAnyPackage(auto_the_seven_principles_for_making_marriage_work_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "12-rules-for-life" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_12_rules_for_life_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["12-rules-for-life"] = (tone) => normalizeAnyPackage(auto_12_rules_for_life_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "four-thousand-weeks" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_four_thousand_weeks_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["four-thousand-weeks"] = (tone) => normalizeAnyPackage(auto_four_thousand_weeks_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "buy-back-your-time" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_buy_back_your_time_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["buy-back-your-time"] = (tone) => normalizeAnyPackage(auto_buy_back_your_time_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "tao-te-ching" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_tao_te_ching_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["tao-te-ching"] = (tone) => normalizeAnyPackage(auto_tao_te_ching_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "feel-good-productivity" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_feel_good_productivity_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["feel-good-productivity"] = (tone) => normalizeAnyPackage(auto_feel_good_productivity_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "do-hard-things" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_do_hard_things_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["do-hard-things"] = (tone) => normalizeAnyPackage(auto_do_hard_things_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-four-agreements" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_four_agreements_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-four-agreements"] = (tone) => normalizeAnyPackage(auto_the_four_agreements_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "building-a-second-brain" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_building_a_second_brain_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["building-a-second-brain"] = (tone) => normalizeAnyPackage(auto_building_a_second_brain_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-procrastination-equation" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_procrastination_equation_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-procrastination-equation"] = (tone) => normalizeAnyPackage(auto_the_procrastination_equation_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-power-of-now" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_power_of_now_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-power-of-now"] = (tone) => normalizeAnyPackage(auto_the_power_of_now_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "nicomachean-ethics" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_nicomachean_ethics_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["nicomachean-ethics"] = (tone) => normalizeAnyPackage(auto_nicomachean_ethics_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "letters-from-a-stoic" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_letters_from_a_stoic_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["letters-from-a-stoic"] = (tone) => normalizeAnyPackage(auto_letters_from_a_stoic_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "discipline-is-destiny" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_discipline_is_destiny_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["discipline-is-destiny"] = (tone) => normalizeAnyPackage(auto_discipline_is_destiny_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-to-think-like-a-roman-emperor" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_to_think_like_a_roman_emperor_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-to-think-like-a-roman-emperor"] = (tone) => normalizeAnyPackage(auto_how_to_think_like_a_roman_emperor_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "when" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_when_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["when"] = (tone) => normalizeAnyPackage(auto_when_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-road-less-traveled" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_road_less_traveled_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-road-less-traveled"] = (tone) => normalizeAnyPackage(auto_the_road_less_traveled_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "courage-is-calling" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_courage_is_calling_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["courage-is-calling"] = (tone) => normalizeAnyPackage(auto_courage_is_calling_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "slow-productivity" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_slow_productivity_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["slow-productivity"] = (tone) => normalizeAnyPackage(auto_slow_productivity_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "discourses-and-enchiridion" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_discourses_and_enchiridion_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["discourses-and-enchiridion"] = (tone) => normalizeAnyPackage(auto_discourses_and_enchiridion_Json, tone);
 }

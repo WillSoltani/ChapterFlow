@@ -1,5 +1,30 @@
 [
   {
+    "id": "12-rules-for-life",
+    "title": "12 Rules for Life",
+    "author": "Jordan B. Peterson",
+    "categories": [
+      "Self Improvement",
+      "Psychology",
+      "Philosophy"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "responsibility",
+      "meaning",
+      "order",
+      "truth",
+      "discipline",
+      "parenting"
+    ],
+    "chapterCount": 12,
+    "estimatedMinutes": 28,
+    "icon": "🧭",
+    "coverImage": "/book-covers/12-rules-for-life.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Jordan Peterson's twelve rules: stand up straight, look after yourself as you would someone in your care, measure yourself against yesterday, tell the truth and choose meaning over ease."
+  },
+  {
     "id": "seven-powers",
     "title": "7 Powers: The Foundations of Business Strategy",
     "author": "Hamilton Helmer",
@@ -22,6 +47,56 @@
     "coverImage": "/book-covers/seven-powers.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of Hamilton Helmer's nine chapters on the seven powers, path dependence, and how timing shapes durable strategic advantage."
+  },
+  {
+    "id": "a-guide-to-the-good-life",
+    "title": "A Guide to the Good Life",
+    "author": "William B. Irvine",
+    "categories": [
+      "Philosophy",
+      "Self Improvement",
+      "Mental Toughness"
+    ],
+    "category": "Philosophy",
+    "tags": [
+      "stoicism",
+      "tranquility",
+      "desire",
+      "insults",
+      "control",
+      "joy"
+    ],
+    "chapterCount": 22,
+    "estimatedMinutes": 53,
+    "icon": "🕯️",
+    "coverImage": "/book-covers/a-guide-to-the-good-life.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of William Irvine's introduction to Stoic practice: picture losing what you have so you value it, sort what you control from what you don't, and meet insults, grief and age with more calm."
+  },
+  {
+    "id": "adult-children-of-emotionally-immature-parents",
+    "title": "Adult Children of Emotionally Immature Parents",
+    "author": "Lindsay C. Gibson",
+    "categories": [
+      "Psychology",
+      "Relationships",
+      "Self Improvement"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "family",
+      "parents",
+      "emotional maturity",
+      "loneliness",
+      "healing",
+      "boundaries"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 28,
+    "icon": "👁️",
+    "coverImage": "/book-covers/adult-children-of-emotionally-immature-parents.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Lindsay Gibson's guide for people raised by self-absorbed or distant parents: see the pattern clearly, stop playing a role to be loved, and relate to them calmly on your own terms."
   },
   {
     "id": "antifragile",
@@ -70,6 +145,31 @@
     "coverImage": "/book-covers/atomic-habits.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of James Clear's twenty chapters on tiny gains, identity change, environment design, repetition, and the conditions that make habits stick long enough to compound."
+  },
+  {
+    "id": "attached",
+    "title": "Attached",
+    "author": "Amir Levine, Rachel Heller",
+    "categories": [
+      "Relationships",
+      "Psychology",
+      "Communication"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "attachment",
+      "love",
+      "dating",
+      "couples",
+      "closeness",
+      "communication"
+    ],
+    "chapterCount": 12,
+    "estimatedMinutes": 31,
+    "icon": "📣",
+    "coverImage": "/book-covers/attached.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Amir Levine and Rachel Heller's guide to adult attachment: learn whether you lean anxious, avoidant or secure, read a partner's signals early and ask plainly for the closeness you need."
   },
   {
     "id": "behave",
@@ -148,6 +248,30 @@
     "synopsis": "A modern reading of value innovation, strategy canvases, noncustomers, fair process, renewal, and the traps that pull market creation back into rivalry."
   },
   {
+    "id": "building-a-second-brain",
+    "title": "Building a Second Brain",
+    "author": "Tiago Forte",
+    "categories": [
+      "Productivity",
+      "Learning"
+    ],
+    "category": "Productivity",
+    "tags": [
+      "notes",
+      "organization",
+      "creativity",
+      "knowledge",
+      "projects",
+      "memory"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 25,
+    "icon": "✅",
+    "coverImage": "/book-covers/building-a-second-brain.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Tiago Forte's system for notes: save only what strikes you, sort it by the project it helps, boil it down to the main point, and turn what you've kept into work you can share."
+  },
+  {
     "id": "built-to-last",
     "title": "Built to Last: Successful Habits of Visionary Companies",
     "author": "Jim Collins; Jerry I. Porras",
@@ -172,6 +296,31 @@
     "coverImage": "/book-covers/built-to-last.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of Jim Collins and Jerry I. Porras's ten chapters on clock building, core ideology, experimentation, internal development, and the habits that help institutions outlast founders and cycles."
+  },
+  {
+    "id": "buy-back-your-time",
+    "title": "Buy Back Your Time",
+    "author": "Dan Martell",
+    "categories": [
+      "Entrepreneurship",
+      "Productivity",
+      "Business"
+    ],
+    "category": "Entrepreneurship",
+    "tags": [
+      "delegation",
+      "hiring",
+      "time",
+      "founders",
+      "energy",
+      "systems"
+    ],
+    "chapterCount": 14,
+    "estimatedMinutes": 30,
+    "icon": "🗂️",
+    "coverImage": "/book-covers/buy-back-your-time.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Dan Martell's guide for busy founders: work out what an hour of yours is worth, hand off the tasks that drain you in the right order, and spend the hours you win back on what you do best."
   },
   {
     "id": "you-cant-hurt-me",
@@ -299,6 +448,31 @@
     "coverImage": "/book-covers/contagious.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of virality, social influence, marketing, word of mouth, and consumer behavior with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "courage-is-calling",
+    "title": "Courage Is Calling",
+    "author": "Ryan Holiday",
+    "categories": [
+      "Self Improvement",
+      "Philosophy",
+      "Mental Toughness"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "courage",
+      "fear",
+      "stoicism",
+      "action",
+      "duty",
+      "sacrifice"
+    ],
+    "chapterCount": 65,
+    "estimatedMinutes": 143,
+    "icon": "🚨",
+    "coverImage": "/book-covers/courage-is-calling.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Ryan Holiday's book on courage: take fear apart until you can act on it, speak up when it costs you something, and see how the bravest acts are done for other people, not for yourself."
   },
   {
     "id": "crucial-conversations",
@@ -475,6 +649,81 @@
     "synopsis": "A modern reading of lopsided-arms-race, digital-minimalism, digital-declutter, solitude-deprivation, and conversation-centric-connection with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "discipline-is-destiny",
+    "title": "Discipline Is Destiny",
+    "author": "Ryan Holiday",
+    "categories": [
+      "Self Improvement",
+      "Philosophy",
+      "Mental Toughness"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "self-discipline",
+      "stoicism",
+      "temperance",
+      "habits",
+      "restraint",
+      "endurance"
+    ],
+    "chapterCount": 54,
+    "estimatedMinutes": 123,
+    "icon": "🏛️",
+    "coverImage": "/book-covers/discipline-is-destiny.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Ryan Holiday's book on self-control: rule your body, your temper and your wants, do the small things well every day, and use your strength to be gentler with other people, not harder."
+  },
+  {
+    "id": "discourses-and-enchiridion",
+    "title": "Discourses and Enchiridion",
+    "author": "Epictetus",
+    "categories": [
+      "Philosophy",
+      "Classics",
+      "Mental Toughness"
+    ],
+    "category": "Philosophy",
+    "tags": [
+      "stoicism",
+      "control",
+      "judgment",
+      "freedom",
+      "duty",
+      "discipline"
+    ],
+    "chapterCount": 96,
+    "estimatedMinutes": 246,
+    "icon": "🏛️",
+    "coverImage": "/book-covers/discourses-and-enchiridion.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Epictetus, the former slave who taught that some things are up to us and others are not: work on your own judgments and choices, and money, praise and bad luck lose their hold on you."
+  },
+  {
+    "id": "do-hard-things",
+    "title": "Do Hard Things",
+    "author": "Steve Magness",
+    "categories": [
+      "Mental Toughness",
+      "Psychology",
+      "Self Improvement"
+    ],
+    "category": "Mental Toughness",
+    "tags": [
+      "resilience",
+      "toughness",
+      "stress",
+      "confidence",
+      "emotions",
+      "performance"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 28,
+    "icon": "👁️",
+    "coverImage": "/book-covers/do-hard-things.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Steve Magness's rethink of toughness: drop the front, listen to what your body tells you, respond with care instead of reacting, and find a meaning that carries you through discomfort."
+  },
+  {
     "id": "dopamine-nation",
     "title": "Dopamine Nation",
     "author": "Anna Lembke, MD",
@@ -549,6 +798,30 @@
     "coverImage": "/book-covers/eat-that-frog.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of goal-clarity-before-action, advance-planning, vital-few-prioritization, long-term-consequence, and intentional-neglect with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "effortless",
+    "title": "Effortless",
+    "author": "Greg McKeown",
+    "categories": [
+      "Productivity",
+      "Self Improvement"
+    ],
+    "category": "Productivity",
+    "tags": [
+      "ease",
+      "focus",
+      "rest",
+      "simplicity",
+      "systems",
+      "energy"
+    ],
+    "chapterCount": 15,
+    "estimatedMinutes": 32,
+    "icon": "🎯",
+    "coverImage": "/book-covers/effortless.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Greg McKeown's answer to burnout: ask how important work could be easier, decide what done looks like, take the first obvious step, and build things once that keep paying you back."
   },
   {
     "id": "ego-is-the-enemy",
@@ -729,6 +1002,56 @@
     "synopsis": "A modern reading of the-gap-instinct, the-negativity-instinct, the-straight-line-instinct, the-fear-instinct, and the-size-instinct with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "feel-good-productivity",
+    "title": "Feel-Good Productivity",
+    "author": "Ali Abdaal",
+    "categories": [
+      "Productivity",
+      "Self Improvement",
+      "Psychology"
+    ],
+    "category": "Productivity",
+    "tags": [
+      "motivation",
+      "energy",
+      "play",
+      "procrastination",
+      "burnout",
+      "focus"
+    ],
+    "chapterCount": 9,
+    "estimatedMinutes": 22,
+    "icon": "🎯",
+    "coverImage": "/book-covers/feel-good-productivity.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Ali Abdaal's case that feeling good helps you do more: bring play, confidence and people into your work, clear what makes you stall, and keep going without burning out."
+  },
+  {
+    "id": "first-things-first",
+    "title": "First Things First",
+    "author": "Stephen R. Covey, A. Roger Merrill, Rebecca R. Merrill",
+    "categories": [
+      "Productivity",
+      "Leadership",
+      "Self Improvement"
+    ],
+    "category": "Productivity",
+    "tags": [
+      "priorities",
+      "time",
+      "planning",
+      "roles",
+      "purpose",
+      "principles"
+    ],
+    "chapterCount": 15,
+    "estimatedMinutes": 41,
+    "icon": "🗂️",
+    "coverImage": "/book-covers/first-things-first.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Stephen Covey, Roger Merrill and Rebecca Merrill's guide to spending time on what matters: name your roles, put the important work into the week first, and let the urgent fit around it."
+  },
+  {
     "id": "flow",
     "title": "Flow: The Psychology of Optimal Experience",
     "author": "Mihaly Csikszentmihalyi",
@@ -778,6 +1101,31 @@
     "coverImage": "/book-covers/fooled-by-randomness.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of outcome-opacity, alternative-history-accounting, possible-histories, narrative-overfitting, and selection-under-noise with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "four-thousand-weeks",
+    "title": "Four Thousand Weeks",
+    "author": "Oliver Burkeman",
+    "categories": [
+      "Productivity",
+      "Philosophy",
+      "Self Improvement"
+    ],
+    "category": "Productivity",
+    "tags": [
+      "time",
+      "limits",
+      "attention",
+      "choice",
+      "patience",
+      "meaning"
+    ],
+    "chapterCount": 14,
+    "estimatedMinutes": 33,
+    "icon": "⏱️",
+    "coverImage": "/book-covers/four-thousand-weeks.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Oliver Burkeman's look at how short a life is: you'll never get everything done, so choose a few things that matter, let the rest go, and stop putting off living until you're on top of it."
   },
   {
     "id": "games-people-play",
@@ -854,6 +1202,31 @@
     "coverImage": "/book-covers/getting-to-yes.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of Fisher, Ury and Patton's guide to fair agreements: separate the people from the problem, look for the interests under each demand, invent options together and lean on outside standards."
+  },
+  {
+    "id": "good-habits-bad-habits",
+    "title": "Good Habits, Bad Habits",
+    "author": "Wendy Wood",
+    "categories": [
+      "Psychology",
+      "Self Improvement",
+      "Productivity"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "habits",
+      "behavior change",
+      "context",
+      "friction",
+      "repetition",
+      "willpower"
+    ],
+    "chapterCount": 15,
+    "estimatedMinutes": 41,
+    "icon": "✅",
+    "coverImage": "/book-covers/good-habits-bad-habits.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Wendy Wood's research on habit: much of daily life runs on repetition and setting, not willpower, so change what's around you, add or remove friction, and repeat until it sticks."
   },
   {
     "id": "good-strategy-bad-strategy",
@@ -958,6 +1331,31 @@
     "synopsis": "A modern reading of production-flow, factory-indicators, managerial-leverage, meeting-as-medium, and decision-process with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "hold-me-tight",
+    "title": "Hold Me Tight",
+    "author": "Sue Johnson",
+    "categories": [
+      "Relationships",
+      "Communication",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "couples",
+      "attachment",
+      "emotion",
+      "conflict",
+      "closeness",
+      "repair"
+    ],
+    "chapterCount": 12,
+    "estimatedMinutes": 33,
+    "icon": "📣",
+    "coverImage": "/book-covers/hold-me-tight.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Sue Johnson's guide to lasting bonds: spot the fight you keep repeating, name the fear underneath it, and reach for each other in talks that rebuild safety instead of scoring points."
+  },
+  {
     "id": "hooked",
     "title": "Hooked",
     "author": "Nir Eyal",
@@ -982,6 +1380,31 @@
     "coverImage": "/book-covers/hooked.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of habits, product design, behavior design, engagement, and triggers with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "how-to-change",
+    "title": "How to Change",
+    "author": "Katy Milkman",
+    "categories": [
+      "Psychology",
+      "Self Improvement",
+      "Behavioral Economics"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "behavior change",
+      "goals",
+      "temptation",
+      "procrastination",
+      "habits",
+      "motivation"
+    ],
+    "chapterCount": 8,
+    "estimatedMinutes": 17,
+    "icon": "🧠",
+    "coverImage": "/book-covers/how-to-change.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Katy Milkman's science of changing behavior: start at a fresh moment, work out what is really in your way, from temptation to forgetting, and pick the fix that fits that one obstacle."
   },
   {
     "id": "how-to-know-a-person",
@@ -1032,6 +1455,31 @@
     "coverImage": "/book-covers/how-to-talk-to-anyone.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Leil Lowndes's nine-part guide to first impressions, conversation flow, rapport, social tact, and practical relationship-building under real-world pressure."
+  },
+  {
+    "id": "how-to-think-like-a-roman-emperor",
+    "title": "How to Think Like a Roman Emperor",
+    "author": "Donald Robertson",
+    "categories": [
+      "Philosophy",
+      "Psychology",
+      "Mental Toughness"
+    ],
+    "category": "Philosophy",
+    "tags": [
+      "stoicism",
+      "marcus aurelius",
+      "resilience",
+      "anger",
+      "anxiety",
+      "habits"
+    ],
+    "chapterCount": 8,
+    "estimatedMinutes": 21,
+    "icon": "🕯️",
+    "coverImage": "/book-covers/how-to-think-like-a-roman-emperor.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Donald Robertson's life of Marcus Aurelius as a course in Stoic skills: describe events without drama, question anger and worry early, and practise facing pain and loss with a steady mind."
   },
   {
     "id": "how-to-win-friends-and-influence-people",
@@ -1181,6 +1629,31 @@
     "synopsis": "A modern reading of Simon Sinek's twenty-seven chapters on trust, leadership, cortisol, culture, sacrifice, and building circles of safety inside groups."
   },
   {
+    "id": "letters-from-a-stoic",
+    "title": "Letters from a Stoic",
+    "author": "Seneca",
+    "categories": [
+      "Philosophy",
+      "Classics",
+      "Self Improvement"
+    ],
+    "category": "Philosophy",
+    "tags": [
+      "stoicism",
+      "friendship",
+      "time",
+      "wealth",
+      "death",
+      "character"
+    ],
+    "chapterCount": 42,
+    "estimatedMinutes": 97,
+    "icon": "🕯️",
+    "coverImage": "/book-covers/letters-from-a-stoic.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Seneca's letters to his friend Lucilius: guard your time, choose friends and books with care, practise wanting less, and prepare for loss and death so that you can live without fear."
+  },
+  {
     "id": "limitless",
     "title": "Limitless",
     "author": "Jim Kwik",
@@ -1301,6 +1774,30 @@
     "coverImage": "/book-covers/mans-search-for-meaning.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of meaning, logotherapy, suffering, resilience, and attitude with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "mating-in-captivity",
+    "title": "Mating in Captivity",
+    "author": "Esther Perel",
+    "categories": [
+      "Relationships",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "desire",
+      "marriage",
+      "couples",
+      "intimacy",
+      "independence",
+      "play"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 26,
+    "icon": "🧩",
+    "coverImage": "/book-covers/mating-in-captivity.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Esther Perel's look at desire in long relationships: closeness and longing pull in different ways, so keep some mystery, separateness and play alive with the person you know best."
   },
   {
     "id": "measure-what-matters",
@@ -1479,6 +1976,31 @@
     "coverImage": "/book-covers/never-split-the-difference.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Chris Voss's ten chapters on tactical empathy, calibrated questions, mirroring, labeling, bargaining, and reading the hidden leverage inside high-stakes negotiation."
+  },
+  {
+    "id": "nicomachean-ethics",
+    "title": "Nicomachean Ethics",
+    "author": "Aristotle",
+    "categories": [
+      "Philosophy",
+      "Classics",
+      "Decision Making"
+    ],
+    "category": "Philosophy",
+    "tags": [
+      "virtue",
+      "happiness",
+      "character",
+      "friendship",
+      "justice",
+      "practical wisdom"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 29,
+    "icon": "🧭",
+    "coverImage": "/book-covers/nicomachean-ethics.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Aristotle's great book on living well: happiness is something you do, good character grows from repeated acts, and the right response usually lies between too much and too little."
   },
   {
     "id": "noise",
@@ -1893,6 +2415,31 @@
     "synopsis": "A modern reading of Peter Bevelin's practical mental models for judgment: misjudgment patterns, incentives, probability, consequences, checklists, and temperament."
   },
   {
+    "id": "set-boundaries-find-peace",
+    "title": "Set Boundaries, Find Peace",
+    "author": "Nedra Glover Tawwab",
+    "categories": [
+      "Relationships",
+      "Communication",
+      "Self Improvement"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "boundaries",
+      "saying no",
+      "family",
+      "burnout",
+      "assertiveness",
+      "self-respect"
+    ],
+    "chapterCount": 15,
+    "estimatedMinutes": 34,
+    "icon": "🎤",
+    "coverImage": "/book-covers/set-boundaries-find-peace.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Nedra Glover Tawwab's guide to healthy limits: notice where you feel drained or resentful, say what you need in one clear sentence, and hold the line when guilt or pushback comes."
+  },
+  {
     "id": "skin-in-the-game",
     "title": "Skin in the Game: Hidden Asymmetries in Daily Life",
     "author": "Nassim Nicholas Taleb",
@@ -1916,6 +2463,31 @@
     "coverImage": "/book-covers/skin-in-the-game.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of risk, incentives, ethics, asymmetry, and expertise with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "slow-productivity",
+    "title": "Slow Productivity",
+    "author": "Cal Newport",
+    "categories": [
+      "Productivity",
+      "Career",
+      "Self Improvement"
+    ],
+    "category": "Productivity",
+    "tags": [
+      "knowledge work",
+      "focus",
+      "burnout",
+      "workload",
+      "quality",
+      "craft"
+    ],
+    "chapterCount": 5,
+    "estimatedMinutes": 13,
+    "icon": "✅",
+    "coverImage": "/book-covers/slow-productivity.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Cal Newport's plan for good work without burnout: take on fewer things at once, work at a natural pace with seasons of rest, and care about the quality of the few things you make."
   },
   {
     "id": "smarter-faster-better",
@@ -2195,6 +2767,31 @@
     "synopsis": "A modern reading of Malcolm Gladwell's inquiry into why we misjudge people we don't know: we assume honesty, trust faces too much and overlook the setting, told through spies, trials and one traffic stop."
   },
   {
+    "id": "tao-te-ching",
+    "title": "Tao Te Ching",
+    "author": "Lao Tzu",
+    "categories": [
+      "Philosophy",
+      "Classics",
+      "Leadership"
+    ],
+    "category": "Philosophy",
+    "tags": [
+      "taoism",
+      "simplicity",
+      "humility",
+      "leadership",
+      "nature",
+      "letting go"
+    ],
+    "chapterCount": 81,
+    "estimatedMinutes": 195,
+    "icon": "🕯️",
+    "coverImage": "/book-covers/tao-te-ching.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Lao Tzu's eighty-one short chapters on the Way: yield instead of forcing, lead without taking credit, want less, and let quiet, low and simple things do what pushing never could."
+  },
+  {
     "id": "thanks-for-the-feedback",
     "title": "Thanks for the Feedback",
     "author": "Douglas Stone, Sheila Heen",
@@ -2343,6 +2940,30 @@
     "coverImage": "/book-covers/the-5-am-club.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of morning routine, habit formation, peak performance, personal mastery, and discipline with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "the-5-love-languages",
+    "title": "The 5 Love Languages",
+    "author": "Gary Chapman",
+    "categories": [
+      "Relationships",
+      "Communication"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "love",
+      "marriage",
+      "couples",
+      "affection",
+      "communication",
+      "gifts"
+    ],
+    "chapterCount": 13,
+    "estimatedMinutes": 28,
+    "icon": "💬",
+    "coverImage": "/book-covers/the-5-love-languages.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Gary Chapman's guide to feeling loved: words, time, gifts, help and touch each speak to different people, so find out which one your partner hears and choose to use it every week."
   },
   {
     "id": "the-7-habits-of-highly-effective-people",
@@ -2797,6 +3418,31 @@
     "synopsis": "A modern reading of role-break-discipline, accelerated-learning-agenda, stars-situation-diagnosis, credibility-building-wins, and boss-alignment-negotiation with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "the-four-agreements",
+    "title": "The Four Agreements",
+    "author": "Don Miguel Ruiz",
+    "categories": [
+      "Self Improvement",
+      "Philosophy",
+      "Relationships"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "beliefs",
+      "words",
+      "assumptions",
+      "freedom",
+      "self-judgment",
+      "peace"
+    ],
+    "chapterCount": 7,
+    "estimatedMinutes": 18,
+    "icon": "🕯️",
+    "coverImage": "/book-covers/the-four-agreements.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Don Miguel Ruiz's four promises to yourself: be careful and honest with your words, take nothing personally, ask instead of assuming, and do your best, whatever that is today."
+  },
+  {
     "id": "the-gift-of-fear",
     "title": "The Gift of Fear",
     "author": "Gavin de Becker",
@@ -3155,6 +3801,31 @@
     "synopsis": "A modern reading of anticipatory-wanting, pathological-wanting, control-dopamine, salience-without-sufficient-filtering, and political-temperament with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "the-mountain-is-you",
+    "title": "The Mountain Is You",
+    "author": "Brianna Wiest",
+    "categories": [
+      "Self Improvement",
+      "Psychology",
+      "Mental Toughness"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "self-sabotage",
+      "emotions",
+      "growth",
+      "healing",
+      "change",
+      "habits"
+    ],
+    "chapterCount": 7,
+    "estimatedMinutes": 18,
+    "icon": "🧭",
+    "coverImage": "/book-covers/the-mountain-is-you.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Brianna Wiest's book on self-sabotage: see what need your worst habits are quietly meeting, listen to the feelings you avoid, and build small daily changes into a different life."
+  },
+  {
     "id": "the-now-habit",
     "title": "The Now Habit: A Strategic Program for Overcoming Procrastination and Enjoying Guilt-Free Play",
     "author": "Neil A. Fiore",
@@ -3386,6 +4057,55 @@
     "synopsis": "A modern reading of defining-moments, moment-spotting, peaks, script-breaking, and truth-encounter with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "the-power-of-now",
+    "title": "The Power of Now",
+    "author": "Eckhart Tolle",
+    "categories": [
+      "Self Improvement",
+      "Philosophy"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "presence",
+      "mindfulness",
+      "thought",
+      "acceptance",
+      "stillness",
+      "peace"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 27,
+    "icon": "🏛️",
+    "coverImage": "/book-covers/the-power-of-now.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Eckhart Tolle's guide to the present moment: notice the voice in your head without believing all of it, feel old pain without feeding it, and give your full attention to what is here."
+  },
+  {
+    "id": "the-practice",
+    "title": "The Practice",
+    "author": "Seth Godin",
+    "categories": [
+      "Self Improvement",
+      "Innovation",
+      "Career"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "creativity",
+      "craft",
+      "shipping",
+      "courage",
+      "consistency",
+      "generosity"
+    ],
+    "chapterCount": 8,
+    "estimatedMinutes": 18,
+    "icon": "💡",
+    "coverImage": "/book-covers/the-practice.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Seth Godin's case for shipping creative work: treat it as a regular practice, make it for particular people, let go of the outcome, and stop waiting to feel inspired or be picked."
+  },
+  {
     "id": "the-prince",
     "title": "The Prince",
     "author": "Niccolò Machiavelli",
@@ -3411,6 +4131,31 @@
     "coverImage": "/book-covers/the-prince.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of political founding, power, arms, fortune, reputation, and statecraft across Machiavelli's twenty-six chapters."
+  },
+  {
+    "id": "the-procrastination-equation",
+    "title": "The Procrastination Equation",
+    "author": "Piers Steel",
+    "categories": [
+      "Productivity",
+      "Psychology",
+      "Self Improvement"
+    ],
+    "category": "Productivity",
+    "tags": [
+      "procrastination",
+      "motivation",
+      "impulsiveness",
+      "goals",
+      "self-control",
+      "deadlines"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 25,
+    "icon": "📌",
+    "coverImage": "/book-covers/the-procrastination-equation.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Piers Steel's research on delay: we put things off when we expect to fail, find the task dull or give in to impulse, and each cause has its own practical fix you can try this week."
   },
   {
     "id": "the-psychology-of-money",
@@ -3488,6 +4233,56 @@
     "coverImage": "/book-covers/the-righteous-mind.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of morality, moral psychology, politics, religion, and intuition with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "the-road-less-traveled",
+    "title": "The Road Less Traveled",
+    "author": "M. Scott Peck",
+    "categories": [
+      "Psychology",
+      "Self Improvement",
+      "Relationships"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "discipline",
+      "love",
+      "growth",
+      "responsibility",
+      "honesty",
+      "grace"
+    ],
+    "chapterCount": 51,
+    "estimatedMinutes": 116,
+    "icon": "🧩",
+    "coverImage": "/book-covers/the-road-less-traveled.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of M. Scott Peck's book on growing up in spirit: accept that life is difficult, face problems with discipline and honesty, and treat love as work you choose for someone's growth, not a feeling."
+  },
+  {
+    "id": "the-seven-principles-for-making-marriage-work",
+    "title": "The Seven Principles for Making Marriage Work",
+    "author": "John Gottman, Nan Silver",
+    "categories": [
+      "Relationships",
+      "Communication",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "marriage",
+      "couples",
+      "conflict",
+      "friendship",
+      "communication",
+      "repair"
+    ],
+    "chapterCount": 12,
+    "estimatedMinutes": 31,
+    "icon": "🗣️",
+    "coverImage": "/book-covers/the-seven-principles-for-making-marriage-work.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of John Gottman and Nan Silver's research on couples: know each other's world, show fondness, answer small bids for attention, start hard talks gently and live well with problems that stay."
   },
   {
     "id": "the-slight-edge",
@@ -3846,6 +4641,31 @@
     "coverImage": "/book-covers/what-every-body-is-saying.webp",
     "difficulty": "Medium",
     "synopsis": "A practical guide to reading nonverbal behavior with more discipline: noticing comfort, discomfort, confidence, stress, and withdrawal without turning one cue into false certainty."
+  },
+  {
+    "id": "when",
+    "title": "When",
+    "author": "Daniel H. Pink",
+    "categories": [
+      "Productivity",
+      "Psychology",
+      "Decision Making"
+    ],
+    "category": "Productivity",
+    "tags": [
+      "timing",
+      "energy",
+      "breaks",
+      "beginnings",
+      "endings",
+      "schedules"
+    ],
+    "chapterCount": 7,
+    "estimatedMinutes": 16,
+    "icon": "🎯",
+    "coverImage": "/book-covers/when.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Daniel Pink's book on timing: find the peak, slump and recovery in your day, match your work to them, take proper breaks, and use beginnings, midpoints and endings to your advantage."
   },
   {
     "id": "willpower",
