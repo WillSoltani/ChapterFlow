@@ -24,6 +24,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "buy-back-your-time",
   "captivate",
   "decisive",
+  "do-hard-things",
   "effortless",
   "everything-is-fcked",
   "feel-good-productivity",

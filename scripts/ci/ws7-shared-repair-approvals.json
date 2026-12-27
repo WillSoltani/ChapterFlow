@@ -1423,6 +1423,21 @@
         "book-packages/feel-good-productivity.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for feel-good-productivity"
       ]
+    },
+    {
+      "recordId": "cf7eca327e32a3e41382947d86738b8570bdbcee7b09fe28cb5106020bf91876",
+      "changeId": "v26-site-do-hard-things-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "e3d8640d89d438b46f705f117732e3c26d72c15da1ec092667b3c508773e0717",
+      "repairedBlobSha256": "2f709c29e93f8de1fe14cf9850433f664c4bf4b9463ccf90ced8b51e701f7e1a",
+      "evidenceRefs": [
+        "book-packages/do-hard-things.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for do-hard-things"
+      ]
     }
   ]
 }

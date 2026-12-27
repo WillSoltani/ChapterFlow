@@ -173,6 +173,7 @@ import auto_four_thousand_weeks_Json from "@/book-packages/four-thousand-weeks.v
 import auto_buy_back_your_time_Json from "@/book-packages/buy-back-your-time.v21.json";
 import auto_tao_te_ching_Json from "@/book-packages/tao-te-ching.v21.json";
 import auto_feel_good_productivity_Json from "@/book-packages/feel-good-productivity.v21.json";
+import auto_do_hard_things_Json from "@/book-packages/do-hard-things.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1797,6 +1798,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Ali Abdaal's case that feeling good helps you do more: bring play, confidence and people into your work, clear what makes you stall, and keep going without burning out.",
     pages: 160,
   },
+  "do-hard-things": {
+    icon: "👁️",
+    coverImage: getBookCoverPath("do-hard-things"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Steve Magness's rethink of toughness: drop the front, listen to what your body tells you, respond with care instead of reacting, and find a meaning that carries you through discomfort.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2707,4 +2716,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_feel_good_productivity_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["feel-good-productivity"] = (tone) => normalizeAnyPackage(auto_feel_good_productivity_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "do-hard-things" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_do_hard_things_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["do-hard-things"] = (tone) => normalizeAnyPackage(auto_do_hard_things_Json, tone);
 }
