@@ -1159,6 +1159,21 @@
         "book-packages/supercommunicators.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for supercommunicators"
       ]
+    },
+    {
+      "recordId": "78c91b69651c61042ec5c031a558b7fa03aa3f52e2eb2911df374ba59b93da1e",
+      "changeId": "v26-site-thanks-for-the-feedback-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "7b94de1b50e1b2b365af2d788d519a63eef5eac8ddd987f6b8f0b4cd1213d50c",
+      "repairedBlobSha256": "d55c9683fb00ce0e940dd2a90317cff9c3a2d680a82340b40a36aee5f3bd5eb4",
+      "evidenceRefs": [
+        "book-packages/thanks-for-the-feedback.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for thanks-for-the-feedback"
+      ]
     }
   ]
 }
