@@ -1363,6 +1363,21 @@
         "book-packages/12-rules-for-life.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for 12-rules-for-life"
       ]
+    },
+    {
+      "recordId": "4289f118157a4a59d583ccda8a95d1a799a9d3dcd436cf8485ad1a50759eacc7",
+      "changeId": "v26-site-four-thousand-weeks-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "f01c69e65d035911a03b53d94b19de2088c09829d1498c04288f548a19359db3",
+      "repairedBlobSha256": "d2c0dbf40246fb16dadb1aee5634ff8a84e9ac4637f10e251b881f81e52df5b5",
+      "evidenceRefs": [
+        "book-packages/four-thousand-weeks.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for four-thousand-weeks"
+      ]
     }
   ]
 }
