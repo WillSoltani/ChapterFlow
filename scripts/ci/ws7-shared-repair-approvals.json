@@ -1213,6 +1213,21 @@
         "book-packages/adult-children-of-emotionally-immature-parents.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for adult-children-of-emotionally-immature-parents"
       ]
+    },
+    {
+      "recordId": "e5292cb9c3639b24aa920f75ae6002ab633d8d4a24373ecd1860c82721285d8b",
+      "changeId": "v26-site-attached-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "0e882a586536cc8c14d01440bb4cede15054ca5761423f62136edc097b559714",
+      "repairedBlobSha256": "2747486cceb1358d53b978debfbdd2be21473c3d3547112fec304d75afe481e6",
+      "evidenceRefs": [
+        "book-packages/attached.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for attached"
+      ]
     }
   ]
 }
