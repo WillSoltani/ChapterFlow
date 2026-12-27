@@ -1,0 +1,109 @@
+{
+  "bookId": "the-making-of-a-manager",
+  "title": "The Making of a Manager",
+  "author": "Julie Zhuo",
+  "bookType": "how-to",
+  "categories": [
+    "Management",
+    "Leadership",
+    "Career"
+  ],
+  "tags": [
+    "management",
+    "feedback",
+    "meetings",
+    "hiring",
+    "teams",
+    "new managers"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "What Is Management?"
+    },
+    {
+      "number": 2,
+      "title": "Your First Three Months"
+    },
+    {
+      "number": 3,
+      "title": "Leading a Small Team"
+    },
+    {
+      "number": 4,
+      "title": "The Art of Feedback"
+    },
+    {
+      "number": 5,
+      "title": "Managing Yourself"
+    },
+    {
+      "number": 6,
+      "title": "Amazing Meetings"
+    },
+    {
+      "number": 7,
+      "title": "Hiring Well"
+    },
+    {
+      "number": 8,
+      "title": "Making Things Happen"
+    },
+    {
+      "number": 9,
+      "title": "Leading a Growing Team"
+    },
+    {
+      "number": 10,
+      "title": "Nurturing Culture"
+    }
+  ],
+  "briefPath": "../briefs/the-making-of-a-manager.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/the-making-of-a-manager",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

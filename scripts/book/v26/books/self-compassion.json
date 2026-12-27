@@ -1,0 +1,120 @@
+{
+  "bookId": "self-compassion",
+  "title": "Self-Compassion",
+  "author": "Kristin Neff",
+  "bookType": "how-to",
+  "categories": [
+    "Psychology",
+    "Self Improvement"
+  ],
+  "tags": [
+    "self-compassion",
+    "kindness",
+    "self-criticism",
+    "mindfulness",
+    "self-esteem",
+    "parenting"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Discovering Self-Compassion"
+    },
+    {
+      "number": 2,
+      "title": "Ending the Madness"
+    },
+    {
+      "number": 3,
+      "title": "Being Kind to Ourselves"
+    },
+    {
+      "number": 4,
+      "title": "We're All in This Together"
+    },
+    {
+      "number": 5,
+      "title": "Being Mindful of What Is"
+    },
+    {
+      "number": 6,
+      "title": "Emotional Resilience"
+    },
+    {
+      "number": 7,
+      "title": "Opting Out of the Self-Esteem Game"
+    },
+    {
+      "number": 8,
+      "title": "Motivation and Personal Growth"
+    },
+    {
+      "number": 9,
+      "title": "Compassion for Others"
+    },
+    {
+      "number": 10,
+      "title": "Self-Compassionate Parenting"
+    },
+    {
+      "number": 11,
+      "title": "Love and Sex"
+    },
+    {
+      "number": 12,
+      "title": "The Butterfly Emerges"
+    },
+    {
+      "number": 13,
+      "title": "Self-Appreciation"
+    }
+  ],
+  "briefPath": "../briefs/self-compassion.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/self-compassion",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

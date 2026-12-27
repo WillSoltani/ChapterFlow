@@ -1,0 +1,121 @@
+{
+  "bookId": "poor-charlies-almanack",
+  "title": "Poor Charlie's Almanack",
+  "author": "Charles T. Munger, Peter D. Kaufman",
+  "bookType": "argument",
+  "categories": [
+    "Decision Making",
+    "Investing",
+    "Business"
+  ],
+  "tags": [
+    "mental models",
+    "investing",
+    "judgment",
+    "patience",
+    "incentives",
+    "learning"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "A Portrait of Charles T. Munger"
+    },
+    {
+      "number": 2,
+      "title": "The Munger Approach to Life, Learning, and Decision-Making"
+    },
+    {
+      "number": 3,
+      "title": "Harvard School Commencement Speech"
+    },
+    {
+      "number": 4,
+      "title": "A Lesson on Elementary, Worldly Wisdom"
+    },
+    {
+      "number": 5,
+      "title": "A Lesson on Elementary, Worldly Wisdom, Revisited"
+    },
+    {
+      "number": 6,
+      "title": "Practical Thought about Practical Thought?"
+    },
+    {
+      "number": 7,
+      "title": "Harvard Law School 50th Reunion Address"
+    },
+    {
+      "number": 8,
+      "title": "Investment Practices of Leading Charitable Foundations"
+    },
+    {
+      "number": 9,
+      "title": "Philanthropy Roundtable"
+    },
+    {
+      "number": 10,
+      "title": "The Great Financial Scandal of 2003"
+    },
+    {
+      "number": 11,
+      "title": "Academic Economics"
+    },
+    {
+      "number": 12,
+      "title": "USC Gould School of Law Commencement Address"
+    },
+    {
+      "number": 13,
+      "title": "The Psychology of Human Misjudgment"
+    }
+  ],
+  "briefPath": "../briefs/poor-charlies-almanack.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/poor-charlies-almanack",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

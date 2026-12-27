@@ -1,0 +1,128 @@
+{
+  "bookId": "the-scout-mindset",
+  "title": "The Scout Mindset",
+  "author": "Julia Galef",
+  "bookType": "how-to",
+  "categories": [
+    "Decision Making",
+    "Psychology"
+  ],
+  "tags": [
+    "clear thinking",
+    "bias",
+    "honesty",
+    "beliefs",
+    "judgment",
+    "self-deception"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Two Types of Thinking"
+    },
+    {
+      "number": 2,
+      "title": "What the Soldier Is Protecting"
+    },
+    {
+      "number": 3,
+      "title": "Why Truth Is More Valuable Than We Realize"
+    },
+    {
+      "number": 4,
+      "title": "Signs of a Scout"
+    },
+    {
+      "number": 5,
+      "title": "Noticing Bias"
+    },
+    {
+      "number": 6,
+      "title": "How Sure Are You?"
+    },
+    {
+      "number": 7,
+      "title": "Coping with Reality"
+    },
+    {
+      "number": 8,
+      "title": "Motivation Without Self-Deception"
+    },
+    {
+      "number": 9,
+      "title": "Influence Without Overconfidence"
+    },
+    {
+      "number": 10,
+      "title": "How to Be Wrong"
+    },
+    {
+      "number": 11,
+      "title": "Lean In to Confusion"
+    },
+    {
+      "number": 12,
+      "title": "Escape Your Echo Chamber"
+    },
+    {
+      "number": 13,
+      "title": "How Beliefs Become Identities"
+    },
+    {
+      "number": 14,
+      "title": "Hold Your Identity Lightly"
+    },
+    {
+      "number": 15,
+      "title": "A Scout Identity"
+    }
+  ],
+  "briefPath": "../briefs/the-scout-mindset.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 80,
+  "runDir": "~/cf-wt/v26-plan/runs/the-scout-mindset",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

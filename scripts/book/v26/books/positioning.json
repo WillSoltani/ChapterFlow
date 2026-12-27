@@ -1,0 +1,169 @@
+{
+  "bookId": "positioning",
+  "title": "Positioning",
+  "author": "Al Ries, Jack Trout",
+  "bookType": "how-to",
+  "categories": [
+    "Business",
+    "Strategy",
+    "Communication"
+  ],
+  "tags": [
+    "marketing",
+    "brands",
+    "advertising",
+    "names",
+    "competition",
+    "attention"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "What Positioning Is All About"
+    },
+    {
+      "number": 2,
+      "title": "The Assault on the Mind"
+    },
+    {
+      "number": 3,
+      "title": "Getting Into the Mind"
+    },
+    {
+      "number": 4,
+      "title": "Those Little Ladders in Your Head"
+    },
+    {
+      "number": 5,
+      "title": "You Can't Get There from Here"
+    },
+    {
+      "number": 6,
+      "title": "Positioning of a Leader"
+    },
+    {
+      "number": 7,
+      "title": "Positioning of a Follower"
+    },
+    {
+      "number": 8,
+      "title": "Repositioning the Competition"
+    },
+    {
+      "number": 9,
+      "title": "The Power of the Name"
+    },
+    {
+      "number": 10,
+      "title": "The No-Name Trap"
+    },
+    {
+      "number": 11,
+      "title": "The Free-Ride Trap"
+    },
+    {
+      "number": 12,
+      "title": "The Line-Extension Trap"
+    },
+    {
+      "number": 13,
+      "title": "When Line Extension Can Work"
+    },
+    {
+      "number": 14,
+      "title": "Positioning a Company: Xerox"
+    },
+    {
+      "number": 15,
+      "title": "Positioning a Country: Belgium"
+    },
+    {
+      "number": 16,
+      "title": "Positioning an Island: Jamaica"
+    },
+    {
+      "number": 17,
+      "title": "Positioning a Product: Milk Duds"
+    },
+    {
+      "number": 18,
+      "title": "Positioning a Service: Mailgram"
+    },
+    {
+      "number": 19,
+      "title": "Positioning a Long Island Bank"
+    },
+    {
+      "number": 20,
+      "title": "Positioning a New Jersey Bank"
+    },
+    {
+      "number": 21,
+      "title": "Positioning a Ski Resort: Stowe"
+    },
+    {
+      "number": 22,
+      "title": "Positioning the Catholic Church"
+    },
+    {
+      "number": 23,
+      "title": "Positioning Yourself and Your Career"
+    },
+    {
+      "number": 24,
+      "title": "Positioning Your Business"
+    },
+    {
+      "number": 25,
+      "title": "Playing the Positioning Game"
+    }
+  ],
+  "briefPath": "../briefs/positioning.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 130,
+  "runDir": "~/cf-wt/v26-plan/runs/positioning",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

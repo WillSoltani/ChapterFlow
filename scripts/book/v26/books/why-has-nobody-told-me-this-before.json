@@ -1,0 +1,212 @@
+{
+  "bookId": "why-has-nobody-told-me-this-before",
+  "title": "Why Has Nobody Told Me This Before?",
+  "author": "Julie Smith",
+  "bookType": "how-to",
+  "categories": [
+    "Psychology",
+    "Self Improvement"
+  ],
+  "tags": [
+    "low mood",
+    "anxiety",
+    "motivation",
+    "grief",
+    "self-doubt",
+    "coping skills"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Understanding low mood"
+    },
+    {
+      "number": 2,
+      "title": "Mood pitfalls to watch out for"
+    },
+    {
+      "number": 3,
+      "title": "Things that help"
+    },
+    {
+      "number": 4,
+      "title": "How to turn bad days into better days"
+    },
+    {
+      "number": 5,
+      "title": "How to get the basics right"
+    },
+    {
+      "number": 6,
+      "title": "Understanding motivation"
+    },
+    {
+      "number": 7,
+      "title": "How to nurture that motivation feeling"
+    },
+    {
+      "number": 8,
+      "title": "How do you make yourself do something when you don't feel like it?"
+    },
+    {
+      "number": 9,
+      "title": "Big life changes. Where do I start?"
+    },
+    {
+      "number": 10,
+      "title": "Make it all go away!"
+    },
+    {
+      "number": 11,
+      "title": "What to do with emotions"
+    },
+    {
+      "number": 12,
+      "title": "How to harness the power of your words"
+    },
+    {
+      "number": 13,
+      "title": "How to support someone"
+    },
+    {
+      "number": 14,
+      "title": "Understanding grief"
+    },
+    {
+      "number": 15,
+      "title": "The stages of grief"
+    },
+    {
+      "number": 16,
+      "title": "The tasks of mourning"
+    },
+    {
+      "number": 17,
+      "title": "The pillars of strength"
+    },
+    {
+      "number": 18,
+      "title": "Dealing with criticism and disapproval"
+    },
+    {
+      "number": 19,
+      "title": "The key to building confidence"
+    },
+    {
+      "number": 20,
+      "title": "You are not your mistakes"
+    },
+    {
+      "number": 21,
+      "title": "Being enough"
+    },
+    {
+      "number": 22,
+      "title": "Make anxiety disappear!"
+    },
+    {
+      "number": 23,
+      "title": "Things we do that make anxiety worse"
+    },
+    {
+      "number": 24,
+      "title": "How to calm anxiety right now"
+    },
+    {
+      "number": 25,
+      "title": "What to do with anxious thoughts"
+    },
+    {
+      "number": 26,
+      "title": "Fear of the inevitable"
+    },
+    {
+      "number": 27,
+      "title": "Is stress different from anxiety?"
+    },
+    {
+      "number": 28,
+      "title": "Why reducing stress is not the only answer"
+    },
+    {
+      "number": 29,
+      "title": "When good stress goes bad"
+    },
+    {
+      "number": 30,
+      "title": "Making stress work for you"
+    },
+    {
+      "number": 31,
+      "title": "Coping when it counts"
+    },
+    {
+      "number": 32,
+      "title": "The problem with 'I just want to be happy'"
+    },
+    {
+      "number": 33,
+      "title": "Working out what matters"
+    },
+    {
+      "number": 34,
+      "title": "How to create a life with meaning"
+    },
+    {
+      "number": 35,
+      "title": "Relationships"
+    },
+    {
+      "number": 36,
+      "title": "When to seek help"
+    }
+  ],
+  "briefPath": "../briefs/why-has-nobody-told-me-this-before.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 180,
+  "runDir": "~/cf-wt/v26-plan/runs/why-has-nobody-told-me-this-before",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

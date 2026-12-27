@@ -1,0 +1,109 @@
+{
+  "bookId": "how-to-lie-with-statistics",
+  "title": "How to Lie with Statistics",
+  "author": "Darrell Huff",
+  "bookType": "how-to",
+  "categories": [
+    "Decision Making",
+    "Learning",
+    "Classics"
+  ],
+  "tags": [
+    "statistics",
+    "graphs",
+    "averages",
+    "skepticism",
+    "news",
+    "numbers"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Sample with the Built-in Bias"
+    },
+    {
+      "number": 2,
+      "title": "The Well-Chosen Average"
+    },
+    {
+      "number": 3,
+      "title": "The Little Figures That Are Not There"
+    },
+    {
+      "number": 4,
+      "title": "Much Ado about Practically Nothing"
+    },
+    {
+      "number": 5,
+      "title": "The Gee-Whiz Graph"
+    },
+    {
+      "number": 6,
+      "title": "The One-Dimensional Picture"
+    },
+    {
+      "number": 7,
+      "title": "The Semiattached Figure"
+    },
+    {
+      "number": 8,
+      "title": "Post Hoc Rides Again"
+    },
+    {
+      "number": 9,
+      "title": "How to Statisticulate"
+    },
+    {
+      "number": 10,
+      "title": "How to Talk Back to a Statistic"
+    }
+  ],
+  "briefPath": "../briefs/how-to-lie-with-statistics.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/how-to-lie-with-statistics",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "bookId": "think-again",
+  "title": "Think Again",
+  "author": "Adam Grant",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Decision Making",
+    "Learning"
+  ],
+  "tags": [
+    "rethinking",
+    "open mind",
+    "humility",
+    "persuasion",
+    "learning",
+    "debate"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "A Preacher, a Prosecutor, a Politician, and a Scientist Walk into Your Mind"
+    },
+    {
+      "number": 2,
+      "title": "The Armchair Quarterback and the Impostor: Finding the Sweet Spot of Confidence"
+    },
+    {
+      "number": 3,
+      "title": "The Joy of Being Wrong: The Thrill of Not Believing Everything You Think"
+    },
+    {
+      "number": 4,
+      "title": "The Good Fight Club: The Psychology of Constructive Conflict"
+    },
+    {
+      "number": 5,
+      "title": "Dances with Foes: How to Win Debates and Influence People"
+    },
+    {
+      "number": 6,
+      "title": "Bad Blood on the Diamond: Diminishing Prejudice by Destabilizing Stereotypes"
+    },
+    {
+      "number": 7,
+      "title": "Vaccine Whisperers and Mild-Mannered Interrogators: How the Right Kind of Listening Motivates People to Change"
+    },
+    {
+      "number": 8,
+      "title": "Charged Conversations: Depolarizing Our Divided Discussions"
+    },
+    {
+      "number": 9,
+      "title": "Rewriting the Textbook: Teaching Students to Question Knowledge"
+    },
+    {
+      "number": 10,
+      "title": "That's Not the Way We've Always Done It: Building Cultures of Learning at Work"
+    },
+    {
+      "number": 11,
+      "title": "Escaping Tunnel Vision: Reconsidering Our Best-Laid Career and Life Plans"
+    }
+  ],
+  "briefPath": "../briefs/think-again.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/think-again",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

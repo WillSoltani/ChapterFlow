@@ -1,0 +1,129 @@
+{
+  "bookId": "learned-optimism",
+  "title": "Learned Optimism",
+  "author": "Martin E. P. Seligman",
+  "bookType": "how-to",
+  "categories": [
+    "Psychology",
+    "Self Improvement",
+    "Mental Toughness"
+  ],
+  "tags": [
+    "optimism",
+    "resilience",
+    "helplessness",
+    "depression",
+    "explanatory style",
+    "children"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Two Ways of Looking at Life"
+    },
+    {
+      "number": 2,
+      "title": "Learning to Be Helpless"
+    },
+    {
+      "number": 3,
+      "title": "Explaining Misfortune"
+    },
+    {
+      "number": 4,
+      "title": "Ultimate Pessimism"
+    },
+    {
+      "number": 5,
+      "title": "How You Think, How You Feel"
+    },
+    {
+      "number": 6,
+      "title": "Success at Work"
+    },
+    {
+      "number": 7,
+      "title": "Children and Parents: The Origins of Optimism"
+    },
+    {
+      "number": 8,
+      "title": "School"
+    },
+    {
+      "number": 9,
+      "title": "Sports"
+    },
+    {
+      "number": 10,
+      "title": "Health"
+    },
+    {
+      "number": 11,
+      "title": "Politics, Religion, and Culture: A New Psychohistory"
+    },
+    {
+      "number": 12,
+      "title": "The Optimistic Life"
+    },
+    {
+      "number": 13,
+      "title": "Helping Your Child Escape Pessimism"
+    },
+    {
+      "number": 14,
+      "title": "The Optimistic Organization"
+    },
+    {
+      "number": 15,
+      "title": "Flexible Optimism"
+    }
+  ],
+  "briefPath": "../briefs/learned-optimism.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 80,
+  "runDir": "~/cf-wt/v26-plan/runs/learned-optimism",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

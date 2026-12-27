@@ -1,0 +1,161 @@
+{
+  "bookId": "this-is-marketing",
+  "title": "This Is Marketing",
+  "author": "Seth Godin",
+  "bookType": "argument",
+  "categories": [
+    "Business",
+    "Communication",
+    "Entrepreneurship"
+  ],
+  "tags": [
+    "marketing",
+    "empathy",
+    "audience",
+    "trust",
+    "change",
+    "stories"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Not Mass, Not Spam, Not Shameful"
+    },
+    {
+      "number": 2,
+      "title": "The Marketer Learns to See"
+    },
+    {
+      "number": 3,
+      "title": "Marketing Changes People Through Stories, Connections, and Experience"
+    },
+    {
+      "number": 4,
+      "title": "The Smallest Viable Market"
+    },
+    {
+      "number": 5,
+      "title": "In Search of \"Better\""
+    },
+    {
+      "number": 6,
+      "title": "Beyond Commodities"
+    },
+    {
+      "number": 7,
+      "title": "The Canvas of Dreams and Desires"
+    },
+    {
+      "number": 8,
+      "title": "More of the Who: Seeking the Smallest Viable Market"
+    },
+    {
+      "number": 9,
+      "title": "People Like Us Do Things Like This"
+    },
+    {
+      "number": 10,
+      "title": "Trust and Tension Create Forward Motion"
+    },
+    {
+      "number": 11,
+      "title": "Status, Dominance, and Affiliation"
+    },
+    {
+      "number": 12,
+      "title": "A Better Business Plan"
+    },
+    {
+      "number": 13,
+      "title": "Semiotics, Symbols, and Vernacular"
+    },
+    {
+      "number": 14,
+      "title": "Treat Different People Differently"
+    },
+    {
+      "number": 15,
+      "title": "Reaching the Right People"
+    },
+    {
+      "number": 16,
+      "title": "Price Is a Story"
+    },
+    {
+      "number": 17,
+      "title": "Permission and Remarkability in a Virtuous Cycle"
+    },
+    {
+      "number": 18,
+      "title": "Trust Is as Scarce as Attention"
+    },
+    {
+      "number": 19,
+      "title": "The Funnel"
+    },
+    {
+      "number": 20,
+      "title": "Organizing and Leading a Tribe"
+    },
+    {
+      "number": 21,
+      "title": "Some Case Studies Using the Method"
+    },
+    {
+      "number": 22,
+      "title": "Marketing Works, and Now It's Your Turn"
+    },
+    {
+      "number": 23,
+      "title": "Marketing to the Most Important Person"
+    }
+  ],
+  "briefPath": "../briefs/this-is-marketing.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 120,
+  "runDir": "~/cf-wt/v26-plan/runs/this-is-marketing",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

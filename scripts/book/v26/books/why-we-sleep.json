@@ -1,0 +1,133 @@
+{
+  "bookId": "why-we-sleep",
+  "title": "Why We Sleep",
+  "author": "Matthew Walker",
+  "bookType": "argument",
+  "categories": [
+    "Self Improvement",
+    "Psychology",
+    "Productivity"
+  ],
+  "tags": [
+    "sleep",
+    "health",
+    "memory",
+    "dreams",
+    "brain",
+    "energy"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "To Sleep..."
+    },
+    {
+      "number": 2,
+      "title": "Caffeine, Jet Lag, and Melatonin: Losing and Gaining Control of Your Sleep Rhythm"
+    },
+    {
+      "number": 3,
+      "title": "Defining and Generating Sleep: Time Dilation and What We Learned from a Baby in 1952"
+    },
+    {
+      "number": 4,
+      "title": "Ape Beds, Dinosaurs, and Napping with Half a Brain: Who Sleeps, How Do We Sleep, and How Much?"
+    },
+    {
+      "number": 5,
+      "title": "Changes in Sleep Across the Life Span"
+    },
+    {
+      "number": 6,
+      "title": "Your Mother and Shakespeare Knew: The Benefits of Sleep for the Brain"
+    },
+    {
+      "number": 7,
+      "title": "Too Extreme for the Guinness Book of World Records: Sleep Deprivation and the Brain"
+    },
+    {
+      "number": 8,
+      "title": "Cancer, Heart Attacks, and a Shorter Life: Sleep Deprivation and the Body"
+    },
+    {
+      "number": 9,
+      "title": "Routinely Psychotic: REM-Sleep Dreaming"
+    },
+    {
+      "number": 10,
+      "title": "Dreaming as Overnight Therapy"
+    },
+    {
+      "number": 11,
+      "title": "Dream Creativity and Dream Control"
+    },
+    {
+      "number": 12,
+      "title": "Things That Go Bump in the Night: Sleep Disorders and Death Caused by No Sleep"
+    },
+    {
+      "number": 13,
+      "title": "iPads, Factory Whistles, and Nightcaps: What's Stopping You from Sleeping?"
+    },
+    {
+      "number": 14,
+      "title": "Hurting and Helping Your Sleep: Pills vs. Therapy"
+    },
+    {
+      "number": 15,
+      "title": "Sleep and Society: What Medicine and Education Are Doing Wrong; What Google and NASA Are Doing Right"
+    },
+    {
+      "number": 16,
+      "title": "A New Vision for Sleep in the Twenty-First Century"
+    }
+  ],
+  "briefPath": "../briefs/why-we-sleep.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 90,
+  "runDir": "~/cf-wt/v26-plan/runs/why-we-sleep",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

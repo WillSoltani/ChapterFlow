@@ -1,0 +1,120 @@
+{
+  "bookId": "exercised",
+  "title": "Exercised",
+  "author": "Daniel E. Lieberman",
+  "bookType": "argument",
+  "categories": [
+    "Self Improvement",
+    "Learning"
+  ],
+  "tags": [
+    "exercise",
+    "evolution",
+    "health",
+    "strength",
+    "aging",
+    "motivation"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Are We Born to Rest or Run?"
+    },
+    {
+      "number": 2,
+      "title": "Inactivity: The Importance of Being Lazy"
+    },
+    {
+      "number": 3,
+      "title": "Sitting: Is It the New Smoking?"
+    },
+    {
+      "number": 4,
+      "title": "Sleep: Why Stress Thwarts Rest"
+    },
+    {
+      "number": 5,
+      "title": "Speed: Neither Tortoise nor Hare"
+    },
+    {
+      "number": 6,
+      "title": "Strength: From Brawny to Scrawny"
+    },
+    {
+      "number": 7,
+      "title": "Fighting and Sports: From Fangs to Football"
+    },
+    {
+      "number": 8,
+      "title": "Walking: All in a Day's Walk"
+    },
+    {
+      "number": 9,
+      "title": "Running and Dancing: Jumping from One Leg to the Other"
+    },
+    {
+      "number": 10,
+      "title": "Endurance and Aging: The Active Grandparent and Costly Repair Hypotheses"
+    },
+    {
+      "number": 11,
+      "title": "To Move or Not to Move: How to Make Exercise Happen"
+    },
+    {
+      "number": 12,
+      "title": "How Much and What Type?"
+    },
+    {
+      "number": 13,
+      "title": "Exercise and Disease"
+    }
+  ],
+  "briefPath": "../briefs/exercised.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/exercised",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

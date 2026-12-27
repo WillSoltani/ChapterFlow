@@ -1,0 +1,185 @@
+{
+  "bookId": "principles",
+  "title": "Principles",
+  "author": "Ray Dalio",
+  "bookType": "how-to",
+  "categories": [
+    "Management",
+    "Decision Making",
+    "Leadership"
+  ],
+  "tags": [
+    "principles",
+    "decisions",
+    "work",
+    "truth",
+    "mistakes",
+    "culture"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "My Call to Adventure: 1949-1967"
+    },
+    {
+      "number": 2,
+      "title": "Crossing the Threshold: 1967-1979"
+    },
+    {
+      "number": 3,
+      "title": "My Abyss: 1979-1982"
+    },
+    {
+      "number": 4,
+      "title": "My Road of Trials: 1983-1994"
+    },
+    {
+      "number": 5,
+      "title": "The Ultimate Boon: 1995-2010"
+    },
+    {
+      "number": 6,
+      "title": "Returning the Boon: 2011-2015"
+    },
+    {
+      "number": 7,
+      "title": "My Last Year and My Greatest Challenge: 2016-2017"
+    },
+    {
+      "number": 8,
+      "title": "Looking Back from a Higher Level"
+    },
+    {
+      "number": 9,
+      "title": "Embrace Reality and Deal with It"
+    },
+    {
+      "number": 10,
+      "title": "Use the 5-Step Process to Get What You Want Out of Life"
+    },
+    {
+      "number": 11,
+      "title": "Be Radically Open-Minded"
+    },
+    {
+      "number": 12,
+      "title": "Understand That People Are Wired Very Differently"
+    },
+    {
+      "number": 13,
+      "title": "Learn How to Make Decisions Effectively"
+    },
+    {
+      "number": 14,
+      "title": "Trust in Radical Truth and Radical Transparency"
+    },
+    {
+      "number": 15,
+      "title": "Cultivate Meaningful Work and Meaningful Relationships"
+    },
+    {
+      "number": 16,
+      "title": "Create a Culture in Which It Is Okay to Make Mistakes and Unacceptable Not to Learn from Them"
+    },
+    {
+      "number": 17,
+      "title": "Get and Stay in Sync"
+    },
+    {
+      "number": 18,
+      "title": "Believability Weight Your Decision Making"
+    },
+    {
+      "number": 19,
+      "title": "Recognize How to Get Beyond Disagreements"
+    },
+    {
+      "number": 20,
+      "title": "Remember That the WHO Is More Important than the WHAT"
+    },
+    {
+      "number": 21,
+      "title": "Hire Right, Because the Penalties for Hiring Wrong Are Huge"
+    },
+    {
+      "number": 22,
+      "title": "Constantly Train, Test, Evaluate, and Sort People"
+    },
+    {
+      "number": 23,
+      "title": "Manage as Someone Operating a Machine to Achieve a Goal"
+    },
+    {
+      "number": 24,
+      "title": "Perceive and Don't Tolerate Problems"
+    },
+    {
+      "number": 25,
+      "title": "Diagnose Problems to Get at Their Root Causes"
+    },
+    {
+      "number": 26,
+      "title": "Design Improvements to Your Machine to Get Around Your Problems"
+    },
+    {
+      "number": 27,
+      "title": "Do What You Set Out to Do"
+    },
+    {
+      "number": 28,
+      "title": "Use Tools and Protocols to Shape How Work Is Done"
+    },
+    {
+      "number": 29,
+      "title": "And for Heaven's Sake, Don't Overlook Governance!"
+    }
+  ],
+  "briefPath": "../briefs/principles.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 150,
+  "runDir": "~/cf-wt/v26-plan/runs/principles",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

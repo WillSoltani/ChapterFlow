@@ -1,0 +1,148 @@
+{
+  "bookId": "the-body-keeps-the-score",
+  "title": "The Body Keeps the Score",
+  "author": "Bessel van der Kolk",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Self Improvement"
+  ],
+  "tags": [
+    "trauma",
+    "healing",
+    "brain",
+    "body",
+    "memory",
+    "safety"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Lessons from Vietnam Veterans"
+    },
+    {
+      "number": 2,
+      "title": "Revolutions in Understanding Mind and Brain"
+    },
+    {
+      "number": 3,
+      "title": "Looking into the Brain: The Neuroscience Revolution"
+    },
+    {
+      "number": 4,
+      "title": "Running for Your Life: The Anatomy of Survival"
+    },
+    {
+      "number": 5,
+      "title": "Body-Brain Connections"
+    },
+    {
+      "number": 6,
+      "title": "Losing Your Body, Losing Your Self"
+    },
+    {
+      "number": 7,
+      "title": "Getting on the Same Wavelength: Attachment and Attunement"
+    },
+    {
+      "number": 8,
+      "title": "Trapped in Relationships: The Cost of Abuse and Neglect"
+    },
+    {
+      "number": 9,
+      "title": "What's Love Got to Do with It?"
+    },
+    {
+      "number": 10,
+      "title": "Developmental Trauma: The Hidden Epidemic"
+    },
+    {
+      "number": 11,
+      "title": "Uncovering Secrets: The Problem of Traumatic Memory"
+    },
+    {
+      "number": 12,
+      "title": "The Unbearable Heaviness of Remembering"
+    },
+    {
+      "number": 13,
+      "title": "Healing from Trauma: Owning Your Self"
+    },
+    {
+      "number": 14,
+      "title": "Language: Miracle and Tyranny"
+    },
+    {
+      "number": 15,
+      "title": "Letting Go of the Past: EMDR"
+    },
+    {
+      "number": 16,
+      "title": "Learning to Inhabit Your Body: Yoga"
+    },
+    {
+      "number": 17,
+      "title": "Putting the Pieces Together: Self-Leadership"
+    },
+    {
+      "number": 18,
+      "title": "Filling in the Holes: Creating Structures"
+    },
+    {
+      "number": 19,
+      "title": "Applied Neuroscience: Rewiring the Fear-Driven Mind with Brain/Computer Interface Technology"
+    },
+    {
+      "number": 20,
+      "title": "Finding Your Voice: Communal Rhythms and Theater"
+    }
+  ],
+  "briefPath": "../briefs/the-body-keeps-the-score.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 110,
+  "runDir": "~/cf-wt/v26-plan/runs/the-body-keeps-the-score",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

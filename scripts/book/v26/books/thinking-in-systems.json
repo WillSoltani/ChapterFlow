@@ -1,0 +1,97 @@
+{
+  "bookId": "thinking-in-systems",
+  "title": "Thinking in Systems",
+  "author": "Donella H. Meadows",
+  "bookType": "argument",
+  "categories": [
+    "Decision Making",
+    "Strategy",
+    "Learning"
+  ],
+  "tags": [
+    "systems",
+    "feedback",
+    "problems",
+    "change",
+    "leverage",
+    "complexity"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Basics"
+    },
+    {
+      "number": 2,
+      "title": "A Brief Visit to the Systems Zoo"
+    },
+    {
+      "number": 3,
+      "title": "Why Systems Work So Well"
+    },
+    {
+      "number": 4,
+      "title": "Why Systems Surprise Us"
+    },
+    {
+      "number": 5,
+      "title": "System Traps... and Opportunities"
+    },
+    {
+      "number": 6,
+      "title": "Leverage Points: Places to Intervene in a System"
+    },
+    {
+      "number": 7,
+      "title": "Living in a World of Systems"
+    }
+  ],
+  "briefPath": "../briefs/thinking-in-systems.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/thinking-in-systems",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

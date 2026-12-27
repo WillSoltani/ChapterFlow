@@ -1,0 +1,152 @@
+{
+  "bookId": "the-comfort-crisis",
+  "title": "The Comfort Crisis",
+  "author": "Michael Easter",
+  "bookType": "argument",
+  "categories": [
+    "Mental Toughness",
+    "Self Improvement"
+  ],
+  "tags": [
+    "discomfort",
+    "nature",
+    "boredom",
+    "fitness",
+    "challenge",
+    "hunger"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "33 Days"
+    },
+    {
+      "number": 2,
+      "title": "35, 55, or 75"
+    },
+    {
+      "number": 3,
+      "title": "0.004 Percent"
+    },
+    {
+      "number": 4,
+      "title": "800 Faces"
+    },
+    {
+      "number": 5,
+      "title": "20 Yards"
+    },
+    {
+      "number": 6,
+      "title": "50/50"
+    },
+    {
+      "number": 7,
+      "title": "50. 70. Or 90."
+    },
+    {
+      "number": 8,
+      "title": "150 People"
+    },
+    {
+      "number": 9,
+      "title": "101 Miles"
+    },
+    {
+      "number": 10,
+      "title": "<70 Miles an Hour"
+    },
+    {
+      "number": 11,
+      "title": "11 Hours, 6 Minutes"
+    },
+    {
+      "number": 12,
+      "title": "20 Minutes, 5 Hours, 3 Days"
+    },
+    {
+      "number": 13,
+      "title": "12 Places"
+    },
+    {
+      "number": 14,
+      "title": "-4,000 Calories"
+    },
+    {
+      "number": 15,
+      "title": "12 to 16 Hours"
+    },
+    {
+      "number": 16,
+      "title": "3 Good Legs"
+    },
+    {
+      "number": 17,
+      "title": "12/31, 11:59:33 P.M."
+    },
+    {
+      "number": 18,
+      "title": "20 Minutes, 11 Seconds"
+    },
+    {
+      "number": 19,
+      "title": "100+ Pounds"
+    },
+    {
+      "number": 20,
+      "title": "≤50 Pounds"
+    },
+    {
+      "number": 21,
+      "title": "80 Percent"
+    }
+  ],
+  "briefPath": "../briefs/the-comfort-crisis.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 110,
+  "runDir": "~/cf-wt/v26-plan/runs/the-comfort-crisis",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

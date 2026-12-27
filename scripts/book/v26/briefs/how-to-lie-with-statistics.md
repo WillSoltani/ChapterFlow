@@ -1,0 +1,5 @@
+THE BOOK: How to Lie with Statistics by Darrell Huff (1954), a short how-to book that teaches self-defense by showing the tricks. Numbers, averages and charts can mislead without one false figure, and a few plain questions let anyone see through them.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one number, chart or claim they meet, with Huff's reason for it.
+- The evidence is the ads, news items, polls and charts of his time that he takes apart; say when a case is from the 1950s. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the trick in one everyday number.
+- There is no source text here, so no quotations: put the book's terms (the biased sample, the three averages (mean, median, mode), the missing figures, the gee-whiz graph, the one-dimensional picture, the semiattached figure, post hoc reasoning, statisticulation) in your own words and explain each in the sentence where it first appears.
+- Tell Huff's advice as he gives it. Add no limit of your own.

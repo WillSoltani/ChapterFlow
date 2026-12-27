@@ -1,0 +1,97 @@
+{
+  "bookId": "chatter",
+  "title": "Chatter",
+  "author": "Ethan Kross",
+  "bookType": "how-to",
+  "categories": [
+    "Psychology",
+    "Self Improvement",
+    "Mental Toughness"
+  ],
+  "tags": [
+    "inner voice",
+    "worry",
+    "distance",
+    "emotions",
+    "focus",
+    "calm"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Why We Talk to Ourselves"
+    },
+    {
+      "number": 2,
+      "title": "When Talking to Ourselves Backfires"
+    },
+    {
+      "number": 3,
+      "title": "Zooming Out"
+    },
+    {
+      "number": 4,
+      "title": "When I Become You"
+    },
+    {
+      "number": 5,
+      "title": "The Power and Peril of Other People"
+    },
+    {
+      "number": 6,
+      "title": "Outside In"
+    },
+    {
+      "number": 7,
+      "title": "Mind Magic"
+    }
+  ],
+  "briefPath": "../briefs/chatter.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/chatter",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

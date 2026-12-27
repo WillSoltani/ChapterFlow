@@ -1,0 +1,140 @@
+{
+  "bookId": "why-zebras-dont-get-ulcers",
+  "title": "Why Zebras Don't Get Ulcers",
+  "author": "Robert M. Sapolsky",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Self Improvement"
+  ],
+  "tags": [
+    "stress",
+    "health",
+    "hormones",
+    "body",
+    "aging",
+    "coping"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Why Don't Zebras Get Ulcers?"
+    },
+    {
+      "number": 2,
+      "title": "Glands, Gooseflesh, and Hormones"
+    },
+    {
+      "number": 3,
+      "title": "Stroke, Heart Attacks, and Voodoo Death"
+    },
+    {
+      "number": 4,
+      "title": "Stress, Metabolism, and Liquidating Your Assets"
+    },
+    {
+      "number": 5,
+      "title": "Ulcers, the Runs, and Hot Fudge Sundaes"
+    },
+    {
+      "number": 6,
+      "title": "Dwarfism and the Importance of Mothers"
+    },
+    {
+      "number": 7,
+      "title": "Sex and Reproduction"
+    },
+    {
+      "number": 8,
+      "title": "Immunity, Stress, and Disease"
+    },
+    {
+      "number": 9,
+      "title": "Stress and Pain"
+    },
+    {
+      "number": 10,
+      "title": "Stress and Memory"
+    },
+    {
+      "number": 11,
+      "title": "Stress and a Good Night's Sleep"
+    },
+    {
+      "number": 12,
+      "title": "Aging and Death"
+    },
+    {
+      "number": 13,
+      "title": "Why Is Psychological Stress Stressful?"
+    },
+    {
+      "number": 14,
+      "title": "Stress and Depression"
+    },
+    {
+      "number": 15,
+      "title": "Personality, Temperament, and Their Stress-Related Consequences"
+    },
+    {
+      "number": 16,
+      "title": "Junkies, Adrenaline Junkies, and Pleasure"
+    },
+    {
+      "number": 17,
+      "title": "The View from the Bottom"
+    },
+    {
+      "number": 18,
+      "title": "Managing Stress"
+    }
+  ],
+  "briefPath": "../briefs/why-zebras-dont-get-ulcers.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 100,
+  "runDir": "~/cf-wt/v26-plan/runs/why-zebras-dont-get-ulcers",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

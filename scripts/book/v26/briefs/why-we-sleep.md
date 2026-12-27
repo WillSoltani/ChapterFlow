@@ -1,0 +1,5 @@
+THE BOOK: Why We Sleep: Unlocking the Power of Sleep and Dreams by Matthew Walker (2017), an argument book from a sleep scientist. Sleep is not lost time but the thing that repairs memory, mood and body every night, and modern life cuts it short at a high price.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on how they protect, time or value their sleep, with Walker's reason for it.
+- The evidence is the experiments and cases he describes. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from his claim in one everyday night or morning.
+- There is no source text here, so no quotations: put the book's terms (circadian rhythm, sleep pressure and adenosine, NREM and REM sleep, sleep spindles, chronotypes, sleep debt, microsleeps, sleep hygiene) in your own words and explain each in the sentence where it first appears.
+- Tell Walker's argument as he gives it. Add no limit of your own.

@@ -1,0 +1,201 @@
+{
+  "bookId": "misbehaving",
+  "title": "Misbehaving",
+  "author": "Richard H. Thaler",
+  "bookType": "argument",
+  "categories": [
+    "Behavioral Economics",
+    "Decision Making",
+    "Psychology"
+  ],
+  "tags": [
+    "behavioral economics",
+    "money",
+    "bias",
+    "self-control",
+    "markets",
+    "fairness"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Supposedly Irrelevant Factors"
+    },
+    {
+      "number": 2,
+      "title": "The Endowment Effect"
+    },
+    {
+      "number": 3,
+      "title": "The List"
+    },
+    {
+      "number": 4,
+      "title": "Value Theory"
+    },
+    {
+      "number": 5,
+      "title": "California Dreamin'"
+    },
+    {
+      "number": 6,
+      "title": "The Gauntlet"
+    },
+    {
+      "number": 7,
+      "title": "Bargains and Rip-Offs"
+    },
+    {
+      "number": 8,
+      "title": "Sunk Costs"
+    },
+    {
+      "number": 9,
+      "title": "Buckets and Budgets"
+    },
+    {
+      "number": 10,
+      "title": "At the Poker Table"
+    },
+    {
+      "number": 11,
+      "title": "Willpower? No Problem"
+    },
+    {
+      "number": 12,
+      "title": "The Planner and the Doer"
+    },
+    {
+      "number": 13,
+      "title": "Misbehaving in the Real World"
+    },
+    {
+      "number": 14,
+      "title": "What Seems Fair?"
+    },
+    {
+      "number": 15,
+      "title": "Fairness Games"
+    },
+    {
+      "number": 16,
+      "title": "Mugs"
+    },
+    {
+      "number": 17,
+      "title": "The Debate Begins"
+    },
+    {
+      "number": 18,
+      "title": "Anomalies"
+    },
+    {
+      "number": 19,
+      "title": "Forming a Team"
+    },
+    {
+      "number": 20,
+      "title": "Narrow Framing on the Upper East Side"
+    },
+    {
+      "number": 21,
+      "title": "The Beauty Contest"
+    },
+    {
+      "number": 22,
+      "title": "Does the Stock Market Overreact?"
+    },
+    {
+      "number": 23,
+      "title": "The Reaction to Overreaction"
+    },
+    {
+      "number": 24,
+      "title": "The Price Is Not Right"
+    },
+    {
+      "number": 25,
+      "title": "The Battle of Closed-End Funds"
+    },
+    {
+      "number": 26,
+      "title": "Fruit Flies, Icebergs, and Negative Stock Prices"
+    },
+    {
+      "number": 27,
+      "title": "Law Schooling"
+    },
+    {
+      "number": 28,
+      "title": "The Offices"
+    },
+    {
+      "number": 29,
+      "title": "Football"
+    },
+    {
+      "number": 30,
+      "title": "Game Shows"
+    },
+    {
+      "number": 31,
+      "title": "Save More Tomorrow"
+    },
+    {
+      "number": 32,
+      "title": "Going Public"
+    },
+    {
+      "number": 33,
+      "title": "Nudging in the U.K."
+    }
+  ],
+  "briefPath": "../briefs/misbehaving.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 170,
+  "runDir": "~/cf-wt/v26-plan/runs/misbehaving",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

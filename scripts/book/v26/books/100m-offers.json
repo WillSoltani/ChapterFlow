@@ -1,0 +1,133 @@
+{
+  "bookId": "100m-offers",
+  "title": "$100M Offers",
+  "author": "Alex Hormozi",
+  "bookType": "how-to",
+  "categories": [
+    "Business",
+    "Entrepreneurship",
+    "Strategy"
+  ],
+  "tags": [
+    "offers",
+    "pricing",
+    "sales",
+    "value",
+    "guarantees",
+    "small business"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "How We Got Here"
+    },
+    {
+      "number": 2,
+      "title": "Grand Slam Offers"
+    },
+    {
+      "number": 3,
+      "title": "Pricing: The Commodity Problem"
+    },
+    {
+      "number": 4,
+      "title": "Pricing: Finding the Right Market, a Starving Crowd"
+    },
+    {
+      "number": 5,
+      "title": "Pricing: Charge What It's Worth"
+    },
+    {
+      "number": 6,
+      "title": "Value Offer: The Value Equation"
+    },
+    {
+      "number": 7,
+      "title": "Value Offer: The Thought Process"
+    },
+    {
+      "number": 8,
+      "title": "Value Offer: Creating Your Grand Slam Offer Part I: Problems & Solutions"
+    },
+    {
+      "number": 9,
+      "title": "Value Offer: Creating Your Grand Slam Offer Part II: Trim & Stack"
+    },
+    {
+      "number": 10,
+      "title": "Enhancing the Offer: Scarcity, Urgency, Bonuses, Guarantees, and Naming"
+    },
+    {
+      "number": 11,
+      "title": "Enhancing the Offer: Scarcity"
+    },
+    {
+      "number": 12,
+      "title": "Enhancing the Offer: Urgency"
+    },
+    {
+      "number": 13,
+      "title": "Enhancing the Offer: Bonuses"
+    },
+    {
+      "number": 14,
+      "title": "Enhancing the Offer: Guarantees"
+    },
+    {
+      "number": 15,
+      "title": "Enhancing the Offer: Naming"
+    },
+    {
+      "number": 16,
+      "title": "Your First $100,000"
+    }
+  ],
+  "briefPath": "../briefs/100m-offers.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 90,
+  "runDir": "~/cf-wt/v26-plan/runs/100m-offers",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

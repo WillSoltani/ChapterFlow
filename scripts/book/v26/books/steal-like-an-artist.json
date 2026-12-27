@@ -1,0 +1,109 @@
+{
+  "bookId": "steal-like-an-artist",
+  "title": "Steal Like an Artist",
+  "author": "Austin Kleon",
+  "bookType": "how-to",
+  "categories": [
+    "Learning",
+    "Self Improvement",
+    "Productivity"
+  ],
+  "tags": [
+    "creativity",
+    "art",
+    "influence",
+    "practice",
+    "side projects",
+    "sharing"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Steal Like an Artist"
+    },
+    {
+      "number": 2,
+      "title": "Don't Wait Until You Know Who You Are to Get Started"
+    },
+    {
+      "number": 3,
+      "title": "Write the Book You Want to Read"
+    },
+    {
+      "number": 4,
+      "title": "Use Your Hands"
+    },
+    {
+      "number": 5,
+      "title": "Side Projects and Hobbies Are Important"
+    },
+    {
+      "number": 6,
+      "title": "The Secret: Do Good Work and Share It with People"
+    },
+    {
+      "number": 7,
+      "title": "Geography Is No Longer Our Master"
+    },
+    {
+      "number": 8,
+      "title": "Be Nice (The World Is a Small Town)"
+    },
+    {
+      "number": 9,
+      "title": "Be Boring (It's the Only Way to Get Work Done)"
+    },
+    {
+      "number": 10,
+      "title": "Creativity Is Subtraction"
+    }
+  ],
+  "briefPath": "../briefs/steal-like-an-artist.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/steal-like-an-artist",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

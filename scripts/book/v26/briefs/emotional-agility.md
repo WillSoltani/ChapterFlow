@@ -1,0 +1,5 @@
+THE BOOK: Emotional Agility: Get Unstuck, Embrace Change, and Thrive in Work and Life by Susan David (2016), a how-to book from a psychologist. Feelings carry information but should not give the orders: face them, name them, step back, and act on what you value.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one feeling or story about themselves that has them stuck, with David's reason for it.
+- The evidence is the people she has coached, the studies she describes and moments from her own life. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the point in one everyday stuck moment.
+- There is no source text here, so no quotations: put the book's terms (hooks, bottling and brooding, showing up, stepping out, walking your why, moving on, tiny tweaks, the teeter-totter principle, emotional granularity) in your own words and explain each in the sentence where it first appears.
+- Tell David's advice as she gives it. Add no limit of your own.

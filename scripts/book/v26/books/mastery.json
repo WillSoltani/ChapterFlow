@@ -1,0 +1,93 @@
+{
+  "bookId": "mastery",
+  "title": "Mastery",
+  "author": "Robert Greene",
+  "bookType": "how-to",
+  "categories": [
+    "Learning",
+    "Self Improvement",
+    "Career"
+  ],
+  "tags": [
+    "mastery",
+    "apprenticeship",
+    "skill",
+    "mentors",
+    "creativity",
+    "calling"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Discover Your Calling: The Life's Task"
+    },
+    {
+      "number": 2,
+      "title": "Submit to Reality: The Ideal Apprenticeship"
+    },
+    {
+      "number": 3,
+      "title": "Absorb the Master's Power: The Mentor Dynamic"
+    },
+    {
+      "number": 4,
+      "title": "See People as They Are: Social Intelligence"
+    },
+    {
+      "number": 5,
+      "title": "Awaken the Dimensional Mind: The Creative-Active"
+    },
+    {
+      "number": 6,
+      "title": "Fuse the Intuitive with the Rational: Mastery"
+    }
+  ],
+  "briefPath": "../briefs/mastery.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 40,
+  "runDir": "~/cf-wt/v26-plan/runs/mastery",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

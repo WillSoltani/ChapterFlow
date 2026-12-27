@@ -1,0 +1,109 @@
+{
+  "bookId": "spark",
+  "title": "Spark",
+  "author": "John J. Ratey",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Learning",
+    "Self Improvement"
+  ],
+  "tags": [
+    "exercise",
+    "brain",
+    "learning",
+    "mood",
+    "attention",
+    "aging"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Welcome to the Revolution: A Case Study on Exercise and the Brain"
+    },
+    {
+      "number": 2,
+      "title": "Learning: Grow Your Brain Cells"
+    },
+    {
+      "number": 3,
+      "title": "Stress: The Greatest Challenge"
+    },
+    {
+      "number": 4,
+      "title": "Anxiety: Nothing to Panic About"
+    },
+    {
+      "number": 5,
+      "title": "Depression: Move Your Mood"
+    },
+    {
+      "number": 6,
+      "title": "Attention Deficit: Running from Distraction"
+    },
+    {
+      "number": 7,
+      "title": "Addiction: Reclaiming the Biology of Self-Control"
+    },
+    {
+      "number": 8,
+      "title": "Hormonal Changes: The Impact on Women's Brain Health"
+    },
+    {
+      "number": 9,
+      "title": "Aging: The Wise Way"
+    },
+    {
+      "number": 10,
+      "title": "The Regimen: Build Your Brain"
+    }
+  ],
+  "briefPath": "../briefs/spark.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/spark",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

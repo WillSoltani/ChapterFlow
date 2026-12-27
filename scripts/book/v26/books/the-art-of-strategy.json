@@ -1,0 +1,125 @@
+{
+  "bookId": "the-art-of-strategy",
+  "title": "The Art of Strategy",
+  "author": "Avinash K. Dixit, Barry J. Nalebuff",
+  "bookType": "argument",
+  "categories": [
+    "Strategy",
+    "Decision Making",
+    "Business"
+  ],
+  "tags": [
+    "game theory",
+    "strategy",
+    "bargaining",
+    "incentives",
+    "competition",
+    "cooperation"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Ten Tales of Strategy"
+    },
+    {
+      "number": 2,
+      "title": "Games Solvable by Backward Reasoning"
+    },
+    {
+      "number": 3,
+      "title": "Prisoners' Dilemmas and How to Resolve Them"
+    },
+    {
+      "number": 4,
+      "title": "A Beautiful Equilibrium"
+    },
+    {
+      "number": 5,
+      "title": "Choice and Chance"
+    },
+    {
+      "number": 6,
+      "title": "Strategic Moves"
+    },
+    {
+      "number": 7,
+      "title": "Making Strategies Credible"
+    },
+    {
+      "number": 8,
+      "title": "Interpreting and Manipulating Information"
+    },
+    {
+      "number": 9,
+      "title": "Cooperation and Coordination"
+    },
+    {
+      "number": 10,
+      "title": "Auctions, Bidding, and Contests"
+    },
+    {
+      "number": 11,
+      "title": "Bargaining"
+    },
+    {
+      "number": 12,
+      "title": "Voting"
+    },
+    {
+      "number": 13,
+      "title": "Incentives"
+    },
+    {
+      "number": 14,
+      "title": "Case Studies"
+    }
+  ],
+  "briefPath": "../briefs/the-art-of-strategy.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 80,
+  "runDir": "~/cf-wt/v26-plan/runs/the-art-of-strategy",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

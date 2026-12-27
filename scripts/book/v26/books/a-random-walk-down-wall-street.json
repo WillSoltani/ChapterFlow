@@ -1,0 +1,129 @@
+{
+  "bookId": "a-random-walk-down-wall-street",
+  "title": "A Random Walk Down Wall Street",
+  "author": "Burton G. Malkiel",
+  "bookType": "argument",
+  "categories": [
+    "Investing",
+    "Personal Finance",
+    "Behavioral Economics"
+  ],
+  "tags": [
+    "investing",
+    "index funds",
+    "markets",
+    "bubbles",
+    "risk",
+    "diversification"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Firm Foundations and Castles in the Air"
+    },
+    {
+      "number": 2,
+      "title": "The Madness of Crowds"
+    },
+    {
+      "number": 3,
+      "title": "Speculative Bubbles from the Sixties into the Nineties"
+    },
+    {
+      "number": 4,
+      "title": "The Explosive Bubbles in the Early Decades of the 2000s"
+    },
+    {
+      "number": 5,
+      "title": "Technical and Fundamental Analysis"
+    },
+    {
+      "number": 6,
+      "title": "Technical Analysis and the Random-Walk Theory"
+    },
+    {
+      "number": 7,
+      "title": "How Good Is Fundamental Analysis? The Efficient-Market Hypothesis"
+    },
+    {
+      "number": 8,
+      "title": "A New Walking Shoe: Modern Portfolio Theory"
+    },
+    {
+      "number": 9,
+      "title": "Reaping Reward by Increasing Risk"
+    },
+    {
+      "number": 10,
+      "title": "Behavioral Finance"
+    },
+    {
+      "number": 11,
+      "title": "New Methods of Portfolio Construction: Smart Beta, Risk Parity, and ESG Investing"
+    },
+    {
+      "number": 12,
+      "title": "A Fitness Manual for Random Walkers and Other Investors"
+    },
+    {
+      "number": 13,
+      "title": "Handicapping the Financial Race: A Primer in Understanding and Projecting Returns from Stocks and Bonds"
+    },
+    {
+      "number": 14,
+      "title": "A Life-Cycle Guide to Investing"
+    },
+    {
+      "number": 15,
+      "title": "Three Giant Steps Down Wall Street"
+    }
+  ],
+  "briefPath": "../briefs/a-random-walk-down-wall-street.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 80,
+  "runDir": "~/cf-wt/v26-plan/runs/a-random-walk-down-wall-street",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

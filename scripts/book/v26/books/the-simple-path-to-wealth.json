@@ -1,0 +1,208 @@
+{
+  "bookId": "the-simple-path-to-wealth",
+  "title": "The Simple Path to Wealth",
+  "author": "JL Collins",
+  "bookType": "how-to",
+  "categories": [
+    "Personal Finance",
+    "Investing"
+  ],
+  "tags": [
+    "investing",
+    "index funds",
+    "saving",
+    "debt",
+    "financial independence",
+    "retirement"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Debt: The Unacceptable Burden"
+    },
+    {
+      "number": 2,
+      "title": "Why You Need F-You Money"
+    },
+    {
+      "number": 3,
+      "title": "Can Everyone Really Retire a Millionaire?"
+    },
+    {
+      "number": 4,
+      "title": "How to Think About Money"
+    },
+    {
+      "number": 5,
+      "title": "Investing in a Raging Bull (or Bear) Market"
+    },
+    {
+      "number": 6,
+      "title": "There's a Major Market Crash Coming!!!! And Even Famous Economists Can't Save You"
+    },
+    {
+      "number": 7,
+      "title": "The Market Always Goes Up"
+    },
+    {
+      "number": 8,
+      "title": "Why Most People Lose Money in the Market"
+    },
+    {
+      "number": 9,
+      "title": "The Big Ugly Event"
+    },
+    {
+      "number": 10,
+      "title": "Keeping It Simple: Considerations and Tools"
+    },
+    {
+      "number": 11,
+      "title": "Index Funds Are Really Just for Lazy People, Right?"
+    },
+    {
+      "number": 12,
+      "title": "Bonds"
+    },
+    {
+      "number": 13,
+      "title": "Portfolio Ideas to Build and Keep Your Wealth"
+    },
+    {
+      "number": 14,
+      "title": "Selecting Your Asset Allocation"
+    },
+    {
+      "number": 15,
+      "title": "International Funds"
+    },
+    {
+      "number": 16,
+      "title": "TRFs: The Simplest Path to Wealth of All"
+    },
+    {
+      "number": 17,
+      "title": "What If You Can't Buy VTSAX? Or Even Vanguard?"
+    },
+    {
+      "number": 18,
+      "title": "What Is It About Vanguard?"
+    },
+    {
+      "number": 19,
+      "title": "The 401(k), 403(b), TSP, IRA, and Roth Buckets"
+    },
+    {
+      "number": 20,
+      "title": "RMDs: The Ugly Surprise at the End of the Tax-Deferred Rainbow"
+    },
+    {
+      "number": 21,
+      "title": "HSAs: More Than Just a Way to Pay Your Medical Bills"
+    },
+    {
+      "number": 22,
+      "title": "A Couple of Case Studies"
+    },
+    {
+      "number": 23,
+      "title": "Why I Don't Like Investment Advisors"
+    },
+    {
+      "number": 24,
+      "title": "Jack Bogle and the Bashing of Index Funds"
+    },
+    {
+      "number": 25,
+      "title": "Why I Can't Pick Winning Stocks and You Can't Either"
+    },
+    {
+      "number": 26,
+      "title": "Why I Don't Like Dollar Cost Averaging"
+    },
+    {
+      "number": 27,
+      "title": "How to Be a Stock Market Guru and Get on CNBC"
+    },
+    {
+      "number": 28,
+      "title": "You, Too, Can Be Conned"
+    },
+    {
+      "number": 29,
+      "title": "Withdrawal Rates: How Much Can I Spend?"
+    },
+    {
+      "number": 30,
+      "title": "How Do I Pull My 4%?"
+    },
+    {
+      "number": 31,
+      "title": "Social Security: How Secure and When to Take It"
+    },
+    {
+      "number": 32,
+      "title": "How to Give like a Billionaire"
+    },
+    {
+      "number": 33,
+      "title": "My Path for My Kid: The First Ten Years"
+    },
+    {
+      "number": 34,
+      "title": "Tales from the South Pacific"
+    },
+    {
+      "number": 35,
+      "title": "Some Final Thoughts on Risk"
+    }
+  ],
+  "briefPath": "../briefs/the-simple-path-to-wealth.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 180,
+  "runDir": "~/cf-wt/v26-plan/runs/the-simple-path-to-wealth",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

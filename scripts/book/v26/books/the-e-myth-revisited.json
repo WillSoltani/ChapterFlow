@@ -1,0 +1,145 @@
+{
+  "bookId": "the-e-myth-revisited",
+  "title": "The E-Myth Revisited",
+  "author": "Michael E. Gerber",
+  "bookType": "how-to",
+  "categories": [
+    "Entrepreneurship",
+    "Business",
+    "Management"
+  ],
+  "tags": [
+    "small business",
+    "systems",
+    "franchise",
+    "owners",
+    "delegation",
+    "growth"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Entrepreneurial Myth"
+    },
+    {
+      "number": 2,
+      "title": "The Entrepreneur, the Manager, and the Technician"
+    },
+    {
+      "number": 3,
+      "title": "Infancy: The Technician's Phase"
+    },
+    {
+      "number": 4,
+      "title": "Adolescence: Getting Some Help"
+    },
+    {
+      "number": 5,
+      "title": "Beyond the Comfort Zone"
+    },
+    {
+      "number": 6,
+      "title": "Maturity and the Entrepreneurial Perspective"
+    },
+    {
+      "number": 7,
+      "title": "The Turn-Key Revolution"
+    },
+    {
+      "number": 8,
+      "title": "The Franchise Prototype"
+    },
+    {
+      "number": 9,
+      "title": "Working On Your Business, Not In It"
+    },
+    {
+      "number": 10,
+      "title": "The Business Development Process"
+    },
+    {
+      "number": 11,
+      "title": "Your Business Development Program"
+    },
+    {
+      "number": 12,
+      "title": "Your Primary Aim"
+    },
+    {
+      "number": 13,
+      "title": "Your Strategic Objective"
+    },
+    {
+      "number": 14,
+      "title": "Your Organizational Strategy"
+    },
+    {
+      "number": 15,
+      "title": "Your Management Strategy"
+    },
+    {
+      "number": 16,
+      "title": "Your People Strategy"
+    },
+    {
+      "number": 17,
+      "title": "Your Marketing Strategy"
+    },
+    {
+      "number": 18,
+      "title": "Your Systems Strategy"
+    },
+    {
+      "number": 19,
+      "title": "A Letter to Sarah"
+    }
+  ],
+  "briefPath": "../briefs/the-e-myth-revisited.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 100,
+  "runDir": "~/cf-wt/v26-plan/runs/the-e-myth-revisited",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

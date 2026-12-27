@@ -1,0 +1,121 @@
+{
+  "bookId": "building-a-storybrand",
+  "title": "Building a StoryBrand",
+  "author": "Donald Miller",
+  "bookType": "how-to",
+  "categories": [
+    "Business",
+    "Communication",
+    "Entrepreneurship"
+  ],
+  "tags": [
+    "marketing",
+    "story",
+    "message",
+    "customers",
+    "brand",
+    "websites"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Key to Being Seen, Heard, and Understood"
+    },
+    {
+      "number": 2,
+      "title": "The Secret Weapon That Will Grow Your Business"
+    },
+    {
+      "number": 3,
+      "title": "The Simple SB7 Framework"
+    },
+    {
+      "number": 4,
+      "title": "A Character"
+    },
+    {
+      "number": 5,
+      "title": "Has a Problem"
+    },
+    {
+      "number": 6,
+      "title": "And Meets a Guide"
+    },
+    {
+      "number": 7,
+      "title": "Who Gives Them a Plan"
+    },
+    {
+      "number": 8,
+      "title": "And Calls Them to Action"
+    },
+    {
+      "number": 9,
+      "title": "That Helps Them Avoid Failure"
+    },
+    {
+      "number": 10,
+      "title": "And Ends in a Success"
+    },
+    {
+      "number": 11,
+      "title": "People Want Your Brand to Participate in Their Transformation"
+    },
+    {
+      "number": 12,
+      "title": "Building a Better Website"
+    },
+    {
+      "number": 13,
+      "title": "Using StoryBrand to Transform Company Culture"
+    }
+  ],
+  "briefPath": "../briefs/building-a-storybrand.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/building-a-storybrand",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}
