@@ -1573,6 +1573,21 @@
         "book-packages/when.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for when"
       ]
+    },
+    {
+      "recordId": "06a21175f8b6df70b76cc95c486e01e7e2532956880059235cd88cf0fd3e3b29",
+      "changeId": "v26-site-the-road-less-traveled-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "fc69a56030fe07f8443bbceb342dd0081ab60eef39bbe0a6a83ede8be994babb",
+      "repairedBlobSha256": "b1d460d7de9fdc2108acf22a5ed132b401f2264964d32c2971451cdfdbf34697",
+      "evidenceRefs": [
+        "book-packages/the-road-less-traveled.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-road-less-traveled"
+      ]
     }
   ]
 }

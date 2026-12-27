@@ -60,6 +60,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-power-of-now",
   "the-practice",
   "the-procrastination-equation",
+  "the-road-less-traveled",
   "the-seven-principles-for-making-marriage-work",
   "the-subtle-art-of-not-giving-a-fck",
   "when",

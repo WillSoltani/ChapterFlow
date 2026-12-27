@@ -183,6 +183,7 @@ import auto_letters_from_a_stoic_Json from "@/book-packages/letters-from-a-stoic
 import auto_discipline_is_destiny_Json from "@/book-packages/discipline-is-destiny.v21.json";
 import auto_how_to_think_like_a_roman_emperor_Json from "@/book-packages/how-to-think-like-a-roman-emperor.v21.json";
 import auto_when_Json from "@/book-packages/when.v21.json";
+import auto_the_road_less_traveled_Json from "@/book-packages/the-road-less-traveled.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1887,6 +1888,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Daniel Pink's book on timing: find the peak, slump and recovery in your day, match your work to them, take proper breaks, and use beginnings, midpoints and endings to your advantage.",
     pages: 160,
   },
+  "the-road-less-traveled": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("the-road-less-traveled"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of M. Scott Peck's book on growing up in spirit: accept that life is difficult, face problems with discipline and honesty, and treat love as work you choose for someone's growth, not a feeling.",
+    pages: 371,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2867,4 +2876,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_when_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["when"] = (tone) => normalizeAnyPackage(auto_when_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-road-less-traveled" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_road_less_traveled_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-road-less-traveled"] = (tone) => normalizeAnyPackage(auto_the_road_less_traveled_Json, tone);
 }
