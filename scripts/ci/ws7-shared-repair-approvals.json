@@ -1513,6 +1513,21 @@
         "book-packages/nicomachean-ethics.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for nicomachean-ethics"
       ]
+    },
+    {
+      "recordId": "cb01ea715521a0ac1a138cf0128bf853d019791c81c62e75204383228be76446",
+      "changeId": "v26-site-letters-from-a-stoic-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "916dc5afd8bfa84983a014f87a7dc3dab1c515f4a34e65c4826231b437bea0a7",
+      "repairedBlobSha256": "3742453493f06e860c023bc1df9b3eed300fb56bdc527a5900e2abdadb4747d3",
+      "evidenceRefs": [
+        "book-packages/letters-from-a-stoic.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for letters-from-a-stoic"
+      ]
     }
   ]
 }

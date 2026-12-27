@@ -179,6 +179,7 @@ import auto_building_a_second_brain_Json from "@/book-packages/building-a-second
 import auto_the_procrastination_equation_Json from "@/book-packages/the-procrastination-equation.v21.json";
 import auto_the_power_of_now_Json from "@/book-packages/the-power-of-now.v21.json";
 import auto_nicomachean_ethics_Json from "@/book-packages/nicomachean-ethics.v21.json";
+import auto_letters_from_a_stoic_Json from "@/book-packages/letters-from-a-stoic.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1851,6 +1852,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Aristotle's great book on living well: happiness is something you do, good character grows from repeated acts, and the right response usually lies between too much and too little.",
     pages: 160,
   },
+  "letters-from-a-stoic": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("letters-from-a-stoic"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Seneca's letters to his friend Lucilius: guard your time, choose friends and books with care, practise wanting less, and prepare for loss and death so that you can live without fear.",
+    pages: 310,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2803,4 +2812,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_nicomachean_ethics_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["nicomachean-ethics"] = (tone) => normalizeAnyPackage(auto_nicomachean_ethics_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "letters-from-a-stoic" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_letters_from_a_stoic_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["letters-from-a-stoic"] = (tone) => normalizeAnyPackage(auto_letters_from_a_stoic_Json, tone);
 }
