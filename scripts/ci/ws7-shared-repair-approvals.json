@@ -1303,6 +1303,21 @@
         "book-packages/the-practice.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-practice"
       ]
+    },
+    {
+      "recordId": "a711fe2f96a7de7ace1ca2efeb2027fe1602f4a3c05478c56a0f287bc7ac9db1",
+      "changeId": "v26-site-mating-in-captivity-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "48aecdbf4f71901dc8b69b3171e947a4fcb647e6d6c637e90fe3662e9b61b09c",
+      "repairedBlobSha256": "4801bfce1bcd8e651f4df06b7ebbb169fdd560b0ef1503d30815f926f156f7d9",
+      "evidenceRefs": [
+        "book-packages/mating-in-captivity.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for mating-in-captivity"
+      ]
     }
   ]
 }

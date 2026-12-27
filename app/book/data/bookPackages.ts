@@ -165,6 +165,7 @@ import auto_set_boundaries_find_peace_Json from "@/book-packages/set-boundaries-
 import auto_first_things_first_Json from "@/book-packages/first-things-first.v21.json";
 import auto_a_guide_to_the_good_life_Json from "@/book-packages/a-guide-to-the-good-life.v21.json";
 import auto_the_practice_Json from "@/book-packages/the-practice.v21.json";
+import auto_mating_in_captivity_Json from "@/book-packages/mating-in-captivity.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1725,6 +1726,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Seth Godin's case for shipping creative work: treat it as a regular practice, make it for particular people, let go of the outcome, and stop waiting to feel inspired or be picked.",
     pages: 160,
   },
+  "mating-in-captivity": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("mating-in-captivity"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Esther Perel's look at desire in long relationships: closeness and longing pull in different ways, so keep some mystery, separateness and play alive with the person you know best.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2579,4 +2588,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_practice_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-practice"] = (tone) => normalizeAnyPackage(auto_the_practice_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "mating-in-captivity" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_mating_in_captivity_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["mating-in-captivity"] = (tone) => normalizeAnyPackage(auto_mating_in_captivity_Json, tone);
 }

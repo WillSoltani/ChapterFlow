@@ -30,6 +30,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "how-to-change",
   "how-to-know-a-person",
   "just-listen",
+  "mating-in-captivity",
   "multipliers",
   "range",
   "rework",
