@@ -162,6 +162,7 @@ import auto_adult_children_of_emotionally_immature_parents_Json from "@/book-pac
 import auto_attached_Json from "@/book-packages/attached.v21.json";
 import auto_the_5_love_languages_Json from "@/book-packages/the-5-love-languages.v21.json";
 import auto_set_boundaries_find_peace_Json from "@/book-packages/set-boundaries-find-peace.v21.json";
+import auto_first_things_first_Json from "@/book-packages/first-things-first.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1698,6 +1699,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Nedra Glover Tawwab's guide to healthy limits: notice where you feel drained or resentful, say what you need in one clear sentence, and hold the line when guilt or pushback comes.",
     pages: 160,
   },
+  "first-things-first": {
+    icon: "🗂️",
+    coverImage: getBookCoverPath("first-things-first"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Stephen Covey, Roger Merrill and Rebecca Merrill's guide to spending time on what matters: name your roles, put the important work into the week first, and let the urgent fit around it.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2531,4 +2540,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_set_boundaries_find_peace_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["set-boundaries-find-peace"] = (tone) => normalizeAnyPackage(auto_set_boundaries_find_peace_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "first-things-first" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_first_things_first_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["first-things-first"] = (tone) => normalizeAnyPackage(auto_first_things_first_Json, tone);
 }

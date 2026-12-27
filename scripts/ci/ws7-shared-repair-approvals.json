@@ -1258,6 +1258,21 @@
         "book-packages/set-boundaries-find-peace.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for set-boundaries-find-peace"
       ]
+    },
+    {
+      "recordId": "6ecd540abba4f91a4cada3ee19a711ffa51ff546980d158a790da8c857433706",
+      "changeId": "v26-site-first-things-first-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "0c8d0d710990ddc33aa0537ffac1b870e56fd25db735d036362660af1c382d79",
+      "repairedBlobSha256": "ac234f87e47dbea52c8d66053747e35d63d83d1be1c9d4ac8c7ced67d92388fd",
+      "evidenceRefs": [
+        "book-packages/first-things-first.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for first-things-first"
+      ]
     }
   ]
 }
