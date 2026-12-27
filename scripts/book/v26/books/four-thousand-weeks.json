@@ -1,0 +1,125 @@
+{
+  "bookId": "four-thousand-weeks",
+  "title": "Four Thousand Weeks",
+  "author": "Oliver Burkeman",
+  "bookType": "argument",
+  "categories": [
+    "Productivity",
+    "Philosophy",
+    "Self Improvement"
+  ],
+  "tags": [
+    "time",
+    "limits",
+    "attention",
+    "choice",
+    "patience",
+    "meaning"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Limit-Embracing Life"
+    },
+    {
+      "number": 2,
+      "title": "The Efficiency Trap"
+    },
+    {
+      "number": 3,
+      "title": "Facing Finitude"
+    },
+    {
+      "number": 4,
+      "title": "Becoming a Better Procrastinator"
+    },
+    {
+      "number": 5,
+      "title": "The Watermelon Problem"
+    },
+    {
+      "number": 6,
+      "title": "The Intimate Interrupter"
+    },
+    {
+      "number": 7,
+      "title": "We Never Really Have Time"
+    },
+    {
+      "number": 8,
+      "title": "You Are Here"
+    },
+    {
+      "number": 9,
+      "title": "Rediscovering Rest"
+    },
+    {
+      "number": 10,
+      "title": "The Impatience Spiral"
+    },
+    {
+      "number": 11,
+      "title": "Staying on the Bus"
+    },
+    {
+      "number": 12,
+      "title": "The Loneliness of the Digital Nomad"
+    },
+    {
+      "number": 13,
+      "title": "Cosmic Insignificance Therapy"
+    },
+    {
+      "number": 14,
+      "title": "The Human Disease"
+    }
+  ],
+  "briefPath": "../briefs/four-thousand-weeks.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 80,
+  "runDir": "~/cf-wt/v26-plan/runs/four-thousand-weeks",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

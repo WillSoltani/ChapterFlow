@@ -1,0 +1,273 @@
+{
+  "bookId": "the-road-less-traveled",
+  "title": "The Road Less Traveled",
+  "author": "M. Scott Peck",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Self Improvement",
+    "Relationships"
+  ],
+  "tags": [
+    "discipline",
+    "love",
+    "growth",
+    "responsibility",
+    "honesty",
+    "grace"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Problems and Pain"
+    },
+    {
+      "number": 2,
+      "title": "Delaying Gratification"
+    },
+    {
+      "number": 3,
+      "title": "The Sins of the Father"
+    },
+    {
+      "number": 4,
+      "title": "Problem-Solving and Time"
+    },
+    {
+      "number": 5,
+      "title": "Responsibility"
+    },
+    {
+      "number": 6,
+      "title": "Neuroses and Character Disorders"
+    },
+    {
+      "number": 7,
+      "title": "Escape from Freedom"
+    },
+    {
+      "number": 8,
+      "title": "Dedication to Reality"
+    },
+    {
+      "number": 9,
+      "title": "Transference: The Outdated Map"
+    },
+    {
+      "number": 10,
+      "title": "Openness to Challenge"
+    },
+    {
+      "number": 11,
+      "title": "Withholding Truth"
+    },
+    {
+      "number": 12,
+      "title": "Balancing"
+    },
+    {
+      "number": 13,
+      "title": "The Healthiness of Depression"
+    },
+    {
+      "number": 14,
+      "title": "Renunciation and Rebirth"
+    },
+    {
+      "number": 15,
+      "title": "Love Defined"
+    },
+    {
+      "number": 16,
+      "title": "Falling in \"Love\""
+    },
+    {
+      "number": 17,
+      "title": "The Myth of Romantic Love"
+    },
+    {
+      "number": 18,
+      "title": "More About Ego Boundaries"
+    },
+    {
+      "number": 19,
+      "title": "Dependency"
+    },
+    {
+      "number": 20,
+      "title": "Cathexis Without Love"
+    },
+    {
+      "number": 21,
+      "title": "\"Self-Sacrifice\""
+    },
+    {
+      "number": 22,
+      "title": "Love Is Not a Feeling"
+    },
+    {
+      "number": 23,
+      "title": "The Work of Attention"
+    },
+    {
+      "number": 24,
+      "title": "The Risk of Loss"
+    },
+    {
+      "number": 25,
+      "title": "The Risk of Independence"
+    },
+    {
+      "number": 26,
+      "title": "The Risk of Commitment"
+    },
+    {
+      "number": 27,
+      "title": "The Risk of Confrontation"
+    },
+    {
+      "number": 28,
+      "title": "Love Is Disciplined"
+    },
+    {
+      "number": 29,
+      "title": "Love Is Separateness"
+    },
+    {
+      "number": 30,
+      "title": "Love and Psychotherapy"
+    },
+    {
+      "number": 31,
+      "title": "The Mystery of Love"
+    },
+    {
+      "number": 32,
+      "title": "World Views and Religion"
+    },
+    {
+      "number": 33,
+      "title": "The Religion of Science"
+    },
+    {
+      "number": 34,
+      "title": "The Case of Kathy"
+    },
+    {
+      "number": 35,
+      "title": "The Case of Marcia"
+    },
+    {
+      "number": 36,
+      "title": "The Case of Theodore"
+    },
+    {
+      "number": 37,
+      "title": "The Baby and the Bath Water"
+    },
+    {
+      "number": 38,
+      "title": "Scientific Tunnel Vision"
+    },
+    {
+      "number": 39,
+      "title": "The Miracle of Health"
+    },
+    {
+      "number": 40,
+      "title": "The Miracle of the Unconscious"
+    },
+    {
+      "number": 41,
+      "title": "The Miracle of Serendipity"
+    },
+    {
+      "number": 42,
+      "title": "The Definition of Grace"
+    },
+    {
+      "number": 43,
+      "title": "The Miracle of Evolution"
+    },
+    {
+      "number": 44,
+      "title": "The Alpha and the Omega"
+    },
+    {
+      "number": 45,
+      "title": "Entropy and Original Sin"
+    },
+    {
+      "number": 46,
+      "title": "The Problem of Evil"
+    },
+    {
+      "number": 47,
+      "title": "The Evolution of Consciousness"
+    },
+    {
+      "number": 48,
+      "title": "The Nature of Power"
+    },
+    {
+      "number": 49,
+      "title": "Grace and Mental Illness: The Myth of Orestes"
+    },
+    {
+      "number": 50,
+      "title": "Resistance to Grace"
+    },
+    {
+      "number": 51,
+      "title": "The Welcoming of Grace"
+    }
+  ],
+  "briefPath": "../briefs/the-road-less-traveled.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 250,
+  "runDir": "~/cf-wt/v26-plan/runs/the-road-less-traveled",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

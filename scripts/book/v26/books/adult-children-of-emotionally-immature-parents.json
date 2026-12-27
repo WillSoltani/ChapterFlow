@@ -1,0 +1,109 @@
+{
+  "bookId": "adult-children-of-emotionally-immature-parents",
+  "title": "Adult Children of Emotionally Immature Parents",
+  "author": "Lindsay C. Gibson",
+  "bookType": "how-to",
+  "categories": [
+    "Psychology",
+    "Relationships",
+    "Self Improvement"
+  ],
+  "tags": [
+    "family",
+    "parents",
+    "emotional maturity",
+    "loneliness",
+    "healing",
+    "boundaries"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "How Emotionally Immature Parents Affect Their Adult Children's Lives"
+    },
+    {
+      "number": 2,
+      "title": "Recognizing the Emotionally Immature Parent"
+    },
+    {
+      "number": 3,
+      "title": "How It Feels to Have a Relationship with an Emotionally Immature Parent"
+    },
+    {
+      "number": 4,
+      "title": "Four Types of Emotionally Immature Parents"
+    },
+    {
+      "number": 5,
+      "title": "How Different Children React to Emotionally Immature Parenting"
+    },
+    {
+      "number": 6,
+      "title": "What It's Like to Be an Internalizer"
+    },
+    {
+      "number": 7,
+      "title": "Breaking Down and Awakening"
+    },
+    {
+      "number": 8,
+      "title": "How to Avoid Getting Hooked by an Emotionally Immature Parent"
+    },
+    {
+      "number": 9,
+      "title": "How It Feels to Live Free of Roles and Fantasies"
+    },
+    {
+      "number": 10,
+      "title": "How to Identify Emotionally Mature People"
+    }
+  ],
+  "briefPath": "../briefs/adult-children-of-emotionally-immature-parents.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/adult-children-of-emotionally-immature-parents",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

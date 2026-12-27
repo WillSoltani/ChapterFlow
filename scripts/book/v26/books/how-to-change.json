@@ -1,0 +1,101 @@
+{
+  "bookId": "how-to-change",
+  "title": "How to Change",
+  "author": "Katy Milkman",
+  "bookType": "how-to",
+  "categories": [
+    "Psychology",
+    "Self Improvement",
+    "Behavioral Economics"
+  ],
+  "tags": [
+    "behavior change",
+    "goals",
+    "temptation",
+    "procrastination",
+    "habits",
+    "motivation"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Getting Started"
+    },
+    {
+      "number": 2,
+      "title": "Impulsivity"
+    },
+    {
+      "number": 3,
+      "title": "Procrastination"
+    },
+    {
+      "number": 4,
+      "title": "Forgetfulness"
+    },
+    {
+      "number": 5,
+      "title": "Laziness"
+    },
+    {
+      "number": 6,
+      "title": "Confidence"
+    },
+    {
+      "number": 7,
+      "title": "Conformity"
+    },
+    {
+      "number": 8,
+      "title": "Changing for Good"
+    }
+  ],
+  "briefPath": "../briefs/how-to-change.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/how-to-change",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

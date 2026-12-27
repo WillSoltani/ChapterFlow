@@ -1,0 +1,109 @@
+{
+  "bookId": "the-procrastination-equation",
+  "title": "The Procrastination Equation",
+  "author": "Piers Steel",
+  "bookType": "how-to",
+  "categories": [
+    "Productivity",
+    "Psychology",
+    "Self Improvement"
+  ],
+  "tags": [
+    "procrastination",
+    "motivation",
+    "impulsiveness",
+    "goals",
+    "self-control",
+    "deadlines"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Portrait of a Procrastinator"
+    },
+    {
+      "number": 2,
+      "title": "The Procrastination Equation: The Result of Eight Hundred Studies Plus One"
+    },
+    {
+      "number": 3,
+      "title": "Wired for Procrastination: Putting Off Is Human Nature"
+    },
+    {
+      "number": 4,
+      "title": "Procrastinations: How Modern Life Ensures Distraction"
+    },
+    {
+      "number": 5,
+      "title": "The Personal Price of Procrastination: What We Miss, What We Lose, and What We Suffer"
+    },
+    {
+      "number": 6,
+      "title": "The Economic Cost of Procrastination: How Businesses and Nations Lose"
+    },
+    {
+      "number": 7,
+      "title": "Optimizing Optimism: Balancing Under- and Over-Confidence"
+    },
+    {
+      "number": 8,
+      "title": "Love It or Leave It: Finding Relevance in Work"
+    },
+    {
+      "number": 9,
+      "title": "In Good Time: Managing Short-Term Impulses and Long-Term Goals"
+    },
+    {
+      "number": 10,
+      "title": "Making It Work: Putting the Pieces into Practice"
+    }
+  ],
+  "briefPath": "../briefs/the-procrastination-equation.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/the-procrastination-equation",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

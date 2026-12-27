@@ -1,0 +1,112 @@
+{
+  "bookId": "mating-in-captivity",
+  "title": "Mating in Captivity",
+  "author": "Esther Perel",
+  "bookType": "argument",
+  "categories": [
+    "Relationships",
+    "Psychology"
+  ],
+  "tags": [
+    "desire",
+    "marriage",
+    "couples",
+    "intimacy",
+    "independence",
+    "play"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "From Adventure to Captivity: Why the Quest for Security Saps Erotic Vitality"
+    },
+    {
+      "number": 2,
+      "title": "More Intimacy, Less Sex: Love Seeks Closeness, but Desire Needs Distance"
+    },
+    {
+      "number": 3,
+      "title": "The Pitfalls of Modern Intimacy: Talk Is Not the Only Avenue to Closeness"
+    },
+    {
+      "number": 4,
+      "title": "Democracy Versus Hot Sex: Desire and Egalitarianism Don't Play by the Same Rules"
+    },
+    {
+      "number": 5,
+      "title": "Can Do! The Protestant Work Ethic Takes On the Degradation of Desire"
+    },
+    {
+      "number": 6,
+      "title": "Sex Is Dirty; Save It for Someone You Love: When Puritanism and Hedonism Collide"
+    },
+    {
+      "number": 7,
+      "title": "Erotic Blueprints: Tell Me How You Were Loved, and I'll Tell You How You Make Love"
+    },
+    {
+      "number": 8,
+      "title": "Parenthood: When Three Threatens Two"
+    },
+    {
+      "number": 9,
+      "title": "Of Flesh and Fantasy: In the Sanctuary of the Erotic Mind We Find a Direct Route to Pleasure"
+    },
+    {
+      "number": 10,
+      "title": "The Shadow of the Third: Rethinking Fidelity"
+    },
+    {
+      "number": 11,
+      "title": "Putting the X Back in Sex: Bringing the Erotic Home"
+    }
+  ],
+  "briefPath": "../briefs/mating-in-captivity.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/mating-in-captivity",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "bookId": "do-hard-things",
+  "title": "Do Hard Things",
+  "author": "Steve Magness",
+  "bookType": "argument",
+  "categories": [
+    "Mental Toughness",
+    "Psychology",
+    "Self Improvement"
+  ],
+  "tags": [
+    "resilience",
+    "toughness",
+    "stress",
+    "confidence",
+    "emotions",
+    "performance"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "From Tough Coaches, Tough Parents, and Tough Guys to Finding Real Inner Strength"
+    },
+    {
+      "number": 2,
+      "title": "Sink or Swim: How We Took the Wrong Lesson from the Military"
+    },
+    {
+      "number": 3,
+      "title": "Accept What You Are Capable Of"
+    },
+    {
+      "number": 4,
+      "title": "True Confidence Is Quiet; Insecurity Is Loud"
+    },
+    {
+      "number": 5,
+      "title": "Know When to Hold 'Em and When to Fold 'Em"
+    },
+    {
+      "number": 6,
+      "title": "Your Emotions Are Messengers, Not Dictators"
+    },
+    {
+      "number": 7,
+      "title": "Own the Voice in Your Head"
+    },
+    {
+      "number": 8,
+      "title": "Keep Your Mind Steady"
+    },
+    {
+      "number": 9,
+      "title": "Turn the Dial So You Don't Spiral"
+    },
+    {
+      "number": 10,
+      "title": "Build the Foundation to Do Hard Things"
+    },
+    {
+      "number": 11,
+      "title": "Find Meaning in Discomfort"
+    }
+  ],
+  "briefPath": "../briefs/do-hard-things.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/do-hard-things",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

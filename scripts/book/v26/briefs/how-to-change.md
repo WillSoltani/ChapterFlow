@@ -1,0 +1,5 @@
+THE BOOK: How to Change: The Science of Getting from Where You Are to Where You Want to Be by Katy Milkman (2021), a how-to book from a behavioral scientist. Change fails when the fix does not fit the obstacle, so first find out what is stopping you and then use the tool made for it.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one change they keep failing to make, with Milkman's reason for it.
+- The evidence is the experiments and people she describes. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the tool against its obstacle in one everyday goal.
+- There is no source text here, so no quotations: put the book's terms (fresh starts, temptation bundling, gamification, commitment devices, cue-based plans, elastic habits, advice giving, copying and pasting what works for peers) in your own words and explain each in the sentence where it first appears.
+- Tell Milkman's advice as she gives it. Add no limit of your own.

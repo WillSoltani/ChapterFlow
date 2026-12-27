@@ -1,0 +1,109 @@
+{
+  "bookId": "nicomachean-ethics",
+  "title": "Nicomachean Ethics",
+  "author": "Aristotle",
+  "bookType": "argument",
+  "categories": [
+    "Philosophy",
+    "Classics",
+    "Decision Making"
+  ],
+  "tags": [
+    "virtue",
+    "happiness",
+    "character",
+    "friendship",
+    "justice",
+    "practical wisdom"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Book 1: The Good for Man"
+    },
+    {
+      "number": 2,
+      "title": "Book 2: Moral Virtue: General Account"
+    },
+    {
+      "number": 3,
+      "title": "Book 3: Moral Virtue: Conditions of Responsibility for Action, Courage, Temperance"
+    },
+    {
+      "number": 4,
+      "title": "Book 4: Moral Virtue: Virtues Concerned with Money, Honour, Anger and Social Intercourse"
+    },
+    {
+      "number": 5,
+      "title": "Book 5: Moral Virtue: Justice"
+    },
+    {
+      "number": 6,
+      "title": "Book 6: Intellectual Virtue"
+    },
+    {
+      "number": 7,
+      "title": "Book 7: Continence and Incontinence: Pleasure"
+    },
+    {
+      "number": 8,
+      "title": "Book 8: Friendship: Kinds of Friendship and Reciprocity"
+    },
+    {
+      "number": 9,
+      "title": "Book 9: Friendship: Internal Nature and Need of Friendship"
+    },
+    {
+      "number": 10,
+      "title": "Book 10: Pleasure, Happiness"
+    }
+  ],
+  "briefPath": "../briefs/nicomachean-ethics.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/nicomachean-ethics",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

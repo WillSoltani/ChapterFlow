@@ -1,0 +1,89 @@
+{
+  "bookId": "slow-productivity",
+  "title": "Slow Productivity",
+  "author": "Cal Newport",
+  "bookType": "how-to",
+  "categories": [
+    "Productivity",
+    "Career",
+    "Self Improvement"
+  ],
+  "tags": [
+    "knowledge work",
+    "focus",
+    "burnout",
+    "workload",
+    "quality",
+    "craft"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Rise and Fall of Pseudo-Productivity"
+    },
+    {
+      "number": 2,
+      "title": "A Slower Alternative"
+    },
+    {
+      "number": 3,
+      "title": "Do Fewer Things"
+    },
+    {
+      "number": 4,
+      "title": "Work at a Natural Pace"
+    },
+    {
+      "number": 5,
+      "title": "Obsess Over Quality"
+    }
+  ],
+  "briefPath": "../briefs/slow-productivity.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 40,
+  "runDir": "~/cf-wt/v26-plan/runs/slow-productivity",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

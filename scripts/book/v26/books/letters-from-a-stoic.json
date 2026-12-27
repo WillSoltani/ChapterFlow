@@ -1,0 +1,237 @@
+{
+  "bookId": "letters-from-a-stoic",
+  "title": "Letters from a Stoic",
+  "author": "Seneca",
+  "bookType": "argument",
+  "categories": [
+    "Philosophy",
+    "Classics",
+    "Self Improvement"
+  ],
+  "tags": [
+    "stoicism",
+    "friendship",
+    "time",
+    "wealth",
+    "death",
+    "character"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Letter 2: On Discursiveness in Reading"
+    },
+    {
+      "number": 2,
+      "title": "Letter 3: On True and False Friendship"
+    },
+    {
+      "number": 3,
+      "title": "Letter 5: On the Philosopher's Mean"
+    },
+    {
+      "number": 4,
+      "title": "Letter 6: On Sharing Knowledge"
+    },
+    {
+      "number": 5,
+      "title": "Letter 7: On Crowds"
+    },
+    {
+      "number": 6,
+      "title": "Letter 8: On the Philosopher's Seclusion"
+    },
+    {
+      "number": 7,
+      "title": "Letter 9: On Philosophy and Friendship"
+    },
+    {
+      "number": 8,
+      "title": "Letter 11: On the Blush of Modesty"
+    },
+    {
+      "number": 9,
+      "title": "Letter 12: On Old Age"
+    },
+    {
+      "number": 10,
+      "title": "Letter 15: On Brawn and Brains"
+    },
+    {
+      "number": 11,
+      "title": "Letter 16: On Philosophy, the Guide of Life"
+    },
+    {
+      "number": 12,
+      "title": "Letter 18: On Festivals and Fasting"
+    },
+    {
+      "number": 13,
+      "title": "Letter 26: On Old Age and Death"
+    },
+    {
+      "number": 14,
+      "title": "Letter 27: On the Good Which Abides"
+    },
+    {
+      "number": 15,
+      "title": "Letter 28: On Travel as a Cure for Discontent"
+    },
+    {
+      "number": 16,
+      "title": "Letter 33: On the Futility of Learning Maxims"
+    },
+    {
+      "number": 17,
+      "title": "Letter 38: On Quiet Conversation"
+    },
+    {
+      "number": 18,
+      "title": "Letter 40: On the Proper Style for a Philosopher's Discourse"
+    },
+    {
+      "number": 19,
+      "title": "Letter 41: On the God Within Us"
+    },
+    {
+      "number": 20,
+      "title": "Letter 46: On a New Book by Lucilius"
+    },
+    {
+      "number": 21,
+      "title": "Letter 47: On Master and Slave"
+    },
+    {
+      "number": 22,
+      "title": "Letter 48: On Quibbling as Unworthy of the Philosopher"
+    },
+    {
+      "number": 23,
+      "title": "Letter 53: On the Faults of the Spirit"
+    },
+    {
+      "number": 24,
+      "title": "Letter 54: On Asthma and Death"
+    },
+    {
+      "number": 25,
+      "title": "Letter 55: On Vatia's Villa"
+    },
+    {
+      "number": 26,
+      "title": "Letter 56: On Quiet and Study"
+    },
+    {
+      "number": 27,
+      "title": "Letter 63: On Grief for Lost Friends"
+    },
+    {
+      "number": 28,
+      "title": "Letter 65: On the First Cause"
+    },
+    {
+      "number": 29,
+      "title": "Letter 77: On Taking One's Own Life"
+    },
+    {
+      "number": 30,
+      "title": "Letter 78: On the Healing Power of the Mind"
+    },
+    {
+      "number": 31,
+      "title": "Letter 83: On Drunkenness"
+    },
+    {
+      "number": 32,
+      "title": "Letter 86: On Scipio's Villa"
+    },
+    {
+      "number": 33,
+      "title": "Letter 88: On Liberal and Vocational Studies"
+    },
+    {
+      "number": 34,
+      "title": "Letter 90: On the Part Played by Philosophy in the Progress of Man"
+    },
+    {
+      "number": 35,
+      "title": "Letter 91: On the Lesson to Be Drawn from the Burning of Lyons"
+    },
+    {
+      "number": 36,
+      "title": "Letter 104: On Care of Health and Peace of Mind"
+    },
+    {
+      "number": 37,
+      "title": "Letter 105: On Facing the World with Confidence"
+    },
+    {
+      "number": 38,
+      "title": "Letter 107: On Obedience to the Universal Will"
+    },
+    {
+      "number": 39,
+      "title": "Letter 108: On the Approaches to Philosophy"
+    },
+    {
+      "number": 40,
+      "title": "Letter 114: On Style as a Mirror of Character"
+    },
+    {
+      "number": 41,
+      "title": "Letter 122: On Darkness as a Veil for Wickedness"
+    },
+    {
+      "number": 42,
+      "title": "Letter 123: On the Conflict Between Pleasure and Virtue"
+    }
+  ],
+  "briefPath": "../briefs/letters-from-a-stoic.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 210,
+  "runDir": "~/cf-wt/v26-plan/runs/letters-from-a-stoic",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

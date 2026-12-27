@@ -1,0 +1,285 @@
+{
+  "bookId": "discipline-is-destiny",
+  "title": "Discipline Is Destiny",
+  "author": "Ryan Holiday",
+  "bookType": "argument",
+  "categories": [
+    "Self Improvement",
+    "Philosophy",
+    "Mental Toughness"
+  ],
+  "tags": [
+    "self-discipline",
+    "stoicism",
+    "temperance",
+    "habits",
+    "restraint",
+    "endurance"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Ruling Over the Body"
+    },
+    {
+      "number": 2,
+      "title": "Attack the Dawn"
+    },
+    {
+      "number": 3,
+      "title": "The Strenuous Life Is the Best Life"
+    },
+    {
+      "number": 4,
+      "title": "Quit Being a Slave"
+    },
+    {
+      "number": 5,
+      "title": "Avoid the Superfluous"
+    },
+    {
+      "number": 6,
+      "title": "Clean Up Your Desk"
+    },
+    {
+      "number": 7,
+      "title": "Just Show Up"
+    },
+    {
+      "number": 8,
+      "title": "Sweat the Small Stuff"
+    },
+    {
+      "number": 9,
+      "title": "Hustle, Hustle, Hustle"
+    },
+    {
+      "number": 10,
+      "title": "Slow Down...to Go Faster"
+    },
+    {
+      "number": 11,
+      "title": "Practice...Then Practice More"
+    },
+    {
+      "number": 12,
+      "title": "Just Work"
+    },
+    {
+      "number": 13,
+      "title": "Dress for Success"
+    },
+    {
+      "number": 14,
+      "title": "Seek Discomfort"
+    },
+    {
+      "number": 15,
+      "title": "Manage the Load"
+    },
+    {
+      "number": 16,
+      "title": "Sleep Is an Act of Character"
+    },
+    {
+      "number": 17,
+      "title": "What Can You Endure?"
+    },
+    {
+      "number": 18,
+      "title": "Beyond the Body"
+    },
+    {
+      "number": 19,
+      "title": "Ruling Over Yourself"
+    },
+    {
+      "number": 20,
+      "title": "Look at Everything Like This"
+    },
+    {
+      "number": 21,
+      "title": "Keep the Main Thing the Main Thing"
+    },
+    {
+      "number": 22,
+      "title": "Focus, Focus, Focus"
+    },
+    {
+      "number": 23,
+      "title": "Wait for This Sweet Fruit"
+    },
+    {
+      "number": 24,
+      "title": "Perfectionism Is a Vice"
+    },
+    {
+      "number": 25,
+      "title": "Do the Hard Thing First"
+    },
+    {
+      "number": 26,
+      "title": "Can You Get Back Up?"
+    },
+    {
+      "number": 27,
+      "title": "The Battle Against Pain"
+    },
+    {
+      "number": 28,
+      "title": "The Battle Against Pleasure"
+    },
+    {
+      "number": 29,
+      "title": "Fight the Provocation"
+    },
+    {
+      "number": 30,
+      "title": "Beware This Madness"
+    },
+    {
+      "number": 31,
+      "title": "Silence Is Strength"
+    },
+    {
+      "number": 32,
+      "title": "Hold, Hold Your Fire"
+    },
+    {
+      "number": 33,
+      "title": "Temper Your Ambition"
+    },
+    {
+      "number": 34,
+      "title": "Money Is a (Dangerous) Tool"
+    },
+    {
+      "number": 35,
+      "title": "Get Better Every Day"
+    },
+    {
+      "number": 36,
+      "title": "Share the Load"
+    },
+    {
+      "number": 37,
+      "title": "Respect Time"
+    },
+    {
+      "number": 38,
+      "title": "Put Up Boundaries"
+    },
+    {
+      "number": 39,
+      "title": "Do Your Best"
+    },
+    {
+      "number": 40,
+      "title": "Beyond the Temperament"
+    },
+    {
+      "number": 41,
+      "title": "Elevating Yourself"
+    },
+    {
+      "number": 42,
+      "title": "Tolerant with Others. Strict with Yourself"
+    },
+    {
+      "number": 43,
+      "title": "Make Others Better"
+    },
+    {
+      "number": 44,
+      "title": "Grace Under Pressure"
+    },
+    {
+      "number": 45,
+      "title": "Carry the Load for Others"
+    },
+    {
+      "number": 46,
+      "title": "Be Kind to Yourself"
+    },
+    {
+      "number": 47,
+      "title": "The Power of Giving Power Away"
+    },
+    {
+      "number": 48,
+      "title": "Turn the Other Cheek"
+    },
+    {
+      "number": 49,
+      "title": "How to Make an Exit"
+    },
+    {
+      "number": 50,
+      "title": "Endure the Unendurable"
+    },
+    {
+      "number": 51,
+      "title": "Be Best"
+    },
+    {
+      "number": 52,
+      "title": "Flexibility Is Strength"
+    },
+    {
+      "number": 53,
+      "title": "Unchanged by Success"
+    },
+    {
+      "number": 54,
+      "title": "Self-Discipline Is Virtue. Virtue Is Self-Discipline"
+    }
+  ],
+  "briefPath": "../briefs/discipline-is-destiny.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 260,
+  "runDir": "~/cf-wt/v26-plan/runs/discipline-is-destiny",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

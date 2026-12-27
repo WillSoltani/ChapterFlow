@@ -1,0 +1,5 @@
+THE BOOK: Hold Me Tight: Seven Conversations for a Lifetime of Love by Sue Johnson (2008), a how-to book from the psychologist who developed Emotionally Focused Therapy. Under most fights between partners is one question, whether the other person is there for me, and couples grow close by learning to ask and answer it.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on a talk with their partner, with Johnson's reason for it.
+- The evidence is the couples she worked with and the attachment research she describes. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the conversation in one everyday moment between two partners.
+- There is no source text here, so no quotations: put the book's terms (the Demon Dialogues, raw spots, accessible, responsive and engaged, rocky moments, attachment injuries, emotional safety) in your own words and explain each in the sentence where it first appears.
+- Tell Johnson's advice as she gives it. Add no limit of your own.

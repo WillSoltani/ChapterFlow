@@ -1,0 +1,157 @@
+{
+  "bookId": "a-guide-to-the-good-life",
+  "title": "A Guide to the Good Life",
+  "author": "William B. Irvine",
+  "bookType": "how-to",
+  "categories": [
+    "Philosophy",
+    "Self Improvement",
+    "Mental Toughness"
+  ],
+  "tags": [
+    "stoicism",
+    "tranquility",
+    "desire",
+    "insults",
+    "control",
+    "joy"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Philosophy Takes an Interest in Life"
+    },
+    {
+      "number": 2,
+      "title": "The First Stoics"
+    },
+    {
+      "number": 3,
+      "title": "Roman Stoicism"
+    },
+    {
+      "number": 4,
+      "title": "Negative Visualization: What's the Worst That Can Happen?"
+    },
+    {
+      "number": 5,
+      "title": "The Dichotomy of Control: On Becoming Invincible"
+    },
+    {
+      "number": 6,
+      "title": "Fatalism: Letting Go of the Past...and the Present"
+    },
+    {
+      "number": 7,
+      "title": "Self-Denial: On Dealing with the Dark Side of Pleasure"
+    },
+    {
+      "number": 8,
+      "title": "Meditation: Watching Ourselves Practice Stoicism"
+    },
+    {
+      "number": 9,
+      "title": "Duty: On Loving Mankind"
+    },
+    {
+      "number": 10,
+      "title": "Social Relations: On Dealing with Other People"
+    },
+    {
+      "number": 11,
+      "title": "Insults: On Putting Up with Put-Downs"
+    },
+    {
+      "number": 12,
+      "title": "Grief: On Vanquishing Tears with Reason"
+    },
+    {
+      "number": 13,
+      "title": "Anger: On Overcoming Anti-Joy"
+    },
+    {
+      "number": 14,
+      "title": "Personal Values: On Seeking Fame"
+    },
+    {
+      "number": 15,
+      "title": "Personal Values: On Luxurious Living"
+    },
+    {
+      "number": 16,
+      "title": "Exile: On Surviving a Change of Place"
+    },
+    {
+      "number": 17,
+      "title": "Old Age: On Being Banished to a Nursing Home"
+    },
+    {
+      "number": 18,
+      "title": "Dying: On a Good End to a Good Life"
+    },
+    {
+      "number": 19,
+      "title": "On Becoming a Stoic: Start Now and Prepare to Be Mocked"
+    },
+    {
+      "number": 20,
+      "title": "The Decline of Stoicism"
+    },
+    {
+      "number": 21,
+      "title": "Stoicism Reconsidered"
+    },
+    {
+      "number": 22,
+      "title": "Practicing Stoicism"
+    }
+  ],
+  "briefPath": "../briefs/a-guide-to-the-good-life.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 120,
+  "runDir": "~/cf-wt/v26-plan/runs/a-guide-to-the-good-life",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

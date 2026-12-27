@@ -1,0 +1,5 @@
+THE BOOK: Slow Productivity: The Lost Art of Accomplishment Without Burnout by Cal Newport (2024), a how-to book. Busyness is a poor stand-in for useful work; good work that lasts comes from doing fewer things, working at a natural pace and obsessing over quality.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on their workload or the pace of their work, with Newport's reason for it.
+- The evidence is the writers, scientists and artists whose working lives he describes (John McPhee, Jane Austen, Galileo, Georgia O'Keeffe and others). Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the principle in one everyday working week.
+- There is no source text here, so no quotations: put the book's terms (pseudo-productivity, the overhead tax, doing fewer things, pull and push workflows, a natural pace, seasons of work, obsessing over quality) in your own words and explain each in the sentence where it first appears.
+- Tell Newport's advice as he gives it. Add no limit of your own.

@@ -1,0 +1,97 @@
+{
+  "bookId": "the-four-agreements",
+  "title": "The Four Agreements",
+  "author": "Don Miguel Ruiz",
+  "bookType": "how-to",
+  "categories": [
+    "Self Improvement",
+    "Philosophy",
+    "Relationships"
+  ],
+  "tags": [
+    "beliefs",
+    "words",
+    "assumptions",
+    "freedom",
+    "self-judgment",
+    "peace"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Domestication and the Dream of the Planet"
+    },
+    {
+      "number": 2,
+      "title": "The First Agreement: Be Impeccable with Your Word"
+    },
+    {
+      "number": 3,
+      "title": "The Second Agreement: Don't Take Anything Personally"
+    },
+    {
+      "number": 4,
+      "title": "The Third Agreement: Don't Make Assumptions"
+    },
+    {
+      "number": 5,
+      "title": "The Fourth Agreement: Always Do Your Best"
+    },
+    {
+      "number": 6,
+      "title": "The Toltec Path to Freedom: Breaking Old Agreements"
+    },
+    {
+      "number": 7,
+      "title": "The New Dream: Heaven on Earth"
+    }
+  ],
+  "briefPath": "../briefs/the-four-agreements.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/the-four-agreements",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

@@ -1,0 +1,5 @@
+THE BOOK: Good Habits, Bad Habits: The Science of Making Positive Changes That Stick by Wendy Wood (2019), an argument book from a psychologist who has studied habit for decades. Much of what we do each day is habit run by our surroundings, not by decisions, so change the setting and repeat the action instead of leaning on willpower.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one habit they want to start or stop, with Wood's reason for it.
+- The evidence is the experiments and field studies she ran or describes. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from her claim in one everyday habit.
+- There is no source text here, so no quotations: put the book's terms (the habit self and the conscious self, context cues, friction, repetition, rewards that come at once, habit discontinuity) in your own words and explain each in the sentence where it first appears.
+- Tell Wood's argument as she gives it. Add no limit of your own.

@@ -1,0 +1,117 @@
+{
+  "bookId": "attached",
+  "title": "Attached",
+  "author": "Amir Levine, Rachel Heller",
+  "bookType": "how-to",
+  "categories": [
+    "Relationships",
+    "Psychology",
+    "Communication"
+  ],
+  "tags": [
+    "attachment",
+    "love",
+    "dating",
+    "couples",
+    "closeness",
+    "communication"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Decoding Relationship Behavior"
+    },
+    {
+      "number": 2,
+      "title": "Dependency Is Not a Bad Word"
+    },
+    {
+      "number": 3,
+      "title": "Step One: What Is My Attachment Style?"
+    },
+    {
+      "number": 4,
+      "title": "Step Two: Cracking the Code—What Is My Partner's Style?"
+    },
+    {
+      "number": 5,
+      "title": "Living with a Sixth Sense for Danger: The Anxious Attachment Style"
+    },
+    {
+      "number": 6,
+      "title": "Keeping Love at Arm's Length: The Avoidant Attachment Style"
+    },
+    {
+      "number": 7,
+      "title": "Getting Comfortably Close: The Secure Attachment Style"
+    },
+    {
+      "number": 8,
+      "title": "The Anxious-Avoidant Trap"
+    },
+    {
+      "number": 9,
+      "title": "Escaping the Anxious-Avoidant Trap: How the Anxious-Avoidant Couple Can Find Greater Security"
+    },
+    {
+      "number": 10,
+      "title": "When Abnormal Becomes the Norm: An Attachment Guide to Breaking Up"
+    },
+    {
+      "number": 11,
+      "title": "Effective Communication: Getting the Message Across"
+    },
+    {
+      "number": 12,
+      "title": "Working Things Out: Five Secure Principles for Dealing with Conflict"
+    }
+  ],
+  "briefPath": "../briefs/attached.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/attached",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

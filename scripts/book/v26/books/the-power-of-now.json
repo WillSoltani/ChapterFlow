@@ -1,0 +1,108 @@
+{
+  "bookId": "the-power-of-now",
+  "title": "The Power of Now",
+  "author": "Eckhart Tolle",
+  "bookType": "how-to",
+  "categories": [
+    "Self Improvement",
+    "Philosophy"
+  ],
+  "tags": [
+    "presence",
+    "mindfulness",
+    "thought",
+    "acceptance",
+    "stillness",
+    "peace"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "You Are Not Your Mind"
+    },
+    {
+      "number": 2,
+      "title": "Consciousness: The Way Out of Pain"
+    },
+    {
+      "number": 3,
+      "title": "Moving Deeply into the Now"
+    },
+    {
+      "number": 4,
+      "title": "Mind Strategies for Avoiding the Now"
+    },
+    {
+      "number": 5,
+      "title": "The State of Presence"
+    },
+    {
+      "number": 6,
+      "title": "The Inner Body"
+    },
+    {
+      "number": 7,
+      "title": "Portals into the Unmanifested"
+    },
+    {
+      "number": 8,
+      "title": "Enlightened Relationships"
+    },
+    {
+      "number": 9,
+      "title": "Beyond Happiness and Unhappiness There Is Peace"
+    },
+    {
+      "number": 10,
+      "title": "The Meaning of Surrender"
+    }
+  ],
+  "briefPath": "../briefs/the-power-of-now.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/the-power-of-now",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

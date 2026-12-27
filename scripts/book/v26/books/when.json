@@ -1,0 +1,97 @@
+{
+  "bookId": "when",
+  "title": "When",
+  "author": "Daniel H. Pink",
+  "bookType": "how-to",
+  "categories": [
+    "Productivity",
+    "Psychology",
+    "Decision Making"
+  ],
+  "tags": [
+    "timing",
+    "energy",
+    "breaks",
+    "beginnings",
+    "endings",
+    "schedules"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Hidden Pattern of Everyday Life"
+    },
+    {
+      "number": 2,
+      "title": "Afternoons and Coffee Spoons: The Power of Breaks, the Promise of Lunch, and the Case for a Modern Siesta"
+    },
+    {
+      "number": 3,
+      "title": "Beginnings: Starting Right, Starting Again, and Starting Together"
+    },
+    {
+      "number": 4,
+      "title": "Midpoints: What Hanukkah Candles and Midlife Malaise Can Teach Us About Motivation"
+    },
+    {
+      "number": 5,
+      "title": "Endings: Marathons, Chocolates, and the Power of Poignancy"
+    },
+    {
+      "number": 6,
+      "title": "Synching Fast and Slow: The Secrets of Group Timing"
+    },
+    {
+      "number": 7,
+      "title": "Thinking in Tenses: A Few Final Words"
+    }
+  ],
+  "briefPath": "../briefs/when.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/when",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

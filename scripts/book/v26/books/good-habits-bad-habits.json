@@ -1,0 +1,129 @@
+{
+  "bookId": "good-habits-bad-habits",
+  "title": "Good Habits, Bad Habits",
+  "author": "Wendy Wood",
+  "bookType": "argument",
+  "categories": [
+    "Psychology",
+    "Self Improvement",
+    "Productivity"
+  ],
+  "tags": [
+    "habits",
+    "behavior change",
+    "context",
+    "friction",
+    "repetition",
+    "willpower"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Persistence and Change"
+    },
+    {
+      "number": 2,
+      "title": "The Depths Beneath"
+    },
+    {
+      "number": 3,
+      "title": "Introducing Your Second Self"
+    },
+    {
+      "number": 4,
+      "title": "What About Knowledge?"
+    },
+    {
+      "number": 5,
+      "title": "What About Self-Control?"
+    },
+    {
+      "number": 6,
+      "title": "Context"
+    },
+    {
+      "number": 7,
+      "title": "Repetition"
+    },
+    {
+      "number": 8,
+      "title": "Reward"
+    },
+    {
+      "number": 9,
+      "title": "Consistency Is for Closers"
+    },
+    {
+      "number": 10,
+      "title": "Total Control"
+    },
+    {
+      "number": 11,
+      "title": "Jump Through Windows"
+    },
+    {
+      "number": 12,
+      "title": "The Special Resilience of Habit"
+    },
+    {
+      "number": 13,
+      "title": "Contexts of Addiction"
+    },
+    {
+      "number": 14,
+      "title": "Happy with Habit"
+    },
+    {
+      "number": 15,
+      "title": "You Are Not Alone"
+    }
+  ],
+  "briefPath": "../briefs/good-habits-bad-habits.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 80,
+  "runDir": "~/cf-wt/v26-plan/runs/good-habits-bad-habits",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

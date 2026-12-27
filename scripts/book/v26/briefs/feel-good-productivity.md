@@ -1,0 +1,5 @@
+THE BOOK: Feel-Good Productivity: How to Do More of What Matters to You by Ali Abdaal (2023), a how-to book from a doctor turned writer and video maker. Feeling good is not the reward for work but the fuel for it, so make the work lighter first and more gets done.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one task they have been dreading or a week that drains them, with Abdaal's reason for it.
+- The evidence is his own time as a junior doctor and the studies and people he describes. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the method in one everyday task.
+- There is no source text here, so no quotations: put the book's terms (the energizers play, power and people, the blockers uncertainty, fear and inertia, the three kinds of burnout, small experiments) in your own words and explain each in the sentence where it first appears.
+- Tell Abdaal's advice as he gives it. Add no limit of your own.
