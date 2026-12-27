@@ -18,6 +18,7 @@ function externalImageLoader({ src }: { src: string }): string {
 // appears. Keep this list narrow and remove an id when its AVIF/WebP pair lands.
 const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "behave",
+  "captivate",
   "decisive",
   "everything-is-fcked",
   "getting-to-yes",
