@@ -1558,6 +1558,21 @@
         "book-packages/how-to-think-like-a-roman-emperor.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for how-to-think-like-a-roman-emperor"
       ]
+    },
+    {
+      "recordId": "fc69a56030fe07f8443bbceb342dd0081ab60eef39bbe0a6a83ede8be994babb",
+      "changeId": "v26-site-when-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "2a53b608e01482f932fc12134566ac0aaa89e84d5285a0976cb1ddb1be34e1d9",
+      "repairedBlobSha256": "c59d0c8e3e21847831052c56e4f4a687a751eff0420e7bd33d3da6ade34bbf94",
+      "evidenceRefs": [
+        "book-packages/when.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for when"
+      ]
     }
   ]
 }

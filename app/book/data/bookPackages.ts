@@ -182,6 +182,7 @@ import auto_nicomachean_ethics_Json from "@/book-packages/nicomachean-ethics.v21
 import auto_letters_from_a_stoic_Json from "@/book-packages/letters-from-a-stoic.v21.json";
 import auto_discipline_is_destiny_Json from "@/book-packages/discipline-is-destiny.v21.json";
 import auto_how_to_think_like_a_roman_emperor_Json from "@/book-packages/how-to-think-like-a-roman-emperor.v21.json";
+import auto_when_Json from "@/book-packages/when.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1878,6 +1879,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Donald Robertson's life of Marcus Aurelius as a course in Stoic skills: describe events without drama, question anger and worry early, and practise facing pain and loss with a steady mind.",
     pages: 160,
   },
+  when: {
+    icon: "🎯",
+    coverImage: getBookCoverPath("when"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Daniel Pink's book on timing: find the peak, slump and recovery in your day, match your work to them, take proper breaks, and use beginnings, midpoints and endings to your advantage.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2851,4 +2860,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_how_to_think_like_a_roman_emperor_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["how-to-think-like-a-roman-emperor"] = (tone) => normalizeAnyPackage(auto_how_to_think_like_a_roman_emperor_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "when" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_when_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["when"] = (tone) => normalizeAnyPackage(auto_when_Json, tone);
 }

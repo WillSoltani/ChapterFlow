@@ -62,6 +62,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-procrastination-equation",
   "the-seven-principles-for-making-marriage-work",
   "the-subtle-art-of-not-giving-a-fck",
+  "when",
   "youre-not-listening",
 ]);
 
