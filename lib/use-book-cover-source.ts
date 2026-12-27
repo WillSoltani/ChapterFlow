@@ -24,6 +24,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "building-a-second-brain",
   "buy-back-your-time",
   "captivate",
+  "courage-is-calling",
   "decisive",
   "discipline-is-destiny",
   "do-hard-things",

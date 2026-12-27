@@ -184,6 +184,7 @@ import auto_discipline_is_destiny_Json from "@/book-packages/discipline-is-desti
 import auto_how_to_think_like_a_roman_emperor_Json from "@/book-packages/how-to-think-like-a-roman-emperor.v21.json";
 import auto_when_Json from "@/book-packages/when.v21.json";
 import auto_the_road_less_traveled_Json from "@/book-packages/the-road-less-traveled.v21.json";
+import auto_courage_is_calling_Json from "@/book-packages/courage-is-calling.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1896,6 +1897,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of M. Scott Peck's book on growing up in spirit: accept that life is difficult, face problems with discipline and honesty, and treat love as work you choose for someone's growth, not a feeling.",
     pages: 371,
   },
+  "courage-is-calling": {
+    icon: "🚨",
+    coverImage: getBookCoverPath("courage-is-calling"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Ryan Holiday's book on courage: take fear apart until you can act on it, speak up when it costs you something, and see how the bravest acts are done for other people, not for yourself.",
+    pages: 458,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2883,4 +2892,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_road_less_traveled_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-road-less-traveled"] = (tone) => normalizeAnyPackage(auto_the_road_less_traveled_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "courage-is-calling" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_courage_is_calling_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["courage-is-calling"] = (tone) => normalizeAnyPackage(auto_courage_is_calling_Json, tone);
 }

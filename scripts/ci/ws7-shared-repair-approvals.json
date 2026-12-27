@@ -1588,6 +1588,21 @@
         "book-packages/the-road-less-traveled.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-road-less-traveled"
       ]
+    },
+    {
+      "recordId": "2ef60b5595af490a893a2d10a22a7c62e14f09fea51d650f9cda3dd9174ae13d",
+      "changeId": "v26-site-courage-is-calling-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "06a21175f8b6df70b76cc95c486e01e7e2532956880059235cd88cf0fd3e3b29",
+      "repairedBlobSha256": "99eb56db2ce0aa46777a7ff9124dd96174e1d9975f1243fe4eac41f53b589de6",
+      "evidenceRefs": [
+        "book-packages/courage-is-calling.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for courage-is-calling"
+      ]
     }
   ]
 }
