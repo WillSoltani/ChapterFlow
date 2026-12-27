@@ -17,6 +17,7 @@ function externalImageLoader({ src }: { src: string }): string {
 // (and a blank cover box while they resolve) before the authored title fallback
 // appears. Keep this list narrow and remove an id when its AVIF/WebP pair lands.
 const FALLBACK_ONLY_BOOK_COVERS = new Set([
+  "a-guide-to-the-good-life",
   "adult-children-of-emotionally-immature-parents",
   "behave",
   "captivate",

@@ -1273,6 +1273,21 @@
         "book-packages/first-things-first.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for first-things-first"
       ]
+    },
+    {
+      "recordId": "aec23f92e0547bc0a22f237fe97004172f2a1a24555d4a0945fcfc0c732d65cf",
+      "changeId": "v26-site-a-guide-to-the-good-life-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "6ecd540abba4f91a4cada3ee19a711ffa51ff546980d158a790da8c857433706",
+      "repairedBlobSha256": "dc9b5ba4745875fc39d10dcba546fdf944d95d53a40464ee0973001cc07cc08c",
+      "evidenceRefs": [
+        "book-packages/a-guide-to-the-good-life.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for a-guide-to-the-good-life"
+      ]
     }
   ]
 }

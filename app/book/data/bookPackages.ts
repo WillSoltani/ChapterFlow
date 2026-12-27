@@ -163,6 +163,7 @@ import auto_attached_Json from "@/book-packages/attached.v21.json";
 import auto_the_5_love_languages_Json from "@/book-packages/the-5-love-languages.v21.json";
 import auto_set_boundaries_find_peace_Json from "@/book-packages/set-boundaries-find-peace.v21.json";
 import auto_first_things_first_Json from "@/book-packages/first-things-first.v21.json";
+import auto_a_guide_to_the_good_life_Json from "@/book-packages/a-guide-to-the-good-life.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1707,6 +1708,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Stephen Covey, Roger Merrill and Rebecca Merrill's guide to spending time on what matters: name your roles, put the important work into the week first, and let the urgent fit around it.",
     pages: 160,
   },
+  "a-guide-to-the-good-life": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("a-guide-to-the-good-life"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of William Irvine's introduction to Stoic practice: picture losing what you have so you value it, sort what you control from what you don't, and meet insults, grief and age with more calm.",
+    pages: 170,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2547,4 +2556,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_first_things_first_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["first-things-first"] = (tone) => normalizeAnyPackage(auto_first_things_first_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "a-guide-to-the-good-life" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_a_guide_to_the_good_life_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["a-guide-to-the-good-life"] = (tone) => normalizeAnyPackage(auto_a_guide_to_the_good_life_Json, tone);
 }
