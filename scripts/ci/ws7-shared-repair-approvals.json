@@ -1234,6 +1234,21 @@
         "book-packages/how-to-know-a-person.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for how-to-know-a-person"
       ]
+    },
+    {
+      "recordId": "a5ed1fa3bc2633b2f07c8ad28704d5291deded10d5346a5161151813684bed91",
+      "changeId": "v26-site-the-fine-art-of-small-talk-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "ead562e0e4028c8093a8c36da8738ee2b1c7e58cd256a36293eec95848c5b37f",
+      "repairedBlobSha256": "5ed45c0ce2f1cef65eb1f8c7be80739ae816af7a22d7e778c2fc16eb8861cbbc",
+      "evidenceRefs": [
+        "book-packages/the-fine-art-of-small-talk.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-fine-art-of-small-talk"
+      ]
     }
   ]
 }

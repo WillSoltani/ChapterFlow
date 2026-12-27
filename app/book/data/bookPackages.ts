@@ -150,6 +150,7 @@ import auto_talking_to_strangers_Json from "@/book-packages/talking-to-strangers
 import auto_just_listen_Json from "@/book-packages/just-listen.v21.json";
 import auto_youre_not_listening_Json from "@/book-packages/youre-not-listening.v21.json";
 import auto_how_to_know_a_person_Json from "@/book-packages/how-to-know-a-person.v21.json";
+import auto_the_fine_art_of_small_talk_Json from "@/book-packages/the-fine-art-of-small-talk.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1590,6 +1591,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of David Brooks's guide to seeing people deeply and helping them feel seen: patient attention, better questions, company in hard times and an ear for the story someone tells about their life.",
     pages: 160,
   },
+  "the-fine-art-of-small-talk": {
+    icon: "🧪",
+    coverImage: getBookCoverPath("the-fine-art-of-small-talk"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Debra Fine's practical guide to casual conversation: how to start one, keep it going, recover from awkward pauses and leave with grace, at work events, parties and first dates.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2339,4 +2348,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_how_to_know_a_person_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["how-to-know-a-person"] = (tone) => normalizeAnyPackage(auto_how_to_know_a_person_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-fine-art-of-small-talk" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_fine_art_of_small_talk_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-fine-art-of-small-talk"] = (tone) => normalizeAnyPackage(auto_the_fine_art_of_small_talk_Json, tone);
 }
