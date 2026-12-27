@@ -174,6 +174,7 @@ import auto_buy_back_your_time_Json from "@/book-packages/buy-back-your-time.v21
 import auto_tao_te_ching_Json from "@/book-packages/tao-te-ching.v21.json";
 import auto_feel_good_productivity_Json from "@/book-packages/feel-good-productivity.v21.json";
 import auto_do_hard_things_Json from "@/book-packages/do-hard-things.v21.json";
+import auto_the_four_agreements_Json from "@/book-packages/the-four-agreements.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1806,6 +1807,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Steve Magness's rethink of toughness: drop the front, listen to what your body tells you, respond with care instead of reacting, and find a meaning that carries you through discomfort.",
     pages: 160,
   },
+  "the-four-agreements": {
+    icon: "🕯️",
+    coverImage: getBookCoverPath("the-four-agreements"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Don Miguel Ruiz's four promises to yourself: be careful and honest with your words, take nothing personally, ask instead of assuming, and do your best, whatever that is today.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2723,4 +2732,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_do_hard_things_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["do-hard-things"] = (tone) => normalizeAnyPackage(auto_do_hard_things_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-four-agreements" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_four_agreements_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-four-agreements"] = (tone) => normalizeAnyPackage(auto_the_four_agreements_Json, tone);
 }

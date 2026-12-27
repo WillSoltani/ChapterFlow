@@ -1438,6 +1438,21 @@
         "book-packages/do-hard-things.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for do-hard-things"
       ]
+    },
+    {
+      "recordId": "c755b989adb687102a5dee4a0ae744401aff45597d5e64613079edd7422ca210",
+      "changeId": "v26-site-the-four-agreements-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "cf7eca327e32a3e41382947d86738b8570bdbcee7b09fe28cb5106020bf91876",
+      "repairedBlobSha256": "82b35cc5b8868bccf7153ba1938fc140f70805b30d3d529aa51b9a1c05591abd",
+      "evidenceRefs": [
+        "book-packages/the-four-agreements.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-four-agreements"
+      ]
     }
   ]
 }
