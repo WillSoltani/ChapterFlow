@@ -1618,6 +1618,21 @@
         "book-packages/slow-productivity.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for slow-productivity"
       ]
+    },
+    {
+      "recordId": "5d437a0f82981f68b17fe1e5326c2e1429305d5e7ec34e343647c45d624fd353",
+      "changeId": "v26-site-discourses-and-enchiridion-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "05a43b1056a91e4fb442d4baf0ffb892fbbd44900aa420c99e56dc546b4521e9",
+      "repairedBlobSha256": "08456cb43d8fd5f4f6ccf66c15cbca913b616243ac4b06b949dfc82d799fe195",
+      "evidenceRefs": [
+        "book-packages/discourses-and-enchiridion.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for discourses-and-enchiridion"
+      ]
     }
   ]
 }

@@ -27,6 +27,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "courage-is-calling",
   "decisive",
   "discipline-is-destiny",
+  "discourses-and-enchiridion",
   "do-hard-things",
   "effortless",
   "everything-is-fcked",
