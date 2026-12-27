@@ -53,6 +53,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-four-agreements",
   "the-mountain-is-you",
   "the-now-habit",
+  "the-power-of-now",
   "the-practice",
   "the-procrastination-equation",
   "the-seven-principles-for-making-marriage-work",

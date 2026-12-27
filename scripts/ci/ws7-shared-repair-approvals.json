@@ -1483,6 +1483,21 @@
         "book-packages/the-procrastination-equation.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-procrastination-equation"
       ]
+    },
+    {
+      "recordId": "8a8d3fbb8c8b18a40bfa6df6d215a067ef556f2ffea96dbefca50b2dfa1bd48f",
+      "changeId": "v26-site-the-power-of-now-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "6411bbbf8c2d4122aabb85067f300cb2a29d7aefb6c5c3cfc5830ab502322bc2",
+      "repairedBlobSha256": "de9cb6ea7ec6dd628653fee75ee02cdfd20f55e816123940976a232f0fe8eba7",
+      "evidenceRefs": [
+        "book-packages/the-power-of-now.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-power-of-now"
+      ]
     }
   ]
 }

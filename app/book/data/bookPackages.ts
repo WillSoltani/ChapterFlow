@@ -177,6 +177,7 @@ import auto_do_hard_things_Json from "@/book-packages/do-hard-things.v21.json";
 import auto_the_four_agreements_Json from "@/book-packages/the-four-agreements.v21.json";
 import auto_building_a_second_brain_Json from "@/book-packages/building-a-second-brain.v21.json";
 import auto_the_procrastination_equation_Json from "@/book-packages/the-procrastination-equation.v21.json";
+import auto_the_power_of_now_Json from "@/book-packages/the-power-of-now.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1833,6 +1834,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Piers Steel's research on delay: we put things off when we expect to fail, find the task dull or give in to impulse, and each cause has its own practical fix you can try this week.",
     pages: 160,
   },
+  "the-power-of-now": {
+    icon: "🏛️",
+    coverImage: getBookCoverPath("the-power-of-now"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Eckhart Tolle's guide to the present moment: notice the voice in your head without believing all of it, feel old pain without feeding it, and give your full attention to what is here.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2771,4 +2780,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_procrastination_equation_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-procrastination-equation"] = (tone) => normalizeAnyPackage(auto_the_procrastination_equation_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-power-of-now" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_power_of_now_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-power-of-now"] = (tone) => normalizeAnyPackage(auto_the_power_of_now_Json, tone);
 }
