@@ -1393,6 +1393,21 @@
         "book-packages/buy-back-your-time.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for buy-back-your-time"
       ]
+    },
+    {
+      "recordId": "658dbdd6ca7f8c900076f2cb3c8a23f6f604f730db4358c161dd1633a2f080d8",
+      "changeId": "v26-site-tao-te-ching-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "b7bc254111ea3c68ca0389d0d09607522148d52bd47b36e3b10513e86d990d0f",
+      "repairedBlobSha256": "430f5c6e787a1af5c080becd93bd7e15b1a8f3804a380e1040af033a54c13058",
+      "evidenceRefs": [
+        "book-packages/tao-te-ching.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for tao-te-ching"
+      ]
     }
   ]
 }
