@@ -1318,6 +1318,21 @@
         "book-packages/mating-in-captivity.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for mating-in-captivity"
       ]
+    },
+    {
+      "recordId": "5ccbd3350384b7885ac023502b289249dc60de3240a696bde565bc567c4ce50f",
+      "changeId": "v26-site-hold-me-tight-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "a711fe2f96a7de7ace1ca2efeb2027fe1602f4a3c05478c56a0f287bc7ac9db1",
+      "repairedBlobSha256": "257074c83dfc8a0fa54f8403cdeb02e1b4f49d3a6dca56a4ea50ff892d652e0c",
+      "evidenceRefs": [
+        "book-packages/hold-me-tight.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for hold-me-tight"
+      ]
     }
   ]
 }

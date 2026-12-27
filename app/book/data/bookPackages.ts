@@ -166,6 +166,7 @@ import auto_first_things_first_Json from "@/book-packages/first-things-first.v21
 import auto_a_guide_to_the_good_life_Json from "@/book-packages/a-guide-to-the-good-life.v21.json";
 import auto_the_practice_Json from "@/book-packages/the-practice.v21.json";
 import auto_mating_in_captivity_Json from "@/book-packages/mating-in-captivity.v21.json";
+import auto_hold_me_tight_Json from "@/book-packages/hold-me-tight.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1734,6 +1735,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Esther Perel's look at desire in long relationships: closeness and longing pull in different ways, so keep some mystery, separateness and play alive with the person you know best.",
     pages: 160,
   },
+  "hold-me-tight": {
+    icon: "📣",
+    coverImage: getBookCoverPath("hold-me-tight"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Sue Johnson's guide to lasting bonds: spot the fight you keep repeating, name the fear underneath it, and reach for each other in talks that rebuild safety instead of scoring points.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2595,4 +2604,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_mating_in_captivity_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["mating-in-captivity"] = (tone) => normalizeAnyPackage(auto_mating_in_captivity_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "hold-me-tight" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_hold_me_tight_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["hold-me-tight"] = (tone) => normalizeAnyPackage(auto_hold_me_tight_Json, tone);
 }

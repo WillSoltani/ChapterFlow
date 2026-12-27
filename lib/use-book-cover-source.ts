@@ -27,6 +27,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "first-things-first",
   "getting-to-yes",
   "good-habits-bad-habits",
+  "hold-me-tight",
   "how-to-change",
   "how-to-know-a-person",
   "just-listen",
