@@ -160,6 +160,7 @@ import auto_the_mountain_is_you_Json from "@/book-packages/the-mountain-is-you.v
 import auto_how_to_change_Json from "@/book-packages/how-to-change.v21.json";
 import auto_adult_children_of_emotionally_immature_parents_Json from "@/book-packages/adult-children-of-emotionally-immature-parents.v21.json";
 import auto_attached_Json from "@/book-packages/attached.v21.json";
+import auto_the_5_love_languages_Json from "@/book-packages/the-5-love-languages.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1680,6 +1681,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Amir Levine and Rachel Heller's guide to adult attachment: learn whether you lean anxious, avoidant or secure, read a partner's signals early and ask plainly for the closeness you need.",
     pages: 160,
   },
+  "the-5-love-languages": {
+    icon: "💬",
+    coverImage: getBookCoverPath("the-5-love-languages"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Gary Chapman's guide to feeling loved: words, time, gifts, help and touch each speak to different people, so find out which one your partner hears and choose to use it every week.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2499,4 +2508,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_attached_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["attached"] = (tone) => normalizeAnyPackage(auto_attached_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-5-love-languages" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_5_love_languages_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-5-love-languages"] = (tone) => normalizeAnyPackage(auto_the_5_love_languages_Json, tone);
 }

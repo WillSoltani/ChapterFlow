@@ -1228,6 +1228,21 @@
         "book-packages/attached.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for attached"
       ]
+    },
+    {
+      "recordId": "2ee2181871eb2303b3ba3f565a3674982e55e00dc2633a07ba2908253a5af122",
+      "changeId": "v26-site-the-5-love-languages-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "e5292cb9c3639b24aa920f75ae6002ab633d8d4a24373ecd1860c82721285d8b",
+      "repairedBlobSha256": "f31684991585774a324d970f29060474357288b83fe7ff6f9c7ca3d19f3a49af",
+      "evidenceRefs": [
+        "book-packages/the-5-love-languages.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-5-love-languages"
+      ]
     }
   ]
 }
