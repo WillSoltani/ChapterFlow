@@ -20,6 +20,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "behave",
   "decisive",
   "everything-is-fcked",
+  "getting-to-yes",
   "multipliers",
   "range",
   "rework",

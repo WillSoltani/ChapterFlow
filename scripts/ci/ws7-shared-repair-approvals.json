@@ -1114,6 +1114,21 @@
         "book-packages/rework.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for rework"
       ]
+    },
+    {
+      "recordId": "89e592cd454e83ca3c474d58c7d99346413588c1d936e4bc3226fd927759fce7",
+      "changeId": "v26-site-getting-to-yes-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "64bbdbb2a6dbcb34f7ab9515608e2efe63b4aa315b5f9a26b06f8fdb599ab7eb",
+      "repairedBlobSha256": "984ac38544eeef2e6b438903c9e1d70c7bbfd3e5834af213477f73b6a8bd6662",
+      "evidenceRefs": [
+        "book-packages/getting-to-yes.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for getting-to-yes"
+      ]
     }
   ]
 }

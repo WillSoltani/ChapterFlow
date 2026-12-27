@@ -142,6 +142,7 @@ import auto_the_subtle_art_of_not_giving_a_fck_Json from "@/book-packages/the-su
 import auto_everything_is_fcked_Json from "@/book-packages/everything-is-fcked.v21.json";
 import auto_range_Json from "@/book-packages/range.v21.json";
 import auto_rework_Json from "@/book-packages/rework.v21.json";
+import auto_getting_to_yes_Json from "@/book-packages/getting-to-yes.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1518,6 +1519,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Jason Fried and David Heinemeier Hansson's short, blunt advice on work: start small, do less, skip the long plan, cut meetings, say no by default and grow only when you need to.",
     pages: 160,
   },
+  "getting-to-yes": {
+    icon: "♟️",
+    coverImage: getBookCoverPath("getting-to-yes"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Fisher, Ury and Patton's guide to fair agreements: separate the people from the problem, look for the interests under each demand, invent options together and lean on outside standards.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2211,4 +2220,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_rework_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["rework"] = (tone) => normalizeAnyPackage(auto_rework_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "getting-to-yes" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_getting_to_yes_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["getting-to-yes"] = (tone) => normalizeAnyPackage(auto_getting_to_yes_Json, tone);
 }
