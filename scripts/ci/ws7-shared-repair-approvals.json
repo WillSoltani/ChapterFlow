@@ -1288,6 +1288,21 @@
         "book-packages/a-guide-to-the-good-life.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for a-guide-to-the-good-life"
       ]
+    },
+    {
+      "recordId": "48aecdbf4f71901dc8b69b3171e947a4fcb647e6d6c637e90fe3662e9b61b09c",
+      "changeId": "v26-site-the-practice-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "aec23f92e0547bc0a22f237fe97004172f2a1a24555d4a0945fcfc0c732d65cf",
+      "repairedBlobSha256": "d04e60d2a79059d54f8b8e66b70710af6d508c300d9bacaa95be47466785e775",
+      "evidenceRefs": [
+        "book-packages/the-practice.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-practice"
+      ]
     }
   ]
 }
