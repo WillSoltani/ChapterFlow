@@ -1129,6 +1129,21 @@
         "book-packages/getting-to-yes.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for getting-to-yes"
       ]
+    },
+    {
+      "recordId": "9139170f913288fd62461fb653c43ecef30864c53ff6b37b0919309bf6e52220",
+      "changeId": "v26-site-nonviolent-communication-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "89e592cd454e83ca3c474d58c7d99346413588c1d936e4bc3226fd927759fce7",
+      "repairedBlobSha256": "68a29cf854b97c0ed153011b35795a4a2cf3c992ad8e8ab33c28c106864fc5c9",
+      "evidenceRefs": [
+        "book-packages/nonviolent-communication.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for nonviolent-communication"
+      ]
     }
   ]
 }
