@@ -1348,6 +1348,21 @@
         "book-packages/the-seven-principles-for-making-marriage-work.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-seven-principles-for-making-marriage-work"
       ]
+    },
+    {
+      "recordId": "f01c69e65d035911a03b53d94b19de2088c09829d1498c04288f548a19359db3",
+      "changeId": "v26-site-12-rules-for-life-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "d9d3a7ec17b00b4afc1b57fd368001e51bae93eac145c04b7644e1f970cf0686",
+      "repairedBlobSha256": "d3ee97c117bfa8d64561e6d3a3f92801c5b39409c22921ca2515e2b7d3c133b0",
+      "evidenceRefs": [
+        "book-packages/12-rules-for-life.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for 12-rules-for-life"
+      ]
     }
   ]
 }

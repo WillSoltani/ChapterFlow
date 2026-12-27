@@ -168,6 +168,7 @@ import auto_the_practice_Json from "@/book-packages/the-practice.v21.json";
 import auto_mating_in_captivity_Json from "@/book-packages/mating-in-captivity.v21.json";
 import auto_hold_me_tight_Json from "@/book-packages/hold-me-tight.v21.json";
 import auto_the_seven_principles_for_making_marriage_work_Json from "@/book-packages/the-seven-principles-for-making-marriage-work.v21.json";
+import auto_12_rules_for_life_Json from "@/book-packages/12-rules-for-life.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1752,6 +1753,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of John Gottman and Nan Silver's research on couples: know each other's world, show fondness, answer small bids for attention, start hard talks gently and live well with problems that stay.",
     pages: 160,
   },
+  "12-rules-for-life": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("12-rules-for-life"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Jordan Peterson's twelve rules: stand up straight, look after yourself as you would someone in your care, measure yourself against yesterday, tell the truth and choose meaning over ease.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2627,4 +2636,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_seven_principles_for_making_marriage_work_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-seven-principles-for-making-marriage-work"] = (tone) => normalizeAnyPackage(auto_the_seven_principles_for_making_marriage_work_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "12-rules-for-life" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_12_rules_for_life_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["12-rules-for-life"] = (tone) => normalizeAnyPackage(auto_12_rules_for_life_Json, tone);
 }
