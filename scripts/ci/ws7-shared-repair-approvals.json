@@ -1603,6 +1603,21 @@
         "book-packages/courage-is-calling.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for courage-is-calling"
       ]
+    },
+    {
+      "recordId": "05a43b1056a91e4fb442d4baf0ffb892fbbd44900aa420c99e56dc546b4521e9",
+      "changeId": "v26-site-slow-productivity-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "2ef60b5595af490a893a2d10a22a7c62e14f09fea51d650f9cda3dd9174ae13d",
+      "repairedBlobSha256": "f9f41a89773a617b0b65391c82ec5f3e67ff2e99010beb6e7c7039f420721b06",
+      "evidenceRefs": [
+        "book-packages/slow-productivity.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for slow-productivity"
+      ]
     }
   ]
 }
