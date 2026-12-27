@@ -20,6 +20,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "behave",
   "captivate",
   "decisive",
+  "effortless",
   "everything-is-fcked",
   "getting-to-yes",
   "how-to-know-a-person",

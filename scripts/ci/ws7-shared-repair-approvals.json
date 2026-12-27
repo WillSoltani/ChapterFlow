@@ -1138,6 +1138,21 @@
         "book-packages/the-catalyst.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-catalyst"
       ]
+    },
+    {
+      "recordId": "8441834aa47705b868190577ca27fbad507c92be29b4e67e49fe696286e9ab81",
+      "changeId": "v26-site-effortless-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "f52f86325ae254315a38ead25c9d1b478ce9f20e2c5ab9ad459b29310b4fb4d6",
+      "repairedBlobSha256": "dd43565f1609d8c0a702ebd56b87d2393b08e1347dcd3e026d7da4c77f84596e",
+      "evidenceRefs": [
+        "book-packages/effortless.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for effortless"
+      ]
     }
   ]
 }
