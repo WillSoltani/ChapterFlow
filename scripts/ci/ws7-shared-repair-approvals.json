@@ -1140,496 +1140,80 @@
       ]
     },
     {
-      "recordId": "8441834aa47705b868190577ca27fbad507c92be29b4e67e49fe696286e9ab81",
-      "changeId": "v26-site-effortless-2026-12-27",
+      "recordId": "77400ade9d0c38f43bd9ed00d9eb8eff2a605257e26d3f83d4a0656843f4e4c2",
+      "changeId": "v26-site-batch-2026-12-27",
       "purpose": "shared-maintenance",
       "flag": null,
       "path": "app/book/data/bookPackages.ts",
       "appOwner": "WillSoltani",
       "bookOwner": "WillSoltani",
       "supersedesRecordId": "f52f86325ae254315a38ead25c9d1b478ce9f20e2c5ab9ad459b29310b4fb4d6",
-      "repairedBlobSha256": "dd43565f1609d8c0a702ebd56b87d2393b08e1347dcd3e026d7da4c77f84596e",
-      "evidenceRefs": [
-        "book-packages/effortless.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for effortless"
-      ]
-    },
-    {
-      "recordId": "b1a318e428c75bdc80b9f049f90805124254cef340acf76a939708999e9892dc",
-      "changeId": "v26-site-good-habits-bad-habits-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "8441834aa47705b868190577ca27fbad507c92be29b4e67e49fe696286e9ab81",
-      "repairedBlobSha256": "48951ac97d8e927cac0f59c231454f5343a2a13ab6236cb129aacbf73f118c03",
-      "evidenceRefs": [
-        "book-packages/good-habits-bad-habits.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for good-habits-bad-habits"
-      ]
-    },
-    {
-      "recordId": "6c2e813aaf460c041aa7b6582c5ba482a3cbd5c73add9b04a29c70967973093a",
-      "changeId": "v26-site-the-mountain-is-you-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "b1a318e428c75bdc80b9f049f90805124254cef340acf76a939708999e9892dc",
-      "repairedBlobSha256": "7ab12d3feec18fe7bbdc253e9c4ba5a009891d3bd47a7af92d4674081cb51089",
-      "evidenceRefs": [
-        "book-packages/the-mountain-is-you.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-mountain-is-you"
-      ]
-    },
-    {
-      "recordId": "77b8e836fc964717e6ab3d43cf88cf91f772047ed694b3662073eac12d86bfac",
-      "changeId": "v26-site-how-to-change-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "6c2e813aaf460c041aa7b6582c5ba482a3cbd5c73add9b04a29c70967973093a",
-      "repairedBlobSha256": "c2daca69799a27d58f9e2574739c6fe31c2abed34e4a1a6d3e28d5f986528381",
-      "evidenceRefs": [
-        "book-packages/how-to-change.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for how-to-change"
-      ]
-    },
-    {
-      "recordId": "0e882a586536cc8c14d01440bb4cede15054ca5761423f62136edc097b559714",
-      "changeId": "v26-site-adult-children-of-emotionally-immature-parents-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "77b8e836fc964717e6ab3d43cf88cf91f772047ed694b3662073eac12d86bfac",
-      "repairedBlobSha256": "d8d4bf1b7e4072842a4953fe046e77058692e42d1feecf976dbd73405606a6e5",
-      "evidenceRefs": [
-        "book-packages/adult-children-of-emotionally-immature-parents.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for adult-children-of-emotionally-immature-parents"
-      ]
-    },
-    {
-      "recordId": "e5292cb9c3639b24aa920f75ae6002ab633d8d4a24373ecd1860c82721285d8b",
-      "changeId": "v26-site-attached-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "0e882a586536cc8c14d01440bb4cede15054ca5761423f62136edc097b559714",
-      "repairedBlobSha256": "2747486cceb1358d53b978debfbdd2be21473c3d3547112fec304d75afe481e6",
-      "evidenceRefs": [
-        "book-packages/attached.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for attached"
-      ]
-    },
-    {
-      "recordId": "2ee2181871eb2303b3ba3f565a3674982e55e00dc2633a07ba2908253a5af122",
-      "changeId": "v26-site-the-5-love-languages-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "e5292cb9c3639b24aa920f75ae6002ab633d8d4a24373ecd1860c82721285d8b",
-      "repairedBlobSha256": "f31684991585774a324d970f29060474357288b83fe7ff6f9c7ca3d19f3a49af",
-      "evidenceRefs": [
-        "book-packages/the-5-love-languages.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-5-love-languages"
-      ]
-    },
-    {
-      "recordId": "0c8d0d710990ddc33aa0537ffac1b870e56fd25db735d036362660af1c382d79",
-      "changeId": "v26-site-set-boundaries-find-peace-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "2ee2181871eb2303b3ba3f565a3674982e55e00dc2633a07ba2908253a5af122",
-      "repairedBlobSha256": "2a8012509a8a121a3d9d37e2547d4099c995242a6727bb397a0fdeb5e52c9ec8",
-      "evidenceRefs": [
-        "book-packages/set-boundaries-find-peace.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for set-boundaries-find-peace"
-      ]
-    },
-    {
-      "recordId": "6ecd540abba4f91a4cada3ee19a711ffa51ff546980d158a790da8c857433706",
-      "changeId": "v26-site-first-things-first-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "0c8d0d710990ddc33aa0537ffac1b870e56fd25db735d036362660af1c382d79",
-      "repairedBlobSha256": "ac234f87e47dbea52c8d66053747e35d63d83d1be1c9d4ac8c7ced67d92388fd",
-      "evidenceRefs": [
-        "book-packages/first-things-first.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for first-things-first"
-      ]
-    },
-    {
-      "recordId": "aec23f92e0547bc0a22f237fe97004172f2a1a24555d4a0945fcfc0c732d65cf",
-      "changeId": "v26-site-a-guide-to-the-good-life-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "6ecd540abba4f91a4cada3ee19a711ffa51ff546980d158a790da8c857433706",
-      "repairedBlobSha256": "dc9b5ba4745875fc39d10dcba546fdf944d95d53a40464ee0973001cc07cc08c",
-      "evidenceRefs": [
-        "book-packages/a-guide-to-the-good-life.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for a-guide-to-the-good-life"
-      ]
-    },
-    {
-      "recordId": "48aecdbf4f71901dc8b69b3171e947a4fcb647e6d6c637e90fe3662e9b61b09c",
-      "changeId": "v26-site-the-practice-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "aec23f92e0547bc0a22f237fe97004172f2a1a24555d4a0945fcfc0c732d65cf",
-      "repairedBlobSha256": "d04e60d2a79059d54f8b8e66b70710af6d508c300d9bacaa95be47466785e775",
-      "evidenceRefs": [
-        "book-packages/the-practice.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-practice"
-      ]
-    },
-    {
-      "recordId": "a711fe2f96a7de7ace1ca2efeb2027fe1602f4a3c05478c56a0f287bc7ac9db1",
-      "changeId": "v26-site-mating-in-captivity-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "48aecdbf4f71901dc8b69b3171e947a4fcb647e6d6c637e90fe3662e9b61b09c",
-      "repairedBlobSha256": "4801bfce1bcd8e651f4df06b7ebbb169fdd560b0ef1503d30815f926f156f7d9",
-      "evidenceRefs": [
-        "book-packages/mating-in-captivity.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for mating-in-captivity"
-      ]
-    },
-    {
-      "recordId": "5ccbd3350384b7885ac023502b289249dc60de3240a696bde565bc567c4ce50f",
-      "changeId": "v26-site-hold-me-tight-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "a711fe2f96a7de7ace1ca2efeb2027fe1602f4a3c05478c56a0f287bc7ac9db1",
-      "repairedBlobSha256": "257074c83dfc8a0fa54f8403cdeb02e1b4f49d3a6dca56a4ea50ff892d652e0c",
-      "evidenceRefs": [
-        "book-packages/hold-me-tight.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for hold-me-tight"
-      ]
-    },
-    {
-      "recordId": "d9d3a7ec17b00b4afc1b57fd368001e51bae93eac145c04b7644e1f970cf0686",
-      "changeId": "v26-site-the-seven-principles-for-making-marriage-work-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "5ccbd3350384b7885ac023502b289249dc60de3240a696bde565bc567c4ce50f",
-      "repairedBlobSha256": "cd3be377a7a92a08882804c88307c67e4e63a2a6cf2010ba1b2ad0186f2123b9",
-      "evidenceRefs": [
-        "book-packages/the-seven-principles-for-making-marriage-work.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-seven-principles-for-making-marriage-work"
-      ]
-    },
-    {
-      "recordId": "f01c69e65d035911a03b53d94b19de2088c09829d1498c04288f548a19359db3",
-      "changeId": "v26-site-12-rules-for-life-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "d9d3a7ec17b00b4afc1b57fd368001e51bae93eac145c04b7644e1f970cf0686",
-      "repairedBlobSha256": "d3ee97c117bfa8d64561e6d3a3f92801c5b39409c22921ca2515e2b7d3c133b0",
-      "evidenceRefs": [
-        "book-packages/12-rules-for-life.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for 12-rules-for-life"
-      ]
-    },
-    {
-      "recordId": "4289f118157a4a59d583ccda8a95d1a799a9d3dcd436cf8485ad1a50759eacc7",
-      "changeId": "v26-site-four-thousand-weeks-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "f01c69e65d035911a03b53d94b19de2088c09829d1498c04288f548a19359db3",
-      "repairedBlobSha256": "d2c0dbf40246fb16dadb1aee5634ff8a84e9ac4637f10e251b881f81e52df5b5",
-      "evidenceRefs": [
-        "book-packages/four-thousand-weeks.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for four-thousand-weeks"
-      ]
-    },
-    {
-      "recordId": "b7bc254111ea3c68ca0389d0d09607522148d52bd47b36e3b10513e86d990d0f",
-      "changeId": "v26-site-buy-back-your-time-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "4289f118157a4a59d583ccda8a95d1a799a9d3dcd436cf8485ad1a50759eacc7",
-      "repairedBlobSha256": "9681efaff8aa9e461ae544f5970711e634e98e3f8264e4a5ced258ce32ba8ba2",
-      "evidenceRefs": [
-        "book-packages/buy-back-your-time.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for buy-back-your-time"
-      ]
-    },
-    {
-      "recordId": "658dbdd6ca7f8c900076f2cb3c8a23f6f604f730db4358c161dd1633a2f080d8",
-      "changeId": "v26-site-tao-te-ching-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "b7bc254111ea3c68ca0389d0d09607522148d52bd47b36e3b10513e86d990d0f",
-      "repairedBlobSha256": "430f5c6e787a1af5c080becd93bd7e15b1a8f3804a380e1040af033a54c13058",
-      "evidenceRefs": [
-        "book-packages/tao-te-ching.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for tao-te-ching"
-      ]
-    },
-    {
-      "recordId": "e3d8640d89d438b46f705f117732e3c26d72c15da1ec092667b3c508773e0717",
-      "changeId": "v26-site-feel-good-productivity-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "658dbdd6ca7f8c900076f2cb3c8a23f6f604f730db4358c161dd1633a2f080d8",
-      "repairedBlobSha256": "b9d419cf5960ddf3c0b9b2a08adde3f07d9d7652cef090978c7f6701ae984a49",
-      "evidenceRefs": [
-        "book-packages/feel-good-productivity.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for feel-good-productivity"
-      ]
-    },
-    {
-      "recordId": "cf7eca327e32a3e41382947d86738b8570bdbcee7b09fe28cb5106020bf91876",
-      "changeId": "v26-site-do-hard-things-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "e3d8640d89d438b46f705f117732e3c26d72c15da1ec092667b3c508773e0717",
-      "repairedBlobSha256": "2f709c29e93f8de1fe14cf9850433f664c4bf4b9463ccf90ced8b51e701f7e1a",
-      "evidenceRefs": [
-        "book-packages/do-hard-things.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for do-hard-things"
-      ]
-    },
-    {
-      "recordId": "c755b989adb687102a5dee4a0ae744401aff45597d5e64613079edd7422ca210",
-      "changeId": "v26-site-the-four-agreements-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "cf7eca327e32a3e41382947d86738b8570bdbcee7b09fe28cb5106020bf91876",
-      "repairedBlobSha256": "82b35cc5b8868bccf7153ba1938fc140f70805b30d3d529aa51b9a1c05591abd",
-      "evidenceRefs": [
-        "book-packages/the-four-agreements.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-four-agreements"
-      ]
-    },
-    {
-      "recordId": "04b398d47ed39b925311aaeb3a9a9461f392bb94f397134e8e425c1b4a42b685",
-      "changeId": "v26-site-building-a-second-brain-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "c755b989adb687102a5dee4a0ae744401aff45597d5e64613079edd7422ca210",
-      "repairedBlobSha256": "3aa0b14e7db5b19cc8ed9c79cd4927a24037029affd654b0aa75956d62e4e9da",
-      "evidenceRefs": [
-        "book-packages/building-a-second-brain.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for building-a-second-brain"
-      ]
-    },
-    {
-      "recordId": "6411bbbf8c2d4122aabb85067f300cb2a29d7aefb6c5c3cfc5830ab502322bc2",
-      "changeId": "v26-site-the-procrastination-equation-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "04b398d47ed39b925311aaeb3a9a9461f392bb94f397134e8e425c1b4a42b685",
-      "repairedBlobSha256": "ef0df1fdcb4ff1a6fdad4e77de24b5f1efda373fb0bd49524c82c587416baf8a",
-      "evidenceRefs": [
-        "book-packages/the-procrastination-equation.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-procrastination-equation"
-      ]
-    },
-    {
-      "recordId": "8a8d3fbb8c8b18a40bfa6df6d215a067ef556f2ffea96dbefca50b2dfa1bd48f",
-      "changeId": "v26-site-the-power-of-now-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "6411bbbf8c2d4122aabb85067f300cb2a29d7aefb6c5c3cfc5830ab502322bc2",
-      "repairedBlobSha256": "de9cb6ea7ec6dd628653fee75ee02cdfd20f55e816123940976a232f0fe8eba7",
-      "evidenceRefs": [
-        "book-packages/the-power-of-now.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-power-of-now"
-      ]
-    },
-    {
-      "recordId": "916dc5afd8bfa84983a014f87a7dc3dab1c515f4a34e65c4826231b437bea0a7",
-      "changeId": "v26-site-nicomachean-ethics-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "8a8d3fbb8c8b18a40bfa6df6d215a067ef556f2ffea96dbefca50b2dfa1bd48f",
-      "repairedBlobSha256": "3cb62996dc9db6b7061b42d11b86652ef9594ec87272c4bd03966e32bcef46d8",
-      "evidenceRefs": [
-        "book-packages/nicomachean-ethics.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for nicomachean-ethics"
-      ]
-    },
-    {
-      "recordId": "cb01ea715521a0ac1a138cf0128bf853d019791c81c62e75204383228be76446",
-      "changeId": "v26-site-letters-from-a-stoic-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "916dc5afd8bfa84983a014f87a7dc3dab1c515f4a34e65c4826231b437bea0a7",
-      "repairedBlobSha256": "3742453493f06e860c023bc1df9b3eed300fb56bdc527a5900e2abdadb4747d3",
-      "evidenceRefs": [
-        "book-packages/letters-from-a-stoic.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for letters-from-a-stoic"
-      ]
-    },
-    {
-      "recordId": "3e118f7c7ef8432b125053ea09bbeade17b9e861cf392139ea10c30c146e3bfe",
-      "changeId": "v26-site-discipline-is-destiny-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "cb01ea715521a0ac1a138cf0128bf853d019791c81c62e75204383228be76446",
-      "repairedBlobSha256": "c13eb11a032e31617b59a0520a521e9d3baa5dd007b86db7eb89edca1db15d4b",
-      "evidenceRefs": [
-        "book-packages/discipline-is-destiny.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for discipline-is-destiny"
-      ]
-    },
-    {
-      "recordId": "2a53b608e01482f932fc12134566ac0aaa89e84d5285a0976cb1ddb1be34e1d9",
-      "changeId": "v26-site-how-to-think-like-a-roman-emperor-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "3e118f7c7ef8432b125053ea09bbeade17b9e861cf392139ea10c30c146e3bfe",
-      "repairedBlobSha256": "a19d06ebb35ab353c902d7ddf827b9f53d7833a9131236608642918c850cebda",
-      "evidenceRefs": [
-        "book-packages/how-to-think-like-a-roman-emperor.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for how-to-think-like-a-roman-emperor"
-      ]
-    },
-    {
-      "recordId": "fc69a56030fe07f8443bbceb342dd0081ab60eef39bbe0a6a83ede8be994babb",
-      "changeId": "v26-site-when-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "2a53b608e01482f932fc12134566ac0aaa89e84d5285a0976cb1ddb1be34e1d9",
-      "repairedBlobSha256": "c59d0c8e3e21847831052c56e4f4a687a751eff0420e7bd33d3da6ade34bbf94",
-      "evidenceRefs": [
-        "book-packages/when.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for when"
-      ]
-    },
-    {
-      "recordId": "06a21175f8b6df70b76cc95c486e01e7e2532956880059235cd88cf0fd3e3b29",
-      "changeId": "v26-site-the-road-less-traveled-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "fc69a56030fe07f8443bbceb342dd0081ab60eef39bbe0a6a83ede8be994babb",
-      "repairedBlobSha256": "b1d460d7de9fdc2108acf22a5ed132b401f2264964d32c2971451cdfdbf34697",
-      "evidenceRefs": [
-        "book-packages/the-road-less-traveled.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-road-less-traveled"
-      ]
-    },
-    {
-      "recordId": "2ef60b5595af490a893a2d10a22a7c62e14f09fea51d650f9cda3dd9174ae13d",
-      "changeId": "v26-site-courage-is-calling-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "06a21175f8b6df70b76cc95c486e01e7e2532956880059235cd88cf0fd3e3b29",
-      "repairedBlobSha256": "99eb56db2ce0aa46777a7ff9124dd96174e1d9975f1243fe4eac41f53b589de6",
-      "evidenceRefs": [
-        "book-packages/courage-is-calling.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for courage-is-calling"
-      ]
-    },
-    {
-      "recordId": "05a43b1056a91e4fb442d4baf0ffb892fbbd44900aa420c99e56dc546b4521e9",
-      "changeId": "v26-site-slow-productivity-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "2ef60b5595af490a893a2d10a22a7c62e14f09fea51d650f9cda3dd9174ae13d",
-      "repairedBlobSha256": "f9f41a89773a617b0b65391c82ec5f3e67ff2e99010beb6e7c7039f420721b06",
-      "evidenceRefs": [
-        "book-packages/slow-productivity.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for slow-productivity"
-      ]
-    },
-    {
-      "recordId": "5d437a0f82981f68b17fe1e5326c2e1429305d5e7ec34e343647c45d624fd353",
-      "changeId": "v26-site-discourses-and-enchiridion-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "05a43b1056a91e4fb442d4baf0ffb892fbbd44900aa420c99e56dc546b4521e9",
       "repairedBlobSha256": "08456cb43d8fd5f4f6ccf66c15cbca913b616243ac4b06b949dfc82d799fe195",
       "evidenceRefs": [
+        "book-packages/effortless.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for effortless",
+        "book-packages/good-habits-bad-habits.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for good-habits-bad-habits",
+        "book-packages/the-mountain-is-you.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-mountain-is-you",
+        "book-packages/how-to-change.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-change",
+        "book-packages/adult-children-of-emotionally-immature-parents.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for adult-children-of-emotionally-immature-parents",
+        "book-packages/attached.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for attached",
+        "book-packages/the-5-love-languages.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-5-love-languages",
+        "book-packages/set-boundaries-find-peace.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for set-boundaries-find-peace",
+        "book-packages/first-things-first.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for first-things-first",
+        "book-packages/a-guide-to-the-good-life.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for a-guide-to-the-good-life",
+        "book-packages/the-practice.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-practice",
+        "book-packages/mating-in-captivity.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for mating-in-captivity",
+        "book-packages/hold-me-tight.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for hold-me-tight",
+        "book-packages/the-seven-principles-for-making-marriage-work.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-seven-principles-for-making-marriage-work",
+        "book-packages/12-rules-for-life.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for 12-rules-for-life",
+        "book-packages/four-thousand-weeks.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for four-thousand-weeks",
+        "book-packages/buy-back-your-time.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for buy-back-your-time",
+        "book-packages/tao-te-ching.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for tao-te-ching",
+        "book-packages/feel-good-productivity.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for feel-good-productivity",
+        "book-packages/do-hard-things.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for do-hard-things",
+        "book-packages/the-four-agreements.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-four-agreements",
+        "book-packages/building-a-second-brain.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for building-a-second-brain",
+        "book-packages/the-procrastination-equation.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-procrastination-equation",
+        "book-packages/the-power-of-now.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-power-of-now",
+        "book-packages/nicomachean-ethics.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for nicomachean-ethics",
+        "book-packages/letters-from-a-stoic.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for letters-from-a-stoic",
+        "book-packages/discipline-is-destiny.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for discipline-is-destiny",
+        "book-packages/how-to-think-like-a-roman-emperor.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-think-like-a-roman-emperor",
+        "book-packages/when.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for when",
+        "book-packages/the-road-less-traveled.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-road-less-traveled",
+        "book-packages/courage-is-calling.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for courage-is-calling",
+        "book-packages/slow-productivity.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for slow-productivity",
         "book-packages/discourses-and-enchiridion.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for discourses-and-enchiridion"
       ]
