@@ -1543,6 +1543,21 @@
         "book-packages/discipline-is-destiny.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for discipline-is-destiny"
       ]
+    },
+    {
+      "recordId": "2a53b608e01482f932fc12134566ac0aaa89e84d5285a0976cb1ddb1be34e1d9",
+      "changeId": "v26-site-how-to-think-like-a-roman-emperor-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "3e118f7c7ef8432b125053ea09bbeade17b9e861cf392139ea10c30c146e3bfe",
+      "repairedBlobSha256": "a19d06ebb35ab353c902d7ddf827b9f53d7833a9131236608642918c850cebda",
+      "evidenceRefs": [
+        "book-packages/how-to-think-like-a-roman-emperor.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-think-like-a-roman-emperor"
+      ]
     }
   ]
 }
