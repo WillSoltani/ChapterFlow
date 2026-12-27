@@ -152,6 +152,7 @@ import auto_youre_not_listening_Json from "@/book-packages/youre-not-listening.v
 import auto_how_to_know_a_person_Json from "@/book-packages/how-to-know-a-person.v21.json";
 import auto_the_fine_art_of_small_talk_Json from "@/book-packages/the-fine-art-of-small-talk.v21.json";
 import auto_captivate_Json from "@/book-packages/captivate.v21.json";
+import auto_the_art_of_gathering_Json from "@/book-packages/the-art-of-gathering.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1608,6 +1609,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Vanessa Van Edwards's fourteen social skills: pick the rooms that suit you, make a strong first impression, ask questions that spark interest, read faces and learn what other people value.",
     pages: 160,
   },
+  "the-art-of-gathering": {
+    icon: "💬",
+    coverImage: getBookCoverPath("the-art-of-gathering"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Priya Parker's guide to meetings, dinners and events that matter: choose a real purpose, decide who should be there, host with care, open strongly, welcome honest talk and close well.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2371,4 +2380,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_captivate_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["captivate"] = (tone) => normalizeAnyPackage(auto_captivate_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-art-of-gathering" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_art_of_gathering_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-art-of-gathering"] = (tone) => normalizeAnyPackage(auto_the_art_of_gathering_Json, tone);
 }

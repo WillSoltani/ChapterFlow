@@ -1264,6 +1264,21 @@
         "book-packages/captivate.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for captivate"
       ]
+    },
+    {
+      "recordId": "bbfa379fb24e3a6132068efa403e008695129cec8e74b8e35276b1f9661e1104",
+      "changeId": "v26-site-the-art-of-gathering-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "403916e454732b043cde9c4687396646cb29235e1940f6182e79ef6ca51999c6",
+      "repairedBlobSha256": "7debc1f37a7038ce80f4bb30a8b9e36575469faf79b744337cfa5a89348926b0",
+      "evidenceRefs": [
+        "book-packages/the-art-of-gathering.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-art-of-gathering"
+      ]
     }
   ]
 }
