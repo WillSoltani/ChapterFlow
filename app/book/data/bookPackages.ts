@@ -180,6 +180,7 @@ import auto_the_procrastination_equation_Json from "@/book-packages/the-procrast
 import auto_the_power_of_now_Json from "@/book-packages/the-power-of-now.v21.json";
 import auto_nicomachean_ethics_Json from "@/book-packages/nicomachean-ethics.v21.json";
 import auto_letters_from_a_stoic_Json from "@/book-packages/letters-from-a-stoic.v21.json";
+import auto_discipline_is_destiny_Json from "@/book-packages/discipline-is-destiny.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1860,6 +1861,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Seneca's letters to his friend Lucilius: guard your time, choose friends and books with care, practise wanting less, and prepare for loss and death so that you can live without fear.",
     pages: 310,
   },
+  "discipline-is-destiny": {
+    icon: "🏛️",
+    coverImage: getBookCoverPath("discipline-is-destiny"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Ryan Holiday's book on self-control: rule your body, your temper and your wants, do the small things well every day, and use your strength to be gentler with other people, not harder.",
+    pages: 394,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2819,4 +2828,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_letters_from_a_stoic_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["letters-from-a-stoic"] = (tone) => normalizeAnyPackage(auto_letters_from_a_stoic_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "discipline-is-destiny" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_discipline_is_destiny_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["discipline-is-destiny"] = (tone) => normalizeAnyPackage(auto_discipline_is_destiny_Json, tone);
 }

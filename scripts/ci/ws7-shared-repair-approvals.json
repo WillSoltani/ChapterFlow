@@ -1528,6 +1528,21 @@
         "book-packages/letters-from-a-stoic.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for letters-from-a-stoic"
       ]
+    },
+    {
+      "recordId": "3e118f7c7ef8432b125053ea09bbeade17b9e861cf392139ea10c30c146e3bfe",
+      "changeId": "v26-site-discipline-is-destiny-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "cb01ea715521a0ac1a138cf0128bf853d019791c81c62e75204383228be76446",
+      "repairedBlobSha256": "c13eb11a032e31617b59a0520a521e9d3baa5dd007b86db7eb89edca1db15d4b",
+      "evidenceRefs": [
+        "book-packages/discipline-is-destiny.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for discipline-is-destiny"
+      ]
     }
   ]
 }
