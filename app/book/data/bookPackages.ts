@@ -144,6 +144,7 @@ import auto_range_Json from "@/book-packages/range.v21.json";
 import auto_rework_Json from "@/book-packages/rework.v21.json";
 import auto_getting_to_yes_Json from "@/book-packages/getting-to-yes.v21.json";
 import auto_nonviolent_communication_Json from "@/book-packages/nonviolent-communication.v21.json";
+import auto_supercommunicators_Json from "@/book-packages/supercommunicators.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1536,6 +1537,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Marshall Rosenberg's four-step way of talking: say what you saw, how you feel, what you need and what you'd like, and learn to hear the same four things behind another person's anger.",
     pages: 160,
   },
+  supercommunicators: {
+    icon: "🎤",
+    coverImage: getBookCoverPath("supercommunicators"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Charles Duhigg's look at why some people connect with almost anyone: they notice whether a talk is about plans, feelings or identity, match it, ask deeper questions and prove they listened.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2243,4 +2252,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_nonviolent_communication_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["nonviolent-communication"] = (tone) => normalizeAnyPackage(auto_nonviolent_communication_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "supercommunicators" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_supercommunicators_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["supercommunicators"] = (tone) => normalizeAnyPackage(auto_supercommunicators_Json, tone);
 }

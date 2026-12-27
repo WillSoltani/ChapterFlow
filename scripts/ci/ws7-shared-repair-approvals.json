@@ -1144,6 +1144,21 @@
         "book-packages/nonviolent-communication.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for nonviolent-communication"
       ]
+    },
+    {
+      "recordId": "7b94de1b50e1b2b365af2d788d519a63eef5eac8ddd987f6b8f0b4cd1213d50c",
+      "changeId": "v26-site-supercommunicators-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "9139170f913288fd62461fb653c43ecef30864c53ff6b37b0919309bf6e52220",
+      "repairedBlobSha256": "057c4c96e93b86392f878781fe0b9b4f5e9586db1901ae85f2f999c0e091008d",
+      "evidenceRefs": [
+        "book-packages/supercommunicators.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for supercommunicators"
+      ]
     }
   ]
 }
