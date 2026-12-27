@@ -1468,6 +1468,21 @@
         "book-packages/building-a-second-brain.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for building-a-second-brain"
       ]
+    },
+    {
+      "recordId": "6411bbbf8c2d4122aabb85067f300cb2a29d7aefb6c5c3cfc5830ab502322bc2",
+      "changeId": "v26-site-the-procrastination-equation-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "04b398d47ed39b925311aaeb3a9a9461f392bb94f397134e8e425c1b4a42b685",
+      "repairedBlobSha256": "ef0df1fdcb4ff1a6fdad4e77de24b5f1efda373fb0bd49524c82c587416baf8a",
+      "evidenceRefs": [
+        "book-packages/the-procrastination-equation.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-procrastination-equation"
+      ]
     }
   ]
 }
