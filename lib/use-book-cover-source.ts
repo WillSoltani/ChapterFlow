@@ -35,6 +35,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-catalyst",
   "the-fine-art-of-small-talk",
   "the-first-90-days",
+  "the-mountain-is-you",
   "the-now-habit",
   "the-subtle-art-of-not-giving-a-fck",
   "youre-not-listening",

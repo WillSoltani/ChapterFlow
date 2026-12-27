@@ -156,6 +156,7 @@ import auto_the_art_of_gathering_Json from "@/book-packages/the-art-of-gathering
 import auto_the_catalyst_Json from "@/book-packages/the-catalyst.v21.json";
 import auto_effortless_Json from "@/book-packages/effortless.v21.json";
 import auto_good_habits_bad_habits_Json from "@/book-packages/good-habits-bad-habits.v21.json";
+import auto_the_mountain_is_you_Json from "@/book-packages/the-mountain-is-you.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1644,6 +1645,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Wendy Wood's research on habit: much of daily life runs on repetition and setting, not willpower, so change what's around you, add or remove friction, and repeat until it sticks.",
     pages: 160,
   },
+  "the-mountain-is-you": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("the-mountain-is-you"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Brianna Wiest's book on self-sabotage: see what need your worst habits are quietly meeting, listen to the feelings you avoid, and build small daily changes into a different life.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2435,4 +2444,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_good_habits_bad_habits_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["good-habits-bad-habits"] = (tone) => normalizeAnyPackage(auto_good_habits_bad_habits_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-mountain-is-you" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_mountain_is_you_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-mountain-is-you"] = (tone) => normalizeAnyPackage(auto_the_mountain_is_you_Json, tone);
 }

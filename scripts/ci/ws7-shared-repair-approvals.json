@@ -1168,6 +1168,21 @@
         "book-packages/good-habits-bad-habits.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for good-habits-bad-habits"
       ]
+    },
+    {
+      "recordId": "6c2e813aaf460c041aa7b6582c5ba482a3cbd5c73add9b04a29c70967973093a",
+      "changeId": "v26-site-the-mountain-is-you-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "b1a318e428c75bdc80b9f049f90805124254cef340acf76a939708999e9892dc",
+      "repairedBlobSha256": "7ab12d3feec18fe7bbdc253e9c4ba5a009891d3bd47a7af92d4674081cb51089",
+      "evidenceRefs": [
+        "book-packages/the-mountain-is-you.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-mountain-is-you"
+      ]
     }
   ]
 }
