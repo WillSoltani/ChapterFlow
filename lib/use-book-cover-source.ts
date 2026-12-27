@@ -21,6 +21,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "a-guide-to-the-good-life",
   "adult-children-of-emotionally-immature-parents",
   "behave",
+  "buy-back-your-time",
   "captivate",
   "decisive",
   "effortless",

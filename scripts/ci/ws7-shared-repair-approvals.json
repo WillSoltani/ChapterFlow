@@ -1378,6 +1378,21 @@
         "book-packages/four-thousand-weeks.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for four-thousand-weeks"
       ]
+    },
+    {
+      "recordId": "b7bc254111ea3c68ca0389d0d09607522148d52bd47b36e3b10513e86d990d0f",
+      "changeId": "v26-site-buy-back-your-time-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "4289f118157a4a59d583ccda8a95d1a799a9d3dcd436cf8485ad1a50759eacc7",
+      "repairedBlobSha256": "9681efaff8aa9e461ae544f5970711e634e98e3f8264e4a5ced258ce32ba8ba2",
+      "evidenceRefs": [
+        "book-packages/buy-back-your-time.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for buy-back-your-time"
+      ]
     }
   ]
 }

@@ -170,6 +170,7 @@ import auto_hold_me_tight_Json from "@/book-packages/hold-me-tight.v21.json";
 import auto_the_seven_principles_for_making_marriage_work_Json from "@/book-packages/the-seven-principles-for-making-marriage-work.v21.json";
 import auto_12_rules_for_life_Json from "@/book-packages/12-rules-for-life.v21.json";
 import auto_four_thousand_weeks_Json from "@/book-packages/four-thousand-weeks.v21.json";
+import auto_buy_back_your_time_Json from "@/book-packages/buy-back-your-time.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1770,6 +1771,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Oliver Burkeman's look at how short a life is: you'll never get everything done, so choose a few things that matter, let the rest go, and stop putting off living until you're on top of it.",
     pages: 160,
   },
+  "buy-back-your-time": {
+    icon: "🗂️",
+    coverImage: getBookCoverPath("buy-back-your-time"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Dan Martell's guide for busy founders: work out what an hour of yours is worth, hand off the tasks that drain you in the right order, and spend the hours you win back on what you do best.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2659,4 +2668,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_four_thousand_weeks_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["four-thousand-weeks"] = (tone) => normalizeAnyPackage(auto_four_thousand_weeks_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "buy-back-your-time" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_buy_back_your_time_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["buy-back-your-time"] = (tone) => normalizeAnyPackage(auto_buy_back_your_time_Json, tone);
 }
