@@ -149,6 +149,7 @@ import auto_thanks_for_the_feedback_Json from "@/book-packages/thanks-for-the-fe
 import auto_talking_to_strangers_Json from "@/book-packages/talking-to-strangers.v21.json";
 import auto_just_listen_Json from "@/book-packages/just-listen.v21.json";
 import auto_youre_not_listening_Json from "@/book-packages/youre-not-listening.v21.json";
+import auto_how_to_know_a_person_Json from "@/book-packages/how-to-know-a-person.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1581,6 +1582,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Kate Murphy's case for listening as a lost skill: why we drift off, assume and interrupt, what curiosity and silence can bring out in others, and when it is right to stop listening.",
     pages: 160,
   },
+  "how-to-know-a-person": {
+    icon: "💬",
+    coverImage: getBookCoverPath("how-to-know-a-person"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of David Brooks's guide to seeing people deeply and helping them feel seen: patient attention, better questions, company in hard times and an ear for the story someone tells about their life.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2323,4 +2332,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_youre_not_listening_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["youre-not-listening"] = (tone) => normalizeAnyPackage(auto_youre_not_listening_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-to-know-a-person" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_to_know_a_person_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-to-know-a-person"] = (tone) => normalizeAnyPackage(auto_how_to_know_a_person_Json, tone);
 }
