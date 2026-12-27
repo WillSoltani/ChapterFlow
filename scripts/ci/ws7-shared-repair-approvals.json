@@ -1498,6 +1498,21 @@
         "book-packages/the-power-of-now.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-power-of-now"
       ]
+    },
+    {
+      "recordId": "916dc5afd8bfa84983a014f87a7dc3dab1c515f4a34e65c4826231b437bea0a7",
+      "changeId": "v26-site-nicomachean-ethics-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "8a8d3fbb8c8b18a40bfa6df6d215a067ef556f2ffea96dbefca50b2dfa1bd48f",
+      "repairedBlobSha256": "3cb62996dc9db6b7061b42d11b86652ef9594ec87272c4bd03966e32bcef46d8",
+      "evidenceRefs": [
+        "book-packages/nicomachean-ethics.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for nicomachean-ethics"
+      ]
     }
   ]
 }

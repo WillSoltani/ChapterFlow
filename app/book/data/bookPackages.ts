@@ -178,6 +178,7 @@ import auto_the_four_agreements_Json from "@/book-packages/the-four-agreements.v
 import auto_building_a_second_brain_Json from "@/book-packages/building-a-second-brain.v21.json";
 import auto_the_procrastination_equation_Json from "@/book-packages/the-procrastination-equation.v21.json";
 import auto_the_power_of_now_Json from "@/book-packages/the-power-of-now.v21.json";
+import auto_nicomachean_ethics_Json from "@/book-packages/nicomachean-ethics.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1842,6 +1843,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Eckhart Tolle's guide to the present moment: notice the voice in your head without believing all of it, feel old pain without feeding it, and give your full attention to what is here.",
     pages: 160,
   },
+  "nicomachean-ethics": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("nicomachean-ethics"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Aristotle's great book on living well: happiness is something you do, good character grows from repeated acts, and the right response usually lies between too much and too little.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2787,4 +2796,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_power_of_now_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-power-of-now"] = (tone) => normalizeAnyPackage(auto_the_power_of_now_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "nicomachean-ethics" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_nicomachean_ethics_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["nicomachean-ethics"] = (tone) => normalizeAnyPackage(auto_nicomachean_ethics_Json, tone);
 }
