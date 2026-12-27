@@ -161,6 +161,7 @@ import auto_how_to_change_Json from "@/book-packages/how-to-change.v21.json";
 import auto_adult_children_of_emotionally_immature_parents_Json from "@/book-packages/adult-children-of-emotionally-immature-parents.v21.json";
 import auto_attached_Json from "@/book-packages/attached.v21.json";
 import auto_the_5_love_languages_Json from "@/book-packages/the-5-love-languages.v21.json";
+import auto_set_boundaries_find_peace_Json from "@/book-packages/set-boundaries-find-peace.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1689,6 +1690,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Gary Chapman's guide to feeling loved: words, time, gifts, help and touch each speak to different people, so find out which one your partner hears and choose to use it every week.",
     pages: 160,
   },
+  "set-boundaries-find-peace": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("set-boundaries-find-peace"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Nedra Glover Tawwab's guide to healthy limits: notice where you feel drained or resentful, say what you need in one clear sentence, and hold the line when guilt or pushback comes.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2515,4 +2524,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_5_love_languages_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-5-love-languages"] = (tone) => normalizeAnyPackage(auto_the_5_love_languages_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "set-boundaries-find-peace" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_set_boundaries_find_peace_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["set-boundaries-find-peace"] = (tone) => normalizeAnyPackage(auto_set_boundaries_find_peace_Json, tone);
 }

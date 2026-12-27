@@ -1243,6 +1243,21 @@
         "book-packages/the-5-love-languages.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-5-love-languages"
       ]
+    },
+    {
+      "recordId": "0c8d0d710990ddc33aa0537ffac1b870e56fd25db735d036362660af1c382d79",
+      "changeId": "v26-site-set-boundaries-find-peace-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "2ee2181871eb2303b3ba3f565a3674982e55e00dc2633a07ba2908253a5af122",
+      "repairedBlobSha256": "2a8012509a8a121a3d9d37e2547d4099c995242a6727bb397a0fdeb5e52c9ec8",
+      "evidenceRefs": [
+        "book-packages/set-boundaries-find-peace.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for set-boundaries-find-peace"
+      ]
     }
   ]
 }

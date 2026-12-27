@@ -31,6 +31,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "multipliers",
   "range",
   "rework",
+  "set-boundaries-find-peace",
   "talking-to-strangers",
   "thanks-for-the-feedback",
   "the-5-love-languages",
