@@ -1279,6 +1279,21 @@
         "book-packages/the-art-of-gathering.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-art-of-gathering"
       ]
+    },
+    {
+      "recordId": "2c25d6e7d58f151534b221d23c165df5e2e0fc89956f442214ee2df9ecb0b0ef",
+      "changeId": "v26-site-the-catalyst-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "bbfa379fb24e3a6132068efa403e008695129cec8e74b8e35276b1f9661e1104",
+      "repairedBlobSha256": "d1818ae19650c5ed9e8302e9d579192227c4a1a31a161c20d689d187068f20d9",
+      "evidenceRefs": [
+        "book-packages/the-catalyst.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-catalyst"
+      ]
     }
   ]
 }

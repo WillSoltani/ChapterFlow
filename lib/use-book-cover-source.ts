@@ -30,6 +30,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "talking-to-strangers",
   "thanks-for-the-feedback",
   "the-art-of-thinking-clearly",
+  "the-catalyst",
   "the-fine-art-of-small-talk",
   "the-first-90-days",
   "the-now-habit",

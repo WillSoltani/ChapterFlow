@@ -153,6 +153,7 @@ import auto_how_to_know_a_person_Json from "@/book-packages/how-to-know-a-person
 import auto_the_fine_art_of_small_talk_Json from "@/book-packages/the-fine-art-of-small-talk.v21.json";
 import auto_captivate_Json from "@/book-packages/captivate.v21.json";
 import auto_the_art_of_gathering_Json from "@/book-packages/the-art-of-gathering.v21.json";
+import auto_the_catalyst_Json from "@/book-packages/the-catalyst.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1617,6 +1618,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Priya Parker's guide to meetings, dinners and events that matter: choose a real purpose, decide who should be there, host with care, open strongly, welcome honest talk and close well.",
     pages: 160,
   },
+  "the-catalyst": {
+    icon: "🗣️",
+    coverImage: getBookCoverPath("the-catalyst"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Jonah Berger's approach to changing minds: stop pushing and remove what stands in the way, from the urge to resist and love of the old way to big asks, doubt and too little proof.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2387,4 +2396,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_art_of_gathering_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-art-of-gathering"] = (tone) => normalizeAnyPackage(auto_the_art_of_gathering_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-catalyst" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_catalyst_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-catalyst"] = (tone) => normalizeAnyPackage(auto_the_catalyst_Json, tone);
 }
