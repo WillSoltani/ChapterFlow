@@ -1087,15 +1087,15 @@
       ]
     },
     {
-      "recordId": "64bbdbb2a6dbcb34f7ab9515608e2efe63b4aa315b5f9a26b06f8fdb599ab7eb",
-      "changeId": "v26-site-batches-2026-12-19-20-and-23",
+      "recordId": "f52f86325ae254315a38ead25c9d1b478ce9f20e2c5ab9ad459b29310b4fb4d6",
+      "changeId": "v26-site-batches-2026-12-19-20-23-and-25",
       "purpose": "shared-maintenance",
       "flag": null,
       "path": "app/book/data/bookPackages.ts",
       "appOwner": "WillSoltani",
       "bookOwner": "WillSoltani",
       "supersedesRecordId": "428636e908a0aa1fad38434384116f52dc8ecb0e06adeca8818fe2bc41fc72d7",
-      "repairedBlobSha256": "4d946a37ac87553843e6487d93f7b14fe5015f8c45edc5c4404ef1d867eaaf49",
+      "repairedBlobSha256": "d1818ae19650c5ed9e8302e9d579192227c4a1a31a161c20d689d187068f20d9",
       "evidenceRefs": [
         "book-packages/ego-is-the-enemy.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for ego-is-the-enemy",
@@ -1112,185 +1112,29 @@
         "book-packages/range.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for range",
         "book-packages/rework.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for rework"
-      ]
-    },
-    {
-      "recordId": "89e592cd454e83ca3c474d58c7d99346413588c1d936e4bc3226fd927759fce7",
-      "changeId": "v26-site-getting-to-yes-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "64bbdbb2a6dbcb34f7ab9515608e2efe63b4aa315b5f9a26b06f8fdb599ab7eb",
-      "repairedBlobSha256": "984ac38544eeef2e6b438903c9e1d70c7bbfd3e5834af213477f73b6a8bd6662",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for rework",
         "book-packages/getting-to-yes.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for getting-to-yes"
-      ]
-    },
-    {
-      "recordId": "9139170f913288fd62461fb653c43ecef30864c53ff6b37b0919309bf6e52220",
-      "changeId": "v26-site-nonviolent-communication-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "89e592cd454e83ca3c474d58c7d99346413588c1d936e4bc3226fd927759fce7",
-      "repairedBlobSha256": "68a29cf854b97c0ed153011b35795a4a2cf3c992ad8e8ab33c28c106864fc5c9",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for getting-to-yes",
         "book-packages/nonviolent-communication.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for nonviolent-communication"
-      ]
-    },
-    {
-      "recordId": "7b94de1b50e1b2b365af2d788d519a63eef5eac8ddd987f6b8f0b4cd1213d50c",
-      "changeId": "v26-site-supercommunicators-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "9139170f913288fd62461fb653c43ecef30864c53ff6b37b0919309bf6e52220",
-      "repairedBlobSha256": "057c4c96e93b86392f878781fe0b9b4f5e9586db1901ae85f2f999c0e091008d",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for nonviolent-communication",
         "book-packages/supercommunicators.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for supercommunicators"
-      ]
-    },
-    {
-      "recordId": "78c91b69651c61042ec5c031a558b7fa03aa3f52e2eb2911df374ba59b93da1e",
-      "changeId": "v26-site-thanks-for-the-feedback-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "7b94de1b50e1b2b365af2d788d519a63eef5eac8ddd987f6b8f0b4cd1213d50c",
-      "repairedBlobSha256": "d55c9683fb00ce0e940dd2a90317cff9c3a2d680a82340b40a36aee5f3bd5eb4",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for supercommunicators",
         "book-packages/thanks-for-the-feedback.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for thanks-for-the-feedback"
-      ]
-    },
-    {
-      "recordId": "797272bf51dae19759728d383ba3ba3e47bbe7cfd3809c1517f73267010d7282",
-      "changeId": "v26-site-talking-to-strangers-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "78c91b69651c61042ec5c031a558b7fa03aa3f52e2eb2911df374ba59b93da1e",
-      "repairedBlobSha256": "75492e0d902837bb455358daaf8b75caa8a3e68655a7314bd27fc534f7e4eccb",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for thanks-for-the-feedback",
         "book-packages/talking-to-strangers.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for talking-to-strangers"
-      ]
-    },
-    {
-      "recordId": "14b789b8dc96130924a4f13558cb884820458398691a9a105666ece69f5967d7",
-      "changeId": "v26-site-just-listen-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "797272bf51dae19759728d383ba3ba3e47bbe7cfd3809c1517f73267010d7282",
-      "repairedBlobSha256": "04b025f3dc08c95f3d9fe6ad5e74f79825e19d88b3eab49387512223ba73323b",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for talking-to-strangers",
         "book-packages/just-listen.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for just-listen"
-      ]
-    },
-    {
-      "recordId": "418ed8976ae1e8c6e560c33b1c153c4f6c1e19186f7f97bc0b780810309ef748",
-      "changeId": "v26-site-youre-not-listening-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "14b789b8dc96130924a4f13558cb884820458398691a9a105666ece69f5967d7",
-      "repairedBlobSha256": "f6b91705d8f46a5587e83919802245b649befeb6a7743d26e372d0ea4a17e386",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for just-listen",
         "book-packages/youre-not-listening.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for youre-not-listening"
-      ]
-    },
-    {
-      "recordId": "ead562e0e4028c8093a8c36da8738ee2b1c7e58cd256a36293eec95848c5b37f",
-      "changeId": "v26-site-how-to-know-a-person-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "418ed8976ae1e8c6e560c33b1c153c4f6c1e19186f7f97bc0b780810309ef748",
-      "repairedBlobSha256": "f610f8f52a7cac6d084a9323a9a5e18aa7830f0068e1246e868db1072fb444df",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for youre-not-listening",
         "book-packages/how-to-know-a-person.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for how-to-know-a-person"
-      ]
-    },
-    {
-      "recordId": "a5ed1fa3bc2633b2f07c8ad28704d5291deded10d5346a5161151813684bed91",
-      "changeId": "v26-site-the-fine-art-of-small-talk-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "ead562e0e4028c8093a8c36da8738ee2b1c7e58cd256a36293eec95848c5b37f",
-      "repairedBlobSha256": "5ed45c0ce2f1cef65eb1f8c7be80739ae816af7a22d7e778c2fc16eb8861cbbc",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for how-to-know-a-person",
         "book-packages/the-fine-art-of-small-talk.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-fine-art-of-small-talk"
-      ]
-    },
-    {
-      "recordId": "403916e454732b043cde9c4687396646cb29235e1940f6182e79ef6ca51999c6",
-      "changeId": "v26-site-captivate-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "a5ed1fa3bc2633b2f07c8ad28704d5291deded10d5346a5161151813684bed91",
-      "repairedBlobSha256": "8935f477a3b8192168b23c0bf6005057227c9008bf747354c80b0604ab337130",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for the-fine-art-of-small-talk",
         "book-packages/captivate.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for captivate"
-      ]
-    },
-    {
-      "recordId": "bbfa379fb24e3a6132068efa403e008695129cec8e74b8e35276b1f9661e1104",
-      "changeId": "v26-site-the-art-of-gathering-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "403916e454732b043cde9c4687396646cb29235e1940f6182e79ef6ca51999c6",
-      "repairedBlobSha256": "7debc1f37a7038ce80f4bb30a8b9e36575469faf79b744337cfa5a89348926b0",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for captivate",
         "book-packages/the-art-of-gathering.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-art-of-gathering"
-      ]
-    },
-    {
-      "recordId": "2c25d6e7d58f151534b221d23c165df5e2e0fc89956f442214ee2df9ecb0b0ef",
-      "changeId": "v26-site-the-catalyst-2026-12-27",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "bbfa379fb24e3a6132068efa403e008695129cec8e74b8e35276b1f9661e1104",
-      "repairedBlobSha256": "d1818ae19650c5ed9e8302e9d579192227c4a1a31a161c20d689d187068f20d9",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for the-art-of-gathering",
         "book-packages/the-catalyst.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-catalyst"
       ]
