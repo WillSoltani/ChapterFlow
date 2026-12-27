@@ -24,6 +24,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "multipliers",
   "range",
   "rework",
+  "talking-to-strangers",
   "thanks-for-the-feedback",
   "the-art-of-thinking-clearly",
   "the-first-90-days",

@@ -146,6 +146,7 @@ import auto_getting_to_yes_Json from "@/book-packages/getting-to-yes.v21.json";
 import auto_nonviolent_communication_Json from "@/book-packages/nonviolent-communication.v21.json";
 import auto_supercommunicators_Json from "@/book-packages/supercommunicators.v21.json";
 import auto_thanks_for_the_feedback_Json from "@/book-packages/thanks-for-the-feedback.v21.json";
+import auto_talking_to_strangers_Json from "@/book-packages/talking-to-strangers.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1554,6 +1555,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Douglas Stone and Sheila Heen's guide to the receiving end of feedback: spot what sets you off, tell coaching from evaluation, find your blind spots and choose what to take on.",
     pages: 160,
   },
+  "talking-to-strangers": {
+    icon: "💬",
+    coverImage: getBookCoverPath("talking-to-strangers"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Malcolm Gladwell's inquiry into why we misjudge people we don't know: we assume honesty, trust faces too much and overlook the setting, told through spies, trials and one traffic stop.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2275,4 +2284,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_thanks_for_the_feedback_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["thanks-for-the-feedback"] = (tone) => normalizeAnyPackage(auto_thanks_for_the_feedback_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "talking-to-strangers" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_talking_to_strangers_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["talking-to-strangers"] = (tone) => normalizeAnyPackage(auto_talking_to_strangers_Json, tone);
 }

@@ -1174,6 +1174,21 @@
         "book-packages/thanks-for-the-feedback.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for thanks-for-the-feedback"
       ]
+    },
+    {
+      "recordId": "797272bf51dae19759728d383ba3ba3e47bbe7cfd3809c1517f73267010d7282",
+      "changeId": "v26-site-talking-to-strangers-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "78c91b69651c61042ec5c031a558b7fa03aa3f52e2eb2911df374ba59b93da1e",
+      "repairedBlobSha256": "75492e0d902837bb455358daaf8b75caa8a3e68655a7314bd27fc534f7e4eccb",
+      "evidenceRefs": [
+        "book-packages/talking-to-strangers.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for talking-to-strangers"
+      ]
     }
   ]
 }
