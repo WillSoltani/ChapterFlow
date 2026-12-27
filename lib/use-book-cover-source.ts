@@ -46,6 +46,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-mountain-is-you",
   "the-now-habit",
   "the-practice",
+  "the-seven-principles-for-making-marriage-work",
   "the-subtle-art-of-not-giving-a-fck",
   "youre-not-listening",
 ]);

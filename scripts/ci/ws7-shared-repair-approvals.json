@@ -1333,6 +1333,21 @@
         "book-packages/hold-me-tight.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for hold-me-tight"
       ]
+    },
+    {
+      "recordId": "d9d3a7ec17b00b4afc1b57fd368001e51bae93eac145c04b7644e1f970cf0686",
+      "changeId": "v26-site-the-seven-principles-for-making-marriage-work-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "5ccbd3350384b7885ac023502b289249dc60de3240a696bde565bc567c4ce50f",
+      "repairedBlobSha256": "cd3be377a7a92a08882804c88307c67e4e63a2a6cf2010ba1b2ad0186f2123b9",
+      "evidenceRefs": [
+        "book-packages/the-seven-principles-for-making-marriage-work.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-seven-principles-for-making-marriage-work"
+      ]
     }
   ]
 }

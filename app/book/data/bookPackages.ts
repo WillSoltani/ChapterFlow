@@ -167,6 +167,7 @@ import auto_a_guide_to_the_good_life_Json from "@/book-packages/a-guide-to-the-g
 import auto_the_practice_Json from "@/book-packages/the-practice.v21.json";
 import auto_mating_in_captivity_Json from "@/book-packages/mating-in-captivity.v21.json";
 import auto_hold_me_tight_Json from "@/book-packages/hold-me-tight.v21.json";
+import auto_the_seven_principles_for_making_marriage_work_Json from "@/book-packages/the-seven-principles-for-making-marriage-work.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1743,6 +1744,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Sue Johnson's guide to lasting bonds: spot the fight you keep repeating, name the fear underneath it, and reach for each other in talks that rebuild safety instead of scoring points.",
     pages: 160,
   },
+  "the-seven-principles-for-making-marriage-work": {
+    icon: "🗣️",
+    coverImage: getBookCoverPath("the-seven-principles-for-making-marriage-work"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of John Gottman and Nan Silver's research on couples: know each other's world, show fondness, answer small bids for attention, start hard talks gently and live well with problems that stay.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2611,4 +2620,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_hold_me_tight_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["hold-me-tight"] = (tone) => normalizeAnyPackage(auto_hold_me_tight_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-seven-principles-for-making-marriage-work" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_seven_principles_for_making_marriage_work_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-seven-principles-for-making-marriage-work"] = (tone) => normalizeAnyPackage(auto_the_seven_principles_for_making_marriage_work_Json, tone);
 }
