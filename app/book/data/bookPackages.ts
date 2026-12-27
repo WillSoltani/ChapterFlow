@@ -155,6 +155,7 @@ import auto_captivate_Json from "@/book-packages/captivate.v21.json";
 import auto_the_art_of_gathering_Json from "@/book-packages/the-art-of-gathering.v21.json";
 import auto_the_catalyst_Json from "@/book-packages/the-catalyst.v21.json";
 import auto_effortless_Json from "@/book-packages/effortless.v21.json";
+import auto_good_habits_bad_habits_Json from "@/book-packages/good-habits-bad-habits.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1635,6 +1636,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Greg McKeown's answer to burnout: ask how important work could be easier, decide what done looks like, take the first obvious step, and build things once that keep paying you back.",
     pages: 160,
   },
+  "good-habits-bad-habits": {
+    icon: "✅",
+    coverImage: getBookCoverPath("good-habits-bad-habits"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Wendy Wood's research on habit: much of daily life runs on repetition and setting, not willpower, so change what's around you, add or remove friction, and repeat until it sticks.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2419,4 +2428,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_effortless_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["effortless"] = (tone) => normalizeAnyPackage(auto_effortless_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "good-habits-bad-habits" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_good_habits_bad_habits_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["good-habits-bad-habits"] = (tone) => normalizeAnyPackage(auto_good_habits_bad_habits_Json, tone);
 }

@@ -1153,6 +1153,21 @@
         "book-packages/effortless.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for effortless"
       ]
+    },
+    {
+      "recordId": "b1a318e428c75bdc80b9f049f90805124254cef340acf76a939708999e9892dc",
+      "changeId": "v26-site-good-habits-bad-habits-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "8441834aa47705b868190577ca27fbad507c92be29b4e67e49fe696286e9ab81",
+      "repairedBlobSha256": "48951ac97d8e927cac0f59c231454f5343a2a13ab6236cb129aacbf73f118c03",
+      "evidenceRefs": [
+        "book-packages/good-habits-bad-habits.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for good-habits-bad-habits"
+      ]
     }
   ]
 }
