@@ -1204,6 +1204,21 @@
         "book-packages/just-listen.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for just-listen"
       ]
+    },
+    {
+      "recordId": "418ed8976ae1e8c6e560c33b1c153c4f6c1e19186f7f97bc0b780810309ef748",
+      "changeId": "v26-site-youre-not-listening-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "14b789b8dc96130924a4f13558cb884820458398691a9a105666ece69f5967d7",
+      "repairedBlobSha256": "f6b91705d8f46a5587e83919802245b649befeb6a7743d26e372d0ea4a17e386",
+      "evidenceRefs": [
+        "book-packages/youre-not-listening.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for youre-not-listening"
+      ]
     }
   ]
 }

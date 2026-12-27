@@ -31,6 +31,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-first-90-days",
   "the-now-habit",
   "the-subtle-art-of-not-giving-a-fck",
+  "youre-not-listening",
 ]);
 
 /**
