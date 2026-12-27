@@ -1183,6 +1183,21 @@
         "book-packages/the-mountain-is-you.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-mountain-is-you"
       ]
+    },
+    {
+      "recordId": "77b8e836fc964717e6ab3d43cf88cf91f772047ed694b3662073eac12d86bfac",
+      "changeId": "v26-site-how-to-change-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "6c2e813aaf460c041aa7b6582c5ba482a3cbd5c73add9b04a29c70967973093a",
+      "repairedBlobSha256": "c2daca69799a27d58f9e2574739c6fe31c2abed34e4a1a6d3e28d5f986528381",
+      "evidenceRefs": [
+        "book-packages/how-to-change.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-change"
+      ]
     }
   ]
 }

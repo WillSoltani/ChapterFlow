@@ -157,6 +157,7 @@ import auto_the_catalyst_Json from "@/book-packages/the-catalyst.v21.json";
 import auto_effortless_Json from "@/book-packages/effortless.v21.json";
 import auto_good_habits_bad_habits_Json from "@/book-packages/good-habits-bad-habits.v21.json";
 import auto_the_mountain_is_you_Json from "@/book-packages/the-mountain-is-you.v21.json";
+import auto_how_to_change_Json from "@/book-packages/how-to-change.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1653,6 +1654,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Brianna Wiest's book on self-sabotage: see what need your worst habits are quietly meeting, listen to the feelings you avoid, and build small daily changes into a different life.",
     pages: 160,
   },
+  "how-to-change": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("how-to-change"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Katy Milkman's science of changing behavior: start at a fresh moment, work out what is really in your way, from temptation to forgetting, and pick the fix that fits that one obstacle.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2451,4 +2460,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_mountain_is_you_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-mountain-is-you"] = (tone) => normalizeAnyPackage(auto_the_mountain_is_you_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-to-change" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_to_change_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-to-change"] = (tone) => normalizeAnyPackage(auto_how_to_change_Json, tone);
 }
