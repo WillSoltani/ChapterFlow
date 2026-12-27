@@ -1408,6 +1408,21 @@
         "book-packages/tao-te-ching.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for tao-te-ching"
       ]
+    },
+    {
+      "recordId": "e3d8640d89d438b46f705f117732e3c26d72c15da1ec092667b3c508773e0717",
+      "changeId": "v26-site-feel-good-productivity-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "658dbdd6ca7f8c900076f2cb3c8a23f6f604f730db4358c161dd1633a2f080d8",
+      "repairedBlobSha256": "b9d419cf5960ddf3c0b9b2a08adde3f07d9d7652cef090978c7f6701ae984a49",
+      "evidenceRefs": [
+        "book-packages/feel-good-productivity.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for feel-good-productivity"
+      ]
     }
   ]
 }

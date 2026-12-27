@@ -172,6 +172,7 @@ import auto_12_rules_for_life_Json from "@/book-packages/12-rules-for-life.v21.j
 import auto_four_thousand_weeks_Json from "@/book-packages/four-thousand-weeks.v21.json";
 import auto_buy_back_your_time_Json from "@/book-packages/buy-back-your-time.v21.json";
 import auto_tao_te_ching_Json from "@/book-packages/tao-te-ching.v21.json";
+import auto_feel_good_productivity_Json from "@/book-packages/feel-good-productivity.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1788,6 +1789,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Lao Tzu's eighty-one short chapters on the Way: yield instead of forcing, lead without taking credit, want less, and let quiet, low and simple things do what pushing never could.",
     pages: 624,
   },
+  "feel-good-productivity": {
+    icon: "🎯",
+    coverImage: getBookCoverPath("feel-good-productivity"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Ali Abdaal's case that feeling good helps you do more: bring play, confidence and people into your work, clear what makes you stall, and keep going without burning out.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2691,4 +2700,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_tao_te_ching_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["tao-te-ching"] = (tone) => normalizeAnyPackage(auto_tao_te_ching_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "feel-good-productivity" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_feel_good_productivity_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["feel-good-productivity"] = (tone) => normalizeAnyPackage(auto_feel_good_productivity_Json, tone);
 }
