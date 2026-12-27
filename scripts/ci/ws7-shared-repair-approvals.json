@@ -1189,6 +1189,21 @@
         "book-packages/talking-to-strangers.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for talking-to-strangers"
       ]
+    },
+    {
+      "recordId": "14b789b8dc96130924a4f13558cb884820458398691a9a105666ece69f5967d7",
+      "changeId": "v26-site-just-listen-2026-12-27",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "797272bf51dae19759728d383ba3ba3e47bbe7cfd3809c1517f73267010d7282",
+      "repairedBlobSha256": "04b025f3dc08c95f3d9fe6ad5e74f79825e19d88b3eab49387512223ba73323b",
+      "evidenceRefs": [
+        "book-packages/just-listen.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for just-listen"
+      ]
     }
   ]
 }

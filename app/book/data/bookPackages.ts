@@ -147,6 +147,7 @@ import auto_nonviolent_communication_Json from "@/book-packages/nonviolent-commu
 import auto_supercommunicators_Json from "@/book-packages/supercommunicators.v21.json";
 import auto_thanks_for_the_feedback_Json from "@/book-packages/thanks-for-the-feedback.v21.json";
 import auto_talking_to_strangers_Json from "@/book-packages/talking-to-strangers.v21.json";
+import auto_just_listen_Json from "@/book-packages/just-listen.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1563,6 +1564,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Malcolm Gladwell's inquiry into why we misjudge people we don't know: we assume honesty, trust faces too much and overlook the setting, told through spies, trials and one traffic stop.",
     pages: 160,
   },
+  "just-listen": {
+    icon: "🤝",
+    coverImage: getBookCoverPath("just-listen"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of psychiatrist Mark Goulston's thirty short chapters on getting through to anyone: calm yourself first, help the other person feel understood, and use simple questions to turn resistance around.",
+    pages: 211,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2291,4 +2300,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_talking_to_strangers_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["talking-to-strangers"] = (tone) => normalizeAnyPackage(auto_talking_to_strangers_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "just-listen" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_just_listen_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["just-listen"] = (tone) => normalizeAnyPackage(auto_just_listen_Json, tone);
 }
