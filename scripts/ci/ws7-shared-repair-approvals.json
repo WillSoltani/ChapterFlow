@@ -1577,6 +1577,21 @@
         "book-packages/the-simple-path-to-wealth.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-simple-path-to-wealth"
       ]
+    },
+    {
+      "recordId": "93e44772e01a5ad9d53086bd8a2200b575f1ee5d4a76c0113eb1f45a9bbc659b",
+      "changeId": "v26-site-the-e-myth-revisited-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "4919d3b4cd6a29822d6f585ba2c1ba267572c1547016d63599aa55c60803c18b",
+      "repairedBlobSha256": "6c5b593ac385159d3a40d277630348c6858db1c071a983961288a5f8b3410084",
+      "evidenceRefs": [
+        "book-packages/the-e-myth-revisited.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-e-myth-revisited"
+      ]
     }
   ]
 }
