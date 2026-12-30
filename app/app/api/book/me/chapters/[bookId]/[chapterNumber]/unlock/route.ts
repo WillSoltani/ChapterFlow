@@ -9,7 +9,7 @@ import {
 } from "@/app/app/api/book/_lib/http";
 import { getLoopRecord, getUserQuizState } from "@/app/app/api/book/_lib/repo";
 import { awardFlowPoints } from "@/app/app/api/book/_lib/flow-points-repo";
-import { resolveLoopCompleteGrant } from "@/app/app/api/book/_lib/quiz-submit-core";
+import { loopCompleteGrantForPass, resolveLoopCompleteGrant } from "@/app/app/api/book/_lib/quiz-submit-core";
 
 export const runtime = "nodejs";
 
@@ -50,11 +50,13 @@ export async function POST(
       );
     }
 
-    // The LOOP record says what the pass earned.
-    const grant = resolveLoopCompleteGrant(
-      await getLoopRecord(tableName, user.sub, bookId, chapterNumber)
+    const loopRecord = await getLoopRecord(
+      tableName,
+      user.sub,
+      bookId,
+      chapterNumber
     );
-    if (!grant) {
+    if (!loopRecord) {
       throw new BookApiError(
         400,
         "no_loop_record",
@@ -62,7 +64,12 @@ export async function POST(
       );
     }
 
-    const { amount, learningMode, isFirstAttempt } = grant;
+    // The LOOP record says what the pass earned. One with only step markers does
+    // not (its write failed at the pass), so the quiz state decides; the mode of
+    // that pass is unknown then and counts as standard.
+    const { amount, learningMode, isFirstAttempt } =
+      resolveLoopCompleteGrant(loopRecord) ??
+      loopCompleteGrantForPass(quizState, "standard");
 
     const result = await awardFlowPoints(tableName, {
       userId: user.sub,

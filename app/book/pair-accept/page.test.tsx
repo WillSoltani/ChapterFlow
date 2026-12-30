@@ -64,7 +64,8 @@ test("an invite link waits for an explicit Accept invite and says what is shared
   // Name, reader level and badge count always reach the partner. Both sharing
   // settings are off until a reader turns them on.
   const text = document.body.textContent ?? "";
-  assert.match(text, /see each other's name, reader level and badge count/i, "the step says what partners always see");
+  assert.match(text, /see each other's name and can nudge each other/i, "the step says what partners always see");
+  assert.match(text, /iPhone app also shows each other's reader level and badge count/i);
   assert.match(text, /streak, book counts and last active day stay private unless/i);
 
   fireEvent.click(screen.getByRole("button", { name: "Accept invite" }));

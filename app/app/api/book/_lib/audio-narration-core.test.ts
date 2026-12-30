@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   buildSegmentPlan,
+  isDailyStreak,
   getSegmentKeys,
   buildTakeawayText,
   chapterBodyClipS3Key,
@@ -38,6 +39,7 @@ function makeCtx(overrides: Partial<NarrationContext> = {}): NarrationContext {
     previousChapterScoreBefore: 85,
     currentStreak: 2,
     daysSinceLastSession: 1,
+    isDailyStreak: false,
     totalChaptersCompleted: 3,
     booksCompleted: 1,
     learningMode: "challenge",
@@ -361,12 +363,11 @@ test("buildSegmentPlan: context-driven branches are deterministic", () => {
   const lateOnStreak = buildSegmentPlan(makeCtx({ currentStreak: 12, isLateNight: true }));
   assert.equal(lateOnStreak.closingId, "ctx-late-night");
 
-  // "Every single day" only while no day was missed: the stored streak keeps its
-  // number until the next passed quiz, also after days without one.
+  // "Every single day" only for a streak without a missed day.
   const weekday = { currentStreak: 9, previousChapterScore: 90 };
-  assert.equal(buildSegmentPlan(makeCtx({ ...weekday, daysSinceLastSession: 1 })).greetingId, "ctx-hot-streak");
+  assert.equal(buildSegmentPlan(makeCtx({ ...weekday, isDailyStreak: true })).greetingId, "ctx-hot-streak");
   assert.match(
-    buildSegmentPlan(makeCtx({ ...weekday, daysSinceLastSession: 4 })).greetingId,
+    buildSegmentPlan(makeCtx({ ...weekday, isDailyStreak: false })).greetingId,
     /^generic-\d{2}$/,
   );
 
@@ -472,4 +473,19 @@ test("selectBodySegmentsToGenerate: cached body segments and non-body segments a
 
 test("selectBodySegmentsToGenerate: no text at all → nothing to generate", () => {
   assert.deepEqual(selectBodySegmentsToGenerate(makeLoaded(), {}), []);
+});
+
+test("isDailyStreak: a streak number that bridges a missed day is not daily", () => {
+  const streak = { currentStreak: 8, lastActiveDate: "2026-12-28", shieldUsedDates: [] as string[] };
+  assert.equal(isDailyStreak(streak, "standard", "2026-12-28"), true);
+  assert.equal(isDailyStreak(streak, "standard", "2026-12-29"), true);
+  // The stored number stays until the next passed quiz, also after days without one.
+  assert.equal(isDailyStreak(streak, "standard", "2026-12-30"), false);
+  // Flexible mode counts across skipped days and does not record them.
+  assert.equal(isDailyStreak(streak, "flexible", "2026-12-29"), false);
+  assert.equal(isDailyStreak(streak, "off", "2026-12-29"), false);
+  // A shield covers a missed day and adds it to the number: the 8 days are Dec 21 to 28.
+  assert.equal(isDailyStreak({ ...streak, shieldUsedDates: ["2026-12-21"] }, "standard", "2026-12-29"), false);
+  assert.equal(isDailyStreak({ ...streak, shieldUsedDates: ["2026-12-20"] }, "standard", "2026-12-29"), true);
+  assert.equal(isDailyStreak({ ...streak, lastActiveDate: null }, "standard", "2026-12-29"), false);
 });

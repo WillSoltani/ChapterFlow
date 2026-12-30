@@ -15,6 +15,8 @@
 
 import { createHash } from "node:crypto";
 
+import type { StreakMode } from "@/app/app/api/book/_lib/streak-mode";
+
 // ── Segment types ────────────────────────────────────────────────────
 
 export type TimeOfDay = "morning" | "afternoon" | "evening";
@@ -33,6 +35,8 @@ export type NarrationContext = {
   previousChapterScoreBefore: number | null;
   currentStreak: number;
   daysSinceLastSession: number;
+  /** See `isDailyStreak`: no day was missed. */
+  isDailyStreak: boolean;
   totalChaptersCompleted: number;
   booksCompleted: number;
   learningMode: "guided" | "standard" | "challenge";
@@ -232,15 +236,34 @@ export function getTimeOfDay(): TimeOfDay {
   return "evening";
 }
 
+// ── Streak without a missed day ──────────────────────────────────────
+
+/**
+ * True when the streak has no missed day in it. The number alone cannot say
+ * that: it stays as it is until the next passed quiz, a shield adds the missed
+ * day it covers, and flexible mode counts across skipped days without
+ * recording them. Dates are YYYY-MM-DD in the reader's time zone.
+ */
+export function isDailyStreak(
+  streak: { currentStreak: number; lastActiveDate: string | null; shieldUsedDates: string[] },
+  mode: StreakMode,
+  today: string,
+): boolean {
+  if (mode !== "standard" || !streak.lastActiveDate) return false;
+  const last = Date.parse(`${streak.lastActiveDate}T00:00:00Z`);
+  const daysAgo = (date: string, from: number) => (from - Date.parse(`${date}T00:00:00Z`)) / 86_400_000;
+  if (daysAgo(streak.lastActiveDate, Date.parse(`${today}T00:00:00Z`)) > 1) return false;
+  return streak.shieldUsedDates.every((date) => daysAgo(date, last) >= streak.currentStreak);
+}
+
 // ── Greeting selection ───────────────────────────────────────────────
 
 function selectGreeting(ctx: NarrationContext): string {
   if (ctx.isFirstEverChapter) return "ctx-first-ever";
   if (ctx.isFirstChapterOfBook && ctx.booksCompleted > 0) return "ctx-new-book";
   if (ctx.daysSinceLastSession >= 7) return "ctx-returning";
-  // The stored streak keeps its number until the next passed quiz, so a gap must
-  // be ruled out before the clip says "every single day".
-  if (ctx.currentStreak >= 7 && ctx.daysSinceLastSession <= 1) return "ctx-hot-streak";
+  // The clip says "every single day".
+  if (ctx.currentStreak >= 7 && ctx.isDailyStreak) return "ctx-hot-streak";
   if (ctx.isWeekend) return "ctx-weekend";
 
   const index = Math.floor(Math.random() * 10) + 1;

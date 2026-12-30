@@ -101,7 +101,7 @@ function friendlyPairError(status: number | null, raw: string): { title: string;
 // Home shows the partner card, with its "End partnership" control, only once a
 // book has been started.
 const SHARED_COPY =
-  "You and your partner will see each other's name, reader level and badge count, and can nudge each other. Your streak, book counts and last active day stay private unless you turn on sharing in the iPhone app. You can end the pairing from the partner card on Home, which appears once you have started a book.";
+  "You and your partner will see each other's name and can nudge each other. The iPhone app also shows each other's reader level and badge count. Your streak, book counts and last active day stay private unless you turn on sharing in the iPhone app. You can end the pairing from the partner card on Home, which appears once you have started a book.";
 
 function normalizeCode(raw: string): string {
   return raw.trim().toUpperCase();

@@ -191,8 +191,7 @@ export function buildPassedRetryBackfill({
   if (!quizState?.passed) return null;
 
   const mode = toLearningModeKey(learningMode);
-  const isFirstAttempt =
-    (quizState.lastAttemptNumber ?? quizState.attemptsCount ?? 1) === 1;
+  const { amount: loopCompleteAmount, isFirstAttempt } = loopCompleteGrantForPass(quizState, mode);
   const perfectBonus =
     quizState.lastScorePercent === 100 ? CHAPTER_FP.quizPerfectScore[mode] : 0;
   const quizPassBase = isFirstAttempt
@@ -205,9 +204,7 @@ export function buildPassedRetryBackfill({
     quizPassAmount: quizPassBase + perfectBonus,
     isFirstAttempt,
     perfectBonus,
-    loopCompleteAmount: isFirstAttempt
-      ? LOOP_COMPLETE_IP[mode].firstAttempt
-      : LOOP_COMPLETE_IP[mode].retry,
+    loopCompleteAmount,
     includeBookComplete,
   };
 }
@@ -239,6 +236,19 @@ export function resolveLoopCompleteGrant(
         ? stored
         : LOOP_COMPLETE_IP[learningMode][isFirstAttempt ? "firstAttempt" : "retry"],
     learningMode,
+    isFirstAttempt,
+  };
+}
+
+/** What the pass in this quiz state earns, for a chapter without a usable LOOP record. */
+export function loopCompleteGrantForPass(
+  quizState: Pick<PassedRetryBackfillQuizState, "lastAttemptNumber" | "attemptsCount">,
+  mode: LearningModeKey,
+): LoopCompleteGrant {
+  const isFirstAttempt = (quizState.lastAttemptNumber ?? quizState.attemptsCount ?? 1) === 1;
+  return {
+    amount: LOOP_COMPLETE_IP[mode][isFirstAttempt ? "firstAttempt" : "retry"],
+    learningMode: mode,
     isFirstAttempt,
   };
 }

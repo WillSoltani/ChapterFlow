@@ -1957,7 +1957,7 @@
             {
               "path": "app/app/api/book/books/[bookId]/chapters/[chapterNumber]/audio/route.ts",
               "role": "route",
-              "sourceSha256": "7945171a95d246d55c5b5d01f10a093d760b6509780f6529877593f0eb351636"
+              "sourceSha256": "92d42316e666d425eef020266142d4f585abb1ac550d4e7eb36d3a910ca9cee7"
             },
             {
               "path": "app/app/api/book/_lib/http.ts",
@@ -2727,7 +2727,7 @@
           {
             "path": "app/app/api/book/_lib/quiz-submit-core.ts",
             "role": "response_builder",
-            "sourceSha256": "db869de596c0bc8605fa3c4c2dbe190833feb082d9c83408c2aa3eceeeabf7d2"
+            "sourceSha256": "1d13d6d71642f45f15691e0be11210a28bc3229e215a05432149282d781d6c61"
           },
           {
             "path": "app/app/api/book/_lib/quiz-session.ts",
