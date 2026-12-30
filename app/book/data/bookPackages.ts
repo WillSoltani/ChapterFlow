@@ -232,6 +232,7 @@ import auto_feeling_good_Json from "@/book-packages/feeling-good.v21.json";
 import auto_100m_offers_Json from "@/book-packages/100m-offers.v21.json";
 import auto_the_signal_and_the_noise_Json from "@/book-packages/the-signal-and-the-noise.v21.json";
 import auto_option_b_Json from "@/book-packages/option-b.v21.json";
+import auto_mastery_Json from "@/book-packages/mastery.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2328,6 +2329,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Sheryl Sandberg and Adam Grant's book on life after loss: talk about what happened, let small joys back in, and show up for a grieving friend with something real instead of a vague offer.",
     pages: 160,
   },
+  mastery: {
+    icon: "📘",
+    coverImage: getBookCoverPath("mastery"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Robert Greene's path to great skill: find the work that pulls you, take your apprenticeship seriously, learn from a mentor, read people well, and then dare to do it your own way.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3651,4 +3660,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_option_b_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["option-b"] = (tone) => normalizeAnyPackage(auto_option_b_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "mastery" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_mastery_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["mastery"] = (tone) => normalizeAnyPackage(auto_mastery_Json, tone);
 }

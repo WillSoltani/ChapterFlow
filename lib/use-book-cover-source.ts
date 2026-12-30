@@ -54,6 +54,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "just-listen",
   "learned-optimism",
   "letters-from-a-stoic",
+  "mastery",
   "mating-in-captivity",
   "multipliers",
   "nicomachean-ethics",

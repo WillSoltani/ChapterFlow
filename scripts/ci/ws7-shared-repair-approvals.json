@@ -1892,6 +1892,21 @@
         "book-packages/option-b.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for option-b"
       ]
+    },
+    {
+      "recordId": "78aebb4e449d34fcee10ee1b56be796ed2b5a3112745836becb7b57569d7790a",
+      "changeId": "v26-site-mastery-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "ce6a10a3cd0df985576c92ff9431e6be873698e80eb0be67abd3e8b176c7aacd",
+      "repairedBlobSha256": "bcca43a1a543eb09ce14c34f6550eb42e876acc315ddb723cd39f3d89858892c",
+      "evidenceRefs": [
+        "book-packages/mastery.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for mastery"
+      ]
     }
   ]
 }
