@@ -84,6 +84,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-art-of-thinking-clearly",
   "the-body-keeps-the-score",
   "the-catalyst",
+  "the-comfort-crisis",
   "the-demon-haunted-world",
   "the-fine-art-of-small-talk",
   "the-first-90-days",

@@ -240,6 +240,7 @@ import auto_turn_the_ship_around_Json from "@/book-packages/turn-the-ship-around
 import auto_poor_charlies_almanack_Json from "@/book-packages/poor-charlies-almanack.v21.json";
 import auto_the_five_dysfunctions_of_a_team_Json from "@/book-packages/the-five-dysfunctions-of-a-team.v21.json";
 import auto_breath_Json from "@/book-packages/breath.v21.json";
+import auto_the_comfort_crisis_Json from "@/book-packages/the-comfort-crisis.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2400,6 +2401,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of James Nestor's journey into breathing: close your mouth, slow down, breathe out longer and take in a little less, and see what these old habits can do for your sleep, calm and energy.",
     pages: 160,
   },
+  "the-comfort-crisis": {
+    icon: "📘",
+    coverImage: getBookCoverPath("the-comfort-crisis"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Michael Easter's case for choosing discomfort: a hunt in the Alaskan wild shows what cold, hunger, boredom and heavy loads can give back to a life that has become too easy.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3779,4 +3788,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_breath_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["breath"] = (tone) => normalizeAnyPackage(auto_breath_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-comfort-crisis" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_comfort_crisis_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-comfort-crisis"] = (tone) => normalizeAnyPackage(auto_the_comfort_crisis_Json, tone);
 }

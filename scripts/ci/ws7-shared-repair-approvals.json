@@ -2012,6 +2012,21 @@
         "book-packages/breath.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for breath"
       ]
+    },
+    {
+      "recordId": "6102e81b643864ff1d8014b47d95895f5e170f0ab8f95b2f67e71ee1d454b511",
+      "changeId": "v26-site-the-comfort-crisis-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "4851b7722dc9973c1f0fed8d9d45e1db73c6d6f02a9463d8b4c22dfea0409887",
+      "repairedBlobSha256": "7be096497f0e619ec343fada1ca88f383688f26d05e9857f563cdab4620f27a9",
+      "evidenceRefs": [
+        "book-packages/the-comfort-crisis.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-comfort-crisis"
+      ]
     }
   ]
 }
