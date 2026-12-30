@@ -1637,6 +1637,21 @@
         "book-packages/the-upside-of-stress.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-upside-of-stress"
       ]
+    },
+    {
+      "recordId": "19e8a31b27519d5eeb52ac738ed6f64754e5dc1b384a3cd9722892c5f2c331db",
+      "changeId": "v26-site-the-body-keeps-the-score-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "2a0bf4fd89ea590df03417d0ca463ced306c86adb661d90c55e7e1749114a665",
+      "repairedBlobSha256": "9fe7f03454ce01c849a43c4a09fffa46cd1b637c5c8cb4e14814acd79ea1ef59",
+      "evidenceRefs": [
+        "book-packages/the-body-keeps-the-score.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-body-keeps-the-score"
+      ]
     }
   ]
 }

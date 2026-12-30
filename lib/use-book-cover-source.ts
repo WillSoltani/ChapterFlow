@@ -66,6 +66,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "thanks-for-the-feedback",
   "the-5-love-languages",
   "the-art-of-thinking-clearly",
+  "the-body-keeps-the-score",
   "the-catalyst",
   "the-demon-haunted-world",
   "the-fine-art-of-small-talk",
