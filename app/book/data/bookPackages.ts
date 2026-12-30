@@ -228,6 +228,7 @@ import auto_learned_optimism_Json from "@/book-packages/learned-optimism.v21.jso
 import auto_burnout_Json from "@/book-packages/burnout.v21.json";
 import auto_algorithms_to_live_by_Json from "@/book-packages/algorithms-to-live-by.v21.json";
 import auto_the_art_of_strategy_Json from "@/book-packages/the-art-of-strategy.v21.json";
+import auto_feeling_good_Json from "@/book-packages/feeling-good.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2292,6 +2293,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Avinash Dixit and Barry Nalebuff's guide to game theory: look ahead and reason back, make promises people believe, and see the choice in front of you from the other side.",
     pages: 160,
   },
+  "feeling-good": {
+    icon: "👁️",
+    coverImage: getBookCoverPath("feeling-good"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of David Burns's guide to lifting low mood: catch the thoughts that drag you down, name the twist in each one, write a fairer answer, and take one small step before you feel ready.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3587,4 +3596,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_art_of_strategy_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-art-of-strategy"] = (tone) => normalizeAnyPackage(auto_the_art_of_strategy_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "feeling-good" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_feeling_good_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["feeling-good"] = (tone) => normalizeAnyPackage(auto_feeling_good_Json, tone);
 }

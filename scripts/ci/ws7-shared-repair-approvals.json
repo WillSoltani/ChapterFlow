@@ -1832,6 +1832,21 @@
         "book-packages/the-art-of-strategy.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-art-of-strategy"
       ]
+    },
+    {
+      "recordId": "f172e7e498dca030f335d24a84b7f5b6be17a062e4d299a43124c5ee18a2c1da",
+      "changeId": "v26-site-feeling-good-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "a0042911e2abd8bef2e8c53f7b1bd302d88e18eb98943d152abd8eebdf09ad59",
+      "repairedBlobSha256": "4f6acfcd0688b5d6c7953b03ad903cdd10a03c28aaf9fb43251ade6d4e45abef",
+      "evidenceRefs": [
+        "book-packages/feeling-good.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for feeling-good"
+      ]
     }
   ]
 }
