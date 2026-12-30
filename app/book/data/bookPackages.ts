@@ -230,6 +230,7 @@ import auto_algorithms_to_live_by_Json from "@/book-packages/algorithms-to-live-
 import auto_the_art_of_strategy_Json from "@/book-packages/the-art-of-strategy.v21.json";
 import auto_feeling_good_Json from "@/book-packages/feeling-good.v21.json";
 import auto_100m_offers_Json from "@/book-packages/100m-offers.v21.json";
+import auto_the_signal_and_the_noise_Json from "@/book-packages/the-signal-and-the-noise.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2310,6 +2311,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Alex Hormozi's guide to offers people want: pick a hungry market, solve every problem between the buyer and the result, and back it with honest limits, bonuses and a guarantee.",
     pages: 160,
   },
+  "the-signal-and-the-noise": {
+    icon: "📉",
+    coverImage: getBookCoverPath("the-signal-and-the-noise"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Nate Silver's book on prediction: what weather forecasters, poker players and pollsters get right and wrong, and how to think in odds, check your record and update as you learn.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3619,4 +3628,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_100m_offers_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["100m-offers"] = (tone) => normalizeAnyPackage(auto_100m_offers_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-signal-and-the-noise" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_signal_and_the_noise_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-signal-and-the-noise"] = (tone) => normalizeAnyPackage(auto_the_signal_and_the_noise_Json, tone);
 }

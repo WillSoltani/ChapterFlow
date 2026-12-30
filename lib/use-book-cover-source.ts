@@ -92,6 +92,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-road-less-traveled",
   "the-scout-mindset",
   "the-seven-principles-for-making-marriage-work",
+  "the-signal-and-the-noise",
   "the-simple-path-to-wealth",
   "the-subtle-art-of-not-giving-a-fck",
   "the-upside-of-stress",
