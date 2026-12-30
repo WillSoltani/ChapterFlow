@@ -8,7 +8,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Web fallback for the `/pair/accept/*` Universal Link (Lane S pairing codes).
+ * Web fallback for the `/pair/accept/*` Universal Link (Lane S pairing codes),
+ * the link `POST /book/me/pairs/invite` mints.
  * With the iOS app installed, this path opens the app directly; without it, the
  * friend lands here. The code is carried straight through to the existing
  * web pairing flow (`/book/pair-accept`), so no one is stranded — and a manual
@@ -20,7 +21,9 @@ export default async function PairAcceptFallbackPage({
   params: Promise<{ code: string }>;
 }) {
   const { code } = await params;
-  const normalized = code.trim().toUpperCase();
+  // Next hands a page its params still percent-encoded (a route handler gets
+  // them decoded), so decode before trimming, as /pair/{code} effectively does.
+  const normalized = decodeURIComponent(code).trim().toUpperCase();
   const continueHref = normalized
     ? `/book/pair-accept?code=${encodeURIComponent(normalized)}`
     : "/book/pair-accept";

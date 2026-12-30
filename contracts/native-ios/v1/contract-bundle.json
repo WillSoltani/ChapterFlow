@@ -9,7 +9,7 @@
     "sourceRevisionPhase": "uncommitted_backend",
     "generatedAt": "2026-07-15T03:48:02-03:00",
     "generatorVersion": "chapterflow-native-contract-generator-v1",
-    "generatorTreeDigest": "ca0d7ce62d35241638ba83342e5d108db334c54aeca7ca3329ce0a74dfa91fca",
+    "generatorTreeDigest": "e19182f5866c47072cbb0eb5d4d0e2cbed902bf87ea14bfc38b506c9812025b3",
     "committedInputTree": null,
     "syntheticDataOnly": true,
     "deployedRevision": null,
@@ -7799,7 +7799,7 @@
               "invite": {
                 "code": "PAIR-SYNTHETIC",
                 "expiresAt": "2026-01-02T00:00:00.000Z",
-                "url": "https://example.invalid/pair/PAIR-SYNTHETIC"
+                "url": "https://example.invalid/pair/accept/PAIR-SYNTHETIC"
               }
             }
           },
@@ -7843,7 +7843,7 @@
           {
             "path": "app/app/api/book/me/pairs/invite/route.ts",
             "role": "route",
-            "sourceSha256": "017bf0de1ad66dcb41ceec6648444e2de71efc88837d2f0bb063f7fdf0136b26"
+            "sourceSha256": "0bb981b5e6d7118688f556f5da24df5b0c75dd226e967936d92b33e4eb49a74e"
           },
           {
             "path": "app/app/api/book/_lib/http.ts",

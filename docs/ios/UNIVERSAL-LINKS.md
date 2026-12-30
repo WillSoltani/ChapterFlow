@@ -27,9 +27,9 @@ The rest are listed here as not claimed. Trimming the iOS doc table to match is 
 
 | web path | minted by | web fallback | iOS DeepLink case at base fcb766b | claimed |
 |---|---|---|---|---|
-| `/pair/accept/{code}` | no https minter found at the bases (iOS uses the custom scheme `chapterflow://pair/accept/{code}`) | `app/pair/accept/[code]/page.tsx` (interstitial) | `.pairAccept(code:)` (`parsePair`, exactly 3 segments) | yes: `/pair/accept/*` |
+| `/pair/accept/{code}` | server: `app/app/api/book/me/pairs/invite/route.ts` (`inviteUrl`); iOS also uses the custom scheme `chapterflow://pair/accept/{code}` | `app/pair/accept/[code]/page.tsx` (interstitial) → `/book/pair-accept?code=` | `.pairAccept(code:)` (`parsePair`, exactly 3 segments) | yes: `/pair/accept/*` |
 | `/review` | no https minter found at the bases (iOS widget and notifications use `chapterflow://review`) | `app/review/page.tsx` (interstitial) | `.review` | yes: `/review` |
-| `/pair/{code}` | server: `app/app/api/book/me/pairs/invite/route.ts:25` (`inviteUrl`) | `app/pair/[code]/route.ts` → `/book/pair-accept?code=` | `.unknown` (`parsePair` requires `accept`) | no |
+| `/pair/{code}` | nothing now; invite links sent before the server moved to `/pair/accept/{code}` | `app/pair/[code]/route.ts` → `/book/pair-accept?code=` | `.unknown` (`parsePair` requires `accept`) | no |
 | `/book/library/{bookId}[/chapter/{idOrNumber}]` | web app internal links (e.g. `components/progress/book-href.ts:22`) | `app/book/library/[bookId]/page.tsx`, `app/book/library/[bookId]/chapter/[chapterId]/page.tsx` | `.unknown` (3 or 5 segments; `parseBook` takes 2 or 4) | no |
 | `/book/{bookId}/chapter/{n}` | iOS Handoff `webpageURL`: `ReadingFlowView.swift:163-164` | 307 → `/book/library/{bookId}/chapter/{n}` (`HANDOFF_CHAPTER_REDIRECT`, `lib/legal-urls.ts`) | `.chapter(bookId:chapter:)` | no |
 | `/book/{bookId}` | none found | none (no page; `/book/library`, `/book/settings` etc. are real pages) | `.book(id:)` | no |
@@ -45,8 +45,10 @@ The rest are listed here as not claimed. Trimming the iOS doc table to match is 
 
 ## Why each unclaimed row is unclaimed
 
-- **`/pair/{code}`:** this is the link the server mints. The iOS parser does not accept it at the base,
-  so claiming it would open an app that shows nothing. Until it is claimed, it opens the web pairing flow.
+- **`/pair/{code}`:** this is the older invite link. The server now mints `/pair/accept/{code}`, which is
+  claimed, so new invites open the app. An invite expires after 7 days, so links in the old form stop
+  mattering soon after the change. Until then they keep opening the web pairing flow. Both forms lead to
+  the same web page, `/book/pair-accept?code={code}` (`app/pair/accept/[code]/page.test.tsx`).
 - **`/book/library/...`:** the iOS parser has no case for this grammar. Also, `/book/library` (2
   segments) would parse as `.book(id: "library")`.
 - **`/book/{bookId}/chapter/{n}`:** the iOS parser handles it. But no AASA pattern can claim it without
@@ -57,11 +59,11 @@ The rest are listed here as not claimed. Trimming the iOS doc table to match is 
 
 ## Owner question (CR2-unaudited-surfaces-and-residual-contract-03)
 
-Which further paths should iOS claim? The recommended answer is to claim `/book/library/*` and `/pair/*`
-once an iOS package teaches `DeepLink` those grammars and lands on the integration line. Each is then
+Which further paths should iOS claim? The recommended answer is to claim `/book/library/*`
+once an iOS package teaches `DeepLink` that grammar and lands on the integration line. It is then
 a one-constant change in `IOS_UNIVERSAL_LINK_PATHS`, plus a row flip here. The tests then require a
-web fallback page for it, and require that it matches no Safari URL. Check `/pair/*` against
-`/pair/accept/*` (it subsumes it) and against the web pairing flow. Claiming `/book/library/*` also
+web fallback page for it, and require that it matches no Safari URL. `/pair/*` no longer needs a claim:
+the server mints `/pair/accept/{code}`, which is already claimed. Claiming `/book/library/*` also
 claims the Handoff redirect's destination (`/book/library/{bookId}/chapter/{n}`), which the
 no-Safari-URL test counts as a URL the app opens in a browser. That test then fails by design, so the
 same change must decide the Handoff path: for example, iOS mints the library URL directly, and the
