@@ -213,6 +213,7 @@ import auto_this_is_marketing_Json from "@/book-packages/this-is-marketing.v21.j
 import auto_the_simple_path_to_wealth_Json from "@/book-packages/the-simple-path-to-wealth.v21.json";
 import auto_the_e_myth_revisited_Json from "@/book-packages/the-e-myth-revisited.v21.json";
 import auto_the_demon_haunted_world_Json from "@/book-packages/the-demon-haunted-world.v21.json";
+import auto_how_to_read_a_book_Json from "@/book-packages/how-to-read-a-book.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2157,6 +2158,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Carl Sagan's defense of science as a way of thinking: keep your sense of wonder, ask for evidence, and use a few simple tests to tell a true claim from one you only want to believe.",
     pages: 186,
   },
+  "how-to-read-a-book": {
+    icon: "🧪",
+    coverImage: getBookCoverPath("how-to-read-a-book"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Mortimer Adler and Charles Van Doren's classic on active reading: look a book over first, find its main point, talk back only once you understand it, and compare it with others.",
+    pages: 182,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3347,4 +3356,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_demon_haunted_world_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-demon-haunted-world"] = (tone) => normalizeAnyPackage(auto_the_demon_haunted_world_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-to-read-a-book" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_to_read_a_book_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-to-read-a-book"] = (tone) => normalizeAnyPackage(auto_how_to_read_a_book_Json, tone);
 }

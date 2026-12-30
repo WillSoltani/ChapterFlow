@@ -1607,6 +1607,21 @@
         "book-packages/the-demon-haunted-world.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-demon-haunted-world"
       ]
+    },
+    {
+      "recordId": "c6693f7a75af5e2a9ce8512a3dd59692d09bf7ec5d13c11a99a21aab456a19ce",
+      "changeId": "v26-site-how-to-read-a-book-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "0fc5755b2369536e9757ffa5b1f5f1c918e5d4a08bce963355bd1fba98aca671",
+      "repairedBlobSha256": "7f25b0c86eb273ca0e8ee926e288d444248f816e54652d6a404cdf619f1ad880",
+      "evidenceRefs": [
+        "book-packages/how-to-read-a-book.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-read-a-book"
+      ]
     }
   ]
 }
