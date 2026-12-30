@@ -61,12 +61,11 @@ test("an invite link waits for an explicit Accept invite and says what is shared
 
   assert.deepEqual(posts, [], "opening the link must not accept the invite");
   assert.ok(screen.getByText("ABC123"));
-  // Both sharing settings are off until a reader turns them on, so the page may
-  // promise the name only.
+  // Name, reader level and badge count always reach the partner. Both sharing
+  // settings are off until a reader turns them on.
   const text = document.body.textContent ?? "";
-  assert.match(text, /see each other's name/i, "the step says what partners always see");
-  assert.match(text, /streak and reading progress stay private unless/i);
-  assert.doesNotMatch(text, /how many books you're reading|when you last read/i);
+  assert.match(text, /see each other's name, reader level and badge count/i, "the step says what partners always see");
+  assert.match(text, /streak, book counts and last active day stay private unless/i);
 
   fireEvent.click(screen.getByRole("button", { name: "Accept invite" }));
   await flush();
