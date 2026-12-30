@@ -210,6 +210,7 @@ import auto_exercised_Json from "@/book-packages/exercised.v21.json";
 import auto_your_money_or_your_life_Json from "@/book-packages/your-money-or-your-life.v21.json";
 import auto_one_up_on_wall_street_Json from "@/book-packages/one-up-on-wall-street.v21.json";
 import auto_this_is_marketing_Json from "@/book-packages/this-is-marketing.v21.json";
+import auto_the_simple_path_to_wealth_Json from "@/book-packages/the-simple-path-to-wealth.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2130,6 +2131,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Seth Godin's view of marketing as service: choose the smallest group you can truly help, learn what they fear and want, earn their trust, and make a change they'll tell others about.",
     pages: 170,
   },
+  "the-simple-path-to-wealth": {
+    icon: "💰",
+    coverImage: getBookCoverPath("the-simple-path-to-wealth"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of JL Collins's letters on money: stay out of debt, live on less than you earn, put the rest into broad, low-cost index funds, and hold on when the market falls.",
+    pages: 253,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3299,4 +3308,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_this_is_marketing_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["this-is-marketing"] = (tone) => normalizeAnyPackage(auto_this_is_marketing_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-simple-path-to-wealth" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_simple_path_to_wealth_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-simple-path-to-wealth"] = (tone) => normalizeAnyPackage(auto_the_simple_path_to_wealth_Json, tone);
 }

@@ -1562,6 +1562,21 @@
         "book-packages/this-is-marketing.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for this-is-marketing"
       ]
+    },
+    {
+      "recordId": "4919d3b4cd6a29822d6f585ba2c1ba267572c1547016d63599aa55c60803c18b",
+      "changeId": "v26-site-the-simple-path-to-wealth-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "774211d93900e8572cf632c936dd54c8057d4292b3dcdc3847f310ec0d0ee2a4",
+      "repairedBlobSha256": "c11b76219f49c33b341293f56976fcea343e3c1f25b1a99869782a887bce5efb",
+      "evidenceRefs": [
+        "book-packages/the-simple-path-to-wealth.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-simple-path-to-wealth"
+      ]
     }
   ]
 }
