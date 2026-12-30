@@ -223,15 +223,16 @@ export type LoopCompleteGrant = {
  * The loop_complete grant for a chapter that is already passed, read from its LOOP
  * record: the amount stored at the pass, or, for a record without one, the amount of
  * the mode and attempt it stores. The reader's current learning mode plays no part,
- * so switching mode after the pass changes nothing. Null without a record.
+ * so switching mode after the pass changes nothing. Null without a record, or for a
+ * row that only holds step markers: neither says anything about the pass.
  */
 export function resolveLoopCompleteGrant(
   loopRecord: Record<string, unknown> | null,
 ): LoopCompleteGrant | null {
-  if (!loopRecord) return null;
+  const stored = loopRecord?.loopCompleteIPAmount;
+  if (!loopRecord || (typeof stored !== "number" && !loopRecord.learningMode)) return null;
   const learningMode = toLearningModeKey(loopRecord.learningMode);
   const isFirstAttempt = loopRecord.isFirstAttempt === true;
-  const stored = loopRecord.loopCompleteIPAmount;
   return {
     amount:
       typeof stored === "number"

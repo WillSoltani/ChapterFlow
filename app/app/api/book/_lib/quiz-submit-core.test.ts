@@ -408,15 +408,17 @@ test("the chapter-complete amount is the one recorded at the pass, whatever the 
 test("an older record without an amount is paid by its own mode and attempt", () => {
   assert.equal(resolveLoopCompleteGrant({ learningMode: "guided", isFirstAttempt: true })?.amount, 30);
   assert.equal(resolveLoopCompleteGrant({ learningMode: "challenge" })?.amount, 40);
-  // No mode, or one this server does not know, is standard and never throws.
-  assert.deepEqual(resolveLoopCompleteGrant({ isFirstAttempt: true }), {
+  // A mode this server does not know is standard and never throws.
+  assert.deepEqual(resolveLoopCompleteGrant({ learningMode: "constructor", isFirstAttempt: true }), {
     amount: 40, learningMode: "standard", isFirstAttempt: true,
   });
-  assert.equal(resolveLoopCompleteGrant({ learningMode: "constructor" })?.amount, 25);
 });
 
-test("without a loop record there is nothing to read an amount from", () => {
+test("without a record of the pass there is nothing to read an amount from", () => {
   assert.equal(resolveLoopCompleteGrant(null), null);
+  // Its write failed and a later step marker created the row: it says nothing
+  // about the pass, so the caller falls back to the quiz state.
+  assert.equal(resolveLoopCompleteGrant({ streakUpdatedAt: "2026-12-29T10:00:00.000Z" }), null);
 });
 
 // ── WS4-010: points durability across the persist→award crash window ──────────
