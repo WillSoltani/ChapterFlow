@@ -1307,6 +1307,21 @@
         "book-packages/moonwalking-with-einstein.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for moonwalking-with-einstein"
       ]
+    },
+    {
+      "recordId": "d76264ca9119a4f2d6caa5124220556436a46754e6b36b662fd3feab63ca0c52",
+      "changeId": "v26-site-why-has-nobody-told-me-this-before-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "01c985e01d371732497d9efe19dee681e19a8dbb68c604c47a16ff6fdd33580c",
+      "repairedBlobSha256": "4f7c2d62b91db464e97907cb1059d9e7d2d9a42f75e3a5fe552246cfb0e49cb9",
+      "evidenceRefs": [
+        "book-packages/why-has-nobody-told-me-this-before.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for why-has-nobody-told-me-this-before"
+      ]
     }
   ]
 }
