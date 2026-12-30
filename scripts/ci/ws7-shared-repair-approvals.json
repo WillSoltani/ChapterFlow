@@ -1352,6 +1352,21 @@
         "book-packages/self-compassion.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for self-compassion"
       ]
+    },
+    {
+      "recordId": "75a5f66a373d45a70b31c0c8a0d94898e4d268ea3dc99212ba7ce9083215b863",
+      "changeId": "v26-site-die-with-zero-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "a815ea242137cfa4c462e0a83e9c92d67b6a5417c863afa814155c463fcdfe59",
+      "repairedBlobSha256": "333b16344b23ecfd61d54094bf8e12c6df052d65cc4f4fb127f28579ab4acbd0",
+      "evidenceRefs": [
+        "book-packages/die-with-zero.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for die-with-zero"
+      ]
     }
   ]
 }
