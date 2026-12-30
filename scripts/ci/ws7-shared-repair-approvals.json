@@ -1997,6 +1997,21 @@
         "book-packages/the-five-dysfunctions-of-a-team.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-five-dysfunctions-of-a-team"
       ]
+    },
+    {
+      "recordId": "4851b7722dc9973c1f0fed8d9d45e1db73c6d6f02a9463d8b4c22dfea0409887",
+      "changeId": "v26-site-breath-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "c136f5c936dca39a340f255ce6d0677142d0abce91a1c13e3a87f7f7232260fe",
+      "repairedBlobSha256": "7f70164a2745c7832d3c5ab8054d2c8b3c75dc492ff1e64d97a610f60f531393",
+      "evidenceRefs": [
+        "book-packages/breath.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for breath"
+      ]
     }
   ]
 }
