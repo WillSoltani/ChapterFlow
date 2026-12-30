@@ -1817,6 +1817,21 @@
         "book-packages/algorithms-to-live-by.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for algorithms-to-live-by"
       ]
+    },
+    {
+      "recordId": "a0042911e2abd8bef2e8c53f7b1bd302d88e18eb98943d152abd8eebdf09ad59",
+      "changeId": "v26-site-the-art-of-strategy-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "1e6ce12fe231462cd9a67141e896bc69d0ba8594f26b9351dd167fb9449fa617",
+      "repairedBlobSha256": "73f13d527a1fb97a462cf075da1723d0cb259dfd2fc02cccee409355c6096578",
+      "evidenceRefs": [
+        "book-packages/the-art-of-strategy.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-art-of-strategy"
+      ]
     }
   ]
 }

@@ -227,6 +227,7 @@ import auto_thinking_in_systems_Json from "@/book-packages/thinking-in-systems.v
 import auto_learned_optimism_Json from "@/book-packages/learned-optimism.v21.json";
 import auto_burnout_Json from "@/book-packages/burnout.v21.json";
 import auto_algorithms_to_live_by_Json from "@/book-packages/algorithms-to-live-by.v21.json";
+import auto_the_art_of_strategy_Json from "@/book-packages/the-art-of-strategy.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2283,6 +2284,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Brian Christian and Tom Griffiths's tour of computer science for daily life: when to stop looking, when to try something new, how to order your tasks, and when a rough answer is best.",
     pages: 160,
   },
+  "the-art-of-strategy": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("the-art-of-strategy"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Avinash Dixit and Barry Nalebuff's guide to game theory: look ahead and reason back, make promises people believe, and see the choice in front of you from the other side.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3571,4 +3580,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_algorithms_to_live_by_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["algorithms-to-live-by"] = (tone) => normalizeAnyPackage(auto_algorithms_to_live_by_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-art-of-strategy" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_art_of_strategy_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-art-of-strategy"] = (tone) => normalizeAnyPackage(auto_the_art_of_strategy_Json, tone);
 }
