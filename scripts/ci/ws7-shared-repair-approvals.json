@@ -1457,6 +1457,21 @@
         "book-packages/the-mom-test.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-mom-test"
       ]
+    },
+    {
+      "recordId": "59020afec3a08deff29e7d3f965df20241616cfe5096dcae37166cb42eeea960",
+      "changeId": "v26-site-how-to-lie-with-statistics-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "01eceebc78966788b0ee6974cb065085bf19c25ea1b4738d48ab16fcb28c4d40",
+      "repairedBlobSha256": "101d05c19403b6855a26317ddd74e05cb30982c8beea54df42e6e1eab8368171",
+      "evidenceRefs": [
+        "book-packages/how-to-lie-with-statistics.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-lie-with-statistics"
+      ]
     }
   ]
 }

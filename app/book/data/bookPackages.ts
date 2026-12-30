@@ -203,6 +203,7 @@ import auto_i_will_teach_you_to_be_rich_Json from "@/book-packages/i-will-teach-
 import auto_spin_selling_Json from "@/book-packages/spin-selling.v21.json";
 import auto_same_as_ever_Json from "@/book-packages/same-as-ever.v21.json";
 import auto_the_mom_test_Json from "@/book-packages/the-mom-test.v21.json";
+import auto_how_to_lie_with_statistics_Json from "@/book-packages/how-to-lie-with-statistics.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2067,6 +2068,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Rob Fitzpatrick's guide to honest answers about your idea: ask people about their lives, not your plan, ignore compliments, and look for a real commitment of time or money.",
     pages: 160,
   },
+  "how-to-lie-with-statistics": {
+    icon: "🧪",
+    coverImage: getBookCoverPath("how-to-lie-with-statistics"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Darrell Huff's short classic on misleading numbers: spot the biased sample, the convenient average and the stretched graph, and ask five plain questions before you believe a figure.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3187,4 +3196,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_mom_test_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-mom-test"] = (tone) => normalizeAnyPackage(auto_the_mom_test_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-to-lie-with-statistics" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_to_lie_with_statistics_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-to-lie-with-statistics"] = (tone) => normalizeAnyPackage(auto_how_to_lie_with_statistics_Json, tone);
 }

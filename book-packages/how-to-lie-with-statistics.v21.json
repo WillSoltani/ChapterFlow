@@ -1,0 +1,1906 @@
+{
+  "schemaVersion": "chapterflow-v21-authored",
+  "packageId": "how-to-lie-with-statistics-v26-1798606395082",
+  "createdAt": "2026-12-30T04:53:15.082Z",
+  "contentOwner": "chapterflow",
+  "book": {
+    "bookId": "how-to-lie-with-statistics",
+    "title": "How to Lie with Statistics",
+    "author": "Darrell Huff",
+    "categories": [
+      "Decision Making",
+      "Learning",
+      "Classics"
+    ],
+    "tags": [
+      "statistics",
+      "graphs",
+      "averages",
+      "skepticism",
+      "news",
+      "numbers"
+    ]
+  },
+  "chapters": [
+    {
+      "chapterId": "how-to-lie-with-statistics-ch01",
+      "number": 1,
+      "readingTimeMinutes": 2,
+      "title": "Before You Believe a Survey, Ask Who's Missing",
+      "hook": "The vacuum cleaner in your online cart has a near-perfect star rating. Every review is honest. You may still be buying junk.",
+      "counterintuition": "Many people think a survey that hears from lots of people must be close to the truth. Actually, a result is only as good as who answered, because a group tilted one way before any question passes that tilt into the answer.",
+      "keyTakeaway": "Before you trust any survey number, ask who was asked, who could not be reached, and who refused.",
+      "tryThisNow": "Copy one star rating from your phone onto paper, write under it who rated and who stayed quiet, and set it by your keys.",
+      "memorableLines": [
+        {
+          "text": "Find the people a survey never heard from before you believe it."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "If every person in a survey tells the truth, how can the number still lie to you? Darrell Huff, an American writer who showed readers how numbers fool them, says the answer is who got asked. A result can be no better than its sample, the people a survey hears from. If that group leans one way before anyone answers, he calls it a sample with a built-in bias.\n\nIn the 1950s a newsmagazine said Yale University's class of 1924 earned an average of $25,111 a year. It counted only graduates who could be found and chose to reply, likely the ones doing well. They named their own pay, and people tend to say what flatters them. In 1936 the Literary Digest magazine took its names from lists of telephone owners and forecast that Landon would beat Roosevelt for president. People without phones were never asked. Roosevelt won.\n\nA big pile of replies feels safe, yet more answers from one tilted group just repeat its tilt. Star ratings online count only the buyers who chose to write. Huff says to doubt any sample until you know who was in it and who was left out. When you meet a survey number, ask who answered, who was never reached and who refused, and you'll see how honest replies still mislead.",
+        "deepRead": "If every person in a survey tells the truth, how can the number still lie to you? It sounds like a riddle, yet it happens all the time. Darrell Huff, an American writer who showed readers how numbers fool them, says the answer is who got asked. A result can be no better than its sample, the people a survey hears from. If that group leans one way before anyone answers, he calls it a sample with a built-in bias. Often nobody planned the lean. It simply passes from the group into the answer.\n\nHis first case comes from the 1950s. A newsmagazine said Yale University's class of 1924 earned an average of $25,111 a year. Huff asks who that number really covers. It counted only graduates who could be found and chose to reply. A graduate with a fine job has every reason to answer, while one who is struggling may not. So the replies likely came from those doing well. They named their own pay, too, and people tend to tell an asker what flatters them or what they think the asker wants to hear.\n\nThe same trap sank a famous poll. In 1936 the Literary Digest magazine took its names from lists of telephone owners and forecast that Landon would beat Roosevelt for president. People without phones were never asked, so the poll heard from only one slice of the country. Roosevelt won. A big pile of replies feels safe, yet more answers from one tilted group just repeat its tilt. Huff's cure is a random sample, where every member of the whole group has an equal chance of being picked. Star ratings online fail that test, since they count only the buyers who chose to write.\n\nHuff's advice is blunt. Don't believe a number built on a sample until you know who was in it and who was left out. That takes three quick questions, and none of them needs any math. When you meet a survey number, ask who answered, who was never reached and who refused, and you'll see how honest replies still mislead.",
+        "fullRead": "If every person in a survey tells the truth, how can the number still lie to you? It sounds like a riddle, yet it happens all the time. You meet such numbers in ads, in news stories and in the star ratings beside things you buy. Nobody has to make up a single answer for the final figure to point the wrong way.\n\nDarrell Huff, an American writer who showed readers how numbers fool them, says the answer is who got asked. A result can be no better than its sample, the people a survey hears from. If that group leans one way before anyone answers, he calls it a sample with a built-in bias. Often nobody planned the lean. It simply passes from the group into the answer, and the people who report the number may never notice it.\n\nHis first case comes from the 1950s. A newsmagazine said Yale University's class of 1924 earned an average of $25,111 a year. Huff asks who that number really covers. It counted only graduates who could be found and chose to reply. A graduate with a fine job has every reason to answer, while one who is struggling may not. So the replies likely came from those doing well, and the rest of the class dropped out of the figure without a trace.\n\nThe same number has a second weak spot. The graduates named their own pay, and the figure took their word for it. People tend to tell an asker what flatters them, or what they think the asker wants to hear. So a figure built on people's own word about their income tends to run high, even when nobody means to fib.\n\nThe same trap sank a famous poll. In 1936 the Literary Digest magazine took its names from lists of telephone owners and forecast that Landon would beat Roosevelt for president. People without phones were never asked, so the poll heard from only one slice of the country. Roosevelt won. The lean was built into the list before a single question went out.\n\nMost people judge a survey by how many answered. A big pile of replies feels safe, yet more answers from one tilted group just repeat its tilt. Star ratings online work the same way. They count only the buyers who chose to write, and the many who shrugged and moved on never show up in the score.\n\nHuff's cure is a random sample, where every member of the whole group has an equal chance of being picked. He also describes a stratified random sample. You split the whole group into parts, such as age groups, and draw from each part in proportion to its size. A part that makes up a third of the group gets a third of the picks. Both tools aim at the same thing, a sample that matches the whole group before anyone answers.\n\nHuff's advice is blunt. Don't believe a number built on a sample until you know who was in it and who was left out. That takes three quick questions, and none of them needs any math. When you meet a survey number, ask who answered, who was never reached and who refused, and you'll see how honest replies still mislead."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A forum poll on fish-tank filters",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Ricardo keeps tropical fish, and the filter on his living-room tank has started to rattle. On his favorite fish-keeping forum, a pinned poll shows one cheap filter far ahead of the others. The voters are the regulars who post every day. If the filter fails, his fish could die overnight. His finger hovers over the shop's buy button.",
+          "whatToDo": "Before you buy, ask who voted, who left the forum and could no longer vote, and who read the poll but skipped it.",
+          "whyItMatters": "Keepers whose filters failed may have quit the forum. A poll of those still posting leans toward that filter before anyone clicks."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Orange mugs nobody is buying",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Zeynep runs an online shop selling handmade mugs, and her newsletter grew from fans of her first hit, a line of orange mugs. She emailed subscribers asking which color to make next. Orange won, but the replies were few, so she sent the email twice more. Orange won again. Now forty orange mugs sit unsold, and the glaze money is gone.",
+          "whatToDo": "Stop making orange for now. Add the color question to the checkout page, so buyers who never joined the newsletter get a say too.",
+          "whyItMatters": "Sending the same email again only drew more replies from the same orange fans. A bigger pile from one leaning group just repeats its lean."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Due at first bell: a lunch poster",
+          "tags": [
+            "school"
+          ],
+          "scenario": "At nine at night, Tendai checks his daughter Adriana's poster for school. Its headline says most kids want pizza for lunch every day. She asked only the six friends at her lunch table, who share a pizza every Friday. The poster is due at the first bell. \"There's no time to ask the whole class,\" she says, close to tears.",
+          "whatToDo": "Have her write on the poster exactly who she asked. Before the bell, draw five names from the class list by chance and add their answers.",
+          "whyItMatters": "Her six friends leaned toward pizza before she asked a thing. Names drawn by chance give every classmate an equal shot at being counted."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Hamid bought hiking boots because an outdoor shop's survey of over a thousand members rated them highly. The survey went only to members who kept their boots past the return date. The boots rubbed his heels raw. Which of his three reasons was the trap?",
+            "choices": [
+              "So many replies meant the score had to be near the truth.",
+              "The members who replied had worn these very boots on real mountain trails.",
+              "Each member answered honestly, and nobody pushed them to say yes."
+            ],
+            "correctIndex": 0,
+            "explanation": "The survey skipped everyone who sent the boots back, the people most likely to dislike them. A thousand replies from keepers still lean their way. The members did wear the boots and answer honestly; those reasons were sound.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Your friend wants to book a taco place for a birthday dinner. \"It won the best-tacos vote in its own rewards app, with thousands of votes!\" What is your best reply?",
+            "choices": [
+              "Let's think about who votes in that app: mostly people who already eat there.",
+              "Let's look over its menu and the photos online before we go ahead.",
+              "Let's check whether the app counted every vote fairly before we book the big table."
+            ],
+            "correctIndex": 0,
+            "explanation": "The vote ran in the restaurant's own app, so mostly its regulars could take part. Thousands of regulars still lean one way. A fair count doesn't fix that, since every honest vote came from the same crowd.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Bianca's son's school handed out a survey about a later start time at an evening open house. Bianca pointed out that parents on night shifts could never come. The school also sent copies home in backpacks. The night-shift parents' answers changed the final result. Why did sending it home fix the result?",
+            "choices": [
+              "Sending it home added night-shift parents' replies, and a bigger pile is more accurate.",
+              "Sending it home counted the night-shift parents too, so the group no longer leaned one way.",
+              "Sending it home let night-shift parents answer in private, so they wrote what they truly thought."
+            ],
+            "correctIndex": 1,
+            "explanation": "The night-shift parents' answers moved the result, and the evening open house had shut them out. Getting to them stopped the group leaning. More replies from the same evening crowd would only have repeated its lean.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Anders reads a news story saying most people in his town want the old swimming pool shut. The story gives the survey's result but never says who answered it. He's about to share it in his street's group chat. What should he do with the number?",
+            "choices": [
+              "Hold the number back until you find out whose views it counts and whose it skipped.",
+              "Take the number as roughly right, since a news site checked it before printing.",
+              "Guess which people most likely answered, then nudge the number up or down to fit them."
+            ],
+            "correctIndex": 0,
+            "explanation": "The story never says who answered, so there is no way to tell whether the group leaned one way before the question. Guessing and nudging still builds on a group nobody has seen.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A friend says, \"That survey says nurses in our region are happy at work. I checked who got it: it was mailed to every nurse here, so it covers everyone.\" What do you say back?",
+            "choices": [
+              "Good, now make sure the nurses' answers were added up correctly.",
+              "Good, now share it, since it went to every single nurse in the region.",
+              "Good, now see which nurses sent it back and which never answered."
+            ],
+            "correctIndex": 2,
+            "explanation": "Mailing it to every nurse settles who was asked, not who answered. Nurses who couldn't be reached or who refused are missing from the result. Checking the math or sharing it now leaves that gap open.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Hiroko teaches a 6 a.m. yoga class and wondered whether to add more early classes. She left a box for unsigned slips by the mat rack at that class. Early on there were few slips, so she kept the box out for three weeks, until it was full. Most slips said yes. Her new early classes stand nearly empty. Why didn't the extra weeks help?",
+            "choices": [
+              "The weeks of polling let people's moods shift before the new classes finally began.",
+              "Three weeks of slips still made too small a pile to use.",
+              "Every extra slip came from people who were already at a dawn class."
+            ],
+            "correctIndex": 2,
+            "explanation": "The box sat only at the 6 a.m. class, so every slip came from people who already chose to rise early. Three more weeks just added more of that crowd, so even a full box leaned.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A notice in Folake's apartment building says most tenants voted to ban bikes from the hallway. The vote took place at a meeting at 2 p.m. on a weekday. She keeps her bike in that hallway. What is Folake's best move?",
+            "choices": [
+              "Go along with it, since every tenant got notice of the meeting.",
+              "Point out which tenants could come at midday and which were stuck at work.",
+              "Wait a month to see whether the ban truly bothers any tenant before speaking up."
+            ],
+            "correctIndex": 1,
+            "explanation": "A weekday 2 p.m. meeting shuts out tenants at their jobs, so the vote leaned before anyone raised a hand. Waiting changes nothing about who voted. Naming who could and couldn't come shows where the number is weak.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Why can a survey where everyone told the truth still give a false number?",
+          "back": "Because a result is only as good as the group behind it. If that group leaned one way before any question, the answer leans the same way.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Piling up more replies from the same group of people only ...",
+          "back": "... repeats that group's lean more loudly. It never brings in the people who weren't asked or didn't answer.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Hyun's choir asked singers at Monday practice whether to keep practice on Mondays. Nearly all said yes, yet the choir keeps losing new members. What went wrong?",
+          "back": "Only people who could already make Mondays were asked. Singers who quit or never joined because of Mondays had no say, so the answer leaned yes from the start.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "In your own words: what do you check before believing a survey number?",
+          "back": "Who was asked, who couldn't be reached, and who refused. The people missing can tilt the whole number, even when every answer is honest.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc5",
+          "front": "A podcast says most of its listeners want longer episodes, based on a poll in its fan chat group.",
+          "back": "Ask who is in the fan chat, who never joins it, and who saw the poll and skipped it, before you believe it speaks for all listeners.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Spotting the people a poll or survey never heard from before its number sways you.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking a number must be right because many answered, I name one group of people who never got the chance to answer it."
+          },
+          {
+            "context": "personal",
+            "plan": "When I sit down to read the news and spot a poll result, I look for who was asked, who couldn't be reached and who refused, before believing it."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, find one survey or poll number in an ad or news story, and write down two kinds of people it probably never heard from.",
+        "weeklyPractice": "Each time you sit down with a survey or poll number this week, say who answered, who was never reached and who refused. At the end of the week, notice which numbers still stand."
+      }
+    },
+    {
+      "chapterId": "how-to-lie-with-statistics-ch02",
+      "number": 2,
+      "readingTimeMinutes": 2,
+      "title": "Find Out Which Average You Are Being Handed",
+      "hook": "Your neighbor calls the street's average pay high. Your landlord calls it low. Both are telling the truth about the same paychecks.",
+      "counterintuition": "It feels natural to treat an average as one fixed number, worked out the same way every time. But the word covers three kinds that can land far apart, because a few large figures at the top drag one of them well above the rest.",
+      "keyTakeaway": "When you hear an average, ask whether it is the mean, the median or the mode.",
+      "tryThisNow": "Find one average in today's news, then send the reporter one line asking whether it is the mean, the median or the mode.",
+      "memorableLines": [
+        {
+          "text": "Every average was picked by someone, so find out which one they picked."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "An average can be perfectly honest and still fool you. Darrell Huff showed this with a real-estate seller from the 1950s. To make a neighborhood sound rich, the seller called its average income $15,000. Later, fighting a tax rise, the seller put the same families' average income at $3,500.\n\nNeither number was false. The first was the mean, the total of the incomes divided by the number of families. A few large incomes at the top dragged it far above what most families earned. The second was the median, the middle income, with half the families above and half below. A third kind, the mode, is the income that turns up most often. At school you probably learned one kind, add and divide, so the word sounds like one fixed sum. That lets whoever gives the number pick the kind that suits them.\n\nWhen you meet an average, ask which kind it is. If it is the mean, ask whether a few big figures are pulling it up. If you want what a typical person gets, ask for the median. Checking the math will not help, since both numbers were right. Ask which of the three averages you are being given, and you will know whether it speaks for most people or a few at the top.",
+        "deepRead": "An average can be perfectly honest and still fool you. Darrell Huff showed this with a real-estate seller from the 1950s. To make a neighborhood sound rich to buyers, the seller called its average income $15,000. Later, fighting a tax rise, the seller put the same families' average income at $3,500. It was the same street and the same families. One figure made the place sound well off, and the other made it sound poor.\n\nNeither number was false. The first was the mean, the total of the incomes divided by the number of families. A few large incomes at the top dragged it far above what most families earned. The second was the median, the middle income, with half the families above and half below. A third kind, the mode, is the income that turns up most often. Huff points to a small company that works the same way. The owner's large income goes into the sum with the workers' smaller pay, and the mean pay comes out well above what a typical worker earns.\n\nWhy do so few people ask? At school you probably learned one kind of average, add and divide, so the word sounds like one fixed sum. Ads, bosses and sellers use it that way too, and nobody stops to say which kind they mean. Because the word can hide any of the three, whoever gives you the number gets to pick. They can choose the one that helps them, and every word they say is still true.\n\nWhen you meet an average, ask which kind it is. If it is the mean, ask whether a few big figures are pulling it up. If you want what a typical person gets, ask for the median. Checking the math will not help, since both of the seller's numbers were right. Ask which of the three averages you are being given, and you will know whether it speaks for most people or a few at the top.",
+        "fullRead": "An average can be perfectly honest and still fool you. Darrell Huff showed this with a real-estate seller from the 1950s. To make a neighborhood sound rich to buyers, the seller called its average income $15,000. Later, fighting a tax rise, the seller put the same families' average income at $3,500. It was the same street and the same families. One figure made the place sound well off, and the other made it sound hard up. Neither number was a lie.\n\nThe first figure was the mean. That is the kind most people picture: add up all the incomes and divide by the number of families. The trouble is that the mean is pulled hardest by the biggest numbers. A few large incomes at the top of the street dragged it far above what most families there earned. So $15,000 was a true sum, and it still said little about the family next door.\n\nThe second figure was the median. Line every family up from the lowest income to the highest and take the one in the middle. Half earn more and half earn less. The big incomes at the top barely move it, which is why it came out so much lower. There is a third kind as well, the mode, which is simply the income that turns up most often. All three are fairly called the average.\n\nA small example shows how far apart they can sit. Picture five people in a room. Four earn $30,000 a year, and one earns $280,000. Add it all up and divide by five, and the mean is $80,000. The median and the mode are both $30,000. Each number is correct. Only one of them tells you what four of the five people actually take home.\n\nHuff points to the same thing in a small company. The owner's large income goes into the sum along with the workers' smaller pay. The mean pay then comes out well above what a typical worker there earns. The owner could quote that figure without telling a single lie.\n\nWhy do so few people ask? At school you probably learned one kind of average, add and divide, so the word sounds like one fixed sum. Ads, bosses and sellers use it that way too, and nobody stops to say which kind they mean. Because the word can hide any of the three, whoever gives you the number gets to pick. Want a place to look rich? Use the mean. Want it to look poor? Use the median. Every word stays true.\n\nWhen you meet an average, ask which kind it is. Say a job ad promises average pay of $50,000. Your first question is whether that is the mean, the median or the mode. If it is the mean, ask next whether a few big figures, such as the bosses' pay, are pulling it up. If you want to know what a typical worker gets, ask for the median. Checking the math will not help, since both of the seller's numbers were right. Ask which of the three averages you are being given, and you will know whether it speaks for most people or a few at the top."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A pay notice in the nursery staff room",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Soraya teaches the three-year-olds at a small nursery. At the Friday staff meeting, the owner hands round a sheet. It says average staff pay rose $40 a week this year, so there is no money for raises. In the spring, the owner hired a new manager on a big salary. Soraya holds the pen over the line where staff sign to agree.",
+          "whatToDo": "Put the pen down and ask the owner whether that average is the mean, the median or the mode.",
+          "whyItMatters": "If it is the mean, one big new salary could lift it well above what most of the staff take home."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Settling a teenager's allowance",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Ugo's daughter says the average allowance among her five closest friends is $25 a week, so hers should match. Ugo checks her math on her phone: $125 in total, divided by five. The sum is right, so he agrees. A week later he learns one friend gets $85 and the other four get $10 each. Now he has promised more than double the usual.",
+          "whatToDo": "Own up that you checked the sum, not the kind of average, then reset her allowance to the middle amount, $10.",
+          "whyItMatters": "One big allowance dragged the mean up. The middle amount shows what a typical friend of hers actually gets."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Questioned on his own slide in class",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Gideon runs a food truck and takes an evening class in small-business basics. Tonight he shows his slide: average order, $18. The figure includes two big office catering orders, and he plans to show it to the bank next month. A classmate asks which average that is. Gideon spent his whole weekend on the slide, and his face goes hot. He hears himself say, \"Just the normal kind.\"",
+          "whatToDo": "Say plainly that it is the mean, then work out the middle order from your receipts and bring both to the bank.",
+          "whyItMatters": "Two catering orders can drag his mean far above what a usual customer spends, so the slide tells the bank the wrong story."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "A friend shows you a job ad that reads \"Average pay here: $31 an hour.\" It gives no other pay figures. She earns $26 now and says, \"I'm handing in my notice in the morning.\" What is your best reply?",
+            "choices": [
+              "\"Compare it with the town's average pay for your job before you quit.\"",
+              "\"Ask them whether $31 is the middle pay or the mean before you quit.\"",
+              "\"Make sure the ad's average adds up correctly before you quit.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "The ad gives one figure called average and nothing else. If it is a mean, a few big salaries could lift it above what most staff earn. Checking the sum or comparing it won't reveal that.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A landlord says the street's average rent is $1,800, so a tenant's $1,400 should rise. The tenant asks which kind of average that is. It is the mean, lifted by two penthouses with huge rents. The median is $1,450, and the rise ends up small. Why did asking help?",
+            "choices": [
+              "It caught the landlord lying about what the flats on the street rent for.",
+              "It showed the figure came from the top rents, not the usual one.",
+              "It got the landlord to switch to the most common rent instead."
+            ],
+            "correctIndex": 1,
+            "explanation": "The mean was honest, so nobody was lying. The two penthouses had pulled it up, and the median the landlord then gave showed what an ordinary flat rents for. That gap shrank the rise.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "You're weighing a job offer. You ask the hiring manager which kind of average the team's \"average pay of $60,000\" is. She shrugs and says, \"It's just the average.\" You want to know what most of this team earns. What do you do now?",
+            "choices": [
+              "Ask nothing more, and take it as the total divided by the team's headcount.",
+              "Ask a recruiter friend what a typical person in this job gets.",
+              "Ask her for the team's middle pay, with half above and half below."
+            ],
+            "correctIndex": 2,
+            "explanation": "Her shrug leaves the kind unknown, and you want what most of this team earns. The middle pay answers that directly. A recruiter knows only jobs in general, not this team.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A friend asked a cleaning firm which kind of average its \"average pay of $22 an hour\" was. \"The mean,\" they told her. Now she says, \"Good, so it's a real figure. I'm taking the job.\" What do you say?",
+            "choices": [
+              "\"Find out next whether a few top earners are pulling that mean up.\"",
+              "\"Get them to show you how they worked out that mean.\"",
+              "\"Take the job, since a mean is an honest average of all the pay.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "She learned it is the mean. A mean can be honest and still be lifted by a few big pays, so she must check for those next. Seeing the working only proves the sum.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A café owner checks a mall's claim that its shops take an average of $9,000 a month. He gets the records for every shop, works out the average himself, and the mall's figure is right. Two of the shops are department stores. Six months in, his café takes $3,000, like most units there. Why didn't his careful check save him?",
+            "choices": [
+              "The figure was honest, but the biggest tenants pulled the mean up.",
+              "He checked the sum, not whether the mall's records left out any shops.",
+              "His café was new, and new cafés sell below the average."
+            ],
+            "correctIndex": 0,
+            "explanation": "He had every shop's records and his sum matched, so the figure was honest. The two department stores lifted that mean far above what most shops take. Being new can't explain it, since most units there take about $3,000.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "You're moving into a flat, and the listing says the building's average utility bill is $90 a month. You sign the lease on Friday, and money is tight. What's your move this week?",
+            "choices": [
+              "Before Friday, check the $90 adds up from all the bills.",
+              "Sign on Friday, then check whether the $90 was a mean or median.",
+              "Before Friday, find out whether that $90 is a mean or median."
+            ],
+            "correctIndex": 2,
+            "explanation": "You sign on Friday, so the question has to come before then. If $90 is a mean, a few big flats could be lifting it. Asking after you sign is too late, and a correct sum can still be a lifted mean.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A nurse took a night-shift job because the hospital said average night pay was $48 an hour. A few senior staff earn far more than the rest. Most nurses on the shift earn $38, less than her old job paid. Which of her three reasons was the trap?",
+            "choices": [
+              "She assumed the $48 was what most of the nurses on the shift earn.",
+              "The $48 came straight from the hospital's real payroll, not a guess.",
+              "She checked it against the $40 an hour that her old job paid her."
+            ],
+            "correctIndex": 0,
+            "explanation": "The hospital's figure was real, and comparing pay was sensible. The trap was treating $48 as what a usual nurse makes. The senior staff lifted the mean, while most on the shift earn $38.",
+            "bloomsLevel": "analyze"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Someone quotes you a group's average pay. Before you trust it, you find out ...",
+          "back": "... whether it is the mean, the median or the mode, since each can give a very different number for the same people.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "A couple moved to a town because its average wage was high, after checking the figure was correct. Most jobs there pay far less. What went wrong?",
+          "back": "The figure was a true mean, lifted by a few very large wages. Finding out which kind it was, and asking for the median, would have shown what most jobs pay.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "In your own words, what do you do when you hear an average, and why?",
+          "back": "Find out which of the three kinds it is, because whoever gives it can pick the one that suits them.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc4",
+          "front": "A coding school says its graduates earn an average starting pay of $85,000. What do you do before you sign up?",
+          "back": "Ask whether that is the mean, the median or the mode. If it is the mean, a few graduates with huge pay could lift it far above what most of them get.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Why can two honest people give you very different averages for the same group's pay?",
+          "back": "Because the mean, the median and the mode all go by the name average, and a few very large pays can drag the mean far above the middle.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Telling which kind of average a figure is, so you know if it shows the usual case or a few big ones.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself repeating an average without knowing its kind, I go back to where I saw it and find out whether it was the mean, the median or the mode."
+          },
+          {
+            "context": "personal",
+            "plan": "When I scroll the morning news and a story quotes an average, I look for the word mean or median, and hold off trusting the figure until I know which."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, look up the average pay for your own kind of job online, and find out whether the site gives the mean or the median.",
+        "weeklyPractice": "Once a week, gather the averages you met in ads, news and talk. Next to each, write mean, median, mode or unknown, and ask the source about each unknown."
+      }
+    },
+    {
+      "chapterId": "how-to-lie-with-statistics-ch03",
+      "number": 3,
+      "readingTimeMinutes": 3,
+      "title": "The Small Group Behind the Big Number",
+      "hook": "You are reaching for your card because an ad quotes a true and striking result. True alone proves very little.",
+      "counterintuition": "You have probably been told that a company cannot print a false number, so a figure in an ad can be trusted. The trouble is that a real result from a tiny group can be pure luck, so find out the group's size first.",
+      "keyTakeaway": "When a claim sounds impressive, ask how many people it was tested on before you believe it.",
+      "tryThisNow": "Find a product at home whose label boasts a result, and write on it how many people that result came from, or a question mark.",
+      "memorableLines": [
+        {
+          "text": "Count the people behind a number before you let it convince you."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Marisol has a sixty-dollar jar of face cream in her online cart. She is about to pay because the ad says 82 percent of users saw fewer wrinkles in four weeks. No company would print a false number, she thinks. The number may well be true. It can still tell her almost nothing.\n\nDarrell Huff took apart ads like this in the 1950s. The figures that matter, he warned, are often the missing figures, the ones left off the page. One ad said users of Doakes' toothpaste reported 23 percent fewer cavities. That was true, but the test used only a small group. In a group that small, cavity counts swing widely by luck alone. A company can even rerun the test until a lucky result turns up, then print only that one. No figure is false, yet the ad proves little.\n\nHuff wants every missing figure, including how much results vary and how big a part luck plays, but the group's size is where you start. Marisol scrolls down to the small grey print. The study had just 12 women in it. No count at all would have been a warning too. She closes the tab and keeps her sixty dollars. Once you learn how many people a claim was tested on, a striking number stops making up your mind for you.",
+        "deepRead": "Marisol has a sixty-dollar jar of face cream in her online cart. She is about to pay because the ad says 82 percent of users saw fewer wrinkles in four weeks. No company would print a false number, she thinks. She is probably right that the number is true. She is wrong that a true number has to mean much.\n\nHer trust makes sense. A firm that prints an outright lie can get caught, so most ads stay inside the facts. The trick lives in what they leave out. Darrell Huff took apart ads like this in the 1950s. The figures that matter, he warned, are often the missing figures, the ones left off the page. One of them, and a good place to start, is how many people a result came from. Flip a coin ten times and you could easily get seven heads. Flip it a thousand times and the heads settle close to half. A small group works like those ten flips, and luck alone can hand it an exciting result.\n\nHuff's case is an ad for Doakes' toothpaste, which said users reported 23 percent fewer cavities. The figure was true, but the test used only a small group. In a group that small, cavity counts swing widely by luck alone. Worse, a company can rerun such a test again and again until a lucky result turns up, then print only that one. The failed tries never reach the page. Not one figure in the ad is false, and still it proves little about the toothpaste.\n\nHuff wants every missing figure, including how much results vary and how big a part luck plays, but the group's size is where you start. Marisol scrolls down to the small grey print. The study had just 12 women in it. No count at all would have been a warning too. Twelve faces are about as steady as ten coin flips. She closes the tab and keeps her sixty dollars. Once you learn how many people a claim was tested on, a striking number stops making up your mind for you.",
+        "fullRead": "Marisol has a sixty-dollar jar of face cream in her online cart. She is about to pay because the ad says 82 percent of users saw fewer wrinkles in four weeks. It is late, and the photos of glowing skin look convincing. No company would print a false number, she thinks. She is probably right that the number is true. She is wrong that a true number has to mean much, and sixty dollars rides on the difference.\n\nHer trust makes sense. A firm that prints an outright lie can get caught, so most ads stay inside the facts. The trick lives in what they leave out. Darrell Huff spent a whole book taking apart ads, polls and news items like this, from the 1950s and earlier. The figures that matter, he warned, are often the missing figures, the ones left off the page. A number can be perfectly true and still be only half of what you need to judge it.\n\nOne missing figure to look for first is how many people a result came from. Flip a coin ten times and you could easily get seven heads. Nobody would call that coin special. Flip it a thousand times and the heads settle close to half. A small group of people works like those ten flips. A few happen to do well and a few happen to do badly, so luck alone can hand the whole group an exciting result. The smaller the group, the wilder the swings.\n\nHuff's case is an ad for Doakes' toothpaste, which said that users reported 23 percent fewer cavities. The figure was true. But the test behind it used only a small group of people. In a group that small, the number of cavities can rise or fall a long way by chance, even if the toothpaste does nothing. The 23 percent might be the toothpaste at work, or it might be luck. The ad gives you no way to tell.\n\nWorse, a small test is easy to repeat. A company can run it again and again until a lucky group turns up, then print only that result. The tries that showed nothing never reach the page. Every word of the final ad can still be true, which is what makes the trick so hard to spot. Not one figure in the Doakes ad is false, and still it proves little about the toothpaste.\n\nHuff wants every missing figure, including how much results vary and how big a part luck plays, but the group's size is where you start. When a result impresses you, look for that count before anything else. It often hides in the small print, right after words that say how many people were studied or surveyed. A star rating works the same way, so check whether it rests on thousands of reviews or four. If no count is given at all, treat that as a warning. A claim that won't say how many people stand behind it has not earned your trust yet.\n\nMarisol scrolls down past the photos to the small grey print. The study had just 12 women in it. Twelve faces are about as steady as ten coin flips, and a result that big could easily be luck. She closes the tab and keeps her sixty dollars for something with more behind it. Once you learn how many people a claim was tested on, a striking number stops making up your mind for you."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "The group order for hiking socks",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Kwabena's friends are planning a weekend hike, and Amaka has posted a link in the group chat. The socks on it cost $25 a pair, and the page says 90 percent of hikers got no blisters. Four friends have already added their names to her order, which closes tonight. Kwabena's thumb hovers over the chat, ready to type his size.",
+          "whatToDo": "Scroll the sock page for how many hikers the 90 percent came from before typing a size, and hold off if no count appears.",
+          "whyItMatters": "A true 90 percent from a few hikers can be luck alone, and $25 is a lot to spend on luck."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "One figure in a college essay",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Meera, a second-year college student, built her essay around one line: students who used a study app raised their grades by 15 percent. She double-checked that the figure matched the app's website exactly. Her tutor's note came back in red: how many students? She didn't know, and the essay lost a full grade. A rewrite is due Friday.",
+          "whatToDo": "Before rewriting anything, find out how many students the 15 percent came from. Give that count in the essay, or cut the claim if it can't be found.",
+          "whyItMatters": "Checking that a figure is quoted right says nothing about the group behind it. A missing count is a warning in itself."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "A brochure headline the manager loves",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Vikram's sales team is printing a new brochure, and his manager, Renata, wants the headline to say clients who switched cut their costs by 40 percent. Vikram learns the result came from a trial with five clients. When he raises it, Renata frowns. \"The number is real. Nobody can call it a lie, and the printer needs it today.\"",
+          "whatToDo": "Ask Renata whether other trials were run, then show her that five clients is a group where luck alone could produce 40 percent.",
+          "whyItMatters": "Renata is right that the figure is true, but a small trial, or the one lucky run of several, can still produce it."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Your cousin nearly bought a $200 posture brace because its site said 76 percent of wearers had less back pain. She scrolled down, saw the result came from 11 wearers, and kept her money. Why was checking that count the smart move?",
+            "choices": [
+              "With 11 wearers, the brace almost surely does nothing for anyone's back pain.",
+              "With 11 wearers, the 76 percent is probably a false figure.",
+              "With only 11 wearers, a result that big could easily be chance."
+            ],
+            "correctIndex": 2,
+            "explanation": "Eleven wearers is a group small enough for luck to produce 76 percent, so the result proves little. That doesn't show the brace fails, and the figure may well be true.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "At an electronics store, a $30 screen protector's box says it cuts cracked screens by 60 percent. The box gives no count of any kind, and the clerk has no idea either. What is your next step?",
+            "choices": [
+              "Hold off, since the box never says how many phones were tested.",
+              "Buy it, since a test showing a 60 percent drop is rarely luck.",
+              "Buy it, since a big store would not stock a box with false claims."
+            ],
+            "correctIndex": 0,
+            "explanation": "Neither the box nor the clerk gives a count, so the 60 percent could rest on a handful of phones. A missing count is a warning in itself, and a small group can show a big drop by luck.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "A friend says, \"The sleep spray's site says a study found 70 percent slept better, so it's solid. I'm ordering three bottles tonight.\" The spray is brand new and has hardly any reviews yet. What do you tell her?",
+            "choices": [
+              "A study is a start. Ask how many sleepers were in it before ordering.",
+              "A study is a start. Order one bottle and check the study once it arrives.",
+              "A study is a start. See how many buyers praise it in the reviews."
+            ],
+            "correctIndex": 0,
+            "explanation": "She found a study but not its size, and the order goes in tonight. A study of a few sleepers could show 70 percent by luck. With hardly any reviews posted, those are an even smaller group.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A student checked that a news site had correctly quoted a focus app's claim of 40 percent better focus. She used it in a class debate, and the other team took it apart within two minutes. Why didn't her checking protect her?",
+            "choices": [
+              "She checked the test figure on one news site instead of several.",
+              "She matched the quote but never learned how many users took part.",
+              "She quoted a test result far too large for listeners to accept as real."
+            ],
+            "correctIndex": 1,
+            "explanation": "She checked only that the 40 percent was quoted correctly. A correct figure can still come from a tiny group where luck rules, and finding it on more sites wouldn't reveal that group's size.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "You are ordering a $90 dinner for your book club, and a new place on the delivery app shows 4.9 stars, the best in town. The order has to go in within ten minutes. What do you do first?",
+            "choices": [
+              "Place the order, then check the count of reviews behind the 4.9 later.",
+              "Tap the rating to see the count of reviews behind the 4.9.",
+              "Write the place's name on your list to try another night."
+            ],
+            "correctIndex": 1,
+            "explanation": "With ten minutes left, one tap shows whether the 4.9 comes from hundreds of diners or three, where luck decides. Checking after ordering is too late, since the $90 is already spent.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Your neighbor bought a $120 air purifier because its ad said 95 percent of owners breathed easier. He later learned the result came from just 8 homes. Which of his three reasons was the trap?",
+            "choices": [
+              "\"The ad can't legally be lying, so the purifier must really work.\"",
+              "\"The ad gave one clear figure instead of the usual vague praise.\"",
+              "\"The 95 percent measured easier breathing, which is exactly what I want help with.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "The figure was true, but 8 homes is a group where luck could produce 95 percent. Wanting a clear figure and the right measure were fair reasons. Trusting it because it was true was the slip.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A friend says, \"This coding course says 9 out of 10 graduates got hired. The discount ends at midnight, so I'm paying the $800 now.\" How do you answer him?",
+            "choices": [
+              "That 9 out of 10 must be real, or they'd get sued, so grab the discount.",
+              "Message a past graduate tonight to hear how the course really went for them.",
+              "Before midnight, ask the school how many people that 9 out of 10 is from."
+            ],
+            "correctIndex": 2,
+            "explanation": "The discount ends at midnight, so the size of the group has to come before the $800. Nine in ten of a tiny class could be luck. One graduate's story is an even smaller group.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "A friend paid $150 for a protein powder whose label said users gained 30 percent more muscle. The fine print says the result came from 6 users. What went wrong?",
+          "back": "He trusted the figure because it was true and never checked how many people stood behind it. With only 6 users, luck could explain the whole result.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "In your own words: what do you check before a striking number changes your mind, and why?",
+          "back": "How many people the result came from. A small group can show a big, true result by luck alone.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc3",
+          "front": "A sign at your gym says members who took the new spin class lost twice as much weight. You are about to buy the $50 class pack.",
+          "back": "Ask the front desk how many members that result came from, and wait to buy until you know. A missing count is a warning too.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Why can an ad with no false numbers in it still prove almost nothing?",
+          "back": "Because a small group swings a long way by luck, and a company can rerun a small test until a lucky result turns up, then print only that one.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "When an ad gives a striking result but never says how many people it came from, the result is ...",
+          "back": "... unproven so far. A claim that hides its count has not earned your trust yet.",
+          "difficulty": "medium"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Checking the size of the group behind a striking result before it sways a decision.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I sit down to order something online that boasts a result, I look in the small print for how many people that result came from before paying."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking a result is too big to ignore, I find out how many people it came from, and treat a missing count as a warning."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, find one news story or post that quotes a striking result, track down how many people it came from, and decide what it really proves.",
+        "weeklyPractice": "Each time you arrive at a shop, pharmacy or gym this week and spot a sign boasting a result, look for the count of people behind it. Keep a tally of how many signs give one."
+      }
+    },
+    {
+      "chapterId": "how-to-lie-with-statistics-ch04",
+      "number": 4,
+      "readingTimeMinutes": 2,
+      "title": "When a Higher Score Is Really a Tie",
+      "hook": "Your eye goes straight to the higher score. Often it has picked a tie that the measuring stick wobbled into first place.",
+      "counterintuition": "If one score is higher, it really is higher, because numbers don't lie. It sounds right, and it fails for one reason: every measurement is a little off, up or down. When the gap is smaller than that, call it a tie.",
+      "keyTakeaway": "When two numbers are compared, ask their plus-or-minus and check whether the gap fits inside it.",
+      "tryThisNow": "Open a news app now, find one poll comparing two figures, and see whether the gap is bigger than its plus-or-minus.",
+      "memorableLines": [
+        {
+          "text": "A gap smaller than the wobble is no lead, just noise."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Two children take the same intelligence test. Peter scores 98 and Linda scores 101. Which of them is brighter? Most people would say Linda, since her number is higher.\n\nDarrell Huff says the test cannot tell. Every measurement carries some error, and this test's probable error is about three points. That means there is an even chance a score lands within three points of the child's true score, up or down. So Peter's true score could be 101, and Linda's could be 98. Their ranges overlap, and the gap between them is practically nothing. Huff caught the same trick in a 1950s cigarette ad. A lab test reported in Reader's Digest found only tiny differences between brands. One brand, Old Gold, still advertised itself as lowest in harmful content, as if its small lead meant something.\n\nThe usual answer treats a number as exact, and none is. A test score, a poll or a rating is a best guess with a plus-or-minus around it, the amount it could be off either way. Polls often print theirs in small type. If nobody prints it, ask whoever made the measurement, then see whether the gap is bigger. So don't name Linda the brighter child because 101 beats 98, and look first at the test's plus-or-minus, which here swallows the whole gap.",
+        "deepRead": "Two children take the same intelligence test. Peter scores 98 and Linda scores 101. Which of them is brighter? Most people would say Linda without a pause. Her number is higher, and three points sounds like a clear lead.\n\nDarrell Huff says the test cannot tell. Every measurement carries some error, and a test score is no different. A test only samples what a child can do, with one set of questions on one day. Huff measures the size of that error with what he calls the probable error. There is an even chance that a score lands within that distance of the child's true score, up or down. For this test it is about three points. So Peter's true score could be 101, and Linda's could be 98. Their ranges overlap. Either child could really be the brighter one, and the three-point gap means practically nothing.\n\nHuff caught the same trick in a 1950s cigarette ad. Reader's Digest reported a lab test of cigarette brands, and the differences it found between them were tiny. One brand, Old Gold, still came out lowest in harmful content by a hair. Its makers advertised exactly that, as if the small lead meant something. No figure in the ad had to be false. The trick lay in selling a gap too small for the test to stand behind.\n\nThe usual answer misleads because it treats a number as exact, and no number is. A test score, a poll or a rating is a best guess with a plus-or-minus around it, the amount it could be off either way. Polls often print theirs in small type. When nobody prints it, ask whoever made the measurement. Then set the gap beside it. A gap bigger than the plus-or-minus may point to a real lead. A gap inside it is a tie. So don't name Linda the brighter child because 101 beats 98, and look first at the test's plus-or-minus, which here swallows the whole gap.",
+        "fullRead": "Two children take the same intelligence test. Peter scores 98 and Linda scores 101. Which of them is brighter? Most people would say Linda without a pause. Her number is higher, three points sounds like a clear lead, and a score looks exact sitting there on the page.\n\nDarrell Huff says the test cannot tell. His reason is simple. Every measurement carries some error, and a test score is no different. A test only samples what a child can do, with one set of questions on one day. Give the same child a different set of questions, and the score could come out a little different. The number on the page is a good guess, not a fixed fact.\n\nHuff measures the size of that error with what he calls the probable error. There is an even chance that a score lands within that distance of the child's true score, up or down. For this test the probable error is about three points. Picture each score as a short line instead of a dot, stretching three points each way. Peter's line runs from 95 to 101, and Linda's runs from 98 to 104. The two lines overlap.\n\nOnce the lines overlap, the gap between the two scores stops meaning anything. Peter's true score could be 101, and Linda's could be 98. Either child could really be the brighter one. The three-point difference that looked like a clear lead is practically nothing, however it is presented. Ranking these two children by their scores is ranking the wobble in the test.\n\nHuff caught the same trick in a 1950s cigarette ad. Reader's Digest reported a lab test of cigarette brands, and the differences it found between them were tiny. One brand, Old Gold, still came out lowest in harmful content by a hair. Its makers advertised exactly that, as if the small lead meant something. No figure in the ad had to be false. The trick lay in selling a gap too small for the test to stand behind.\n\nThe same check works on any pair of numbers you meet. Say a poll puts one candidate at 51 and the other at 49, and the small print says plus or minus three points. The first could really be as low as 48, and the second as high as 52. The two-point lead sits well inside that room. A headline may call one side the leader, but the poll cannot tell you who is ahead.\n\nThe usual answer misleads because it treats a number as exact, and no number is. A test score, a poll or a rating is a best guess with a plus-or-minus around it, the amount it could be off either way. Polls often print theirs in small type. When nobody prints it, ask whoever made the measurement. Then set the gap beside it. A gap bigger than the plus-or-minus may point to a real lead. A gap inside it is a tie.\n\nNow go back to Peter and Linda. Linda's lead is no bigger than the test's probable error, and their lines overlap. She may be brighter, the two may be equal, or Peter may be ahead. The test cannot say. So don't name Linda the brighter child because 101 beats 98, and look first at the test's plus-or-minus, which here swallows the whole gap."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "The taste test at the ice-cream shop",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Divya runs a small ice-cream shop and is choosing a vanilla supplier. A blind taste test with forty shoppers rated a new supplier's vanilla 7.4 out of 10 and her usual one 7.1. In small type at the bottom, the sheet says each score could be off by half a point either way. The new vanilla costs more per tub. Her pen hovers over the order form.",
+          "whatToDo": "Set the 0.3 gap beside the half-point plus-or-minus. It fits inside, so call the two vanillas a tie and keep ordering the cheaper one.",
+          "whyItMatters": "Either score could be half a point off, so the new vanilla may taste no better. Paying more buys a lead nobody can prove."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Quitting choir over a mock exam",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Zofia is sixteen. She scored 72 on her first maths mock exam and 68 on the second. Sure she was slipping, she quit the school choir to cram and gave up her solo in the spring concert. Last week her teacher mentioned that mock marks swing by about five points either way. The choir leader has already handed the solo to a younger singer.",
+          "whatToDo": "Set the four-point drop beside the five-point swing. It fits inside, so tell the choir leader you quit over nothing real, and ask to rejoin.",
+          "whyItMatters": "Each mark could be five points off, so a four-point drop says nothing about whether she was slipping."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "The garden vote nobody could check",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Arjun's tenants' association asked a sample of residents whether the empty lot should become a vegetable patch or a play area. Forms went to only some of the homes. The vegetable patch won, 52 to 48. At the meeting, Arjun asked how big the plus-or-minus was. The chair shrugged, said nobody had worked one out, and called the vote. Arjun walked home feeling brushed off.",
+          "whatToDo": "Before the next meeting, ask the association to work out how far the survey could be off, so the group can check whether the gap fits inside it.",
+          "whyItMatters": "Forms from only some homes could be off either way. Until someone knows by how much, a 52-to-48 split can't show what most residents want."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Your local paper says support for a new skate park has risen from 47 to 50 in every 100 residents since spring. This poll prints no plus-or-minus. What do you do?",
+            "choices": [
+              "Ask the people behind the poll for its plus-or-minus, and then judge the rise.",
+              "Tell friends the rise means nothing, as this poll prints no plus-or-minus.",
+              "Guess this poll's plus-or-minus at about three points, and judge the rise by it."
+            ],
+            "correctIndex": 0,
+            "explanation": "This poll prints no plus-or-minus, so there is nothing yet to set the three-point rise beside. Whoever ran the poll can tell you. A guessed three points could be wrong either way, so it settles nothing.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A friend says, \"Our gym's survey rated the morning yoga class 8.1 and the evening one 7.8. I asked the trainer, and the plus-or-minus is half a point. So mornings win.\" What's your best reply?",
+            "choices": [
+              "\"Now check whether that 0.3 gap is really any bigger than the half-point margin.\"",
+              "\"Get the trainer's plus-or-minus in writing before you tell anyone else.\"",
+              "\"Good, so share the gap with both trainers now, since that plus-or-minus is small.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Your friend found the plus-or-minus but stopped there. The gap is 0.3 and the plus-or-minus is half a point, so the two classes tie. Getting the figure in writing would not change that.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "A town council moved a bus stop after a rider survey favoured the new spot, 51 to 48, plus or minus four points. The council heard no complaints about the move, and a later survey found riders split just as before. Why didn't the move win more riders over?",
+            "choices": [
+              "The new spot truly led the survey by three points, just too little to feel.",
+              "Riders upset at losing the old spot dragged the later survey back.",
+              "With four points of leeway, a three-point gap meant neither spot led."
+            ],
+            "correctIndex": 2,
+            "explanation": "The survey could be four points off either way, and the gap was only three, so the two spots were tied from the start. No one complained, so backlash doesn't explain it. The move chased a lead the survey never showed.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A review tests two laptops' batteries and scores them 86 and 88. It notes that scores vary by about three points from one test to the next. The 86 laptop costs less. How do you choose?",
+            "choices": [
+              "Pay the extra for the 88 laptop, since its battery came out on top.",
+              "Treat the two batteries as even, and let the lower price decide.",
+              "Knock three points off the 88, then buy the higher scorer."
+            ],
+            "correctIndex": 1,
+            "explanation": "The review says scores vary by about three points, and the gap is only two, so the batteries tie. Price can then decide. Paying extra for the 88 buys a lead the test can't promise.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Zanele moved her son to a school whose exam average beat his old school's by two points. The city's table said each average could be off by four points either way. Now he leaves home an hour earlier. Which of her three reasons was the trap?",
+            "choices": [
+              "The table came from the city's schools office, so it was honest.",
+              "The table listed how far each average could be off, so it hid nothing.",
+              "An average two points higher meant the new school truly does teach better."
+            ],
+            "correctIndex": 2,
+            "explanation": "The city's figures may be honest, and the table did show how far each average could be off. The trap was reading a two-point lead as real when each average could be four points off.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A friend says, \"This quarter my customer rating is 4.6 and Miro's is 4.4. The survey firm says ratings can be off by 0.3 either way. I'm telling our manager I'm the stronger seller.\" What do you say back?",
+            "choices": [
+              "\"Skip the speech and push for a raise today, while your 4.6 is fresh.\"",
+              "\"Hold off, since 0.2 apart is no real lead when each could be 0.3 off.\"",
+              "\"Tell the manager, but mention that any rating can be 0.3 off either way.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "The firm says ratings can be off by 0.3 either way, and the gap is 0.2, so the two sellers tie. Mentioning the 0.3 while still claiming to be stronger claims a lead the ratings can't show.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A running coach used to drop whichever runner had the slower hand-timed lap. Now she first finds out how far her stopwatch timing can be off, and keeps both runners when the gap is smaller. The team has stopped losing good runners. What makes the new habit work?",
+            "choices": [
+              "Hand timing is too rough to trust, so laps shouldn't decide team places.",
+              "A gap within the timing's error can't say which runner is faster.",
+              "Keeping both runners makes each try harder, so both get faster."
+            ],
+            "correctIndex": 1,
+            "explanation": "Her stopwatch can be off a little either way, so a smaller gap can't show who is faster. She still drops a runner when the gap is bigger, so laps do still count.",
+            "bloomsLevel": "understand"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "In your own words: what do you do when someone puts two numbers side by side as a contest?",
+          "back": "Find out how far each could be off either way, then see if the gap between them is bigger than that. If it isn't, it's a tie.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Your sleep app gave you 81 last night and 78 the night before. The app says its scores can be off by about four points.",
+          "back": "Four points either way covers a three-point gap, so the two nights were about the same. Don't change your bedtime over it.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Why can a three-point lead mean nothing when each score could be off by three points?",
+          "back": "Every measurement carries some error. Each score could really sit a few points higher or lower, so the two ranges overlap and either one could truly be bigger.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "When a poll's lead is smaller than its plus-or-minus, the honest reading is ...",
+          "back": "... a tie. The lead is practically nothing, however big the headline makes it look.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc5",
+          "front": "A family switched energy firms because one firm scored 71 in a customer survey and the other 69. The survey was good to three points either way. What went wrong?",
+          "back": "They took a two-point gap as real. Three points either way swallows it, so the firms tied, and they switched for no proven reason.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Telling a real difference from measuring error before acting on two numbers side by side.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I read a poll in my morning news, I look for its plus-or-minus and see whether the lead is bigger."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself picking the higher of two scores on sight, I find out how far each could be off before I choose."
+          }
+        ],
+        "twentyFourHourChallenge": "Before this time tomorrow, find one ad or label that claims to beat a rival, and look in its small print for how far the figure could be off.",
+        "weeklyPractice": "Each week, when your workplace, school or group shares two results side by side, ask how far each could be off, and say whether the gap is bigger."
+      }
+    },
+    {
+      "chapterId": "how-to-lie-with-statistics-ch05",
+      "number": 5,
+      "readingTimeMinutes": 2,
+      "title": "Check Where the Scale Starts Before the Line Fools You",
+      "hook": "A line shoots up a chart, and you tell yourself something big happened. Often the bottom of the chart was simply cut away.",
+      "counterintuition": "The usual advice is to trust your eyes, since a steep line means a big change. Reading where the side scale starts works better, because your eye judges the line's height and slope and skips the small numbers beside it.",
+      "keyTakeaway": "Before you react to a line chart, check where its vertical scale starts and picture it from zero.",
+      "tryThisNow": "Tonight, open a news site or your banking app, find one line chart, read the bottom number on its side scale, and picture that line from zero.",
+      "memorableLines": [
+        {
+          "text": "Trust the numbers up the side, not the slope of the line."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "A chart can make a small rise look like a rocket launch without one false number. Darrell Huff showed how with a case from the 1950s. National income, the money a whole country earns, grew in a year from $20 billion to $22 billion. That is a rise of about one tenth. With the side scale, the numbers up the left edge, starting at zero, the line climbs gently. Now cut off the bottom so the scale starts near $20 billion. The same line shoots across most of the frame. Then stretch the side scale taller against the time along the bottom, and the rise turns steep. Huff called the result the gee-whiz graph, a chart with every figure true and a picture that shouts.\n\nThis works because of how the eye reads a chart. It takes in how high and how steep the line is. It skips the small numbers along the side, though only they tell how big the change was. So a steep line feels like proof.\n\nBefore you react to a line chart, find the lowest number on its side scale. If it is not zero, picture the chart redrawn with zero at the bottom, and ask how far the line would really climb. The $2 billion leap shrinks back to a gentle slope. A steep line loses its hold on people once they read the bottom number and picture the chart from zero.",
+        "deepRead": "A chart can make a small rise look like a rocket launch without one false number. Darrell Huff showed how, step by step, with a case from the 1950s. National income, the money a whole country earns, grew in one year from $20 billion to $22 billion. That is a rise of about one tenth. Huff first drew it honestly. Its side scale, the numbers up the left edge, started at zero, and the line climbed gently.\n\nThen he changed the picture and left every figure alone. He cut off the bottom of the chart, so the scale started near $20 billion. The same line now climbed across most of the frame. Next he stretched the side scale taller against the time along the bottom, and the line turned steep. Huff called the result the gee-whiz graph, a chart that makes readers gasp while every figure on it stays true.\n\nThis works because of how the eye reads a chart. It takes in how high the line climbs and how steep it looks. It skips the small numbers along the side, though only they tell how big the change was. Nobody has lied, so nothing looks wrong. The steep line simply feels like proof.\n\nHuff's answer is to look at the numbers on a chart's edges before you react. Start with the side scale and find its lowest number. If it is not zero, picture the same chart redrawn with zero at the bottom. Then compare the rise with that bottom number, the way $2 billion is one tenth of $20 billion. The leap shrinks back to a gentle slope. A steep line loses its hold on people once they read the bottom number and picture the chart from zero.",
+        "fullRead": "A chart can make a small rise look like a rocket launch without one false number. Nobody has to lie for this to work. Every figure on the chart can be checked and found correct, and the picture can still fool you. Darrell Huff showed how it is done, one step at a time, with a case from the 1950s.\n\nThe case was national income, the money a whole country earns. In one year it grew from $20 billion to $22 billion. That is a rise of about one tenth. Huff drew it honestly first. The side scale, the column of numbers up the left edge, started at zero. The time ran along the bottom. The line climbed gently, and it looked like what it was.\n\nThen he changed the picture and left every figure alone. He cut away the bottom of the chart, the empty stretch between zero and $20 billion. The scale now started near $20 billion. The same line climbed across most of the frame. Nothing on the chart was false. The cut only seemed to remove space that held nothing.\n\nNext he stretched the side scale taller against the time along the bottom. Each billion now took up far more room going up. The line turned steep, like a road up a cliff. Huff called the result the gee-whiz graph, a chart that makes readers gasp while every figure on it stays true. A rise of one tenth now looked like a huge leap.\n\nThis works because of how the eye reads a chart. It takes in how high the line climbs and how steep it looks. It skips the small numbers along the side, though only they tell how big the change was. The shape reaches you at a glance. The numbers have to be read, and a quick glance never gets that far.\n\nThat is also why the steep line feels like proof. Nobody has lied, so nothing looks wrong. If you check the figures, they pass, and checking feels like the careful thing to do. Yet the figures were never the trick. The trick lives in where the scale starts and how far it is stretched.\n\nHuff's answer is to look at the numbers on a chart's edges before you react. Start with the side scale and find its lowest number. If it is not zero, picture the same chart redrawn with zero at the bottom. Then compare the rise with that bottom number, the way $2 billion is one tenth of $20 billion. If the line still looks steep, notice how tall the scale has been stretched against the time along the bottom. Done on Huff's chart, these steps shrink the leap back to a gentle slope. Try them on one line chart this week. A steep line loses its hold on people once they read the bottom number and picture the chart from zero."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A fund that seems to soar",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Naledi has $500 saved for a trip, and her investing app is showing her a fund. Its line runs from the bottom corner of the screen almost to the top. A banner says, \"Our best performer this year.\" The numbers up the side start at 98 and stop at 104. Her thumb hovers over the green Buy button.",
+          "whatToDo": "Before tapping, read the 98 at the bottom of the side scale, picture the line starting from zero, and judge the climb again.",
+          "whyItMatters": "Her eye is reading the steep line across the screen. From zero, a climb from 98 to 104 is a small step."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Planks ordered on a steep line",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Umar runs a small building firm. A timber supplier emailed him a chart of plank prices, its line climbing steeply over six months. He checked each price against his old invoices, and every one was right. So he ordered two loads of planks at once. The first load now fills half his yard, and wages are due Friday.",
+          "whatToDo": "Look at where the chart's side scale starts, picture the line from zero, and if the climb is small, cancel the second load.",
+          "whyItMatters": "His invoices proved the prices true, but a true chart can still shout. Only the side numbers show how small the rise was."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Fifteen seconds to answer a quiz",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Dmitri is in his first year as an apprentice electrician. In the Friday quiz, his instructor flashes a chart of copper wire prices onto the classroom screen. The line leaps from the bottom edge to the top. The question asks whether the shop should stock up now, and the timer shows fifteen seconds. Dmitri feels sure the answer is yes.",
+          "whatToDo": "With no time to picture the whole chart again, read just the bottom and top side numbers, and judge the rise against the bottom one.",
+          "whyItMatters": "The leap is the shape his eye reads. Reading two side numbers takes only a few seconds, and they show how big the copper price rise really was."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "A friend shows you a chart of his bakery stall's weekly sales. \"I checked, and the side scale starts at 400, not zero,\" he says. \"But the line still shoots up, so sales have boomed.\" What is your best reply?",
+            "choices": [
+              "\"Sketch it again over a few more weeks, and see whether it keeps rising.\"",
+              "\"Sketch it again starting from no sales, and see how far it rises.\"",
+              "\"Sketch only the last month, and see how sharply it has climbed.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "He already found the 400 at the bottom, yet he still trusts the steep look. Sketching it from no sales shows how far it truly climbed. Sketching more weeks or fewer just redraws the same steep line.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A pizzeria owner sees a supplier's chart of cheese prices leaping up. The numbers up its side start just under the first month's price. She checks each monthly price against her receipts, and every one matches. She signs a year-long deal at today's price, then learns the rise had been small. Why didn't her checking protect her?",
+            "choices": [
+              "The supplier's prices changed after she had checked them.",
+              "The chart left out all the empty space below her true prices.",
+              "She checked each price but never asked how the supplier gathered them."
+            ],
+            "correctIndex": 1,
+            "explanation": "Every price matched her receipts, so the figures were true all along. The leap came from the chart leaving out all the empty space below her prices, which her checking never touched. Later price changes can't explain a rise that was small from the start.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Your power company's app shows your monthly bill as a line soaring across the past year. A pop-up offers a fixed-price plan that costs $15 a month more. What do you do before you tap it?",
+            "choices": [
+              "Note the bill amount at the chart's bottom edge, and judge the rise against it.",
+              "Lay this year's line beside last year's, and see which climbs faster.",
+              "Add up all twelve monthly bills, and check that the app's yearly total is right."
+            ],
+            "correctIndex": 0,
+            "explanation": "Before paying $15 more, judging the rise against the bill at the chart's bottom edge shows how big it really is. Setting it beside last year's line only compares two shapes, and true totals can still sit on a cut-off chart.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A bike shop owner reads a trade newsletter. Its chart of e-bike repair jobs climbs from the bottom to the top of the frame. He hires a second mechanic, but the extra work never comes, because the real rise was small. Which of his three reasons was the trap?",
+            "choices": [
+              "The line fills nearly the whole frame, so demand is booming.",
+              "The newsletter's figures come from real repair shops like mine.",
+              "I already turn away a few e-bike jobs on most busy Saturdays."
+            ],
+            "correctIndex": 0,
+            "explanation": "The newsletter's figures may well be real, and the turned-away Saturday jobs are real too. The trap was reading the tall line as a boom without checking where its side numbers started.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A friend shows you an ad for a $900 typing course. Its chart of students' typing speed shoots from the bottom corner to the top. \"Look at that jump,\" she says. \"I'm signing up tonight.\" How do you answer her?",
+            "choices": [
+              "\"Ask the course first whether every score on that chart is real.\"",
+              "\"Count how many weeks in a row the students' typing speed kept on rising.\"",
+              "\"Note the speed at the chart's bottom, and size the gain against it.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "She is about to pay $900 because of how far the line jumps. Sizing the gain against the speed at the chart's bottom shows how big it really is. Counting rising weeks only studies the same steep line again, and real scores can still sit on a chart that shouts.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A warehouse supervisor gets a weekly chart of late deliveries. Its line often leaps up, and she used to call emergency meetings. Now she reads the side numbers and imagines the chart from nothing, and most leaps turn out to be a handful of boxes. Why does reading the numbers first work for her?",
+            "choices": [
+              "Starting with the bottom number forces her to read the whole chart more slowly.",
+              "Seeing numbers first calms her before the line can scare her.",
+              "A quick glance takes in the shape, while the size sits in the labels."
+            ],
+            "correctIndex": 2,
+            "explanation": "Most leaps were a handful of boxes, so the change was small all along. A glance had taken in the steep shape, and the labels showed the real size. Reading more slowly would not shrink a leap.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "At a club meeting, the treasurer shows a chart of the club's costs on the far wall. The line leaps up, and he asks for a vote to raise yearly dues. From the back row you can't read the small side numbers. What is your move?",
+            "choices": [
+              "Vote no, since a steep line can easily be blown up.",
+              "Ask the treasurer which number the bottom of the chart's scale shows.",
+              "Ask the treasurer to explain why the dues rise matters to the club."
+            ],
+            "correctIndex": 1,
+            "explanation": "From the back row you can't read the side numbers yourself, so ask the one person who can. His answer shows how big the rise really is. Hearing why dues matter still leaves the steep line unchecked.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "A news site shows a chart of bread prices climbing from the bottom corner to the top.",
+          "back": "Find the lowest number on the side scale. If it isn't zero, picture the chart with zero at the bottom and see how far the line really climbs.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Why can a chart where every number is true still make a small change look huge?",
+          "back": "The eye reads how high and steep the line is and skips the side numbers. Cut off the bottom, and a small rise fills the frame.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Before getting excited or worried about a line chart, the first thing to look at is ...",
+          "back": "... the lowest number on its side scale, and then the same chart pictured with zero at the bottom.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Jonah saw a chart of his team's sick days shoot up. He checked every figure, found them right, and hired two temps. The rise was tiny. What went wrong?",
+          "back": "He checked the figures but not the side scale. It didn't start at zero, so a tiny rise filled the frame. Picturing it from zero would have shown that.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "In your own words, what do you do before trusting a steep line on a chart, and why?",
+          "back": "Redraw from zero: see where the side scale starts and picture the chart with zero at the bottom, because the eye trusts the slope and skips the numbers.",
+          "difficulty": "easy"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Reading the numbers up a chart's side before the shape of its line decides how you feel.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking a chart shows a huge jump, I find the lowest number on its side scale and picture the line from zero."
+          },
+          {
+            "context": "personal",
+            "plan": "When I sit down to read a news story that has a chart, I read the numbers up the chart's side before I read its headline."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, find one line chart in an ad or news story and sketch it twice on paper: once as printed, once with zero at the bottom.",
+        "weeklyPractice": "Each time you meet a line chart this week, say its bottom side number out loud and how far the line would climb from zero. Note how many leaps shrink."
+      }
+    },
+    {
+      "chapterId": "how-to-lie-with-statistics-ch06",
+      "number": 6,
+      "readingTimeMinutes": 2,
+      "title": "Why a Picture Twice as Tall Looks Four Times Bigger",
+      "hook": "The leaflet on your table shows two oil barrels, one towering over the other. Your eye has already judged the gap, and judged it wrong.",
+      "counterintuition": "We tend to believe a picture that looks far bigger shows a gap just as big. What works is comparing the printed numbers, since a picture drawn twice as tall also grows twice as wide and covers four times the space.",
+      "keyTakeaway": "When a picture stands for a number, compare the numbers printed beside it, not the size of the pictures.",
+      "tryThisNow": "Find a chart online that uses pictures for amounts today, and text one friend the real gap its printed numbers show.",
+      "memorableLines": [
+        {
+          "text": "Drawings can stretch a gap, but the numbers beside them tell it straight."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Halima has until seven tonight to sign for new windows. The salesman's leaflet shows her heating bill as two oil barrels, and the one for her old windows dwarfs the other. She feels her bill is about to vanish and is ready to sign a five-year loan.\n\nHer eye is fooled by a trick Darrell Huff called the one-dimensional picture, a drawing made twice as tall to show twice the amount. It also grows twice as wide, so it covers four times the space, and a solid one can look eight times bigger. In his 1950s chart, a carpenter in the United States earns $60 a week, and one in Rotundia, a made-up country, earns $30. The American moneybag is drawn twice as tall and twice as wide, so it looks far more than double. The printed figures are right. Only the drawing stretches the gap, so Huff says to compare the numbers, not the size of the pictures.\n\nHalima covers the barrels with her hands and reads the figures, $1,200 a year and $600. The new windows would halve her bill, not wipe it out, and she weighs that $600 against the contract's price. When a chart shows amounts as pictures, compare the numbers printed beside them, and you'll see the real gap instead of the drawn one.",
+        "deepRead": "Halima has until seven tonight to sign for new windows. The salesman's leaflet on her table shows her heating bill as two oil barrels, and the one for her old windows dwarfs the other. She feels her bill is about to vanish. On that feeling alone, she is ready to sign a five-year loan.\n\nHer eye is doing what eyes do. It reads how much room a picture fills, not how tall it stands. Darrell Huff called this trick the one-dimensional picture, a drawing made twice as tall to show twice the amount. To keep its shape, it also grows twice as wide, so it covers four times the space on the page. If it looks solid, like a barrel with depth, it can seem to hold eight times as much. Not one printed number has to be false for this to work.\n\nHis 1950s example is a chart of weekly pay. A carpenter in the United States earns $60, and a carpenter in Rotundia, a made-up country, earns $30. Each wage is drawn as a moneybag, and the American bag is twice as tall. It is also twice as wide, so it looks far more than twice as big. The written figures state the gap correctly, two to one. Only the drawing stretches it. So Huff says to compare the numbers, not the size of the pictures. Whenever coins, bags, barrels or animals stand for amounts, ask whether the bigger one is wider and deeper as well as taller.\n\nHalima covers the barrels with her hands and reads the figures, $1,200 a year and $600. The new windows would halve her bill, not wipe it out. That is a real saving of $600 a year. Now she can weigh it against the price on the contract before the doorbell rings at seven. When a chart shows amounts as pictures, compare the numbers printed beside them, and you'll see the real gap instead of the drawn one.",
+        "fullRead": "Halima has until seven tonight to sign for new windows. The salesman's leaflet lies on her kitchen table, beside a cup of tea gone cold. It shows her heating bill as two oil barrels, and the one for her old windows dwarfs the one for the new ones. She feels her bill is about to vanish. On that feeling alone, she is ready to sign a five-year loan. The pen the salesman left is already in her hand.\n\nHer trust in the picture makes sense. A chart is supposed to save you from reading numbers, and bigger usually does mean more. But her eye is not measuring what the drawing claims to show. It reads how much room a picture fills on the page, not how tall it stands. Height is one measure. Room on the page is two, height and width together. The trouble starts in the space between what is drawn and what is seen.\n\nDarrell Huff called this trick the one-dimensional picture. Someone wants to show that one amount is twice another, so they draw a picture of it twice as tall. A tall, thin barrel would look odd, so it grows twice as wide as well. Now it covers four times the space of the small one. If it is drawn to look solid, with depth, it suggests eight times as much inside. The amount doubled. The picture says four, or even eight.\n\nHis 1950s example is a chart of weekly pay. A carpenter in the United States earns $60 a week. A carpenter in Rotundia, a made-up country, earns $30. The chart shows each wage as a moneybag, and the American bag is drawn twice as tall as the other. It also grows twice as wide, so it looks far more than twice as big. Glance at it, and the American carpenter seems to earn several times as much.\n\nHere is what makes the trick hard to catch. The written figures, $60 and $30, are correct. They state the gap exactly, two to one. Nobody had to lie about a single number. Only the drawing stretches the gap, and it does that inside the reader's eye, where no one can point to a false figure. A reader who checks the numbers sees the true gap. A reader who goes by the bags walks away with a much bigger one.\n\nSo Huff's advice is short. When a picture stands for a number, compare the numbers, not the size of the pictures. You will meet these pictures as coins, bags, barrels or animals, in ads, reports and news pieces. Before the shapes make up your mind, ask whether the bigger one is wider and deeper as well as taller. If it is, the drawing is promising more than the figures do. Then find the number beside each picture and compare those figures, not the drawings.\n\nHalima puts the pen down. She covers the barrels with her hands and reads the figures, $1,200 a year and $600. The new windows would halve her bill, not wipe it out. That is a real saving of $600 a year, and it may still be worth having. Now she can weigh it against the price on the contract, in dollars, before the doorbell rings at seven. When a chart shows amounts as pictures, compare the numbers printed beside them, and you'll see the real gap instead of the drawn one."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A laundry pitch at the care home",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Lars runs the night staff at a care home. A laundry company's flyer shows the hours his team spends washing sheets each week as two stacks of towels. His team's stack towers over the one for the company's service, with 20 and 10 printed underneath. His manager wants a one-line opinion before the morning meeting. His cursor blinks in the empty email.",
+          "whatToDo": "Ignore the towel stacks and compare the 20 and 10. Write that the service would save ten hours a week, half the team's laundry time.",
+          "whyItMatters": "The taller stack is also wider, so it looks like four times the work. The 20 and 10 give his manager the true gap."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "The detergent bargain that wasn't",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Nalani saw an ad where a big detergent bottle stood twice as tall and twice as wide as the regular one. Sure it would last for months, she ordered three at $24 each and told her partner she'd found a steal. The ad's small print says 60 washes for the big one and 30 for the $8 one. Two small bottles would have done the same for $16.",
+          "whatToDo": "Own up to her partner that she judged by the drawing, not the 60 and 30. Then send back the two unopened bottles.",
+          "whyItMatters": "The 60 and 30 were honest all along. Only the drawing made double the washes look like a much bigger bargain."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Serves on the clubhouse wall",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Reza's tennis coach pins up a chart of serves each student landed this month, drawn as tennis balls. Sigrid's ball is twice as tall and twice as wide as his, with 40 and 20 printed underneath. Two teammates laugh. His face burns, and before reading anything he tells the coach, \"Maybe I should drop back to the beginners.\"",
+          "whatToDo": "Notice Sigrid's ball is wider as well as taller, then read the 40 and 20. Tell the coach it is half her serves, not a quarter.",
+          "whyItMatters": "Embarrassment answered a drawing that made half look like a quarter. The 40 and 20 give the coach the true gap to decide on."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "An ad shows two phone plans' data as two buckets. The new plan's bucket is twice as tall and twice as wide, over 20 GB and 10 GB. Amadou paid more to switch, sure his data worries were over. He still ran out, just a week later than before. Why did he feel so let down?",
+            "choices": [
+              "He measured the buckets by height, and one was twice as tall.",
+              "He trusted the 20 and 10 printed under the buckets, and those two misled him.",
+              "He judged by the room each bucket filled, which looked like four times."
+            ],
+            "correctIndex": 2,
+            "explanation": "The 20 and 10 told the truth, and he got double. The new bucket, twice as tall and twice as wide, filled four times the room, and that bigger gap is what he paid for.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Your power company's email shows your home and a similar home nearby as two light bulbs. Yours is twice as tall and twice as wide, with 300 units and 150 units printed underneath. Before you change anything at home, what is your first step?",
+            "choices": [
+              "Read what's written under the bulbs and see you use twice as much.",
+              "Ask the company why your bulb looks so many times bigger.",
+              "Note your bulb is also wider, and decide you use four times as much."
+            ],
+            "correctIndex": 0,
+            "explanation": "The 300 and 150 under the bulbs show double. Your bulb is wider too, so it fills four times the space, and going by that makes the gap look twice as big as it is.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Lorena paid extra for a garden fertilizer. Its bag shows two tomatoes, the fertilized one twice as tall and twice as wide, over 8 kilos and 4 kilos. Her harvest did double, yet she felt cheated. Which of her three reasons for buying was the trap?",
+            "choices": [
+              "She took the 8 and 4 printed on the bag at face value.",
+              "The big tomato looked many times larger, so the gain was huge.",
+              "A harvest twice the size would be worth paying the higher price."
+            ],
+            "correctIndex": 1,
+            "explanation": "The 8 and 4 were honest, and double the harvest may well be worth paying for. The trap was letting a tomato twice as tall and twice as wide, filling four times the space, set her hopes.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A friend who handles the money for your running club holds up a charity's thank-you report. Two coins stand for this year's and last year's gifts, with $2,000 and $1,000 under them. \"This year's coin is enormous. We gave four times as much! I'm announcing it tonight.\" What's your best reply?",
+            "choices": [
+              "\"Read the two amounts under the coins, and give the club those.\"",
+              "\"Say the new coin looks far bigger, so nobody pins you to a figure.\"",
+              "\"Measure how much wider the new coin is, and tell the club.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "The $2,000 and $1,000 are right under the coins, and they show twice as much, not four times. Measuring the coin only tells you how far the drawing was stretched.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "At Sandro's warehouse, a slide shows parcels shipped as two boxes. This year's box is twice as tall and twice as wide as last year's, with 6,000 and 3,000 beside them. Most of the team expected a huge rush. He planned for double, and his extra staff turned out just right. Why did his plan hold up?",
+            "choices": [
+              "The written amounts held the true gap, and only the drawing stretched it.",
+              "The boxes were drawn stretched too tall for the real gap, and he caught it.",
+              "He trusted his own feeling about the slide over the team's hunch."
+            ],
+            "correctIndex": 0,
+            "explanation": "The 6,000 and 3,000 gave the real two-to-one gap, and planning for double matched it. The box's height was fair at twice as tall. Its extra width is what made the gap look bigger.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A salesman for home alarms hands you a leaflet at your door. Break-ins on your street are shown as two houses, this year's twice as tall and twice as wide as last year's. Under them are the numbers 4 and 2. Your heart is pounding. Before you answer him, you want to know how much worse things really are. What do you do?",
+            "choices": [
+              "Point out that this year's house is drawn wider as well as taller.",
+              "Read aloud what is written under the houses, and go by that.",
+              "Tell him firmly that you will decide by Friday, not tonight."
+            ],
+            "correctIndex": 1,
+            "explanation": "You want to know how much worse it is, and what's written under the houses answers that: twice the break-ins. Saying the house is wider spots the stretch but still leaves you guessing at the real gap.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A friend who rides far to work is comparing two e-bikes. The brochure shows their range as two batteries, one twice as tall and twice as wide, over 80 and 40 kilometers. \"Caught it! The big battery is stretched both ways, so the difference is just marketing. I'll buy the cheaper one.\" What's the most useful thing to say?",
+            "choices": [
+              "\"Good catch, and if the drawing lies, then the 80 and 40 may lie too.\"",
+              "\"Check the brochure's other pages too, in case more drawings are stretched.\"",
+              "\"Good catch, but the 80 and 40 still say one goes twice as far.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Spotting the stretched battery was half the job. The 80 and 40 are honest and say one bike goes twice as far, which matters on a long ride to work. More pages only turn up more drawings.",
+            "bloomsLevel": "evaluate"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Why does a coin drawn twice as tall as another make the gap look like much more than double?",
+          "back": "It is drawn twice as wide too, so it covers about four times the space, and the eye reads space. If it looks solid, it can seem eight times bigger.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc2",
+          "front": "When a chart uses pictures of different sizes for amounts, the gap you can trust is the one in ...",
+          "back": "... the numbers printed beside the pictures, since the drawing can stretch a gap that those figures state correctly.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Laila saw a fundraising poster where this year's piggy bank dwarfed last year's. She told her book club they'd raised far more. The printed amounts showed double. What went wrong?",
+          "back": "She went by the size of the piggy bank, which was wider as well as taller. Reading the two amounts would have shown the real gap, two to one.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "In your own words, what should you do when a chart shows amounts as pictures, and why?",
+          "back": "Look past how big the drawings are and compare the numbers next to them, because the pictures can make a gap look far bigger than the figures say.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Your city's water report shows this year's use as a water drop twice as tall and twice as wide as last year's. What do you do?",
+          "back": "Find the two numbers printed beside the drops and compare those. They give the real gap, which the drawing makes look far bigger.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Reading the figures behind a picture chart instead of judging the gap by how big the drawings look.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I notice a big drawing on a chart has already impressed me, I find the number printed beside each picture and compare only those two."
+          },
+          {
+            "context": "personal",
+            "plan": "When I sort the week's mail and an ad shows amounts as pictures, I cover the pictures with my hand and read the numbers under them first."
+          }
+        ],
+        "twentyFourHourChallenge": "Within a day, find one ad or report that uses pictures for amounts. Write down the gap the drawings suggest, then the gap the printed numbers give, side by side.",
+        "weeklyPractice": "Once a week, stop at one chart that uses pictures for amounts. Check whether the bigger picture grew wider as well as taller, then compare the printed numbers and say the real gap aloud."
+      }
+    },
+    {
+      "chapterId": "how-to-lie-with-statistics-ch07",
+      "number": 7,
+      "readingTimeMinutes": 2,
+      "title": "True Numbers That Prove Something Else",
+      "hook": "You check the number on the label and it's true. You buy what it promised, and that promise was never measured.",
+      "counterintuition": "Many people think a true number printed next to a claim must prove it. Actually a true number often proves something nearby, because a seller who can't prove the point can measure an easier thing and let you assume it's the same.",
+      "keyTakeaway": "When a number backs a claim, ask what was actually measured and whether it matches the claim.",
+      "tryThisNow": "Pick one number on a kitchen box, write what it measured and whether that matches its claim, and leave the note on the box.",
+      "memorableLines": [
+        {
+          "text": "Before a number convinces you, find out what it counted."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "How can a number be completely true and still fool you? Darrell Huff's answer is the semiattached figure, a number that proves one thing and is passed off as proof of another. When you can't prove your point, he explains, you prove something nearby and act as if it were the same.\n\nAn old Navy recruiting ad put the Navy's death rate at 9 per thousand, against 16 per thousand in New York City. Both numbers were true, and readers were meant to conclude the Navy was safer. But the Navy was young, healthy men, while the city's figure counted babies, old people and the sick. Matched to what it counted, the comparison shows only that young, healthy men die less often than a whole city. A juicer sold on 26 percent more juice had only been tested against an old hand juicer.\n\nThe usual check, whether a number is true, can't catch this, because the numbers were true all along. Huff also warns about unfair comparisons and new ways of counting sold as real change, but one ad's number this week is a start. Name what the number counted, then hold it up to the claim. Ask what a number actually measured before it backs a claim, and a true figure stops fooling you.",
+        "deepRead": "How can a number be completely true and still fool you? Nobody has to lie for it to happen. Every figure can check out, and you can still walk away believing something no one ever measured. Darrell Huff's answer is the semiattached figure, a number that proves one thing and is passed off as proof of another. The real point is often hard to prove. So, Huff explains, the trick is to prove something nearby and act as if it were the same.\n\nHis clearest case is an old Navy recruiting ad. It put the death rate in the Navy at 9 per thousand. Among people in New York City, it said, the rate was 16 per thousand. Both numbers were true, and side by side they pointed to one conclusion, that the Navy was the safer place to be. But look at who was counted. The Navy was made up of young, healthy men. The city's figure took in everyone, including babies, old people and the sick. So the gap measured how different the two groups were, not how dangerous navy life was. Matched to what it counted, the comparison shows only that young, healthy men die less often than a whole city.\n\nA juicer ad played the same trick. It boasted that the machine got 26 percent more juice, and that was real too. But the test measured it against an old-fashioned hand juicer. A buyer wanted to know whether this juicer beat the other machines on sale. The figure answered an easier question instead. The usual check, whether a number is true, can't catch either ad, because every number in them was true. Worse, a true number placed right next to a claim lends the claim its honest look.\n\nHuff also warns about unfair comparisons and new ways of counting sold as real change, but one ad's number this week is a start. Take the figure and say in plain words what it counted. Then set that beside the claim and see whether they are the same thing. Often they are close, and close is exactly how the trick works. Ask what a number actually measured before it backs a claim, and a true figure stops fooling you.",
+        "fullRead": "How can a number be completely true and still fool you? Nobody has to lie for it to happen. Every figure in an ad can check out, and you can still walk away believing something no one ever measured. You might even repeat it to a friend, sure you have the facts on your side.\n\nDarrell Huff's answer is the semiattached figure, a number that proves one thing and is passed off as proof of another. It sits right beside a claim, but it is only half joined to it. The real point is often hard to prove. So, Huff explains, the trick is to prove something nearby and act as if it were the same. Nothing false needs to be said. The reader makes the jump alone.\n\nHis clearest case is an old Navy recruiting ad. It put the death rate in the Navy at 9 per thousand. Among people in New York City, it said, the rate was 16 per thousand. Both numbers were true. Set side by side, they pointed a reader toward one conclusion, that the Navy was the safer place to be.\n\nNow look at who was counted. The Navy was made up of young, healthy men. The city's figure took in everyone, including babies, old people and the sick. Those two groups were never alike, so the gap between 9 and 16 measured how different the groups were, not how dangerous navy life was. To learn whether the Navy was safe, you would need to compare its men with men of the same age and health outside it. The ad gave no such figure. Matched to what it counted, the comparison shows only that young, healthy men die less often than a whole city.\n\nA juicer ad played the same trick. It boasted that the machine got 26 percent more juice, and that number was real. But the test measured it against an old-fashioned hand juicer. A buyer wanted to know whether this juicer beat the other machines on sale. The figure answered a different, easier question. Beating an old hand tool is not the same as beating the competition.\n\nThe usual defense against numbers is to check whether they are true. It is the check most people learned, and it fails here, because every number in both ads was true. The trick lives in the gap between what was measured and what is being claimed. A true number placed right next to a claim lends the claim its honest look. You check the number, find it solid, and let that trust spill over onto the words beside it.\n\nHuff also warns about unfair comparisons and new ways of counting sold as real change, but one ad's number this week is a start. Take the figure and say, in plain words, what it counted. Who was in the group, and what was it compared with? Then set that beside the claim and see whether they are the same thing. Often they will be close. Close is how the trick works, so close is not enough.\n\nRun the Navy ad through those questions and its pull fades in seconds. The numbers stay true, but they stop meaning what the ad wanted. Ask what a number actually measured before it backs a claim, and a true figure stops fooling you."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A coffee machine with a strong claim",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Anton and his partner Mariam are in a kitchen shop on Saturday morning, holding a 300-dollar coffee machine. A shelf card says it brews coffee 40 percent stronger. At home they use an old stovetop pot. Mariam already has her bank card out. \"It's a real test result,\" she says. Anton turns the heavy box over in his hands.",
+          "whatToDo": "Read the box to see what the 40 percent was compared with, and only pay if it beat a pot like your own.",
+          "whyItMatters": "The 40 percent can be real and still be measured against something weak, so it may say nothing about beating their own pot."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "One sugar figure on a school poster",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Hassan helped his son Rohan make a school poster on the healthiest breakfast cereal. One box said 50 percent less sugar, so he checked the brand's website, and the figure was real. Rohan named that cereal the winner. The poster came back marked down. The teacher's note said the 50 percent only compared the cereal with its own old recipe. \"You said it was true,\" Rohan muttered.",
+          "whatToDo": "Own up that checking whether the number was true missed the point, then help Rohan match each figure on the poster to what it really measured.",
+          "whyItMatters": "The sugar figure was true all along, but it measured the cereal against its old recipe, not the other cereals Rohan ranked."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "The client who wants her headline kept",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Mikko writes website copy from his kitchen table. His newest client, Alina, runs a billing app, and she wants a headline calling it the fastest way to get paid. Her proof is that users get paid two weeks sooner than with bills sent by post. On a video call, Mikko points this out. Alina frowns. \"The number is true, so it stays.\"",
+          "whatToDo": "Agree the number is true, then offer a headline it does prove, such as two weeks faster than paper bills, so she keeps her figure.",
+          "whyItMatters": "Arguing about truth goes nowhere, since the figure is true. It measured a race against the post, not against every faster way to get paid."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "You're choosing a lamp for your bike. The box says it shines three times brighter, and the back explains the test used a cheap old flashlight. What do you do?",
+            "choices": [
+              "Read the figure as beating one weak light, then compare it with other lamps.",
+              "Look up online reviews to see if the lamp really shines three times brighter.",
+              "Trust the figure, since the box says exactly how the test was run."
+            ],
+            "correctIndex": 0,
+            "explanation": "The back says the test used an old flashlight, so the figure shows the lamp beats that light, not other lamps. Reviews would only confirm a number that was true all along.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Obinna paid for a pricey language app. Its ad showed users learning 500 words in a month, next to a promise that users would speak like a local. The 500 came from a vocabulary quiz, and he really did learn that many words in his first month. Months later he reads menus fine but freezes when people talk. He had three reasons for paying. Which of his three reasons was the trap?",
+            "choices": [
+              "Daily lessons would help him build a steady study habit.",
+              "A high word-quiz score meant users could chat like locals.",
+              "Learning 500 words a month showed the app teaches words fast."
+            ],
+            "correctIndex": 1,
+            "explanation": "The quiz measured words he knew on a test, not speaking with people. A word quiz really does show how fast he learned words, and daily lessons do build habits. Taking a quiz score as proof he would speak like a local is what led him wrong.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "A friend says, \"This writing course only takes people who already write for a living. Its graduates earn 30 percent more than the average worker. The figure is real, so I'm signing up tonight.\" What's your best reply?",
+            "choices": [
+              "\"They were paid writers before joining, so the pay can't show the course worked.\"",
+              "\"Find a second source for that 30 percent before you pay tonight.\"",
+              "\"Go ahead and join, since a real course wouldn't print a figure it can't prove.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Your friend already knows the figure is real. What matters is who the course takes, people who already write for a living, so their pay says little about the course. A second source just confirms a true number.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A paint tin says one coat covers any wall. Zainab reads the label's note and finds the test was done on white walls. Hers are dark blue, so she buys a base coat as well, and the room comes out even. Why did checking help?",
+            "choices": [
+              "It showed dark walls always need a base coat, whatever a tin says.",
+              "It showed the paint was tested on walls unlike the ones she has.",
+              "It showed the one-coat test was too small a trial to trust."
+            ],
+            "correctIndex": 1,
+            "explanation": "The test was real but used white walls, and hers are dark blue. Knowing that let her plan for it. The label said nothing about all dark walls or about the size of the test; it simply measured a different surface.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Your neighbors' group wants speed bumps on your street. Their flyer says streets with bumps have 40 percent fewer crashes. The city's traffic office confirms the number is accurate, but the flyer doesn't say what it covers. The street vote is tonight. What's your move before the vote?",
+            "choices": [
+              "Vote for the bumps now, then ask how the 40 percent was found.",
+              "Ask the group if anyone has rechecked the 40 percent before voting.",
+              "Ask which streets and crashes the 40 percent covers before voting."
+            ],
+            "correctIndex": 2,
+            "explanation": "The city already confirms the 40 percent is accurate, so rechecking it adds nothing, since a true figure can still prove something else. The flyer leaves out what it covers, and the vote is tonight, so ask that before you vote.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A friend says, \"The air fryer ad says it's the healthiest way to cook, with 50 percent less fat. I looked it up, and the test compared it with deep-frying. Homework done, so I'm buying it.\" What do you say back?",
+            "choices": [
+              "\"Deep-frying is only one way to cook, so beating it isn't healthiest.\"",
+              "\"Good, now you know how the healthiest claim was tested, so you can trust it.\"",
+              "\"Find out from the brand who ran the test behind that claim.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Your friend found what was tested, less fat than deep-frying, and stopped. The ad claims healthiest of all, and beating one method doesn't show that. Learning who ran the test leaves that gap untouched.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Nadia switches phone plans because the ad promises 99 percent coverage. A consumer website confirms the number. Then she spends a weekend at a farm with no signal. The 99 percent was a share of homes, not of land. Why didn't looking it up protect her?",
+            "choices": [
+              "The watchdog site she trusted had simply copied the figure from the ad.",
+              "Coverage figures change fast, so hers was already out of date.",
+              "She confirmed the number was right but not which places it covered."
+            ],
+            "correctIndex": 2,
+            "explanation": "The number was right, but it was a share of homes, and she needed signal on a farm. Her check tested whether the figure was true, not whether it fit her need. A copied figure would still be right.",
+            "bloomsLevel": "analyze"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "When an ad puts a true number next to a big claim, before believing the claim you first find out ...",
+          "back": "... what the number actually counted, and whether that is the very thing the claim says.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "A shopper picks a sun cream because its label says it blocks 98 percent of the sun's rays, and that figure is true. She burns after an afternoon of swimming. The test used dry skin. What went wrong?",
+          "back": "She took a true figure as proof of the claim beside it. It measured dry skin, not skin after a swim, so it proved something nearby.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "In your own words, what do you do when a number is used to back up a claim?",
+          "back": "Find out what was really measured, then check that it is the same thing the claim says, not just something close to it.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc4",
+          "front": "A streaming service says its pricier plan has twice as many films, and you're about to upgrade.",
+          "back": "Find out what the doubled count included and what it was compared with, then check that it matches the films you would actually watch.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Why isn't it enough to confirm that a number is true before trusting the claim printed beside it?",
+          "back": "Because a true number can prove something nearby, such as a fact about a different group or a win over a weak rival, while the claim says more.",
+          "difficulty": "medium"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Spotting when a true figure has been pinned to a claim it never tested.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I sit down to scroll the news on my phone, I take the first number in a headline, say what it counted, and see whether that fits the claim."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking a number is real, so the claim holds, I name what the number measured and hold it up to the claim before I agree."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, copy one number from a news headline onto paper, write the claim beside it and what was actually counted below, and circle any gap.",
+        "weeklyPractice": "Once a week, when you sit down to pay bills or shop online, pick one number that backs a claim and check what it counted against what the claim says."
+      }
+    },
+    {
+      "chapterId": "how-to-lie-with-statistics-ch08",
+      "number": 8,
+      "readingTimeMinutes": 2,
+      "title": "Three Questions Before You Say One Thing Caused Another",
+      "hook": "A headline on your phone says dog owners are happier. You're already scrolling through shelter photos, picking a name.",
+      "counterintuition": "It feels natural to think that when two things keep showing up together, one causes the other. But the cause may run backward or come from a third thing, or the link may be luck, because numbers only show what travels together.",
+      "keyTakeaway": "When two things rise and fall together, ask if the cause runs backward, comes from elsewhere, or is luck.",
+      "tryThisNow": "Write one 'this leads to that' belief of yours at lunch today, then ask: could it run backward, have a third cause, or be luck?",
+      "memorableLines": [
+        {
+          "text": "Together is not the same as because: check backward, a third thing, and luck."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Two things can show up together every time, and the cause can still run the other way. Darrell Huff shows this with islanders of the New Hebrides. They believed lice kept a person healthy, since healthy people had lice and sick ones had none. In fact, a fever's heat drove the lice away. The sickness explained the missing lice.\n\nHuff calls this mistake post hoc reasoning, which means deciding one thing caused another just because they came together or one came first. A 1950s study found that college students who smoked got lower grades. Huff asks whether bad grades might push students to smoke, or whether some third trait leads to both. It feels true because the pair keeps turning up.\n\nHuff offers three questions. Could the cause run backward? Could a third thing drive both? Could it be luck? Rosa has a chess club form on her fridge. Its flyer says players get the best math marks, and the club costs forty dollars a month. Kids already good at math may pick chess. Parents who help with homework may also sign kids up. If one answer doesn't fit, she tries the next. Rosa stops counting on chess to fix her son's math. Once you ask the three questions, things that move together stop choosing a cause for you.",
+        "deepRead": "Two things can show up together every time, and the cause can still run the other way. Darrell Huff shows this with islanders of the New Hebrides. They noticed that healthy people had lice and sick people had none. So they believed lice kept a person healthy. They had it backward. When someone ran a fever, the heat drove the lice away. The sickness explained the missing lice, not the other way around.\n\nHuff calls this mistake post hoc reasoning, which means deciding one thing caused another just because they came together or one came first. He tests it on a study from the 1950s. It found that college students who smoked got lower grades than students who didn't. The easy reading is that smoking hurts grades. Huff asks two other things. Could bad grades push a student toward smoking? Could some third trait in a student lead to both?\n\nHe sorts pairings like these into three kinds. Some are plain luck, two numbers that happened to line up. In some, the two things are truly tied, but you can't tell which way the cause runs. In others, a third thing drives both. The mistake is easy because a pair that keeps turning up feels like proof. Every healthy islander with lice seemed to back the belief. Seeing the pair again tells you they go together, never why.\n\nEach kind gives you a question. Rosa has a chess club form on her fridge. The flyer says its players get the best math marks, and the club costs forty dollars a month. First she asks whether the cause could run backward. Kids already good at math may be the ones who pick chess. Next she asks whether a third thing could drive both. Parents who help with homework every night may also sign kids up. Last she asks whether the match could be luck, one term's marks that fell that way. If one answer doesn't fit, she tries the next. Rosa stops counting on chess to fix her son's math. Once you ask the three questions, things that move together stop choosing a cause for you.",
+        "fullRead": "Two things can show up together every time, and the cause can still run the other way. Darrell Huff shows this with islanders of the New Hebrides. They noticed that healthy people had lice and sick people had none. So they believed lice kept a person healthy.\n\nWhat they saw was true. What they made of it was backward. When someone ran a fever, the heat drove the lice away. The sickness came first, and it explained the missing lice. The lice were never keeping anyone well. They were leaving the people who got sick.\n\nHuff calls this mistake post hoc reasoning. It means deciding that one thing caused another just because they came together, or because one came first. The islanders made it with lice. Huff shows the same mistake in a study from the 1950s. It found that college students who smoked got lower grades than students who didn't.\n\nThe easy reading is that smoking drags grades down. Huff points out that the numbers fit two other readings just as well. Bad grades might push a student toward smoking. Or some third trait in a student might lead to both the smoking and the low grades. The study counted smokers and their grades. It could not say which of these stories was true.\n\nHuff sorts pairings like these into three kinds. Some come from plain luck, two numbers that happened to line up. In some, the two things are truly tied, but you can't tell which way the cause runs. In others, a third thing drives both, and neither of the pair pushes the other.\n\nThe mistake is easy because a pair that keeps turning up feels like proof. Every healthy islander with lice seemed to back the belief. Every sick one without lice seemed to back it again. More of the same sight only made it feel surer. Yet seeing a pair again tells you they go together. It never tells you why.\n\nEach kind of pairing gives you a question to ask. Rosa has a chess club form held to her fridge by a magnet. The flyer says its players get the best math marks in the school. The club costs forty dollars a month, and money is tight. First she asks whether the cause could run backward. Kids who are already good at math may be the ones drawn to chess. Next she asks whether a third thing could drive both. Parents who help with homework every night may also be the ones who sign kids up for clubs.\n\nLast she asks whether the match could be luck, one term's marks that just fell that way. If one answer doesn't fit, she moves on to the next instead of stopping. None of this proves chess does nothing for math. It shows the flyer hasn't proved that it does. Rosa stops counting on chess to fix her son's math. Once you ask the three questions, things that move together stop choosing a cause for you."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Early starts and dented vans",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Mateo runs a parcel depot with twelve vans. His dent log shows that drivers who start at six get far fewer scrapes than drivers who start at nine. He has a memo ready that moves every driver to six. Two of the late drivers take their kids to school first. His finger hovers over Send.",
+          "whatToDo": "Before sending, ask: do clean records earn the early slots, does experience lead to both, or did the dents just fall that way?",
+          "whyItMatters": "The log shows start times and dents together, not which drives which. Two drivers would rearrange their mornings for a guess."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Forum posts before the bookkeeping exam",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Khadija takes an online bookkeeping course at night. Her tutor mentioned that students who post in the forum every week pass the exam. So for two weeks she posted daily, answering every thread. Her practice quiz score fell from 80 to 62, and the exam is a month away. \"I did what the passing students do,\" she tells her sister.",
+          "whatToDo": "Win back the hours first. Post once a week, put the rest into practice problems, and ask whether strong students post because they already understand.",
+          "whyItMatters": "The cause can run backward. Knowing the work gives students something to post, so more posting couldn't teach Khadija the work."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "A sore knee after Saturday rowing",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Nils uses his rowing machine every Saturday morning, and by evening his knee aches. He asked whether the ache could cause the rowing. It couldn't, since he rows first, so he pushed the machine into the back of the garage. Two Saturdays later the knee aches just the same, and he misses the rowing.",
+          "whatToDo": "Ask the next question too. List what else your Saturdays hold, like hours kneeling in the garden, and see what comes with the ache.",
+          "whyItMatters": "A third thing can drive both. His free Saturday brings the rowing and the kneeling, and the kneeling may be what hurts."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Keiko sells house plants online. She films most of her videos in spring, when gardeners start buying. Sales rise in her busy video weeks, so she pays an editor for daily videos all year. Summer sales stay flat. Which of her three reasons was the trap?",
+            "choices": [
+              "Buyers often wrote that her videos showed them each plant's true size.",
+              "Her best sales weeks were her busiest video weeks, so videos made the sales.",
+              "Paying an editor would cost her less than the hours she spends filming each week."
+            ],
+            "correctIndex": 1,
+            "explanation": "Spring is when Keiko films most and when gardeners buy most, so the season could drive both. Taking the shared weeks as proof that videos made the sales was the slip. Buyer notes and the editor's lower cost are fair reasons, and neither explains flat summer sales.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A friend coaches a kids' basketball team. \"The players in those pricey club shoes score the most,\" she says. \"Tonight I'll tell every parent to buy a pair.\" Most of those shoes belong to the oldest kids. What do you say back?",
+            "choices": [
+              "\"Save the shoe pitch for next month, when more parents will come.\"",
+              "\"Tell the parents tonight that the shoes make no difference.\"",
+              "\"Check first whether age, not the shoes, explains the extra points.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Most of the pricey shoes belong to the oldest kids, so age could explain both the shoes and the scoring. Saving the pitch for a bigger crowd only spreads the same unchecked guess further.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Esteban's café sells the most iced tea on days its terrace is full. His partner wants more terrace tables. Esteban looks back at last summer and sees the busiest terrace days were all the hottest ones. They buy a second fridge instead, and hot-day tea sales climb. Why did his check pay off?",
+            "choices": [
+              "It proved the crowded terrace had nothing to do with the tea sales.",
+              "It showed the heat could be filling the terrace and the cups.",
+              "It showed the pairing was a fluke that would soon fade."
+            ],
+            "correctIndex": 1,
+            "explanation": "The busiest terrace days were the hottest ones, so heat could drive both the crowds and the tea sales. That's why a fridge helped. The check never proved the terrace had no effect.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Your tomatoes grow biggest in the pots you water from the rain barrel. The watering clearly comes before the growth. Your neighbor Pablo says that settles it. The barrel stands by the south wall, where the light is best. What do you do next?",
+            "choices": [
+              "Check whether the rainwater pots also get the most sun.",
+              "Switch all the pots to rainwater, since watering happens before growth.",
+              "Find out if rainwater helped Pablo's tomatoes as well."
+            ],
+            "correctIndex": 0,
+            "explanation": "Watering comes first, so the cause can't run backward, and you try the next question. The barrel stands where the light is best, so sun could drive both. More tomato stories from Pablo won't test that.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A friend runs a phone sales team. \"Long calls close more deals,\" she says. \"I checked a whole year of calls, so it's no fluke. I'll tell the team to stretch them.\" Buyers who already want to sign tend to ask lots of questions. How do you answer?",
+            "choices": [
+              "\"Find out if keen buyers are what keep the calls running long.\"",
+              "\"Check one more full year of calls, so you're sure it really holds.\"",
+              "\"Tell the team to stretch calls, now that it's proven.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "She ruled out luck, but buyers who want to sign ask lots of questions, so a deal going well could make the call long. That backward check is missing. Another year repeats the check already done.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Helga, a new office manager, sees that her best workers keep the tidiest desks. She brings in a clean-desk rule for everyone. A month later the work is no better and people grumble. Those best workers clear their tasks by mid-afternoon and tidy only after. The tidying takes everyone just a few minutes. Why did the rule fail?",
+            "choices": [
+              "The rule was sprung on everyone before they could adjust.",
+              "People spent their work hours tidying up for show instead of doing tasks.",
+              "Strong work came before the tidying and left people time for it."
+            ],
+            "correctIndex": 2,
+            "explanation": "Helga's best workers tidy only after clearing their tasks, so the good work came first and made room for the tidy desks. Forcing clean desks couldn't hand anyone that work. Tidying takes minutes, so lost time doesn't explain it, and a rushed rollout doesn't explain why their desks were tidy to begin with.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Your street group votes tonight on whether its small fund buys trees or brighter lamps. The town newsletter, using the police's own break-in counts, says streets with more trees have fewer break-ins. The leafy streets are also the big-house streets by the park. What do you do at the meeting?",
+            "choices": [
+              "Find out where the newsletter got its break-in figures first.",
+              "Point out that wealth could explain both the trees and the safety.",
+              "Vote for the lamps, since the tree link is most likely a fluke."
+            ],
+            "correctIndex": 1,
+            "explanation": "The leafy streets are also the big-house streets, so wealth could bring both the trees and fewer break-ins. Raise that before the vote. The counts are the police's own, so their source isn't what's in doubt. Calling it a fluke ignores the plain difference between the streets.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "A shop owner saw that customers on her loyalty app spent the most, so she paid to push the app on everyone. Spending didn't change. What went wrong?",
+          "back": "She took going together for cause. Her biggest spenders may have joined the app because they already shopped a lot, so the cause ran backward.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc2",
+          "front": "In your own words, what do you ask when two things keep showing up together?",
+          "back": "Could the cause run the other way? Could something else drive both? Could it just be luck? Only after those three do you think about cause.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Your town paper says streets with new cafés have rising house prices. A friend wants to buy near the newest café to cash in. What do you ask?",
+          "back": "Whether rising prices drew the cafés, whether something else, like a new train stop, brings both, and whether it's just luck.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Why can't two numbers that move together tell you which one is doing the pushing?",
+          "back": "Because they only show that the two go together. The cause could run either way, come from a third thing, or be luck.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Even when the cause clearly can't run backward, you still need to ask...",
+          "back": "...whether a third thing could drive both, and whether the match could be plain luck.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Testing any link between two things for a reversed cause, a hidden driver, or plain luck before acting on it.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I scroll the news with my morning coffee, I pick one headline linking two things and ask if it runs backward, has a third cause, or is luck."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself saying one thing made another happen, I stop and check all three: could it run backward, could a third thing drive both, or could it be luck."
+          }
+        ],
+        "twentyFourHourChallenge": "Before the day ends, find one ad or post saying a product leads to a result. Write one third thing that could cause both the buying and the result.",
+        "weeklyPractice": "Once this week, pick a habit you credit for something good, like a morning walk and a better mood. Ask all three questions of it and note which answer surprised you."
+      }
+    },
+    {
+      "chapterId": "how-to-lie-with-statistics-ch09",
+      "number": 9,
+      "readingTimeMinutes": 3,
+      "title": "Ask What a Percentage Was Taken Of",
+      "hook": "Your boss can truthfully call the profit tiny while making a fortune. The trick hides in what the percentage was taken of.",
+      "counterintuition": "You have probably been told that a few percent profit means a small profit. The trouble is that one profit gives a different percentage against sales, cost or money put in, so ask which number it was figured from.",
+      "keyTakeaway": "When you see a percentage, find out what number it was figured from before you believe it.",
+      "tryThisNow": "Take one receipt or bill showing a percentage from your drawer, lay it flat, and find what number that percentage was taken of.",
+      "memorableLines": [
+        {
+          "text": "A percentage means nothing until you know what it is a percentage of."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "A notice by the car wash time clock says the business made only 3 percent profit last year, so there will be no raises. Shota planned to ask for one at lunch. Three percent sounds like almost nothing, so he is ready to drop it.\n\nBut a percentage is a share of another number, called its base. One profit gives a different percentage against sales than against the money put in, and whoever shows it picks the one that suits. Darrell Huff called tricks like this statisticulation, which means fooling people with numbers that may all be true. In the 1950s he took apart a map of government spending. It shaded the huge, thinly peopled states west of the Mississippi River, whose incomes together equaled that spending. Huff showed that a few crowded eastern states earned the same sum, so shading them would make it look small.\n\nHuff would have you ask whether every figure, map or chart was chosen to push you, and one percentage is where to begin. Shota asks the manager what the 3 percent was taken of. It was taken of the year's sales, two million dollars. That makes $60,000 of profit, plenty for one raise. Stop reading a small percentage as a small amount, and find what it was taken of first.",
+        "deepRead": "A notice by the car wash time clock says the business made only 3 percent profit last year, so there will be no raises. Shota planned to ask for one at lunch. He has washed cars there through four winters, and he knows how long the Saturday line gets. Still, three percent sounds like almost nothing. He is ready to drop the raise, and with it money he may well have earned.\n\nThe number on the notice may be perfectly true. The trouble is what it leaves out. A percentage is a share of another number, called its base, and the same dollars can look tiny or large depending on that base. Darrell Huff showed that one profit can be figured against the selling price, the cost of the goods, or the money the owner put in. Each base gives a different percentage, and whoever shows the figures picks the one that suits. Picture a shop that buys a lamp for $50 and sells it for $100. The $50 it makes is 100 percent of the cost but only 50 percent of the price. Huff called tricks like this statisticulation, which means fooling people with numbers that may all be true.\n\nIn the 1950s he took apart a map meant to show how big government spending was. It shaded the huge, thinly peopled states west of the Mississippi River, whose incomes together equaled that spending. The shaded part covered a great stretch of the country. Huff pointed out that a few crowded eastern states earned the same sum. Shade those instead, and the same spending would look small. Neither map would need a false figure. The choice of states made the effect, and Huff noticed that such choices tend to favor whoever shows the figures. That is why he treated them as tricks, not honest slips.\n\nHuff would have you ask whether every figure, map or chart was chosen to push you, and one percentage is where to begin. When a percentage seems to settle a question, ask what it was taken of. Then turn it into an amount you can picture. Shota asks the manager what the 3 percent was taken of. It was taken of the year's sales, two million dollars. That makes $60,000 of profit, and his raise would be a small slice of it. He still asks at lunch. Stop reading a small percentage as a small amount, and find what it was taken of first.",
+        "fullRead": "A notice by the car wash time clock says the business made only 3 percent profit last year, so there will be no raises. Shota planned to ask for one at lunch. It is six in the morning, and the first cars are already lining up outside. He has washed cars here through four winters, and he knows how long the Saturday line gets. Still, three percent sounds like almost nothing. He is ready to drop the raise, and with it money he may well have earned.\n\nMost people read a percentage as a size. Three percent feels small the way three dollars feels small. But a percentage is not a size on its own. It is a share of another number, called its base, and you cannot judge the share until you know that number. Three percent of a lunch bill is pocket change. Three percent of a year's takings at a busy business can be a small fortune. The notice may be perfectly true and still leave Shota with the wrong idea.\n\nDarrell Huff showed how much room this leaves for anyone who wants to steer you. One profit can be figured against the selling price, against the cost of the goods, or against the money the owner put in. Each base gives a different percentage, and whoever shows the figures picks the one that suits. A company that wants to look modest picks the base that makes profit look smallest. Picture a shop that buys a lamp for $50 and sells it for $100. The $50 it makes is 100 percent of what it paid, but only 50 percent of what you paid. Both figures are honest. They answer different questions.\n\nHuff called this kind of trick statisticulation, which means fooling people with numbers that may all be true. A percentage figured on a well-chosen base is one of its easiest forms, because nothing in it is false. You can check every sum and still be fooled. Huff also noticed that these choices tend to favor whoever is showing the figures. That is why he treated them as tricks, not innocent slips.\n\nThe same trouble comes up when percentages are added or compared as if they shared one base, and Huff warned against that too. Say a shop cuts a $100 jacket by 50 percent, then raises the new price by 50 percent. It now costs $75, not $100. The second 50 percent was taken of $50, a smaller base. Percentages taken of different numbers do not add up or line up the way they seem to.\n\nOne case he took apart in the 1950s was a map meant to show how big government spending was. It shaded the huge, thinly peopled states west of the Mississippi River, whose incomes together equaled that spending. The shaded part covered a great stretch of the country, so the spending looked vast. Huff pointed out that a few crowded eastern states earned the same sum. Shade those instead, and the same spending would look small. Neither map would need a false figure. The effect came from choosing what to measure the spending against, just as a profit's size depends on what it is divided by.\n\nHuff would have you ask whether every figure, map or chart was chosen to push you, and one percentage is where to begin. When a percentage seems to settle a question, ask what it was taken of. If nobody says, ask the person who showed it to you. Then turn the share back into an amount you can picture, in dollars or in people. Where you can, try the same amount on another base, the way a profit looks different against the money put in. Seeing it both ways shows you how much the first choice was steering you.\n\nShota walks to the manager's office before his shift and asks what the 3 percent was taken of. It was taken of the year's sales, two million dollars. That makes $60,000 of profit, and his raise would be a small slice of it. The notice was true. It just was not the whole story. He still asks at lunch. Stop reading a small percentage as a small amount, and find what it was taken of first."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A steam engine at 40 percent off",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Tamika builds model railways in her spare room. Tonight a hobby site shows the steam engine she has wanted for a year at 40 percent off, $120 instead of $200. A timer counts down to midnight. Forty percent off feels too good to miss. Under the price, in tiny letters, the $200 is called the list price. Her thumb hovers over the order button.",
+          "whatToDo": "Ask what the 40 percent was taken of. It was taken of a $200 list price, so check what the engine usually sells for first.",
+          "whyItMatters": "A discount is only as big as the number it was taken of, and the seller picked the base that makes $120 look cheap."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Card fees at the plant stall",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Erik sells houseplants from a stall at the Sunday market. A company that handles card payments promised fees of only 3 percent. Wary of tricks, he tested a week of sales on his phone calculator. Three percent of $1,000 was $30, just as promised, so he signed for a year. Now he sees that after paying for plants and the stall, he keeps about $150 of each $1,000 week, and the $30 fee comes out of that.",
+          "whatToDo": "Admit your check proved only the math. Try the fee on another base, what you keep: $30 of $150 is 20 percent. Weigh that before you renew.",
+          "whyItMatters": "The 3 percent was true but taken of sales, the base that looks smallest. Against what he keeps, the same fee is a fifth."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Two budget cuts and two minutes to vote",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Lara sits in the back row of her college's student council meeting, with the vote two minutes away. The treasurer calls the plan fair: the film society loses 40 percent of its money, the sailing club only 10 percent. Lara runs film nights and has no budget sheet with her. Around her, hands are already going up to approve it.",
+          "whatToDo": "With no time to look up the budgets, ask the treasurer aloud for both cuts in dollars before anyone votes.",
+          "whyItMatters": "Percentages taken of different numbers can't be set side by side, and the person showing them picked the pair that sounds fair."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Your friend texts: \"My bank's new savings account pays 25 percent more interest than before. I'm moving all my savings tonight.\" The ad doesn't say what the account paid before. What is your best reply?",
+            "choices": [
+              "\"Careful, the bank picked that number because it makes the account look good.\"",
+              "\"Compare that 25 percent with what the other banks are advertising.\"",
+              "\"Find out the old rate, since 25 percent more depends on it.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "The ad doesn't say what the account paid before, and 25 percent more is a share of that rate. If it was tiny, so is the gain. Comparing with other banks still leaves it unknown.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A shop owner tells his staff that shoplifting costs only 1 percent, so he won't buy a camera. A clerk asks what it is 1 percent of. The answer is the year's sales, $800,000, which means $8,000 a year walks out the door. The owner buys the camera. Why did the question work?",
+            "choices": [
+              "The clerk showed the owner's 1 percent figure was false.",
+              "A big enough total makes even a real loss look tiny.",
+              "Asking showed that the owner chose the figure to fool his staff."
+            ],
+            "correctIndex": 1,
+            "explanation": "The 1 percent was true, but it was taken of $800,000 in sales. In dollars it was $8,000 a year, worth a camera. Nothing showed the figure was false or meant to fool anyone.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "At an airport rental desk, the clerk says the bigger car costs only 20 percent more per day. The shuttle to the car lot leaves in five minutes, and you don't know what the small car costs. What do you do now?",
+            "choices": [
+              "Ask her for each car's price in dollars before you agree.",
+              "Agree now, then check each car's price on the receipt.",
+              "Ask her to drop the bigger car's extra 20 percent to 10."
+            ],
+            "correctIndex": 0,
+            "explanation": "With five minutes left and no idea what the small car costs, the clerk is the one who knows. Both prices in dollars show what the 20 percent was taken of. Checking the receipt comes after you've agreed.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A coworker says, \"The owner told us profit was only 2 percent, so I asked of what. It's 2 percent of sales, so there's no point asking for raises.\" How do you answer him?",
+            "choices": [
+              "\"Check the owner's books to see if 2 percent of sales is true.\"",
+              "\"Now learn what sales came to and work out what 2 percent of that is.\"",
+              "\"Ask the other staff what raises they got in years when profit was 2 percent.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "He found the 2 percent was taken of sales but stopped there. Without the sales figure, the profit in dollars is still unknown. The figure may be true and still large, so checking the books misses it, and past raises don't show this year's profit.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A diner owner told her cooks that profit was only 4 percent of sales. One cook checked the books, found the 4 percent correct, and dropped his raise request. He later learned the profit was 40 percent of the money she had put in. Why did his check fail him?",
+            "choices": [
+              "A true 4 percent of sales can still be a large profit.",
+              "Four percent of sales left too little profit for any raises.",
+              "Four percent of sales means little without other diners' figures set beside it."
+            ],
+            "correctIndex": 0,
+            "explanation": "His check proved the 4 percent of sales was true, and a true figure can still mislead. Against the money she put in, the same profit was 40 percent. Nothing suggests it was too small for raises.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "In the supermarket, a cereal box says 20 percent less sugar in big letters on the front. You want a lower-sugar breakfast this week. What is the sensible step?",
+            "choices": [
+              "Take it, since 20 percent less sugar is a real cut.",
+              "Read the label to see what the 20 percent is less than.",
+              "Put it back on the shelf, since that 20 percent is probably a trick."
+            ],
+            "correctIndex": 1,
+            "explanation": "The big letters give 20 percent less but not less than what. The label tells you the number it was taken of. Choosing on the 20 percent alone treats a share of an unknown number as the whole story.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Jomo decided not to put money into a friend's bowling alley after hearing its profit was 5 percent. Later he learned it was 5 percent of large sales, a big return on what he would have put in. Which of his three reasons was the trap?",
+            "choices": [
+              "\"My friend gave me the figure, so it was probably accurate.\"",
+              "\"Whatever I earned would have to come out of the bowling alley's profit.\"",
+              "\"A business clearing just 5 percent couldn't pay me back much.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "The figure was accurate, and his return would come from the profit, so those two thoughts held up. The trap was reading 5 percent as a small amount. Taken of large sales, it was a big return.",
+            "bloomsLevel": "analyze"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "In your own words, what should you do before you trust a percentage?",
+          "back": "Find out what number it is a share of, then turn it into a real amount. A small share of a big number can still be a lot.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "An app you might pay for says its users grew 300 percent last month. What do you check before you sign up?",
+          "back": "How many users it started from. Growth of 300 percent from 20 users means only 60 new ones, so the share tells you little on its own.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Why can one company's profit be honestly called both small and large?",
+          "back": "Because a percentage is a share of another number. Against sales the profit can look small, against the money put in it can look large, and the person showing it picks which.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "When an ad says sales jumped 200 percent, the first thing to ask is ...",
+          "back": "... 200 percent of what. If the starting number was tiny, a 200 percent jump can still be a small amount.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Anika read that a store's profit on a lamp was only 50 percent, so she figured her $100 lamp sold close to cost. The store had paid $50 for it. What went wrong?",
+          "back": "The 50 percent was taken of the $100 price. Taken of the $50 cost, the same profit is 100 percent. She judged the share without asking what it was taken of.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Turning a bare percentage back into the amount it stands for before letting it sway you.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking a percentage sounds tiny or huge, I ask what number it was taken of and work out the amount in dollars."
+          },
+          {
+            "context": "personal",
+            "plan": "When I sit down to pay a bill or read a bank statement, I pick the first percentage on it and find what number it was taken of."
+          }
+        ],
+        "twentyFourHourChallenge": "Before bed tonight, pick one percentage from an ad, headline or app you saw today. Find out what it was taken of, and write the real amount beside it.",
+        "weeklyPractice": "Each time you sit down with the week's bills or mail, choose one percentage, find what it was taken of, and turn it into an amount you can picture."
+      }
+    },
+    {
+      "chapterId": "how-to-lie-with-statistics-ch10",
+      "number": 10,
+      "readingTimeMinutes": 3,
+      "title": "Five Questions That Talk Back to Any Number",
+      "hook": "You scroll past a headline number, telling yourself someone smarter checked it. Often nobody did, and you can question it yourself.",
+      "counterintuition": "A number in the news has been checked, and you couldn't judge it anyway. It sounds right, and it fails for one reason: most misleading figures give way under plain questions, not math. Five of them, asked in order, show which numbers earn your trust.",
+      "keyTakeaway": "Before you believe a number, ask five questions about its source, method, gaps, subject and sense.",
+      "tryThisNow": "Text one friend a number from an ad or headline today, with your answers to Huff's five questions about it.",
+      "memorableLines": [
+        {
+          "text": "A number earns trust by answering questions, not by wearing a famous name."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "How can you tell which numbers deserve your trust, when you could never check them all? A headline says house prices will double, and you have no lab and no spare week. Most people trust the big name behind the figure and move on.\n\nDarrell Huff ends his book with a better answer. He admits you cannot test every figure yourself. Still, five questions, asked in order, catch most bad ones. Who says so, and does a famous name truly back the claim? How do they know, and how was the figure gathered? What's missing, such as how many were counted? Did somebody change the subject, so the figure proves one thing and the claim says another? Does it make sense, or is it oddly exact, or stretched far into the future?\n\nHuff tells of a report from long ago, when Johns Hopkins had just begun admitting women students. It said one-third of the women students at Johns Hopkins, a well-known university, had married teachers there. Now ask what's missing. There were only three women students, and one had married a teacher. The figure was true and meant almost nothing. The trick was the left-out count, since one-third sounds big until you learn it means one woman out of three. Bad numbers rarely survive people who ask who says so, how they know, what's missing, whether the subject changed and whether it makes sense.",
+        "deepRead": "How can you tell which numbers deserve your trust, when you could never check them all? A headline says house prices will double. A mattress ad says nine in ten buyers sleep better. You have no lab, no spare week and maybe no love of math. Most people settle it the same way. They trust the big name behind the figure, a newspaper or a famous company, and assume someone there checked.\n\nDarrell Huff ends his book with a better answer. He admits you cannot test every figure yourself. Five questions, asked in order, still catch most of the bad ones. First, who says so? Look for a reason the source wants a certain result, and for a famous name lent to a claim it does not really back. Second, how do they know? Ask how the figure was gathered, and from whom. Third, what's missing? Look for the left-out count, the range, or the thing it should be compared with. Fourth, did somebody change the subject, so the figure proves one thing while the claim is about another? Fifth, does it make sense? Be wary of a figure that is oddly exact, or a trend stretched far into the future.\n\nHuff tells of a report from long ago, when Johns Hopkins had just begun admitting women students. It said one-third of the women students at Johns Hopkins, a well-known university, had married teachers there. That sounds like a pattern worth talking about. Now ask what's missing. There were only three women students, and one of them had married a teacher. Every word of the report was true, and it told you almost nothing.\n\nThe usual answer fails on both counts. A news story or a big company can pass on a figure nobody tested, and a famous name checks nothing for you. Nor do you need math to judge, since each question is plain enough for anyone to ask. Huff means them for any figure. This week, try them on one number from the news or an ad. Bad numbers rarely survive people who ask who says so, how they know, what's missing, whether the subject changed and whether it makes sense.",
+        "fullRead": "How can you tell which numbers deserve your trust, when you could never check them all? A headline says house prices will double. A mattress ad says nine in ten buyers sleep better. You have no lab, no spare week and maybe no love of math. Most people settle it the same way. They trust the big name behind the figure, a newspaper or a famous company, and assume someone there checked.\n\nThat answer feels sensible for two reasons. A big name seems to promise that someone careful looked at the figure before it was printed. And numbers can feel like a locked room built by experts, with no key for ordinary people. Put the two together, and nodding along seems like the safe choice. It is also the choice that lets a bad number walk straight in.\n\nDarrell Huff ends his book with a better answer. He admits you cannot test every figure yourself. Five questions, asked in order, still catch most of the bad ones, and none of them needs math. The first is who says so. Look for a reason the source wants a certain result, like a company praising its own product. Look too for a famous name lent to a claim it does not really back. The second is how do they know. Ask how the figure was gathered, and from whom.\n\nThe third question is what's missing. A figure often leaves out the count it rests on, the range it moves within, or the thing it should be compared with. The fourth is whether somebody changed the subject. A figure can prove one thing while the claim talks about another, the way a count of complaints is not a count of problems. The fifth is whether it makes sense. Be wary of a figure that is oddly exact, or a trend stretched far into the future as if nothing will change.\n\nHuff tells of a report from long ago, when Johns Hopkins had just begun admitting women students. It said one-third of the women students at Johns Hopkins, a well-known university, had married teachers there. That sounds like a pattern worth talking about. Now ask what's missing. There were only three women students, and one of them had married a teacher. Every word of the report was true, and it told you almost nothing. The trick was the left-out count, since one-third sounds big until you learn it means one woman out of three.\n\nNow run all five on the mattress ad. Who says so? The company that sells the mattress, which hopes for a big number. How do they know? Picture that they emailed buyers a month after delivery. What's missing? The ad doesn't say how many wrote back, or better than what. Did somebody change the subject? Saying you sleep better is not the same as sleeping better. Does it make sense? Nine in ten is a very tidy figure for something as messy as sleep. By the end, the claim has shrunk. Some happy buyers who answered an email liked their new bed.\n\nThe usual answer fails on both counts. A news story or a big company can pass on a figure nobody tested, and a famous name checks nothing for you. Nor do you need math to judge, since each question is plain enough for anyone to ask. Huff means them for any figure. This week, try them on one number from the news or an ad. Bad numbers rarely survive people who ask who says so, how they know, what's missing, whether the subject changed and whether it makes sense."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A reading app pitch in the staff room",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Deepa teaches seven-year-olds, and her class has $300 left to spend this term. An email from an app company sits open on the staff-room laptop: Children using our app read 40 percent faster! The head teacher wants her choice by Friday. Deepa likes the bright screenshots, and her cursor rests on the Order button.",
+          "whatToDo": "Before ordering, ask who says so, how they know, what's missing, whether the subject changed, and whether 40 percent makes sense.",
+          "whyItMatters": "The seller wrote the 40 percent and gave nothing beside it. The questions show how much holds up before $300 is spent."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Mum's vitamins and a famous hospital",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Esther's mother asked whether a $90 box of vitamins was worth it. The box said it was tested at a leading university hospital. Esther looked the hospital up, saw it was real and famous, and said yes, so her mother paid. Three weeks later, reading the half-empty box by the kettle, Esther sees it never says what the test found. Her mother wants to order another.",
+          "whatToDo": "Tell your mother that checking the hospital's name wasn't enough. Then ask how they know and what's missing before she buys another box.",
+          "whyItMatters": "A famous name can be lent to a claim it never backed. The next questions show what the test, if any, really found."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "The speech line everyone cheered",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Yusuf, fifteen, is running for student council, and his speech is at tomorrow's assembly. His best line, from a video he saw, says schools that ban phones see half as much bullying. His friends cheered it. Yesterday he took apart his rival's poster by asking where its numbers came from. Now a friend asks where his came from, and his face goes hot.",
+          "whatToDo": "Tonight, put the same questions to your own line that you put to your rival's poster, and cut it if it can't answer them.",
+          "whyItMatters": "Huff's questions are for any figure, and a line you're proud of is still a number nobody has checked."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Bushra sees an ad for a language app: Speak Spanish in 30 days. Running the five questions, she notices it never says who managed that or how speaking was measured. She can't try the app before paying, and she decides to skip it. Why did the questions help her decide?",
+            "choices": [
+              "They showed her what the ad kept quiet, before she paid a cent.",
+              "They proved the claim was false, so no more checking was needed.",
+              "They taught her to trust only results she measures herself."
+            ],
+            "correctIndex": 0,
+            "explanation": "Bushra couldn't try the app first, and she didn't have to. The questions showed what the ad left out, like who managed it and how. That doesn't prove the ad false; it shows it hasn't earned her money.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A news site shares a famous firm's report that 40 percent of jobs like Arash's will vanish within 20 years. Scared, he is weighing a $4,000 retraining course that starts Friday. What should he do before paying?",
+            "choices": [
+              "Ask who wrote it, and sign up once he sees it's a famous, trusted firm.",
+              "Ask the firm for its data, and check the figure himself first.",
+              "Ask what the guess rests on, and how anyone could see 20 years ahead."
+            ],
+            "correctIndex": 2,
+            "explanation": "Nobody can check a guess about 20 years from now against real data, so checking it himself goes nowhere. Asking how they know and whether it holds up takes minutes. The famous name settles nothing.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Your friend Zeki says, \"A charity says its program got 2,000 teens into college. I checked: it's a real charity, and it counted its own records. I'm giving $200 tonight.\" What is your best reply?",
+            "choices": [
+              "That sounds solid, since a real charity counted its own records.",
+              "First find out 2,000 out of how many teens, and over how many years.",
+              "Give it now, and look at the full picture once their yearly report arrives."
+            ],
+            "correctIndex": 1,
+            "explanation": "Zeki has checked who says so and how they know. Nobody has asked what's missing: 2,000 out of how many teens, over how many years. Looking later means the $200 is already gone.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Nomvula picked a new phone because a big tech news site said its battery lasts three days. Her phone lasts one day. Why didn't trusting the famous site work?",
+            "choices": [
+              "The site's battery tests are too technical for a buyer to judge.",
+              "The site repeated the maker's figure without asking how it was tested.",
+              "She should have asked a friend who knows phones to check the site for her."
+            ],
+            "correctIndex": 1,
+            "explanation": "The site simply passed on the maker's figure, so its famous name added no checking. Nobody asked how the maker knew. Judging that needed no technical skill, and a friend's opinion wouldn't have filled the gap.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A supermarket sign says shoppers who switch save $500 a year. It doesn't say which stores it was compared with. A staff member says the chain worked it out from its own price survey. Jamal does his weekly shop elsewhere and is tempted to move. What's his best step now?",
+            "choices": [
+              "Put each question to the $500, including which rival stores it was set against.",
+              "Check with the store manager where the $500 came from, then switch if it's real.",
+              "Switch now, since a big chain checks a figure like $500 before printing it."
+            ],
+            "correctIndex": 0,
+            "explanation": "Jamal already knows the chain ran its own survey, but not which stores it beat. Putting every question to the $500, including that one, shows whether the claim holds before Jamal moves his shopping.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Orhan sent his neighbours a big news site's post: break-ins in his town rose 200 percent last year. Later he learned that meant one break-in becoming three. Which of his three reasons for sharing was the trap?",
+            "choices": [
+              "The town police keep a careful count of every break-in reported.",
+              "The post named the town police as its source.",
+              "A rise of 200 percent had to mean many more break-ins."
+            ],
+            "correctIndex": 2,
+            "explanation": "The police count was real and the source was named, so those reasons held. The trap was reading 200 percent as a big jump without asking what it was a percent of. The missing count was one break-in.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Your friend Ayesha says, \"A huge bank's app says I'll have $1 million at 65 if I save $200 a month. They're the experts, and I can't do that math anyway. I'm signing up tonight.\" What's the wisest thing to tell her?",
+            "choices": [
+              "Find out how they got $1 million, and how sure anyone can be that far out.",
+              "Pick a smaller bank's app, since big firms often puff up their numbers.",
+              "Sign up now, then look into how they got the $1 million once you've saved a year."
+            ],
+            "correctIndex": 0,
+            "explanation": "Ayesha needs no math to ask how the bank got its figure and how sure a guess that far ahead can be. Waiting a year means signing up on trust first. Switching banks just trusts a different name.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "A poster at the bus stop says a new energy drink sharpens focus by 60 percent, and you're tempted to grab one.",
+          "back": "Before buying, ask who says so, how they know, what's missing, whether the subject changed, and whether 60 percent makes sense.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Why are a few plain questions worth asking about a number you could never test yourself?",
+          "back": "Because most bad numbers give themselves away under questions anyone can ask, about the source, the method, the gaps, the subject and the sense.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "A big news site prints a striking figure. Before you share it, remember that a famous name ...",
+          "back": "... checks nothing for you, so ask who says so, how they know, what's missing, whether the subject changed and whether it makes sense.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "A shop's sign said half its customers come back every week. A shopper believed it because the shop belongs to a famous chain. The shop had four customers.",
+          "back": "The shopper let the famous name do the checking and never asked what was missing, such as how many customers the half was out of.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "In your own words, how do you decide whether a number deserves your trust?",
+          "back": "Run five quick checks: who's behind it, how they got it, what's left out, whether it proves what's claimed, and whether it makes sense.",
+          "difficulty": "easy"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Talking back to a figure before letting it steer what you buy, share or fear.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself repeating a number I never questioned, I stop and ask who says so, how they know, what's missing, whether the subject changed and whether it makes sense."
+          },
+          {
+            "context": "personal",
+            "plan": "When I finish my usual morning look at the news, I pick one number from it and run all five questions on it before moving on."
+          }
+        ],
+        "twentyFourHourChallenge": "Before bed tonight, find one number on a package or label at home and write one line answering each of the five questions about it.",
+        "weeklyPractice": "Once a week, pick one figure from an ad or the news that you were ready to accept, run all five questions on it, and note which question it failed."
+      }
+    }
+  ]
+}
