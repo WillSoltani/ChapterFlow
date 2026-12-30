@@ -1,0 +1,1906 @@
+{
+  "schemaVersion": "chapterflow-v21-authored",
+  "packageId": "spark-v26-1798420854728",
+  "createdAt": "2026-12-28T01:20:54.728Z",
+  "contentOwner": "chapterflow",
+  "book": {
+    "bookId": "spark",
+    "title": "Spark",
+    "author": "John J. Ratey",
+    "categories": [
+      "Psychology",
+      "Learning",
+      "Self Improvement"
+    ],
+    "tags": [
+      "exercise",
+      "brain",
+      "learning",
+      "mood",
+      "attention",
+      "aging"
+    ]
+  },
+  "chapters": [
+    {
+      "chapterId": "spark-ch01",
+      "number": 1,
+      "readingTimeMinutes": 2,
+      "title": "Why the Workout Belongs Before the Hard Thinking",
+      "hook": "You're about to open your laptop for the hardest task of the day. The run you saved for tonight belongs right now.",
+      "counterintuition": "Exercise wears you out, so study first and work out later. It sounds right, and it fails for one reason: hard movement doesn't drain your brain but readies it to take in and hold new things. Work out first, then do the hard thinking.",
+      "keyTakeaway": "Get your heart pumping hard right before your hardest thinking task, so your brain is ready to learn.",
+      "tryThisNow": "Write on a sticky note your hardest task today and the hard workout you'll do just before it. Stick it on your laptop.",
+      "memorableLines": [
+        {
+          "text": "A hard workout is not a break from learning. It is the warm-up."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "The best time for a hard workout is right before your hardest thinking, not after. Schools in Naperville, Illinois, put that idea to work. Gym teacher Phil Lawler and his colleagues graded students in PE on effort, not sports talent. Heart rate monitors showed each student when their heart was working hard.\n\nAt Naperville Central High School, struggling readers came to zero hour PE, an extra gym class before the school day. They ran hard, then went straight to their toughest class. John Ratey, a psychiatrist who studies the brain, explains why: hard movement readies the brain to take in new things and keep them. Students grew fitter. On TIMSS, an international test of math and science, the district's eighth graders placed first in the world in science and sixth in math.\n\nMost people study first and exercise later. A run tires their legs, so they guess it tires the brain too. Ratey wants every school to rebuild gym class around fitness, but you can start with your own day. Pick your hardest thinking task. Just before it, jog, cycle or climb stairs until you're breathing hard, then sit straight down to it. When something hard is waiting to be learned, get your heart pumping first and start it right after, so your brain meets it ready.",
+        "deepRead": "The best time for a hard workout is right before your hardest thinking, not after. Schools in Naperville, Illinois, put that idea to work. Gym teacher Phil Lawler and his colleagues stopped grading students in PE on how good they were at sports. They graded effort instead, and how long each student kept their heart working hard. Heart rate monitors showed every student when they were in their target zone, the range where the heart is working hard enough to count. A student with no gift for ball games could still earn top marks.\n\nAt Naperville Central High School, teachers went one step further. They started zero hour PE, an extra gym class held before the school day begins. Students who struggled with reading came in early and ran hard. The school then put those students' toughest class straight after the workout. John Ratey, a psychiatrist who studies the brain, explains the thinking. Hard movement readies the brain to take in new things and keep them, so the class that comes next gets the benefit. Across the district, students grew fitter and scored very well. On TIMSS, an international test of math and science, Naperville's eighth graders placed first in the world in science and sixth in math.\n\nMost people still study first and exercise later. They think of a workout as something for the body, for the waistline or the muscles. A hard run leaves their legs heavy, so they guess the mind must be worn out too. Ratey argues the opposite. In his view, exercise does its most important work in the brain. Moving hard doesn't use up the brain's strength for the day. It sets the brain up to learn.\n\nRatey wants every school to rebuild gym class around fitness the way Naperville did, but you can start with your own day. First, pick your hardest thinking task, the one where you most need to take in something new. Next, just before it, jog, cycle or climb stairs until you're breathing hard. Then sit straight down to the task, with nothing in between. When something hard is waiting to be learned, get your heart pumping first and start it right after, so your brain meets it ready.",
+        "fullRead": "The best time for a hard workout is right before your hardest thinking, not after. Schools in Naperville, Illinois, put that idea to work. It started in gym class, the part of the school day few people link to learning.\n\nGym teacher Phil Lawler and his colleagues saw that old-style PE mostly rewarded students who were already good at sports. They turned it into a fitness class built for every student, not just the athletes. Students were no longer graded on talent. They were graded on effort, and on how long they kept their hearts working hard.\n\nHeart rate monitors made that effort easy to see. Each student wore one, and it showed when they were in their target zone, the range where the heart is working hard enough to count. A student with no gift for ball games could still earn top marks by keeping their heart in that zone. The goal was to get every student fit, not to find the few stars.\n\nAt Naperville Central High School, teachers went one step further. They started zero hour PE, an extra gym class held before the school day begins. Students who struggled with reading came in early and ran hard. The school then put those students' toughest class straight after the workout. The thinking was simple. A brain fresh from hard exercise would meet the hardest subject of the day at its best.\n\nAcross the district, students grew fitter and scored very well at school. The clearest sign came from TIMSS, an international test that compares students in math and science from many countries. Naperville's eighth graders placed first in the world in science and sixth in math.\n\nJohn Ratey, a psychiatrist who studies the brain, uses Naperville to open his case. He argues that exercise does its most important work not in the muscles but in the brain. Hard movement readies the brain to take in new things and hold on to them, so the class right after the workout gets the benefit.\n\nMost people still study first and exercise later. They think of a workout as something for the body, for the waistline or the muscles. A hard run leaves their legs heavy, so they guess the mind must be worn out too. The workout then becomes a reward at the end of a day of thinking, once the brain is done. Ratey turns that order around. Moving hard doesn't use up the brain's strength for the day. It sets the brain up for what comes next.\n\nRatey wants every school to rebuild gym class around fitness the way Naperville did, but you can start with your own day. First, pick your hardest thinking task, the one where you most need to take in something new. It might be a course, a work manual or a page of numbers. Next, just before it, jog, cycle or climb stairs until you're breathing hard, the kind of effort those heart monitors tracked. Then sit straight down to the task, with nothing in between. When something hard is waiting to be learned, get your heart pumping first and start it right after, so your brain meets it ready."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Choosing a pension fund on a Saturday",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Kofi's new job comes with a pension, and by Friday he must choose where his savings go. The fund booklet on the kitchen table is full of terms he has never seen, and a poor choice could cost him for years. His running shoes sit by the door. He usually reads first and runs after, as a treat. He reaches for the booklet.",
+          "whatToDo": "Leave the booklet, put on the shoes and run until you're breathing hard. Then sit straight down with the booklet before anything else.",
+          "whyItMatters": "Hard running readies his brain to take in the new terms and keep them, so the choice about his savings gets a sharper mind."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "A timetable that pushed PE to the end",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Last term Adaeze, head of a small primary school, moved PE to the last lesson of the day. She wanted the children fresh for maths each morning. Instead, maths scores dipped, and teachers say pupils are gazing out of the window by ten. Her new timetable goes to staff on Monday, and one teacher has already asked, \"Can we have PE back?\"",
+          "whatToDo": "Tell the staff the change was a mistake. Put a hard-working PE lesson first thing, with maths straight after it.",
+          "whyItMatters": "Hard exercise readies the children's brains to take in new things, and only the lesson that follows PE gets that benefit."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Spanish verbs that won't stick",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Babak has Spanish with a tutor every Thursday at seven in the evening. Last week, keen to help his brain, he ran hard at six in the morning before work. By the lesson, the verb endings still slid out of his head, just as before. He walked home feeling the early alarm had been for nothing.",
+          "whatToDo": "Keep the hard run, but move it to just before the lesson, then go straight to the tutor's with no stop on the way.",
+          "whyItMatters": "The benefit goes to the learning that comes right after the workout. A whole workday sat between his run and his Spanish."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Tanvi, a nurse, is studying drug doses for an exam. She studies for one hour with no breaks either way. On days she jogs hard up a hill first, she remembers far more. Why does the jog help her?",
+            "choices": [
+              "The jog burns off her nervous energy, so she can sit still at the desk longer.",
+              "The jog counts as her break, so she can study without stopping to rest.",
+              "The jog sets her brain up to take in new facts and hold onto them."
+            ],
+            "correctIndex": 2,
+            "explanation": "She studies the same hour with no breaks either way, so sitting longer or resting less can't be the reason. The jog comes first and sets her brain up to take in the doses and keep them.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "You have a hard online course module to finish tonight. Your usual evening run is out, because it's pouring with rain. What do you do?",
+            "choices": [
+              "Do fast star jumps and squats indoors until you're puffing hard, then open the module.",
+              "Wait for the rain to ease, then run, eat dinner and open the module.",
+              "Do some slow, gentle stretches on the floor for a little while, then open the module."
+            ],
+            "correctIndex": 0,
+            "explanation": "The module is due tonight, and only the rain stands in the way. Star jumps indoors get you breathing hard right before you start. Slow stretches never get your heart pumping, so your brain misses that head start.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "A friend says, \"I swam hard this morning before work, so I'm set for the new software training.\" The training starts at four this afternoon. What's your best answer?",
+            "choices": [
+              "\"Swim twice as long next time, so the boost lasts all the way to four o'clock.\"",
+              "\"Ask a coworker to nudge you at four, so you stay alert in training.\"",
+              "\"Fit a fast stair climb in just before four, since the swim was hours earlier.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "The swim was this morning and the training is at four. The benefit goes to what comes right after the workout, so a stair climb just before four is missing. Swimming longer leaves the same gap.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Kojo had a hard chemistry chapter to learn. He worked through it slowly after dinner, page by page. Then, as a reward, he did a hard circuit of weights at the gym until he was gasping. Next day he'd forgotten most of it. Why did his plan let him down?",
+            "choices": [
+              "He lifted weights instead of running, so his heart never worked hard enough.",
+              "His workout came after the chemistry, when it could no longer prime his brain.",
+              "Lifting hard late in the evening tired him out and wiped the chemistry from his head."
+            ],
+            "correctIndex": 1,
+            "explanation": "Kojo was gasping, so his heart was working hard. The trouble was the order. Hard movement readies the brain for what comes next, and here the chemistry came before the workout, not after it.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "You have Saturday morning to study the driving theory handbook for your test and to fold a mountain of laundry. You also want your hard bike ride. How do you lay out the morning?",
+            "choices": [
+              "Ride hard first, then open the theory handbook straight away, and fold laundry later.",
+              "Ride hard first, fold the laundry next, then open the handbook after lunch.",
+              "Study the theory handbook first while you're fresh, then ride hard and fold the laundry."
+            ],
+            "correctIndex": 0,
+            "explanation": "The handbook is the only hard thinking on your list. Riding hard and opening it straight away gives it the benefit. Folding laundry in that slot spends the benefit on a chore that needs no learning.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Hadiya had a logic test for a job at two o'clock. She skipped her usual lunchtime run and sat in a café going over practice puzzles. In the test, her mind felt slow. Which of her three reasons was the trap?",
+            "choices": [
+              "The logic test was the hardest thing she faced that whole day.",
+              "A hard run beforehand would leave her mind too tired for the logic.",
+              "Going over a few practice puzzles first would get her mind used to them."
+            ],
+            "correctIndex": 1,
+            "explanation": "Picking out the hardest task and warming up on puzzles both make sense. The trap was thinking a hard run would tire her mind, when a hard run right before the test would have readied it.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A friend takes two evening classes, accounting on Mondays and pottery on Wednesdays. They say, \"Accounting is brutal, so I'll do spin class after it, once my brain's done for the day.\" What do you tell them?",
+            "choices": [
+              "\"Swap it round: do spin first, then head straight to class.\"",
+              "\"Add a spin class before work too, so your day starts strong.\"",
+              "\"Move spin to Wednesday, right before your pottery class instead.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Accounting is the hard class, and spin is planned for after it. Doing spin first and heading straight to accounting gives that class the readied brain. Moving spin before pottery spends the benefit on the easy class.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Why does a hard workout belong right before a tough study session rather than after it?",
+          "back": "Hard movement readies the brain to take in new things and keep them, so the study that comes straight after gets the benefit.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "You have to learn a new booking system at work this afternoon. The best moment for a fast climb up the stairs is ...",
+          "back": "... right before you sit down to learn it, climbing until you're breathing hard, then starting with nothing in between.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Xavier studied for his citizenship test all evening, then went for a hard run to clear his head. By morning most of it was gone. What went wrong?",
+          "back": "He ran after the studying, so nothing came after the run to get the benefit. Running hard first and studying straight after would have helped the facts stick.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc4",
+          "front": "In your own words, what's the move before your hardest thinking task, and why does it work?",
+          "back": "Move before you learn: get your heart working hard, then start the task straight away, because hard movement readies the brain to take in new things.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Wanjiru gets home at five with a thick training manual to read before her first shift at a new job.",
+          "back": "She jogs or climbs stairs hard until she's breathing heavily, then opens the manual straight away, before dinner or anything else.",
+          "difficulty": "medium"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Timing hard exercise so it lands just before the thinking that matters most.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I sit down to start the hardest task of my day, I get up first and jog or climb stairs until I'm breathing hard, then start."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking I'll work out later, once my brain is done, I swap the order and do the hard workout first, right before the thinking."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, pick one thing you need to learn, move hard until you're breathing heavily, and start learning it straight after.",
+        "weeklyPractice": "Each time you sit down to a hard learning job this week, get your heart working hard first. Afterward, note whether the new material stuck better than usual."
+      }
+    },
+    {
+      "chapterId": "spark-ch02",
+      "number": 2,
+      "readingTimeMinutes": 3,
+      "title": "Move First, Then Learn the Hard Stuff",
+      "hook": "Cancelling your morning walk to study longer feels like discipline. It throws away the hour when your brain would have soaked up the most.",
+      "counterintuition": "The usual advice is to keep exercise for the body and give your best study hours to the desk. Moving first and learning in the hour after works better, because exercise leaves brain cells ready to link up and hold new memories.",
+      "keyTakeaway": "Do your hardest learning in the hour after you exercise, when your brain is most ready to hold it.",
+      "tryThisNow": "Walk briskly for ten minutes today, then sit straight down for fifteen minutes with the hardest thing you need to learn.",
+      "memorableLines": [
+        {
+          "text": "Sweat first, study second, while your brain is still ready to grab hold."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Lakshmi starts a new job abroad next month, and she still can't order lunch in Portuguese. On Saturday morning her running shoes sit by the door, and a stack of word cards waits on the kitchen table. She skips the run to give the cards the whole morning. Running is for her legs, she thinks, and the words need her head. If the words don't stick, she starts the job tongue-tied.\n\nSkipping the run buys her minutes, but it throws away the help her brain needed most. John J. Ratey argues that exercise does its most important work in the brain. Moving sets off a rush of growth chemicals, among them BDNF, a protein that helps nerve cells grow and connect. Ratey calls it fertilizer for the brain. For a while afterward, brain cells are more ready to link up and store new memories. In a study in Germany, people learned new vocabulary words faster after they exercised than after they rested.\n\nSo Lakshmi laces up and runs her usual loop. Back home, still warm, she sits straight down with the hardest cards before she showers. The run didn't steal her morning. It set up the hour that counted most. Move first, then do your hardest learning in the hour after, so more of it stays with you.",
+        "deepRead": "Lakshmi starts a new job abroad next month, and she still can't order lunch in Portuguese. On Saturday morning her running shoes sit by the door, and a stack of word cards waits on the kitchen table. She skips the run to give the cards the whole morning. Running is for her legs, she thinks, and the words need her head. If the words don't stick, she starts the job unable to ask where the meeting is or what something costs.\n\nHer thinking is the usual kind. At school, gym was in one building and math in another, so exercise feels like a body thing and study feels like a desk thing. Skipping the run buys Lakshmi minutes, but it throws away the help her brain needed most. John J. Ratey argues that exercise does its most important work in the brain. Moving sets off a rush of growth chemicals, among them BDNF, a protein the brain makes that helps nerve cells grow, connect and survive. Ratey calls it fertilizer for the brain. For a while afterward, brain cells are more ready to link up and store new memories.\n\nRatey points to a study in Germany in which people learned new vocabulary words faster after they exercised than after they rested. He also describes mice in the lab of the brain scientist Fred Gage at the Salk Institute. Mice that ran on wheels grew many more new cells in the hippocampus, the brain's memory center, than mice that did not run. The runners were also quicker to find the way out of a water maze, a pool they had to swim out of. New cells don't do much on their own, though. Learning is what wires them into working networks, so moving and studying belong together.\n\nUsing this takes no new habit, only a new order. Pick the hardest thing you have to learn, and put it in the hour after you move. Lakshmi laces up and runs her usual loop. Back home, still warm, she sits straight down with the hardest cards, the verbs she keeps mixing up, before she showers. The easy words can wait for the bus ride later. The run didn't steal her morning. It set up the hour that counted most. Move first, then do your hardest learning in the hour after, so more of it stays with you.",
+        "fullRead": "Lakshmi starts a new job abroad next month, and she still can't order lunch in Portuguese. On Saturday morning her running shoes sit by the door, and a stack of word cards waits on the kitchen table. She skips the run to give the cards the whole morning. Running is for her legs, she thinks, and the words need her head. If the words don't stick, she starts the job unable to ask where the meeting is or what something costs.\n\nHer thinking is the usual kind. At school, gym was in one building and math in another. So exercise came to feel like a body thing, and study like a desk thing. When time runs short, the workout looks like the easy thing to cut. Skipping the run buys Lakshmi a few extra minutes with her cards. It also throws away the help her brain needed most, and she won't notice it's gone.\n\nJohn J. Ratey argues that exercise does its most important work in the brain. Moving sets off a rush of growth chemicals. The best known is BDNF, a protein the brain makes that helps nerve cells grow, connect and survive. Ratey calls it fertilizer for the brain, and exercise raises it. Moving also releases brain messengers such as serotonin, norepinephrine and dopamine, chemicals that carry signals from one nerve cell to the next. Together they leave brain cells more ready to link up and lay down memories.\n\nExercise does more than ready the cells you already have. It also drives neurogenesis, the birth of new nerve cells, in the hippocampus, the part of the brain that handles memory. Ratey describes the work of the brain scientist Fred Gage at the Salk Institute. In Gage's lab, mice that ran on wheels grew many more new cells in the hippocampus than mice that did not run. The runners were also quicker to find the way out of a water maze, a pool they had to swim out of.\n\nNew cells don't do much on their own, though. Learning is what wires them into working networks, the paths that let a memory last. Moving gets the brain ready, and practice is what puts that readiness to use. That is why Ratey ties the two together. A run by itself and a study session by itself each do less than the pair.\n\nRatey points to a study in Germany that shows what this means for an ordinary day. People learned new vocabulary words faster after they exercised than after they rested. Those are the same kind of words Lakshmi is fighting with at her kitchen table. What she does in the hour before she sits down changes how well they stick.\n\nUsing this takes no new habit, only a new order. Pick the hardest thing you have to learn this week. It might be a new system at work, a language, or the rules for a test. Then put it in the hour after you move. Ratey's focus is aerobic exercise, the steady kind that keeps your heart and breathing up for a while, like a run, a fast walk or a bike ride. Save the easy jobs, like email and dishes, for later, when your brain doesn't need the extra help.\n\nSo Lakshmi laces up and runs her usual loop. Back home, still warm, she sits straight down with the hardest cards, the verbs she keeps mixing up, before she showers. The easy words can wait for the bus ride later. The run didn't steal her morning. It set up the hour that counted most. Move first, then do your hardest learning in the hour after, so more of it stays with you."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A new pricing guide and a full inbox",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Emil's sales team switches to new pricing on Monday, and the guide runs to thirty dense pages. He must quote from it on client calls by Friday. It's Wednesday, and he's just back from his lunchtime spin class. His laptop shows forty unread emails beside the open guide. He sits down, still warm, his hand on the mouse.",
+          "whatToDo": "Open the pricing guide first and work through its toughest pages for the next hour. Answer the emails later in the afternoon.",
+          "whyItMatters": "The spin class has just left his brain cells ready to link up and store new things, and emails don't need that help."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Road rules on the sofa at nine",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Paola's driving theory test is in three weeks. To make room for the thick booklet of road rules, she gave up her evening bike rides. Now she reads after the dishes and laundry, curled on the sofa at nine. She has put in more hours than ever. Last night she missed half the questions on signs she'd read twice, and she feels flat and slow.",
+          "whatToDo": "Bring the evening ride back. Open the booklet the minute you're home from it, and leave the dishes and laundry for after.",
+          "whyItMatters": "Dropping the ride gave her time but took away the hour when her brain was most ready to hold the rules."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Spelling words between the pool and bedtime",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Tove has a spelling test tomorrow on twenty new words, and five of them still have red marks from last night. Yosef collects her from swim practice at seven-forty. Bedtime is eight-thirty, and dinner isn't cooked yet. In the car, Tove yawns and asks, \"Can we just do them after dinner?\"",
+          "whatToDo": "Skip the full list tonight. Have her spell only the five red-marked words aloud, in the car and before dinner.",
+          "whyItMatters": "Her brain is most ready to hold new words just after swimming, so those few minutes go to the hardest ones."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "You must learn a new booking system before your shift tomorrow, and the training videos run about an hour. You usually ride the bike trail at six, but tonight a storm has closed it. What do you do?",
+            "choices": [
+              "Climb your building's stairs fast for half an hour, then start the videos right away.",
+              "Use the six o'clock slot for the videos, and ride the trail again once it reopens.",
+              "Ride a gym exercise bike late tonight, then watch the videos first thing tomorrow."
+            ],
+            "correctIndex": 0,
+            "explanation": "The storm closed the trail, not every way to move. Fast stair climbs first leave your brain ready to store new things, so the videos stick better straight after. Watching them tomorrow morning misses that window.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A friend says, \"I jog at six before the kids wake up, and I study for my nursing exam at night once they're asleep. The jog has my brain sorted.\" What is your best reply?",
+            "choices": [
+              "\"Stretch the jog a bit longer, so its boost lasts into night study.\"",
+              "\"Shift the studying to the morning, just after the jog, instead of at night.\"",
+              "\"Drop the jog on heavy study days, so your energy lasts late into the night.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "The jog readies the brain for a while afterward, and the kids are still asleep at six. Studying at night misses that window. A longer jog won't stretch it to bedtime, and dropping the jog loses it.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Minh used to play basketball at seven and study his coding course at eight. He dropped the games to save his energy and now rests on the couch from seven. He still enjoys the course, but the code sticks less. Why did dropping the games backfire?",
+            "choices": [
+              "Without the games, his evenings lost the real break he took before studying.",
+              "The games had been setting his brain up to store what he studied at eight.",
+              "Losing the games took away the fun that had kept him keen on the coding course."
+            ],
+            "correctIndex": 1,
+            "explanation": "He still rests before studying and still enjoys the course, so neither a break nor fun is missing. He lost the rush of growth chemicals that left his brain cells ready to store new learning afterward.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "You cycle home from work and walk in at six. You need to learn the new safety rules before Friday's forklift test, and you also have to cook and answer two emails. How do you spend the evening?",
+            "choices": [
+              "Cook and answer the emails first, then learn the safety rules once dinner is all done.",
+              "Learn the safety rules at lunch tomorrow, when your head feels clear and calm.",
+              "Learn the safety rules the moment you get in, then cook and answer the emails."
+            ],
+            "correctIndex": 2,
+            "explanation": "The ride home has just left your brain ready to store new things, so the safety rules go first. Cooking and emails don't need that help, and lunch tomorrow comes with no ride before it.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Shreya is learning sign language for her new job at a school. She stopped her Saturday dance class and gave that morning to study instead. A month on, the signs keep slipping away. Which of her three reasons was the trap?",
+            "choices": [
+              "\"Dancing only keeps my body fit, so it does nothing for my learning.\"",
+              "\"Sign language takes steady practice, so I need a regular weekly slot.\"",
+              "\"Saturday morning is the one time this week I'm least likely to get pulled away.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Dance doesn't stop at the body. It leaves the brain more ready to store new things for a while afterward. A steady weekly slot was a sound reason, and she could have kept it straight after class.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A friend says, \"My accounting exam is in two weeks. I'm leaving my football league until it's over, so every evening goes to the books.\" How do you answer?",
+            "choices": [
+              "\"Keep the football, and open the books as soon as each game ends.\"",
+              "\"Keep the football as a treat for the nights when the studying is done.\"",
+              "\"Write a plan for each evening, so the books get the time.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Leaving the league throws away the time when your friend's brain is most ready to hold the books. Saving football as a treat after studying puts the two in the wrong order.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Goran is learning new design software at work. On days he swims before work, the menus stick when he studies them at nine. On days he skips the pool, the same hour of study at nine fades. Why does the swim make the difference?",
+            "choices": [
+              "Swimming tires his body out, so he sits calmly at the desk and stops fidgeting.",
+              "Having the swim done clears his morning, so nothing else nags at him.",
+              "The swim sets off brain chemicals that prime his cells to store new things."
+            ],
+            "correctIndex": 2,
+            "explanation": "He studies at nine on both kinds of day, so the clock isn't the cause. The swim sets off growth chemicals and brain messengers that leave his brain cells readier to link up and store memories afterward.",
+            "bloomsLevel": "understand"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "On a day with both a workout and something hard to learn, the best time to study is ...",
+          "back": "... in the hour after the workout, while exercise has your brain cells ready to link up and store new memories.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Kenta quit his evening rowing club to cram for his plumbing licence exam. He studied longer, yet less of it stuck. What went wrong?",
+          "back": "He treated rowing as something for his body only. It had been readying his brain, so quitting bought him hours but lost the time when learning sticks best.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Say it in one sentence of your own: where should your hardest learning go on a day you exercise?",
+          "back": "Straight after the workout, in the hour that follows, because that is when the brain holds new things best.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc4",
+          "front": "You get home from a long bike ride at five, with a new client's file to learn and a sink full of dishes.",
+          "back": "Read the client file first, while you're fresh from the ride, and leave the dishes for later in the evening.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Why does new learning stick better in the hour after a run than after an hour on the couch?",
+          "back": "Exercise sets off growth chemicals like BDNF and brain messengers. For a while afterward, they leave brain cells more ready to link up and store memories.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Timing your toughest studying so it lands just after a workout, a ride or a brisk walk.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I get home from a workout, a bike ride or a brisk walk, I sit down with the hardest thing I need to learn before doing anything else."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself skipping exercise to free up time for studying, I take a brisk walk first and start the studying the moment I'm back."
+          }
+        ],
+        "twentyFourHourChallenge": "Before this time tomorrow, give one full hour of hard learning to the time straight after a workout, a ride or a long walk.",
+        "weeklyPractice": "At the start of each week, look at the days you exercise and put your hardest learning in the hour after each one. By Sunday, notice which sessions stuck best."
+      }
+    },
+    {
+      "chapterId": "spark-ch03",
+      "number": 3,
+      "readingTimeMinutes": 2,
+      "title": "Meet Rising Stress With Hard Movement, Not a Drink",
+      "hook": "You pour the evening wine, telling yourself it takes the edge off. It numbs the stress for a while and leaves you no tougher.",
+      "counterintuition": "We tend to think stress needs soothing, so we reach for something that calms us down. What works is a short burst of hard movement, since that small, brief strain ends in recovery and teaches the brain to settle.",
+      "keyTakeaway": "When stress starts piling up, do a few minutes of hard movement instead of reaching for a drink.",
+      "tryThisNow": "Push a chair aside before you sit down this evening, and do two minutes of jumping jacks in that space.",
+      "memorableLines": [
+        {
+          "text": "Let the stress out through your legs, not into a glass."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "What can you do in five minutes that calms you better than a glass of wine? Most people would guess something soft, like a nap or a hot bath. John Ratey's answer is to move hard. Stress that never lets up keeps cortisol, a stress hormone, high, and that wears down brain cells. Hard exercise is a small stress too, but it is short and it ends in recovery. Each burst teaches your brain to calm back down. Done often, this raises your stress threshold, the amount of strain it takes to knock you off balance.\n\nSusan, a mother, was worn out by a kitchen renovation that dragged on and on. She began drinking wine to cope. Ratey advised her to keep a jump rope handy and to jump whenever the stress built up. The jumping eased her stress, and she stopped drinking.\n\nWine seems to work because it dulls the feeling. The strain is still there in the morning, and your body has learned nothing. Ratey wants hard exercise as a steady habit that trains you for stress, and you can begin with two minutes of jumping jacks. Your heart pounds, then slows. Once you meet rising stress with a few minutes of hard movement, not a drink, you calm faster and grow harder to knock over.",
+        "deepRead": "What can you do in five minutes that calms you better than a glass of wine? Most people would guess something soft, like a nap or a hot bath. John Ratey's answer is to move hard. Stress itself is not the enemy, since a short dose of it comes and goes. The danger is stress that never lets up. It keeps cortisol, a stress hormone, high day after day. Over time that wears down brain cells, above all in the hippocampus, the part of the brain that helps you remember.\n\nHard exercise is a stress too. Your heart pounds and your muscles burn. But the strain is short and controlled, and recovery follows. Brain cells adapt to that kind of strain by growing stronger and better at repairing themselves. Done often, this raises your stress threshold, the amount of strain it takes to knock you off balance. A slow checkout line or a sharp email that used to wreck your afternoon now annoys you and passes.\n\nSusan, a mother, was worn out by a kitchen renovation that dragged on and on. She began drinking wine to cope. Ratey advised her to keep a jump rope handy and to jump whenever she felt the stress rising. The short bursts of jumping eased her stress, and she stopped drinking. The rope gave her what the wine never could, a small strain with a clear end, again and again.\n\nWine seems to work because it dulls the feeling. The strain is still there in the morning, though, and your body has had no practice at getting through it. Ratey wants hard exercise as a steady habit that trains you for stress, and you can begin with two minutes of jumping jacks. Your heart pounds, your breath comes fast, and then both slow down. That slowing down is the practice. Once you meet rising stress with a few minutes of hard movement, not a drink, you calm faster and grow harder to knock over.",
+        "fullRead": "What can you do in five minutes that calms you better than a glass of wine? Most people would guess something soft, like a nap or a hot bath. When the day has worn you down, more strain is the last thing you want. Yet more strain, of the right kind, is the answer.\n\nJohn Ratey's answer is to move hard. To see why, start with stress itself. Stress is not the enemy, since a short dose of it comes and goes and your body handles it. The danger is stress that never lets up. It keeps cortisol, a stress hormone, high day after day. Over time that wears down brain cells, above all in the hippocampus, the part of the brain that helps you remember. Left unrelieved, stress wears away at the very organ you need to cope with it.\n\nHard exercise is a stress too. Your heart pounds, your lungs work and your muscles burn. The difference is that this strain is short and controlled, and recovery follows. Brain cells adapt to that kind of strain. They grow stronger and get better at repairing themselves. It works a little like a gardener's palm, where small, repeated rubbing from a spade handle leaves the skin tougher instead of torn.\n\nDone often, this raises your stress threshold. That is the amount of strain it takes to knock you off balance. With a low threshold, a slow checkout line or a sharp email can wreck an afternoon. With a higher one, the same things still annoy you, but they pass. So Ratey treats stress as a challenge your body can be trained to handle, with exercise as the training.\n\nSusan, a mother, shows how this plays out. A kitchen renovation in her home dragged on and on, and it wore her down. She began drinking wine to cope. Ratey advised her to keep a jump rope handy and to jump whenever she felt the stress rising. She did. The short bursts of jumping eased her stress, and she stopped drinking.\n\nThe wine had seemed to help, and that is what made it a trap. A drink dulls the feeling for a while. But the cause of the stress is still there in the morning, and your body has had no practice at getting through it. Each glass soothes, and none of them trains. The rope did the opposite. It asked for a little more strain, then let go, so each round was a small rehearsal of rising and settling.\n\nRatey wants hard exercise as a steady habit that trains you for stress, and you can begin with two minutes of jumping jacks. You do not need a gym. You can run up and down a flight of stairs, jog hard in place, or skip rope in the hall. It should be hard enough to make you breathe fast, and it should come when the stress starts building. Your heart pounds, your breath comes fast, and then both slow down. That slowing down is the practice. Once you meet rising stress with a few minutes of hard movement, not a drink, you calm faster and grow harder to knock over."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A repair bill on a tense week",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Andrei and his partner Luisa have argued about money three nights this week. At seven, she texts that the car repair will cost twice the quote. His jaw tightens, and he knows they will have to talk it through when she gets home. He opens the fridge. A cold beer sits on the top shelf, and his hand is already reaching.",
+          "whatToDo": "Close the fridge and run up and down the stairs, or do jumping jacks, hard for three minutes before Luisa gets home.",
+          "whyItMatters": "The hard burst is a short stress that ends in recovery, so he meets Luisa settled instead of wound up."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Quiz night after two glasses",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Yetunde takes an online accounting course after her day job. Before each Thursday quiz, she pours a glass of wine to take the edge off. Lately it has been two. Last week she read the same question four times and got her lowest score yet. Tonight the quiz opens at nine, and her chest is already tight.",
+          "whatToDo": "Keep the bottle in the cupboard tonight. Half an hour before the quiz, jump rope or jog in place hard for five minutes, then sit down to it.",
+          "whyItMatters": "The wine only dulled her nerves and taught her body nothing. A hard burst lets the stress rise and settle before the quiz begins."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Shouted at in front of the lunch line",
+          "tags": [
+            "work"
+          ],
+          "scenario": "In the lunch rush at the cafe, a customer shouted at Kenji over a cold latte while the whole line watched. His face still burns. After closing, the staff always share a bottle of wine, and tonight he wants a big glass. Doing jumping jacks in front of them feels ridiculous, and he can already hear the jokes.",
+          "whatToDo": "Jump hard for a minute out back by the bins, where no one watches. Then make it a habit before every lunch rush.",
+          "whyItMatters": "Done before each rush, the bursts raise his stress threshold, so the next angry customer knocks him off balance less."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "A friend says, \"Work has been brutal, so I hung a jump rope by the fridge. It's been there two weeks. Last night I just had my usual glass of wine. Having the rope there is a start, right?\" What is your best reply?",
+            "choices": [
+              "\"Good start. Use it after your glass, once the worst of it has passed.\"",
+              "\"Good start. Now use it when the evening turns tense, before any glass.\"",
+              "\"Good start. Hang a second one at your desk at work so it's always handy.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "The rope hung by the fridge for two weeks and never got used, so a second rope changes nothing. It helps when picked up as the evening turns tense, in place of the glass, not after it.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "After tense days at the clinic, a nurse unwinds on the couch with a beer. Months later, small things at work rattle him more than ever. Why didn't the beer help?",
+            "choices": [
+              "He drank alone on the couch, with no friend there to talk the day through.",
+              "One beer was far too little to undo days as hard as those.",
+              "The beer dulled each day's strain but never trained him to recover."
+            ],
+            "correctIndex": 2,
+            "explanation": "After months, small things rattle him more, so nothing was making him tougher. The beer dulled each day's strain but gave his body no practice at settling. More beer would dull more and train nothing.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "On Sunday afternoon you sit at the kitchen table, near the foot of the stairs, sorting your taxes. The numbers won't add up, your jaw is clenched, and two hours of forms remain. An open bottle of wine sits on the counter. What do you do?",
+            "choices": [
+              "Step away and climb the stairs fast for three minutes, then return.",
+              "Pour a small glass and keep going until the numbers finally add up.",
+              "Push through the forms, then go for a long run tonight."
+            ],
+            "correctIndex": 0,
+            "explanation": "Your jaw is clenched now, with two hours of forms still ahead. Three fast minutes on the stairs lets the stress rise and settle right then. A run tonight comes after the strain has piled up all afternoon.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "After a tense phone call with his sister, a man skips his evening jog and pours a whiskey. He tells himself three things. Which one is the trap?",
+            "choices": [
+              "\"A drink will settle me quicker than going out to run.\"",
+              "\"I'm too stirred up right now to think this through clearly.\"",
+              "\"I shouldn't call her back while I'm this angry.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "He really is stirred up, and waiting to call his sister back is wise. The trap was trusting the whiskey to settle him, when a drink only dulls the feeling and the run would have let it rise and fall.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A friend texts at six: \"My boss just moved my deadline up to Friday. I'm grabbing a bottle on the way home to decompress.\" She is wound up right now. What do you text back?",
+            "choices": [
+              "\"Have just one glass, then head out for a run once you've loosened up a bit.\"",
+              "\"Run your building's stairs for five minutes before you open anything.\"",
+              "\"Leave the bottle and plan a long Saturday workout instead.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "She is wound up right now, at six. Five hard minutes on the stairs lets that stress rise and settle tonight, before any drink. A Saturday workout leaves tonight's stress to the bottle.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "For a month, a bus driver has done three minutes of hard jumping jacks at the depot whenever a shift turns tense. Now a rude passenger barely rattles her. What explains the change?",
+            "choices": [
+              "Each brief strain, and the calm after it, taught her body to recover.",
+              "The workouts tire her out so much that she has no energy left for anger.",
+              "The depot gave her a quiet spot away from the passengers."
+            ],
+            "correctIndex": 0,
+            "explanation": "Three minutes is too short to drain anyone, and she kept it up all month. Each short strain ended in calm, which raised the amount of stress it takes to knock her off balance.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "You're staying with your partner's parents. Dinner turns tense over old family news, and your father-in-law keeps topping up your wine. The guest room floor creaks right above the table, and your phone charger is still in the car. What is your best move here?",
+            "choices": [
+              "Turn down the wine and reward yourself with a big second helping instead.",
+              "Excuse yourself and run in place up in the guest room.",
+              "Go fetch your charger from the car, then jog the block hard."
+            ],
+            "correctIndex": 2,
+            "explanation": "The guest room floor creaks above the tense table, so running there would thump over everyone's heads. The trip to the car gets you outside for hard minutes unseen. A second helping, like the wine, only soothes.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "After a week of late shifts, a cook had two beers each night to wind down. By Friday every small mistake set him off. What went wrong?",
+          "back": "The beers dulled each night's strain but gave his body no practice at settling. A few hard minutes of movement as the stress rose would have trained him to recover.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc2",
+          "front": "In your own words, what should you do when stress starts piling up, and why does it beat a drink?",
+          "back": "Move hard for a few minutes. It is a short strain that ends in calm, so your body learns to settle, while a drink only dulls the feeling.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc3",
+          "front": "It's 5 p.m., your inbox is overflowing, your neck is tight, and a bottle of wine waits at home. What do you do?",
+          "back": "Before you open the bottle, climb the stairs fast or do jumping jacks for a few minutes, and let the stress rise and settle.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Why does a hard burst of exercise leave you calmer, when it is a strain itself?",
+          "back": "It is a small, short stress that ends in recovery. Brain cells adapt by growing stronger and better at repair, so it takes more strain to knock you off balance.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "When stress starts climbing and your hand goes to the glass, the better move is to ...",
+          "back": "... set it down and move hard for a few minutes first, so your body rises and settles instead of staying wound up.",
+          "difficulty": "easy"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Answering a rising wave of stress with a short, hard burst of movement so your body practices settling.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking I need a drink to unwind, I do three minutes of jumping jacks or fast stairs before anything else."
+          },
+          {
+            "context": "personal",
+            "plan": "When I walk in the door after a draining day, I drop my bag and jog hard in place for two minutes."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, watch for the first moment your shoulders tighten or your jaw clenches. Right then, take three minutes of fast stairs or jumping jacks, and notice how you feel ten minutes later.",
+        "weeklyPractice": "On at least four days this week, meet one tense moment with a few minutes of hard movement. On evenings you would usually pour a drink, move first. By Sunday, notice whether the same hassles knock you off balance less."
+      }
+    },
+    {
+      "chapterId": "spark-ch04",
+      "number": 4,
+      "readingTimeMinutes": 3,
+      "title": "Teach Your Brain a Racing Heart Is Safe",
+      "hook": "Your heart hammers as you sit gripping your desk chair, waiting for the panic to pass. Stand up and make it hammer harder.",
+      "counterintuition": "Many people think a heart racing with anxiety is a signal to sit still and calm down. Actually, a hard walk or run that makes it race helps, because the brain learns that a pounding heart in a safe place is not danger.",
+      "keyTakeaway": "When anxiety makes your heart pound, do aerobic exercise on purpose so your brain learns that feeling is safe.",
+      "tryThisNow": "Tell one person today that you're heading out for a fast ten-minute walk, then go and get your heart pounding.",
+      "memorableLines": [
+        {
+          "text": "Let your heart pound where it's safe, and your brain stops sounding the alarm."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "To stop fearing your racing heart, race it on purpose. It sounds backward, yet John J. Ratey argues it works. The psychologist Keith Johnsgard treated people who panicked in public places. He had them sprint toward a shopping mall. If panic began, they walked back to him. They learned to feel a racing heart without falling into panic.\n\nPanic runs on a fear system in the brain that reads a pounding heart as danger. Some people come to fear that feeling itself, which is called anxiety sensitivity. Sitting still feels safer, since it keeps the heart quiet. But then the brain never finds out the pounding is harmless. Aerobic exercise, steady movement like running that keeps your heart pumping, brings the same pounding and heavy breathing, but somewhere safe. Do it again and again, and the brain learns those signals do not mean disaster.\n\nRatey wants this exercise to be a regular part of treating anxiety, and you can begin with one fast walk. When worry sets your chest thumping, walk fast or jog for ten minutes and let your heart pound. If panic starts, slow to a walk, then speed up again. Notice that nothing bad happens. Stop sitting still while a racing heart scares you, and go walk fast or run until it pounds without harm.",
+        "deepRead": "To stop fearing your racing heart, race it on purpose. It sounds backward, since a pounding heart is what sets panic off, yet John J. Ratey argues it works. He points to the psychologist Keith Johnsgard, who treated people with agoraphobia, a fear of public places where panic might strike and escape feels hard. Johnsgard had them sprint toward a shopping mall, just the kind of place they dreaded. If panic began, they walked back to him. They learned to feel a racing heart without falling into panic.\n\nTheir panic ran on a fear system in the brain, an alarm built to spot danger. That alarm reads a pounding heart and fast breathing as signs that danger is near. Some people come to fear those body feelings themselves, which is called anxiety sensitivity. For them, a quick heartbeat sets the alarm ringing, the ringing makes the heart race faster, and a small flutter can grow into full panic. The sprints brought on that same racing heart and heavy breathing, with nothing bad at the end.\n\nSo why does nearly everyone believe the cure is to sit still? When your chest thumps, your body seems to beg you to stop, and a quiet heart feels safe. But a quiet heart teaches the brain nothing new, so the next pounding feels just as scary. Aerobic exercise, steady movement like running or fast cycling that keeps your heart pumping, brings the alarm's signals in a setting where nothing goes wrong. Do it again and again, and the brain learns those signals do not mean disaster. Exercise also burns off tension in your muscles and calms the brain chemicals that keep the alarm switched on.\n\nRatey wants this exercise to be a regular part of treating anxiety, and you can begin with one fast walk. When worry sets your chest thumping, walk fast or jog for ten minutes and let your heart pound. If panic starts, slow to a walk, then speed up again, just as Johnsgard's patients eased off when panic rose. Notice that nothing bad happens, and go again on other days. Stop sitting still while a racing heart scares you, and go walk fast or run until it pounds without harm.",
+        "fullRead": "To stop fearing your racing heart, race it on purpose. It sounds backward. For many anxious people, a pounding heart is the very thing that sets off panic, so making it pound more seems like asking for trouble. Yet John J. Ratey argues that hard movement calms an anxious brain, and that the racing heart is part of how it helps.\n\nHis evidence includes the psychologist Keith Johnsgard, who treated people with agoraphobia. That is a fear of public places, where panic might strike and getting away feels hard. A busy shopping mall is just the kind of place such a person dreads. Johnsgard had his patients sprint toward a mall. If panic began, they walked back to him. The running made their hearts race and their lungs heave, the same signals that usually came before an attack. They learned to feel a racing heart without falling into panic.\n\nWhy would that work? Anxiety runs on a fear system deep in the brain. It is an alarm, built to spot danger and get the body ready to fight or run. When it goes off, the heart speeds up and breathing gets fast. The trouble is that the alarm also listens to the body. It reads a pounding heart and fast breathing as signs that danger is near, even when nothing is wrong.\n\nSome people come to fear those body feelings themselves. This is called anxiety sensitivity. A person with it notices a quick heartbeat after carrying bags up a hill, or after a strong coffee, and the alarm starts to ring. The fear speeds the heart further, and the faster heart brings more fear. A small flutter can grow into full panic. Each time it happens, the person dreads the feeling a little more.\n\nSo it is no surprise that most of us believe the cure is to sit still. When your chest thumps, your body seems to beg you to stop, and keeping the heart quiet feels safe. But a quiet heart teaches the brain nothing new. The alarm still believes the pounding means danger, so the next racing heart feels just as frightening. Sitting it out, time after time, leaves the fear right where it was.\n\nAerobic exercise breaks that loop. It is steady movement, like running, fast cycling or swimming laps, that keeps your heart and lungs working hard. It brings on the very signals the alarm fears, the racing heart and heavy breathing, but in a setting where nothing bad happens. Do it again and again, and the brain takes in a new message. Those signals do not mean disaster. Exercise helps in other ways too. It burns off tension stored in your muscles, and it calms the chemical messengers in the brain that keep the alarm switched on.\n\nRatey wants this kind of exercise to be a regular part of treating anxiety, and you can begin with one fast walk. Start the next time worry has your chest thumping, perhaps on a Sunday night with a hard week ahead. Walk fast or jog for ten minutes, and let your heart pound and your breath come hard. If panic starts to rise, do what Johnsgard's patients did and ease off, slowing to a walk until it settles. Then speed up again. Notice that nothing bad happens, and go again on other days, so the brain hears the same message until it believes it. Stop sitting still while a racing heart scares you, and go walk fast or run until it pounds without harm."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Nerves before a hard phone call",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Bongani, a mechanic, must phone a regular customer at two o'clock and admit he missed a worn part on her brakes last month. By noon his heart is thumping and his breath feels short. He sits on an upturned crate behind the garage, an oily rag in his fist, waiting for it to pass. Twenty minutes of lunch break remain.",
+          "whatToDo": "Spend the lunch break jogging hard around the block, letting the thumping build, then notice that nothing bad comes of it.",
+          "whyItMatters": "Pounding he brings on himself, somewhere safe, shows his brain that a racing heart is no sign of danger."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "The seminar talk she sat out",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Zeynep, a second-year student, was due to give a ten-minute talk in her sociology seminar. Her heart pounded, so she sat in an empty classroom with her eyes shut, waiting for it to slow. It only pounded harder. She missed her turn, and her tutor marked the talk as not given. Her new slot is Thursday, and the pounding has already started.",
+          "whatToDo": "Stop waiting it out in empty rooms. Jog the campus loop whenever the pounding starts this week, and again on Thursday before the talk.",
+          "whyItMatters": "Sitting still never let her brain find out the pounding is harmless. Repeated jogs give it that pounding where nothing goes wrong."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "A mother standing in the hallway",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Hamid has started jogging when worry tightens his chest. Tonight, as he zips his jacket in the hallway, his mother steps in his way. \"Your heart is already racing,\" she says. \"Running will only make it worse. Sit down and have some tea.\" She looks frightened, and Hamid feels his pulse jump higher.",
+          "whatToDo": "Ask her to walk the block with you. Jog ahead in short bursts, slow to a walk beside her whenever panic stirs, then go again.",
+          "whyItMatters": "Easing off when panic stirs keeps each burst safe, so his brain still feels the pounding pass without harm, with her beside him."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Tadeo's heart races on crowded trains. For a month he has stepped off at the next stop and sat on a bench until it slows. The racing on trains is as bad as ever. Why hasn't it eased?",
+            "choices": [
+              "He sat for too short a time, so the pounding didn't fully settle down.",
+              "He kept riding trains before the pounding had a chance to settle.",
+              "Waiting out the pounding gave his brain no chance to find it harmless."
+            ],
+            "correctIndex": 2,
+            "explanation": "Tadeo sat until his heart slowed every time, so his brain never felt the pounding pass without harm. Sitting even longer would repeat the same quiet wait, and the fear stays just as strong.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "On Sunday evening Marta's heart starts thumping as she thinks about Monday's big client meeting. She has an hour free, and her bike is in the hall. What should she do?",
+            "choices": [
+              "Leave the bike, sit down, and tell herself why the thumping is harmless.",
+              "Wait for the thumping to fade, then take the bike out.",
+              "Take the bike out hard now, while the thumping is still there."
+            ],
+            "correctIndex": 2,
+            "explanation": "The thumping is happening now and she has an hour, so a hard ride now lets her brain feel it where nothing bad happens. Waiting for it to fade means the ride never meets the fear.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Before his driving test, Anders felt his chest pounding, so he skipped his planned run and sat in the car instead. He failed, hands shaking. Which of his three reasons was the trap?",
+            "choices": [
+              "This pounding comes from nerves about the test, not from illness.",
+              "My heart's racing already, so a jog would only make it worse.",
+              "Right now my brain is reading this pounding as a sign of danger."
+            ],
+            "correctIndex": 1,
+            "explanation": "Anders was right that nerves caused the pounding and that his brain read it as danger. The trap was believing a run would make it worse, when a run lets the brain feel that pounding safely.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Your friend Hiroko texts at lunch: \"Heart's racing before my two o'clock interview. Going to sit in my car with the radio off till it stops.\" She has forty minutes. What do you text back?",
+            "choices": [
+              "\"Take a brisk walk around the whole block before you head inside.\"",
+              "\"Get out and stretch your legs beside the car a bit.\"",
+              "\"Go sprint flat out, and keep on going even if the panic grows.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Hiroko has forty minutes, enough for a brisk walk that lets her heart pound where nothing bad happens. Gentle stretching keeps it quiet, and sprinting on through rising panic skips easing off to a walk.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Ricardo used to panic whenever his heart raced. For two months he has run hard three mornings a week. Now, when his heart pounds in a busy waiting room, he stays calm. Why did the running help?",
+            "choices": [
+              "The runs gave him something besides his heart to think about.",
+              "The runs made his heart so strong that it now rarely beats fast.",
+              "The runs taught his brain that a thumping heart brings no danger."
+            ],
+            "correctIndex": 2,
+            "explanation": "His heart still pounds in the waiting room, yet he stays calm. Months of hard runs let his brain feel that pounding with nothing bad happening. A stronger heart would not explain calm while it pounds.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Dalia has started jogging whenever worry hits. Tonight, halfway around the park, her heart pounds so hard that panic starts to rise. What is her best move?",
+            "choices": [
+              "Push on at full speed and run through the panic.",
+              "Drop to walking pace till the panic fades, then pick up speed.",
+              "Head home now and try again on an evening when she feels calmer."
+            ],
+            "correctIndex": 1,
+            "explanation": "Panic is rising mid-run, so dropping to walking pace keeps the run safe, and picking up speed again brings the pounding back without harm. Heading home ends tonight's run with the fear still in charge.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Your friend Folake says, \"Last Tuesday my chest was pounding, so I cycled hard for twenty minutes and felt fine. That's my anxiety sorted.\" What do you tell her?",
+            "choices": [
+              "\"Ride hard again on other days when worry hits, not just once.\"",
+              "\"Great, next time try a slow, easy ride so it feels less hard.\"",
+              "\"Great, one ride like that should keep worry away for weeks.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Folake rode once and felt fine, but the brain learns the pounding is harmless by feeling it again and again. One ride won't hold for weeks, and an easy ride skips the pounding.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "In your own words, what should you do when worry sets your heart pounding, and why?",
+          "back": "Get moving hard, with a fast walk or a jog, so your brain feels that pounding in a safe place and learns it means no danger.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "It's Saturday morning. Your heart starts pounding as you think about a hard talk with your landlord this afternoon, and you have an hour free.",
+          "back": "Go for a fast walk or jog now, while the pounding is there. Let it build, and notice that nothing bad happens.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Why does a hard run help someone who has come to fear their own racing heart?",
+          "back": "The run brings the same pounding and heavy breathing, but somewhere safe. Done again and again, it teaches the brain those signals don't mean disaster.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "If panic starts to rise halfway through your fast walk, you ...",
+          "back": "... slow down to an easy walk until it settles, then speed up again, so you still feel the pounding without harm.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Someone felt their heart race before every job interview, so they sat perfectly still in the lobby each time. Months later, the racing still terrified them. What went wrong?",
+          "back": "Sitting still kept the pounding quiet, so their brain never found out it was harmless. Fast walks when the pounding came would have taught it that.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Turning a pounding heart into a workout, so your brain stops treating that feeling as danger.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself sitting still, waiting for my racing heart to slow, I get up and walk fast or jog for ten minutes, letting it pound."
+          },
+          {
+            "context": "personal",
+            "plan": "When I sit down on Sunday evening and think about the week ahead, I go for a fast ten-minute walk or jog and let my heart pound."
+          }
+        ],
+        "twentyFourHourChallenge": "The first time in the next day that worry makes your chest thump, walk fast or jog for ten minutes, and notice that nothing bad happens.",
+        "weeklyPractice": "On three days this week when worry shows up, walk fast or jog until your heart pounds. If panic rises, slow to a walk, then speed up again."
+      }
+    },
+    {
+      "chapterId": "spark-ch05",
+      "number": 5,
+      "readingTimeMinutes": 2,
+      "title": "Treat Brisk Exercise Like Medicine for a Low Mood",
+      "hook": "When a gray month drags on, waiting for something stronger keeps you stuck. A fast walk most mornings can start lifting it.",
+      "counterintuition": "It feels natural to save exercise for good days and leave a real low to pills alone. But regular brisk exercise works on depression like medicine, because it raises the same brain chemicals that antidepressant pills aim at.",
+      "keyTakeaway": "When your mood sinks for weeks, schedule brisk aerobic exercise several days a week and treat it like medicine.",
+      "tryThisNow": "Write the days and times of three brisk walks this week into your phone calendar, each one titled Mood dose.",
+      "memorableLines": [
+        {
+          "text": "A brisk walk on the calendar is a dose, not a treat."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "For six weeks Tendai has felt flat and heavy. He used to walk home along the canal, but now he takes the tram and tells himself a walk can't touch this. He plans to sit tight until his doctor's appointment next month. That could cost him weeks of feeling better.\n\nWaiting feels safe, but John Ratey argues it gets things backward. Exercise raises the chemicals that carry signals between brain cells, the same ones antidepressant pills aim at, like serotonin, which steadies mood. At Duke University, researcher James Blumenthal tested this on depressed adults aged 50 and over. One group exercised, one took the antidepressant pill Zoloft, and one did both. After sixteen weeks, exercise had worked as well as the pill. Months later, those who kept exercising were less likely to sink back down.\n\nSo treat brisk exercise like a dose. Book it on several days a week, at times you can keep, and take it on bad days too. Give it weeks, and keep going once you feel better. Tendai puts three fast evening walks in his phone calendar, titled Mood dose, and still keeps his doctor's appointment. Tonight he gets off two stops early and walks home. A low mood that lasts for weeks lifts sooner when brisk exercise is booked several days a week and kept like medicine.",
+        "deepRead": "For six weeks Tendai has felt flat and heavy. He used to walk home along the canal, but now he takes the tram and tells himself a walk can't touch this. Exercise, he thinks, is a treat for good days. He plans to sit tight until his doctor's appointment next month. That could cost him weeks of feeling better.\n\nWaiting feels safe, but John Ratey argues it gets things backward. Your brain passes signals between cells using chemicals called neurotransmitters. Antidepressant pills work by raising some of them, and exercise raises the same ones. Ratey names serotonin, which steadies mood, norepinephrine, which keeps you alert, and dopamine, which gives you the drive to go after things you want. Exercise also raises BDNF, a protein that helps brain cells grow and link up. So a workout does more than lift your spirits for an hour. Done week after week, it rebuilds the brain's wiring.\n\nAt Duke University, researcher James Blumenthal tested this in the SMILE study, with depressed adults aged 50 and over. One group exercised, one took the antidepressant pill Zoloft, and one did both. After sixteen weeks, exercise had worked as well as the pill. Months later, the people who had kept exercising were less likely to have sunk back into depression. Ratey's advice follows. Use regular aerobic exercise, the kind that keeps your heart and breathing up, to treat depression and keep it from coming back.\n\nSo treat brisk exercise like a dose. Book it on several days a week, at times you can keep, and take it on bad days too. Give it weeks, and keep going once you feel better. Tendai puts three fast evening walks in his phone calendar, titled Mood dose, and still keeps his doctor's appointment. Tonight he gets off the tram two stops early and walks home along the canal, breathing hard. A low mood that lasts for weeks lifts sooner when brisk exercise is booked several days a week and kept like medicine.",
+        "fullRead": "For six weeks Tendai has felt flat and heavy. Food tastes of nothing, and his weekends slide past in a blur. He used to walk home along the canal, but now he takes the tram and tells himself a walk can't touch this. He plans to sit tight until his doctor's appointment next month. That could cost him weeks of feeling better.\n\nHis thinking sounds sensible. Exercise seems like something for people who already feel fine, a treat for good days. A deep low feels too big for anything as plain as a walk, so it seems to call for something stronger. And when you are low, getting moving feels hardest of all. So Tendai does what many people do. He stops moving and waits to feel ready, and the ready day keeps not arriving.\n\nJohn Ratey argues that this gets things backward. Your brain passes signals from cell to cell using chemicals called neurotransmitters. Antidepressant pills work by raising some of them, and exercise raises the same ones. Ratey names three. Serotonin steadies your mood. Norepinephrine keeps you alert and awake to the world around you. Dopamine gives you the drive to go after things you want. Exercise lifts all three, much as the pills aim to.\n\nHe goes further than chemistry. Exercise also raises BDNF, a protein that helps brain cells grow and form new links. Depression shrinks the hippocampus, a part deep in the brain tied to memory and mood. Exercise spurs new cells to grow there, a process called neurogenesis. That is why Ratey says exercise does more than lift your spirits for an hour. Done week after week, it rebuilds the brain's wiring.\n\nOne key piece of his evidence comes from Duke University. There, researcher James Blumenthal ran the SMILE study with depressed adults aged 50 and over. One group exercised, one took the antidepressant pill Zoloft, and one did both. After sixteen weeks, exercise had worked as well as the pill. Months later, the people who had kept exercising were less likely to have sunk back into depression. The workouts had not only lifted the low. They helped keep it away.\n\nRatey's advice follows, and it is plain. Use regular aerobic exercise to treat depression. Aerobic means exercise that keeps your heart and breathing up for a stretch, like brisk walking, jogging or cycling. Then keep it going after you feel better, so the low is less likely to come back. In his view, exercise belongs with the medicine, not with the hobbies.\n\nSo treat brisk exercise like a dose. Pick several days a week and book each session at a set time, the way a doctor tells you when to take a pill. Choose times you can keep, not the ones that sound best. Take the dose on bad days too, since those are the days it is for. Give it weeks, not days, because the change builds up over time. And once you feel better, keep going.\n\nTendai puts three fast evening walks in his phone calendar, titled Mood dose, and still keeps his doctor's appointment. Tonight he gets off the tram two stops early. He walks home along the canal, fast enough to breathe hard, even though he doesn't feel like it. A low mood that lasts for weeks lifts sooner when brisk exercise is booked several days a week and kept like medicine."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "When painting stops cheering you up",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Soraya paints tiny model soldiers at her desk most evenings. For a month even that has felt dull, and she wakes up tired and flat. On Sunday night she opens a fresh pot of paint and thinks, \"Exercise is for people who already feel good.\" Her calendar for the week is still empty, and she has to decide what goes in it.",
+          "whatToDo": "Book brisk walks on three evenings this week, right before the painting hour, and keep each one like a dose of medicine.",
+          "whyItMatters": "Brisk walking raises serotonin, which steadies mood, so booked walks can reach a low that her painting alone hasn't lifted."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Days off spent waiting to feel ready",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Gideon works days at a care home, lifting and turning residents. For five weeks he has felt low, so he chose to rest on his days off and exercise once he felt up to it. He hasn't felt up to it once. Yesterday he snapped at a resident's daughter over a lost cardigan, and he drove home ashamed.",
+          "whatToDo": "Stop waiting to feel ready. Put a brisk walk at a set time on each day off, starting with the next one, and take it even on a bad day.",
+          "whyItMatters": "Nobody waits to feel well before taking a pill. Taken like a dose, the walks raise the mood chemicals that resting never touched."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Runs booked for too late at night",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Zuri, who is sixteen, has felt low since the start of term. Last week she booked three runs in her phone for 9 p.m., after homework. By nine she was worn out, so she ran once and skipped the rest. At lunch she tells her friend, \"I tried running. It just doesn't work for me.\"",
+          "whatToDo": "Keep the three days, but move each run earlier, to straight after the last bell, before homework wears you out.",
+          "whyItMatters": "Exercise only works like a pill when it gets taken. A time she can really keep lets the runs add up over the weeks."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "For a month, Ivan has woken up flat, and his weekends feel empty. He has a free hour before work most mornings. What should he do this week?",
+            "choices": [
+              "Walk fast in that hour on three mornings, even on the low ones.",
+              "Take one long hike on Saturday so he can clear his head at once.",
+              "Wait for his mood to lift, then start walking in that hour."
+            ],
+            "correctIndex": 0,
+            "explanation": "A month of flat mornings is a long low, and his free hour gives him a set time. Fast walks on several days, kept on bad days like a pill, fit that. Waiting for his mood to lift leaves him stuck.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Bianca has felt low for six weeks. She booked a doctor's visit and cancelled her gym classes until the doctor sees her. Which of her three reasons was the trap?",
+            "choices": [
+              "A low that has lasted six weeks is worth a doctor's look.",
+              "The six o'clock classes clash with the new hours at my job this month.",
+              "A low this deep needs real medicine, and a class can't touch it."
+            ],
+            "correctIndex": 2,
+            "explanation": "A six-week low is worth a doctor's look, and a clash with work hours is real. The trap is thinking a class can't touch a real low, when brisk exercise has worked as well as a pill.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Your friend Rahul has felt gray for weeks and sees his doctor on Friday. He says, \"I'll stop my squash games until the doctor gives me something that really works.\" What is your best reply?",
+            "choices": [
+              "\"Swap squash for a slow stretch class until you feel stronger.\"",
+              "\"Rest for now, and pick squash back up once the doctor's pills kick in.\"",
+              "\"Keep your squash games booked, and tell your doctor about them too.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Rahul is about to drop exercise that can work as well as a pill. Keeping the games and telling his doctor covers both. Waiting for pills to kick in throws away weeks he could use.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Aisha has felt low for two months. She starts cycling briskly to work four days a week. After some weeks her mood is steadier, even on days she drives. Why did this work?",
+            "choices": [
+              "The rides gave her an hour each day away from her worries.",
+              "The rides raised the mood chemicals in her brain, as a pill would.",
+              "Her mood lifted on its own first, and that gave her energy to ride."
+            ],
+            "correctIndex": 1,
+            "explanation": "Her mood held steady even on days she drove, so it was more than a break from worry. Brisk riding raises the brain chemicals that steady mood, the same ones antidepressant pills aim at.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Hyun booked fast walks for three evenings a week while his mood was low. His shifts now end at 9 p.m., and he gets home too worn out to go. What is his best move now?",
+            "choices": [
+              "Keep the evening walks and set a strict rule that he can't skip them.",
+              "Move the three walks to mornings before work, when he still has energy.",
+              "Cut back to a single walk on his day off each week."
+            ],
+            "correctIndex": 1,
+            "explanation": "He gets home too worn out at night, so evening walks won't happen, rule or no rule. Mornings before work give him times he can keep, and one walk a week is too little.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Your friend Adriana says, \"I've jogged briskly round the park three mornings a week for two months, and my mood is back. I can stop now.\" How do you answer her?",
+            "choices": [
+              "\"Keep the jogs going, since that's what keeps the low from coming back.\"",
+              "\"Cut back to one jog a week, now that your mood is steady again.\"",
+              "\"Go harder now, and add a long run on weekends too.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Her mood is back, but people who kept exercising were less likely to sink again. Keeping all three jogs guards against that. Cutting to one a week drops most of what helped.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A neighbor felt low for weeks and planned fast walks, but only on days he felt good. After a month he had walked twice and felt no better. What made the plan fail?",
+            "choices": [
+              "Each walk gave an hour's relief before the gloom came back.",
+              "Low weeks bring few bright days, so the walks hardly ever happened.",
+              "Walks can't lift a low that real unless a pill works alongside them."
+            ],
+            "correctIndex": 1,
+            "explanation": "He waited for good days, and in a month of low weeks he walked only twice. Walks help like a pill when they are taken on set days, bad days included.",
+            "bloomsLevel": "analyze"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Your mood has been low for three weeks, and your only free time is the evening.",
+          "back": "Book brisk walks or rides on several evenings a week at set times, and take them on bad days too, the way you would take a pill.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Why can brisk exercise several days a week help a long low mood, not just a good one?",
+          "back": "It raises the brain chemicals that steady mood, the same ones antidepressant pills aim at, and over weeks it has worked as well as a pill.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Once a low mood lifts after weeks of brisk exercise, the next step is ...",
+          "back": "... to keep going, since people who kept exercising were less likely to sink back down.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "A man felt flat for a month, dropped his usual fast walks, and waited for a prescription before doing anything. What went wrong?",
+          "back": "He treated exercise as a treat for good days. Keeping his walks booked while he waited could have started the help weeks sooner.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "In your own words, how should you use exercise when your mood sinks for weeks?",
+          "back": "Book brisk exercise several days a week and keep it like medicine, because it raises mood chemicals and can work as well as a pill.",
+          "difficulty": "easy"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Using brisk movement on a fixed timetable to lift a mood that has stayed low.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I sit down to look over the week ahead, I book brisk walks on three days at set times, each titled Mood dose."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking a walk can't help a low this real, I take that day's booked walk anyway, the way I would take a pill."
+          }
+        ],
+        "twentyFourHourChallenge": "Before the day ends, take one brisk walk of about twenty minutes, fast enough to breathe harder, and tick it off in your calendar.",
+        "weeklyPractice": "Each week, keep your booked brisk walks on several days, low mood or not. On Sunday, count how many you kept, and keep going after your mood lifts."
+      }
+    },
+    {
+      "chapterId": "spark-ch06",
+      "number": 6,
+      "readingTimeMinutes": 2,
+      "title": "Treat a Hard Workout Like a Focus Pill",
+      "hook": "You've read the same line four times, and your phone is back in your hand. Sitting tighter won't fix it; moving hard might.",
+      "counterintuition": "You have probably been told exercise is for your body and only medicine can steady a wandering mind. The trouble is that hard exercise raises the same focus chemicals those medicines do, so a workout can act like a dose of focus.",
+      "keyTakeaway": "When your focus keeps slipping, use a hard workout the way some people use a focus pill.",
+      "tryThisNow": "Walk or jog hard for ten minutes the first time your attention drifts today, then go straight back to the same work.",
+      "memorableLines": [
+        {
+          "text": "A hard run raises the same brain chemicals a focus pill raises."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "What if a hard run could do part of a focus pill's job? Marisol owns a small flower shop, and every Monday afternoon her mind slides off the order for the week's weddings. The form lies half done by the register while she checks her phone again. One missed line could leave a bride with no roses.\n\nJohn J. Ratey says yes, and the reason sits in the brain. A wandering mind is often short on dopamine and norepinephrine, two brain chemicals that keep you alert, keen and locked on a task. The pills doctors give for attention problems raise those same two chemicals. Hard exercise raises them as well. So each workout is a dose of focus.\n\nHe advises regular exercise for focus, with any medicine you take, plus skill sports like martial arts, but you can start with one hard workout. So Marisol leaves the form and runs hard around the block for fifteen minutes. Then she fills in the form line by line. Staying put had felt careful, since exercise seemed to be for the body alone. But it kept her brain short of the chemicals the run supplied. When your focus keeps slipping, take a hard workout as your dose, and your brain gets more of the chemicals that hold it on task.",
+        "deepRead": "What if a hard run could do part of a focus pill's job? Marisol owns a small flower shop, and every Monday afternoon her mind slides off the order for the week's weddings. The form lies half done by the register while she checks her phone, tidies a bucket of tulips and checks her phone again. One missed line could leave a bride with no roses, and an unhappy bride tells her friends.\n\nJohn J. Ratey says yes, and the reason sits in the brain. Your attention runs on chemical messages passed between brain cells, and two messengers matter most here. Dopamine gives you the pull to keep going and the small reward of getting something done. Norepinephrine keeps you awake, alert and ready to notice. When their signals run weak, the mind drifts, and that weakness is common in people with attention problems. The pills doctors give for these problems work by raising those same two chemicals. Hard exercise raises them too. So each workout is a dose of focus, one you take with your own legs.\n\nHe advises regular exercise for focus, with any medicine you take, plus skill sports like martial arts, but you can start with one hard workout. So Marisol leaves the form by the register and runs hard around the block for fifteen minutes, until she is breathing fast. Then she comes back and fills in the form line by line. The phone stays in her apron pocket.\n\nStaying put had felt like the careful choice. Most people file exercise under the body, as something for the heart and the waistline. A scattered mind, they assume, needs a pill or more willpower. So when work falls behind, the workout is the first thing they cut. Yet sitting still kept Marisol's brain short of the very chemicals her run supplied. More time at the register would only have meant more drifting. When your focus keeps slipping, take a hard workout as your dose, and your brain gets more of the chemicals that hold it on task.",
+        "fullRead": "What if a hard run could do part of a focus pill's job? Marisol owns a small flower shop, and every Monday afternoon her mind slides off the order for the week's weddings. The form lies half done by the register while she checks her phone, tidies a bucket of tulips and checks her phone again. One missed line could leave a bride with no roses. A bride with no roses does not come back, and she tells her friends.\n\nMarisol has tried the usual cures. She tells herself to sit until the form is done. She scolds herself for being lazy. Some Mondays she skips her evening run, hoping the saved hour will make up for the lost one. None of it holds. The harder she grips the chair, the more her eyes wander to the street outside.\n\nJohn J. Ratey says yes, a run can do part of that job, and the reason sits in the brain. Your attention runs on chemical messages passed between brain cells. Two of these messengers matter most for focus. Dopamine gives you the pull to keep going and the small reward of getting something done. Norepinephrine keeps you awake, alert and ready to notice what matters. When their signals run weak, the mind slips off whatever is in front of it.\n\nThat is what Ratey sees in people with attention problems. Their trouble is often weak signals of dopamine and norepinephrine, not a weak will. The pills doctors give for attention problems work by raising those same two chemicals. Hard exercise raises them too. So a workout is not only training for the heart and legs. Each one gives the brain a dose of focus, and you take it with your own body. Ratey goes a step further with complex exercise, meaning activities that take skill and coordination, such as martial arts. He says these also train the brain's systems for attention and self-control, not just the heart.\n\nHe advises regular exercise for focus, with any medicine you take, plus complex exercise like martial arts, but you can start with one hard workout. So on this Monday, Marisol does not cut her run. She moves it. She leaves the form by the register, locks the shop door for fifteen minutes and runs hard around the block. By the second corner she is breathing fast. Then she comes back, sits down and fills in the form line by line. The phone stays in her apron pocket until the last order is written.\n\nHer old cures failed for a reason. Most people file exercise under the body, as something for the heart and the waistline. A scattered mind, they assume, needs a pill or more willpower. So when work falls behind, the workout is the first thing to go, just as Marisol's evening runs went. Yet sitting still kept her brain short of the very chemicals her run supplied. Gripping the chair harder could not raise them, and neither could scolding herself.\n\nSo can a run do part of a focus pill's job? Ratey's answer is yes, because both reach the same two chemicals that keep you alert and locked on. When your focus keeps slipping, take a hard workout as your dose, and your brain gets more of the chemicals that hold it on task."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Clause nine for the fourth time",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Takeshi translates contracts from his spare room. It is three in the afternoon, and a forty-page lease is due to his client by morning. He has just read clause nine for the fourth time. His eyes keep sliding to the window. Miss the deadline, and the client goes elsewhere. The cursor blinks halfway through clause nine, and his hand rests on the mouse.",
+          "whatToDo": "Save the file, go out and jog hard for fifteen minutes until you're breathing fast, then sit straight back down at clause nine.",
+          "whyItMatters": "His wandering mind is short on the chemicals that hold attention. A hard jog raises them, much as a focus pill would."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "A nephew pulled from football",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Elif looks after her nephew Luca after school, and his mind keeps wandering off his maths sheets. Two weeks ago she pulled him out of afternoon football to give him an extra hour at her desk. Now every evening ends in tears, and the sheets are still half blank. Tonight he pushed his pencil away and said, \"I'm just stupid.\"",
+          "whatToDo": "Tell Luca that cutting football was your mistake, not his failing. Put him back on the team, and on other days send him out to run hard first.",
+          "whyItMatters": "Football was giving his brain a regular dose of the chemicals that hold attention. Cutting it left him shorter on focus, not richer in time."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Wiring theory with five-minute breaks",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Amaka is an apprentice electrician. On course days she sits through three hours of wiring theory, and by the second hour the tutor's voice has turned to noise. The breaks are five minutes long, just enough to queue for the kettle. Her end-of-year test is built on these sessions, and she has already failed one practice paper.",
+          "whatToDo": "Make the workout a regular part of course days. Cycle hard to the training centre each morning, so your brain has its dose before the first hour starts.",
+          "whyItMatters": "With no gap in her day for a workout, a regular hard ride each morning gives her brain the chemicals that hold attention."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Kwabena, a bookkeeper, keeps losing his place in a payroll file one afternoon. He skips his usual lunchtime jog to stay at his desk, and by five the file is still half done. He gave himself three reasons for skipping it. Which of his three reasons was the trap?",
+            "choices": [
+              "\"The payroll file has to reach my boss by five o'clock today.\"",
+              "\"Running is good for my body, not for a scattered head.\"",
+              "\"My place in this file has slipped three times now.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "The deadline and the lost place were both true. The trap was thinking running does nothing for a scattered head. A hard run raises the chemicals that hold attention, so skipping it left him shorter on focus.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Your friend keeps losing track every time she opens her course book in the evening. She says, \"I'll drop Thursday's run club and sit an extra hour with the book.\" What is your best reply?",
+            "choices": [
+              "\"Keep the run. It gives your wandering mind what the desk can't.\"",
+              "\"Swap the run for an easy evening walk, so you still move a little.\"",
+              "\"Run after the reading, as your reward for sticking with it.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "She loses track while she reads, so an extra hour gives her more time to drift. A hard run raises the chemicals that hold attention. A run saved until after the reading comes too late to help it.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Anand does data entry on the night shift at a parcel warehouse. Around two in the morning his attention keeps sliding off the screen. On his break he runs hard around the car park for ten minutes. Back at his desk, the rows of numbers hold him until dawn. Why did the run help?",
+            "choices": [
+              "The run raised the brain chemicals that keep him alert and on task.",
+              "The run gave his tired eyes a rest from the bright screen.",
+              "The run burned off his restless energy, so his body could sit still again."
+            ],
+            "correctIndex": 0,
+            "explanation": "His trouble was attention, and the run was hard. Hard exercise raises dopamine and norepinephrine, the chemicals that keep you alert and locked on. Burning off energy is about the body and misses where the help came from.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "You have a long afternoon of editing a report at home, and your mind is already drifting. Your usual run is out, because it is pouring with rain and you have no gym. How do you get around it?",
+            "choices": [
+              "Skip it for today and plan one extra long run for the weekend instead.",
+              "Do some slow stretches at your desk until the rain passes.",
+              "Dance flat out to loud music in your living room for ten minutes."
+            ],
+            "correctIndex": 2,
+            "explanation": "Your mind is drifting now, with the editing still ahead. Dancing flat out is hard effort indoors, so it raises the chemicals that hold attention despite the rain. Slow stretches are too gentle for that.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A friend says, \"My mind kept drifting off my spreadsheets, so I took a gentle stroll at lunch, chatting on the phone. That's my workout done.\" What do you tell him?",
+            "choices": [
+              "\"Good start, but pick up the pace until you're breathing fast.\"",
+              "\"Good start, but finish the spreadsheets first and stroll after.\"",
+              "\"Good start, but stroll on weekends too, so it sticks as a habit.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "His stroll came at the right time, but it was gentle enough to chat through. The chemicals that hold attention rise with hard effort, so pace is the missing part. Strolling on weekends keeps it just as gentle.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Meera, a paralegal, finds her focus fading every afternoon. To win back time, she gives up her lunchtime kickboxing class, three days a week, and eats at her desk instead. Two weeks later she is getting less done, not more. Why did that fix fail?",
+            "choices": [
+              "Two weeks off the class was too short to settle in.",
+              "Without the class, her brain lost its regular lift in attention chemicals.",
+              "She missed her friends at the class, and her low mood slowed her."
+            ],
+            "correctIndex": 1,
+            "explanation": "The class was hard exercise three days a week, giving her brain regular doses of the chemicals that hold attention. Dropping it left her afternoons shorter on focus, so the extra desk time bought her more drifting.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "You have set Saturday morning aside to fill in your car insurance forms, which are due on Monday. After every page, your mind slides to your phone. Your bike is in the hall. What gets you through the forms this morning?",
+            "choices": [
+              "Leave the forms until this afternoon, when your mind may have settled down.",
+              "Sign up for a weekly boxing class that starts next month.",
+              "Cycle fast enough to pant for twenty minutes, then do the forms."
+            ],
+            "correctIndex": 2,
+            "explanation": "Your mind is drifting this morning, and the forms are in front of you now. A fast ride raises the chemicals that keep you on task. A class next month does nothing for this morning's pile.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Why can a hard workout help when your mind keeps drifting off your work?",
+          "back": "A drifting mind is often short on dopamine and norepinephrine, the chemicals that keep you alert and on task. Hard exercise raises them, as focus pills do.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "When a scattered afternoon tempts you to skip your run and sit longer, the better choice is to ...",
+          "back": "... keep the run and make it hard, since sitting still leaves your brain short of the chemicals the run would raise.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "A hairdresser kept losing track of her bookings, so she dropped her early-morning bike rides to start work sooner. Her mistakes grew. What went wrong?",
+          "back": "She treated the rides as something for her body alone. They were feeding her brain the chemicals that hold attention, so dropping them cost her focus.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "In your own words, what should you reach for when your focus keeps slipping, and why?",
+          "back": "A hard workout, taken like a dose. It raises the same brain chemicals that focus pills raise, the ones that keep you alert and on task.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc5",
+          "front": "You sit down to plan a family trip and, ten minutes later, you are on your third video. You have half an hour before dinner.",
+          "back": "Close the laptop, walk or jog hard for fifteen minutes until you're breathing fast, then come back to the plan.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Using hard exercise to steady a wandering mind, not just to train the body.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I finish lunch on a workday and the afternoon's work lies ahead, I walk or jog hard for fifteen minutes before I open my first afternoon task."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself reading the same line for the third time, I stand up, move hard for ten minutes until I'm breathing fast, and come back to that line."
+          }
+        ],
+        "twentyFourHourChallenge": "By tonight, name the hour of the day when your focus slips most, pick a hard workout that fits right before it, and set a phone alarm for that time.",
+        "weeklyPractice": "Three days this week, take a hard workout of fifteen minutes or more before your most scattered hour. Each evening, write one line on how well you held your work."
+      }
+    },
+    {
+      "chapterId": "spark-ch07",
+      "number": 7,
+      "readingTimeMinutes": 2,
+      "title": "Beat a Craving With Your Legs, Not Willpower",
+      "hook": "A spare pack waits in your coat at 3 p.m. Five fast minutes around the block can weaken the pull before you decide.",
+      "counterintuition": "You just have to sit tight and ride out a craving. It sounds right, and it fails for one reason: a craving is the brain hungry for dopamine, its reward chemical, and sitting gives it none. A few minutes of hard movement does.",
+      "keyTakeaway": "When a craving hits, get up and move hard for a few minutes before you decide anything.",
+      "tryThisNow": "Get up now and walk fast for three minutes before you reach for your next snack, coffee or phone.",
+      "memorableLines": [
+        {
+          "text": "Answer a craving with your legs first and your decision second."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Holding still is the weakest way to fight a craving. John J. Ratey finds the reason in the brain. Addiction takes over the brain's reward system, which runs on dopamine, a chemical that makes you want things. A craving is that system calling for more. A short burst of hard exercise gives the brain a fresh dose of dopamine from a healthy source. That can take the edge off the urge as it strikes.\n\nPicture Renata, twelve days off cigarettes. At 3 p.m. at the print shop, the pull arrives. A spare pack sits in her coat. Most people would tell her to grit her teeth and hold out, because a craving feels like a test of character. But staying put gives her brain nothing, and her willpower wears thin. Instead she walks fast around the block for five minutes. When she gets back, the urge is weaker, and her twelve days are still hers.\n\nRatey's full advice is regular exercise all through recovery, to fight cravings and rebuild self-control, and you can start with the next craving. Stand up the moment you notice the pull. Walk fast, climb stairs or march in place until you breathe hard. Get up and move hard for a few minutes when a craving hits, and you choose with the urge already weaker.",
+        "deepRead": "Holding still is the weakest way to fight a craving. John J. Ratey finds the reason in the brain. Addiction takes over the brain's reward system, which runs on dopamine, a chemical that makes you want things and feel good when you get them. Cigarettes, alcohol and other drugs teach that system to call for them above everything else. A craving is that call. A short burst of hard exercise gives the brain a fresh dose of dopamine from a healthy source. That can take the edge off the urge as it strikes.\n\nPicture Renata, twelve days off cigarettes. At 3 p.m. at the print shop, the pull arrives, and a spare pack sits in her coat on the hook by the door. Her plan is to grit her teeth and hold out. Most people would tell her the same, because a craving feels like a test of character, and holding out feels like passing it. But staying put gives her brain nothing it wants. The pull keeps tugging, and her willpower wears thin. So she tells her coworker she will be back in five and walks fast around the block. When she gets back, the urge is weaker, and her twelve days are still hers.\n\nThere is a second reason the walk helps, and it builds over time. The front of the brain runs self-control. It is the voice that says not now. Ratey says exercise makes that part stronger, so it gets better at overriding urges. Gritting your teeth asks it to win alone while the reward system keeps calling. Moving hard answers the call with something healthy, and done often, it builds up the part that has to say no.\n\nRatey's full advice is regular exercise all through recovery, to fight cravings and rebuild self-control, and you can start with the next craving. Stand up the moment you notice the pull, before you argue with it. Walk fast, climb stairs or march in place until you breathe hard. Only then decide what to do about the cigarette, the drink or whatever is calling. Get up and move hard for a few minutes when a craving hits, and you choose with the urge already weaker.",
+        "fullRead": "Holding still is the weakest way to fight a craving. That runs against what most people believe, which is that you sit tight and stay strong. John J. Ratey finds the reason in the brain, and he finds the fix there too.\n\nAddiction takes over the brain's reward system. That system runs on dopamine, a chemical that makes you want things and feel good when you get them. In an ordinary day, dopamine pushes you toward food, friends and work worth doing. Cigarettes, alcohol and other drugs hijack it. They teach the system to call for them above everything else. A craving is that call.\n\nThis is where movement comes in. A short burst of hard exercise gives the brain a fresh dose of dopamine from a healthy source. The reward system gets some of what it is calling for, without the cigarette or the drink. Ratey says a burst like this, taken when a craving hits, can blunt it. The urge is still there, but it loses its edge.\n\nPicture Renata, twelve days off cigarettes. At 3 p.m. at the print shop, the pull arrives. It is the hour she used to step out for a smoke, and a spare pack sits in her coat on the hook by the door. Her plan is to grit her teeth and hold out. For ten minutes she stares at a stack of wedding invitations and tells herself no, again and again. The pull does not fade. So she tells her coworker she will be back in five and walks fast around the block, fast enough to breathe hard. When she gets back, the urge is weaker. The pack stays in her coat, and her twelve days are still hers.\n\nHer first plan is the one most people reach for. A craving feels like a test of character, and holding out feels like passing it. Friends praise the person who just says no. But staying put gives the reward system nothing. It keeps calling, and sitting still does nothing to quiet it. You are fighting a hunger by staring at it.\n\nThere is a second reason the walk helps, and it builds over time. The front of the brain runs self-control. It is the voice that says not now. Ratey says exercise makes that part stronger, so it gets better at overriding urges. Gritting your teeth asks it to win alone while the reward system keeps calling. Moving hard answers the call with something healthy, and done often, it builds up the part that has to say no.\n\nRatey's full advice is regular exercise all through recovery, to fight cravings and rebuild self-control, and you can start with the next craving. Stand up the moment you notice the pull, before you start arguing with it. Then move hard. A fast walk around the block works, and so do stairs, or marching in place in a back room. Keep going for a few minutes, until you are breathing hard. Only then decide what to do about the cigarette, the drink or whatever is calling.\n\nThe order matters most. Deciding first means deciding with the urge at full strength. Moving first means you choose after your brain has had a healthy dose of dopamine. Get up and move hard for a few minutes when a craving hits, and you choose with the urge already weaker."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Offered a smoke at a birthday",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Bilal quit smoking three weeks ago. Tonight he is at his friend Nikolai's birthday, in a back garden strung with lights. Around ten, Nikolai lights a cigarette by the gate, and the old pull grabs Bilal hard. He plans to stand there and grit his teeth through it. Then Nikolai holds out the pack and says, \"One won't hurt, mate.\"",
+          "whatToDo": "Tell Nikolai you'll be back in five, then walk fast around the block until you're breathing hard, before deciding anything about the pack.",
+          "whyItMatters": "Standing by the gate gives his brain nothing. The fast walk gives it a dose of dopamine, so the pull is weaker when he returns."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Fifteen minutes on the waiting-room bench",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Farida stopped vaping a month ago. Before her Thursday guitar lesson, the urge hit in the music school's waiting room. She sat on the bench and fought it, jaw tight, for fifteen minutes. In the lesson she kept losing the beat, and her teacher asked twice if she was all right. On the way home she bought a vape at the corner shop.",
+          "whatToDo": "Throw the new vape away tonight. Next Thursday, when the urge hits in the waiting room, walk fast outside for five minutes before sitting down.",
+          "whyItMatters": "On the bench, her brain got nothing and willpower wore thin. A fast walk feeds her brain dopamine, so the urge eases before she plays."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "The 2 a.m. break at the warehouse",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Kazuo picks orders on the night shift at a furniture warehouse, and he quit smoking last week. At the 2 a.m. break the whole crew heads to the smoking shelter by the loading bay, and the craving hits hard. He thinks about fast laps of the yard. Then he pictures the crew laughing as he speed-walks past, and his face goes hot.",
+          "whatToDo": "Skip the yard. Take the back stairwell up and down fast, out of sight, for a few minutes, and decide about the shelter after.",
+          "whyItMatters": "Fear of being laughed at would keep him standing at the shelter. Fast stairs feed his brain the same dopamine with nobody watching."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Your friend gave up cigarettes last week. On the phone she says, \"When the urge comes after dinner, I'll sit on the sofa and grit my teeth until it's gone.\" What's your best reply?",
+            "choices": [
+              "\"Good plan, since every night you hold out builds willpower.\"",
+              "\"Hold out on the sofa, then take a walk once it passes.\"",
+              "\"As it starts, head outside and walk fast for five minutes.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "She plans to sit and wait, which gives her brain nothing to answer the craving. A fast walk as it starts feeds it dopamine and weakens the pull. A walk after it passes comes too late.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "At 6 p.m., the hour he used to open a beer, a man three weeks off alcohol feels the pull. He runs hard up and down his street for just five minutes. Back inside, the pull itself is much weaker. Why did the run help?",
+            "choices": [
+              "It tired him out, leaving no energy to want a drink.",
+              "It gave his brain a fresh dose of the dopamine it wanted.",
+              "It gave his tired willpower a short rest, so it came back stronger."
+            ],
+            "correctIndex": 1,
+            "explanation": "Five minutes is too short to wear him out, and it was the pull itself that weakened, not his resistance. The hard run fed his brain dopamine, the chemical his craving was calling for.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "You're three weeks off cigarettes and home alone, with your toddler asleep in the next room. At 2 p.m. a strong craving hits, and you can't leave the house. Your partner is at work until six. What do you do?",
+            "choices": [
+              "Run up and down your stairs fast for a few minutes.",
+              "Wait until your partner gets home, then go for a long walk.",
+              "Do slow, gentle stretches on the rug until it fades."
+            ],
+            "correctIndex": 0,
+            "explanation": "You can't leave, and your partner won't be back for hours, so waiting means sitting with the pull all afternoon. Fast stairs get you breathing hard right now. Gentle stretches don't.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A friend says, \"A craving came out of nowhere at my desk, so I got up and strolled to the water cooler and back. I moved, so that's the trick done, right?\" What do you tell him?",
+            "choices": [
+              "\"Next time, go fast enough to get you breathing hard.\"",
+              "\"Next time, stroll for twenty minutes so the craving runs out.\"",
+              "\"Next time, take that stroll before the craving starts.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "He did get up, which is part of it. But a stroll to the water cooler is gentle, and the craving came without warning. What's missing is moving hard, enough to breathe fast, so his brain gets its dopamine.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A woman two weeks off cigarettes sat in her parked car outside the supermarket for twenty minutes, gripping the wheel and refusing to give in. In the end she bought a pack. Why didn't holding out work?",
+            "choices": [
+              "Her willpower just wasn't strong enough yet to outlast it.",
+              "Staying put gave her brain none of the dopamine it wanted.",
+              "She needed to wait longer, since cravings fade if you outlast them."
+            ],
+            "correctIndex": 1,
+            "explanation": "Twenty minutes in the car gave her brain nothing to answer the craving. More willpower or a longer wait asks for the same thing, sitting tight, that just failed her.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "On your lunch break, a craving for a cigarette hits as you pass the corner shop where you used to buy them. You have thirty minutes left. What's your move right now?",
+            "choices": [
+              "Buy one pack but leave it sealed until after work.",
+              "Make a fast walk part of every lunch break from now on.",
+              "Walk fast around a few blocks for five minutes, then choose."
+            ],
+            "correctIndex": 2,
+            "explanation": "The craving is here now, and thirty minutes leaves plenty of time for a fast five-minute walk. That feeds your brain dopamine before you choose. Buying a sealed pack makes the choice first, with the urge at full strength.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Two weeks into quitting vaping, a man felt a strong urge at his desk. He stayed in his chair with three thoughts, and twenty minutes later he gave in. Which of his three thoughts was the trap?",
+            "choices": [
+              "\"If I just hold on long enough, this will pass.\"",
+              "\"This is my brain asking for its usual reward.\"",
+              "\"Giving in now would throw away my two full weeks off it.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Seeing the urge as his brain wanting its reward was right, and so was guarding his two weeks. The trap was trusting that holding on in the chair would outlast it, since staying put gave his brain nothing.",
+            "bloomsLevel": "analyze"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "When you move to blunt a craving, a gentle stroll isn't enough. You need to go hard enough that ...",
+          "back": "... you're breathing fast for a few minutes, since hard movement is what gives your brain a fresh dose of dopamine.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Arjun felt a craving for a cigarette, bought a pack at the petrol station, then went for a hard run to make up for it. What went wrong?",
+          "back": "He decided first and moved second. Running hard while the craving was fresh would have weakened it before he chose, and the pack could have stayed on the shelf.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "In your own words, what's the plan for the first few minutes of a craving, and why?",
+          "back": "Get up and move hard before deciding anything. The movement feeds your brain dopamine from a healthy source, so the urge loses its edge.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Divya is on a train platform with fifteen minutes until her train, and a craving for a vape hits hard.",
+          "back": "She walks fast up and down the station stairs for five minutes, breathing hard, and decides about the vape only after.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Why does a few minutes of hard movement weaken a craving when sitting tight doesn't?",
+          "back": "A craving is the brain's reward system calling for dopamine. Sitting gives it nothing. Hard movement gives it a healthy dose, so the call gets quieter.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Turning the first minutes of an urge into hard movement instead of a fight in your chair.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking, just one won't hurt, I stand up and walk fast for five minutes before I decide anything."
+          },
+          {
+            "context": "personal",
+            "plan": "When I arrive somewhere my old urge usually starts, I take the stairs or a fast lap outside the moment the pull starts."
+          }
+        ],
+        "twentyFourHourChallenge": "Before tonight, choose your spot for the next craving, such as a nearby stretch of road or a flight of stairs, and walk or climb it once at full pace.",
+        "weeklyPractice": "Each time a craving hits this week, move hard for a few minutes before you choose. Afterward, rate the pull from one to ten, before and after, in your phone's notes."
+      }
+    },
+    {
+      "chapterId": "spark-ch08",
+      "number": 8,
+      "readingTimeMinutes": 2,
+      "title": "Keep Moving Through the Week Before Your Period",
+      "hook": "Your period is three days off, you feel snappy and flat, and you tell yourself to skip tonight's workout. Skipping it makes you feel worse.",
+      "counterintuition": "The usual advice is to rest when your period is near and you feel cranky and drained. Keeping your normal workout works better, because exercise raises the brain chemicals that steady mood just as shifting hormones knock them off balance.",
+      "keyTakeaway": "On the rough days before your period, keep your usual workouts instead of skipping them to rest.",
+      "tryThisNow": "Text one friend today the day and time of your next usual workout, and say you will keep it even if your period is near.",
+      "memorableLines": [
+        {
+          "text": "The grumpy days before your period are the days a workout pays most."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "It is Tuesday at six, and Zofia's period is due on Friday. She has already snapped at a coworker and read one email three times. Her kickboxing gloves sit by the door, but she opens her phone to tell the coach she will skip tonight's class. Rest feels like the kind choice. With her job review on Thursday morning, it may leave her snappier and foggier when it counts.\n\nJohn Ratey says the cranky, scattered feeling starts in the brain. In the days before a period, estrogen, a female hormone that rises and falls across the month, pushes brain chemistry around. That can bring irritability, low mood, worry and trouble focusing. Exercise pushes back. It raises serotonin, a brain chemical that keeps mood steady, along with others that sharpen focus and drive. Ratey argues these are the same chemicals that ease depression and anxiety. Rest leaves the slump where it is.\n\nSo keep your usual workout on its usual day. If your energy is low, go shorter or easier, but go. Zofia puts the phone down, picks up her gloves and makes the seven o'clock class. She walks home sweaty and calmer, and the next morning that email makes sense. When you keep your usual workouts through the days before your period, those days turn steadier instead of sliding downhill.",
+        "deepRead": "It is Tuesday at six, and Zofia's period is due on Friday. She has already snapped at a coworker and read one email three times without taking it in. Her kickboxing gloves sit by the door, ready for the seven o'clock class at the community hall. She opens her phone to tell the coach she will skip it. A blanket and an early night feel like the kind choice. With her job review on Thursday morning, that choice may leave her snappier and foggier when it counts most.\n\nResting feels right because the tiredness is real. But John Ratey says the cranky, scattered feeling starts in the brain. In the days before a period, estrogen, a female hormone that rises and falls across the month, pushes brain chemistry around. That can bring irritability, low mood, worry and trouble focusing. A blanket does nothing to set those chemicals right, so the slump stays where it is.\n\nExercise pushes back. It raises serotonin, a brain chemical that keeps mood steady. It also raises norepinephrine and dopamine, two chemicals that help with alertness and drive. Ratey argues these are the same chemicals that ease depression and anxiety, so regular exercise eases the days before a period too. Picture two women on that same Tuesday, both a few days from their periods. One keeps her evening run and feels more even. The other stays on the couch and feels worse by Friday.\n\nSo keep your usual workout on its usual day, and count the rough days as part of the plan. If your energy is low, go shorter or easier, but go. Zofia puts the phone down, picks up her gloves and makes the class. She walks home sweaty and calmer, and the next morning that email makes sense. On Thursday she walks into her review clear-headed. When you keep your usual workouts through the days before your period, those days turn steadier instead of sliding downhill.",
+        "fullRead": "It is Tuesday at six, and Zofia's period is due on Friday. She has already snapped at a coworker and read one email three times without taking it in. Her kickboxing gloves sit by the door, ready for the seven o'clock class at the community hall. She opens her phone to tell the coach she will skip it. A blanket and an early night feel like the kind choice. With her job review on Thursday morning, that choice may leave her snappier and foggier when it counts most.\n\nHer plan makes sense on the surface. The tiredness is real, and most people treat a rough week the way they treat a cold. They lie low and wait for it to pass. A cold is a germ in the body, though. This rough patch, John Ratey argues, is happening in the brain, and that is where exercise does its work.\n\nRatey says the swings of the monthly cycle push brain chemistry around. Estrogen, a female hormone that rises and falls across the month, is one of the main movers. In the days before a period, those shifts can bring irritability, low mood, worry and trouble focusing. That is the snap at a coworker and the email that will not sink in. Nothing is wrong with Zofia's character. Her brain chemistry has simply been tipped off balance for a few days.\n\nExercise tips it back. It raises serotonin, a brain chemical that keeps mood steady. It raises norepinephrine and dopamine, two chemicals that help with alertness and drive. It also raises growth factors, natural substances that help brain cells stay healthy and grow. Ratey points out that these are the same chemicals that ease depression and anxiety. A workout works on the very things her hormones have shaken loose, so regular exercise eases the days before a period.\n\nPicture two women on the same Tuesday, both a few days from their periods and both feeling cranky. One keeps her usual evening run, even though she would rather not. The other stays on the couch to rest. The runner's workout lifts the chemicals that steady her mood, and she feels more even through the week. The other woman gives her brain nothing to push back with. By Friday she feels worse than she did on Tuesday.\n\nRatey makes the same argument for the bigger hormone shifts in a woman's life. He says exercise helps mood during pregnancy and in the months after a baby is born. He says it also protects the brain as estrogen falls at menopause, the time in middle age when periods stop. The monthly cycle is the swing most women meet most often, every few weeks for many years.\n\nSo keep your usual workout on its usual day, and count the rough days as part of the plan. If you track your cycle, you can see those days coming and keep them booked. Do not wait to feel better before you move, because the moving is what helps you feel better. If your energy is low, go shorter or easier, but go.\n\nZofia puts the phone down, picks up her gloves and makes the class. She walks home sweaty and calmer, and the next morning that email makes sense. On Thursday she walks into her review clear-headed. When you keep your usual workouts through the days before your period, those days turn steadier instead of sliding downhill."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Forty candle orders and a foggy morning",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Rania sells hand-poured candles from her spare room, and forty orders must be packed by Friday. Her period is two days off. All morning she has felt foggy, and she nearly sent a snippy reply to a customer asking about delivery. Her usual noon run round the playing fields near her flat is coming up. At ten to twelve, she stares at the tape gun, unsure.",
+          "whatToDo": "Go on the noon run as usual, slower if you need, and pack the orders when you get back.",
+          "whyItMatters": "The run lifts the mood chemicals her hormones have pushed around, so she packs with a clearer head and kinder replies."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Fractions homework after two skipped workouts",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Jelena's period is due on Thursday, so on Monday and Tuesday she skipped her usual kettlebell routine in the garage to rest. Last night, helping her son with his fractions homework, she snapped at him for the same mistake three times. He went to bed in tears. Tonight he has another sheet of fractions waiting, and she feels even lower than yesterday.",
+          "whatToDo": "Before tonight's homework, do the kettlebell routine, even a short one, then keep the usual days for the rest of the week.",
+          "whyItMatters": "Two days of rest left her slump untouched. Moving first lifts the chemicals that steady her mood, so she can help him calmly."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "A neighbour who says stay home",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Naledi and her neighbour Rekha walk fast round the reservoir every Thursday evening. Naledi's period is due on Saturday, and she has felt low and teary all week. She texts Rekha that she is still coming. The reply comes at once: \"You should be resting, not racing round reservoirs. Stay home and we'll go next week.\" Naledi feels a strong pull to agree.",
+          "whatToDo": "Thank her, explain that moving is what lifts this kind of low, and suggest a shorter, slower loop so you both still go.",
+          "whyItMatters": "Rekha means well, but rest leaves the slump where it is. Even an easier walk lifts the chemicals that steady Naledi's mood."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Three days before her period, a sound engineer feels short-tempered and scattered. She still goes to her usual Wednesday climbing session. The next morning at work she feels calm and can focus. What made the difference?",
+            "choices": [
+              "The climbing lifted the brain chemicals that her monthly hormone swings had knocked off balance.",
+              "The climbing tired her body so much she had no energy left for anger.",
+              "The climbing gave her brain a rest from thinking about her coming period for a while."
+            ],
+            "correctIndex": 0,
+            "explanation": "Her hormones had pushed her brain chemistry off balance, and exercise raises the chemicals that steady mood and sharpen focus. A short break from thinking would not explain feeling calm and focused the next morning.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Your usual Monday run takes forty minutes. Today your period is two days off, you feel heavy and cross, and a late meeting leaves only twenty minutes before dinner. What do you do?",
+            "choices": [
+              "Run for the time you do have today, even if the run is short.",
+              "Skip today, then do a long run on Wednesday to make up the lost time.",
+              "Take today off, then pick the runs back up once your period starts."
+            ],
+            "correctIndex": 0,
+            "explanation": "A late meeting left only twenty minutes, and a shorter run still lifts the chemicals that steady mood. Waiting until your period starts leaves the cross, heavy days before it with nothing to lift them.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "A friend says, \"My period is due Saturday. I did my usual Monday hill walk, so I am skipping my Wednesday and Friday walks to rest. That covers it, right?\" What is your best reply?",
+            "choices": [
+              "\"Make Monday's walk twice as long, so it covers the days before your period.\"",
+              "\"Do the other two walks too, since the days near your period need them most.\"",
+              "\"Write down how you feel each day before your period first, then decide about the walks.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "She kept Monday but is dropping the two walks closest to her period, when her mood dips most. Going on those is the missing part. A longer Monday walk leaves Wednesday and Friday with nothing lifting them.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A hairdresser feels tense and low the week before her period. She drops her three weekly runs and rests on the sofa each evening instead. By the day her period starts, she feels worse than ever. Why didn't resting help?",
+            "choices": [
+              "Resting left the brain chemicals her hormones had pushed around, with nothing to lift them back.",
+              "Her hormones had shifted so far that nothing that week could change her mood.",
+              "She started resting too late in the week to get ahead of the swing in her hormones."
+            ],
+            "correctIndex": 0,
+            "explanation": "She dropped her runs, the one thing that raises the mood chemicals her hormones had pushed around. Starting the rest sooner would only have stretched the same gap, because rest leaves the slump where it is.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Your period is due on Saturday. It is Thursday, you feel snappy and tired, and you are home by half past five. Your usual Thursday karate class starts at six. What is your move?",
+            "choices": [
+              "Stay in tonight and go to two karate classes next week to catch up.",
+              "Rest tonight, and go to karate tomorrow if you feel less cranky.",
+              "Go to karate tonight at your normal time, as you would any week."
+            ],
+            "correctIndex": 2,
+            "explanation": "The class is your usual one, at six, and you are home in time for it. Going tonight lifts the mood chemicals now. Waiting until you feel less cranky leaves the days before your period with nothing helping.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A pharmacist feels snappy and drained the day before her period. She skips her usual after-work trail run and spends the evening on the sofa. The next day she feels even worse. Which of her three reasons was the trap?",
+            "choices": [
+              "\"I've snapped at two customers this morning, so something is clearly off with me today.\"",
+              "\"My period is due tomorrow, and that would explain this kind of mood.\"",
+              "\"Feeling this cranky and flat means my body needs a rest, not a run.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Being snappy and having her period due were both true. The trap was believing a cranky body needs rest, when moving is what lifts the chemicals her hormones had pushed down. Staying on the sofa made the next day worse.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A friend texts, \"My period is due Monday and I feel awful. I am skipping boot camp on the beach on Saturday and staying in bed.\" What do you text back?",
+            "choices": [
+              "\"Then text the coach before Saturday so the group knows why you're missing.\"",
+              "\"Go on Saturday anyway, since moving is what lifts the mood you're feeling now.\"",
+              "\"Leave it open, and decide on Saturday morning once you see how you really feel.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Saturday's session hasn't happened yet, so there is still time to keep it. Going lifts the low mood she feels before her period. Texting the coach only makes the skip polite, and the slump stays.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Before her period, a woman felt irritable and skipped both of her usual weekly skating sessions to rest. By the weekend her mood was worse. What went wrong?",
+          "back": "She treated the cranky days as a reason to stop, but skating was what lifted the brain chemicals her hormones had pushed down. Resting left the slump where it was.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc2",
+          "front": "In your own words, what should you do with your workouts on the cranky days before a period, and why?",
+          "back": "Keep them on their usual days, shorter or easier if needed, because exercise lifts the mood chemicals that shifting hormones knock off balance.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Your period is due in two days, you feel low and foggy, and your usual Wednesday tennis lesson starts in an hour.",
+          "back": "Go to the lesson, at an easier pace if you need. Moving lifts the low, foggy feeling that staying home would leave alone.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Why can a workout make the days before a period feel steadier, and not just tire you out?",
+          "back": "Shifting hormones push brain chemistry off balance in those days. Exercise raises serotonin and other chemicals that steady mood and sharpen focus, the same ones that ease depression and anxiety.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "When your period is near and you feel like cancelling a workout, the better move is ...",
+          "back": "... to go at the usual time, even if shorter or easier, because those are the days it helps your mood most.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Sticking with your regular exercise when the moods before a period tempt you to drop it.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself about to cancel a workout because my period is near, I go at the usual time and do a shorter or easier session instead."
+          },
+          {
+            "context": "personal",
+            "plan": "When I get home in the evening during the days before my period, I change into my workout clothes and do my usual session before sitting down."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next 24 hours, do one workout you usually do, at its usual time, whatever your mood, and notice how you feel an hour later.",
+        "weeklyPractice": "Each week, keep your workouts on the same days, including the days before your period. On a low day, go shorter or easier, but go, and notice how that week feels."
+      }
+    },
+    {
+      "chapterId": "spark-ch09",
+      "number": 9,
+      "readingTimeMinutes": 2,
+      "title": "Never Too Late for Your Brain to Grow",
+      "hook": "Twenty years in your armchair have worn a dent in the cushion. They have not worn your brain into the same fixed shape.",
+      "counterintuition": "We tend to think that after decades of sitting, an older brain can only slide downhill. What works is brisk walking several days a week, since walking raises BDNF, a protein that helps brain cells grow, and sends more blood to the brain.",
+      "keyTakeaway": "When you have sat for years, start brisk walks several days a week; your aging brain can still grow.",
+      "tryThisNow": "Write the days and times of three brisk walks this week on a strip of paper, and tape it to your TV remote.",
+      "memorableLines": [
+        {
+          "text": "Years of sitting don't seal your brain's fate; regular fast walks still help it grow."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Amadou is 68 and has barely moved in forty years. He sold insurance from a desk, retired to a recliner, and now loses his keys most days. Is it too late to help his brain? He fears so, and he fears the day he can't live alone.\n\nJohn J. Ratey says no. He calls exercise your strongest tool against an aging brain. It raises BDNF, a protein that helps brain cells grow, and sends more blood to the brain. Arthur Kramer, a researcher at the University of Illinois, tested this on older adults who did no exercise. For several months, some walked while others only stretched. The walkers got better at planning and keeping their focus, and scans showed key areas of their brains had grown.\n\nThat fear feels true because the losses are real. An aging brain does lose cells, the links between them and blood flow. The walkers pushed those losses back. Ratey wants you to keep exercising, eat well, keep learning and stay close to people as you age, and one brisk walk is a start. Brisk means fast enough that talking takes some effort. Amadou now walks briskly to the market four mornings a week. Stop treating years in a chair as the end of your brain's growth, and start brisk walks several days a week instead.",
+        "deepRead": "Amadou is 68 and has barely moved in forty years. He sold insurance from a desk, retired to a recliner, and now loses his keys most days. Last week he stood in the kitchen and could not remember why he had come in. Is it too late to help his brain? He fears so, and he fears the day he can't pay his own bills or live alone.\n\nJohn J. Ratey says no. He calls exercise the strongest tool you have against an aging brain. Moving raises BDNF, a protein that helps brain cells grow and link up. It sends more blood to the brain, and it spurs new brain cells to grow. Over the years, he argues, this cuts the risk of dementia, the illness that wears away memory and thinking, and keeps memory and planning sharper.\n\nArthur Kramer, a researcher at the University of Illinois, tested this on older adults who did no exercise. For several months, one group walked while another only stretched. The walkers got better at planning and keeping their focus, more than the stretchers did. Scans showed that key areas of the walkers' brains had grown. Ratey also points to a study in Finland. People there who exercised at least twice a week in middle age had about half the risk of later dementia.\n\nAmadou's fear feels true because the losses are real. An aging brain does lose cells, the links between them and blood flow, so it is easy to think the decline can't be stopped. The walkers, who had not been exercising, pushed those losses back with plain walking. Ratey wants you to keep exercising, eat well, keep learning and stay close to friends for life, but a brisk walk is where to begin. Brisk means fast enough that talking takes some effort. Amadou now walks briskly to the market four mornings a week, and he means to keep it up for months. Stop treating years in a chair as the end of your brain's growth, and start brisk walks several days a week instead.",
+        "fullRead": "Amadou is 68 and has barely moved in forty years. He sold insurance from a desk, drove home and sat again in the evenings. Now he is retired, and his days pass in a recliner by the window. He loses his keys most days. Last week he stood in the kitchen and could not remember why he had come in.\n\nIs it too late to help his brain? Amadou thinks so. To him, the decline has already begun, and four decades of sitting have settled it. He is scared of what comes next. He wants to keep paying his own bills, finding his way around town and living in his own flat.\n\nJohn J. Ratey says it is not too late. He calls exercise the strongest tool anyone has against an aging brain. To see why, start with what age does. Over the years the brain loses cells, loses the links between them and gets less blood. Exercise works against all three. It raises BDNF, a protein that helps brain cells grow and link up. It sends more blood into the brain. It also spurs the growth of brand-new brain cells, which scientists call neurogenesis.\n\nArthur Kramer, a researcher at the University of Illinois, put this to the test. He worked with older adults who did no exercise. For several months, one group went walking while another group only stretched. Then the two groups were tested on planning and on holding their focus, the skills you lean on to run a day. The walkers had improved more than the stretchers. Brain scans showed something more striking still. Key areas of the walkers' brains had grown.\n\nThe people in that study were not young athletes. They were older adults who had not been exercising, and walking was enough to change how their brains worked and to grow parts of them. Ratey adds a study from Finland. People there who exercised at least twice a week in middle age had about half the risk of later dementia. Dementia is the illness that wears away memory and thinking. Exercise, he argues, cuts that risk and keeps memory and planning sharper as the years pass.\n\nSo why does Amadou's fear feel so true? Because part of it is. The losses of age are real, and he feels them each time his keys go missing. What he gets wrong is the direction. He thinks the decline only runs one way. The walkers show it can be pushed back, and that the push can begin late.\n\nRatey wants you to keep exercising, eat well, keep learning and stay close to friends for life, and a brisk walk is where you start. Brisk means fast enough that talking takes some effort. Do it on several days a week rather than now and then. Give it months, too, since Kramer's walkers changed over several months, not a few days.\n\nAmadou starts plainly. He picks four mornings and walks briskly to the market and back. The first week his legs ache, and he keeps going. He is not chasing a medal. He is giving his brain the blood and the BDNF it needs to grow. Stop treating years in a chair as the end of your brain's growth, and start brisk walks several days a week instead."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A bus pass up for renewal",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Umar drove a taxi for thirty years and has sat at home since he retired. His bus pass runs out today, and the new one costs a chunk of his pension. The shops are a twenty-minute walk away. He thinks walking won't do anything for a brain his age. At the ticket machine, his card hovers over the screen.",
+          "whatToDo": "Skip the pass and walk briskly to the shops on several days a week, buying single tickets only when it pours.",
+          "whyItMatters": "Brisk walks raise BDNF and blood flow, so his brain can still grow after thirty years of sitting, and he saves the fare."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Puzzles in the nursery staff room",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Alejandra, 63, has run the front desk at a nursery for twenty years, signing toddlers in from her chair. After mixing up two children's names, she spent every lunch break for two months on number puzzles in the staff room. The mix-ups kept coming. Now she believes her mind is fading, and she has told the manager she may retire early.",
+          "whatToDo": "Take back the talk of retiring, then walk briskly for half of each lunch break before picking up a puzzle.",
+          "whyItMatters": "Puzzles kept her sitting. Brisk walking sends more blood to her brain and raises BDNF, which helps its cells grow."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "One week of walks before photo class",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Adebayo, 70, sat behind a shop counter for decades. Now he takes an evening photography course and keeps forgetting the camera settings between classes. He tried brisk walks around the block four days in one week. At the next class he blanked again. \"See? Too late for my brain,\" he told the teacher, and he dropped the walks.",
+          "whatToDo": "Restart the brisk walks on several days a week, and judge them after a few months, not after one class.",
+          "whyItMatters": "The older walkers in the study improved over several months, so one week was too soon to judge."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "At 66, after decades of desk work, you began walking briskly at 7 a.m. four days a week. Now winter has come, and the paths stay icy until about noon. What do you do?",
+            "choices": [
+              "Stretch indoors on those four mornings, then start walking again in spring.",
+              "Move the four walks to midday, once the paths have cleared.",
+              "Put the four walks together into one long Sunday walk."
+            ],
+            "correctIndex": 1,
+            "explanation": "The paths clear by noon, so moving the four walks there keeps them on several days a week. Stretching is what the group that improved less did, and one long Sunday walk drops the other three days.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A friend of 70 who sat at a desk for forty years says, \"I walk daily now, chatting on the phone all the way. That should keep my brain young.\" What's your best reply?",
+            "choices": [
+              "\"Good start. Now get the person on the phone to walk with you.\"",
+              "\"Good start. Now speed up until you're a little out of breath.\"",
+              "\"Good start. Now stroll an extra hour on the weekends too.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Your friend chats easily the whole way, so these walks are strolls. Brisk means fast enough that talking takes some effort. Walking with the phone friend would keep the chat easy and the pace slow.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Nalani, 68, spent decades at a sewing machine. Worried about her memory, she did gentle stretches every morning for four months. Her planning and focus barely changed. Why didn't it help more?",
+            "choices": [
+              "At 68, she was already past the age when real change is possible.",
+              "She needed to hold each stretch a lot longer every morning.",
+              "Stretching doesn't send the extra blood and BDNF that fast walking does."
+            ],
+            "correctIndex": 2,
+            "explanation": "The walkers in the study beat the group that only stretched. Fast walking raises BDNF and sends more blood to the brain. Her age was no bar, since older walkers' brains grew.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "You're 64 and just retired after thirty years behind a post office counter. You have free mornings on Mondays, Wednesdays and Fridays, and you'd like to keep your memory sharp. What's your move?",
+            "choices": [
+              "Take a fast walk through the park on each of those free mornings.",
+              "Save it all for one long, fast walk on Friday in the quiet park.",
+              "Keep the mornings free, and start walking once your memory slips."
+            ],
+            "correctIndex": 0,
+            "explanation": "You have three free mornings, so a fast walk on each gives you several days a week. One long Friday walk is a single day, and waiting for your memory to slip only delays the help.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Marek, 69, hasn't exercised since school. His doctor suggests brisk walks, but he stays in his chair, and a year later his memory has slipped further. Which of his three reasons was the trap?",
+            "choices": [
+              "\"After fifty years of sitting, my brain is too far gone to change.\"",
+              "\"Walking fast will feel hard at first, since I'm out of shape.\"",
+              "\"Any walking I do will take a few months to make a real difference.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Brisk walking can feel hard at first, and the walkers did change over several months. The trap was thinking his brain was too far gone, when older people who did no exercise grew key brain areas by walking.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A friend of 71 says, \"I've sat my whole life, so walking won't help my brain now. I'll just do the crossword every evening instead.\" What do you say back?",
+            "choices": [
+              "\"Then go running hard every single day to make up the lost years.\"",
+              "\"Fair enough at 71, so keep your mind busy with crosswords.\"",
+              "\"Keep the crossword, and walk fast on a few days a week.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Your friend thinks a lifetime of sitting rules walking out, but older people who did no exercise grew key brain areas by walking. Fast walks on a few days fit that. Hard daily runs ask far more.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Ximena, 66, spent decades at an office desk. She starts fast walks four days a week, and after six months she plans her week better and stays on one task longer. What made the difference?",
+            "choices": [
+              "Walking raised BDNF and blood flow, which helped her brain grow.",
+              "Walking gave her a rest from thinking, so her mind felt clearer.",
+              "Her legs got stronger, so long days tired her less."
+            ],
+            "correctIndex": 0,
+            "explanation": "Planning and staying on task are brain skills, the same ones the older walkers improved. Walking raises BDNF and blood flow, helping brain cells grow. Stronger legs or a rest would not explain sharper planning.",
+            "bloomsLevel": "understand"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "In your own words: someone has sat for decades and fears their brain is past helping. What would you tell them, and why?",
+          "back": "It isn't too late. Start fast walks on several days a week. Walking raises BDNF and blood flow, and older walkers' brains grew.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Halima, 72, sat at a desk for years and has started forgetting appointments. She has just moved near a long seafront path. What should she do?",
+          "back": "Walk the seafront path fast on several mornings a week, and keep it up for months before judging.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Why can fast walking help an older brain, even after years of sitting?",
+          "back": "It raises BDNF, a protein that helps brain cells grow and link up, and it sends more blood to the brain. Older walkers grew key brain areas.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "For an older brain that has sat for years, the walk that helps most is ...",
+          "back": "... a fast one, done on several days a week and kept up for months, like the walkers who got better at planning and focus.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Lars, 67, walked slowly to the bakery every Sunday for a year after decades of sitting. He felt no sharper and decided his brain was past saving. What went wrong?",
+          "back": "His walks were slow and only once a week. Brisk walks on several days a week are what helped the older walkers' brains grow.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Turning years of sitting into a steady habit of fast walking that keeps an older mind sharp and growing.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I sit down in my chair for an evening of TV, I first go out for a brisk walk round the block and back."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking I'm too old for my brain to change, I get up and take a brisk walk to the end of my street and back."
+          }
+        ],
+        "twentyFourHourChallenge": "Before tonight, take one brisk walk around your area, fast enough that talking takes some effort the whole way.",
+        "weeklyPractice": "Walk briskly on at least three days each week, and keep going for months before judging, since the older walkers changed over several months."
+      }
+    },
+    {
+      "chapterId": "spark-ch10",
+      "number": 10,
+      "readingTimeMinutes": 2,
+      "title": "Begin at Today's Fitness and Build Up Slowly",
+      "hook": "Walk slowly to the end of your street tonight, and your brain gains. Wait to get fit first, and it gains nothing.",
+      "counterintuition": "Many people think a slow walk is too little to help the brain, so they wait until they can manage a real workout. Actually, the first easy walk already helps, because any movement beats none and more effort can come later.",
+      "keyTakeaway": "Start moving at the fitness you have today, then add a bit more effort as months pass.",
+      "tryThisNow": "Walk at an easy pace for ten minutes after your evening meal today, turning back whenever you feel like it.",
+      "memorableLines": [
+        {
+          "text": "Move at the pace you have now, and turn it up each season."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Being out of shape is no reason to put off exercise for your brain. John J. Ratey's plan starts from the fitness you have today, because any movement beats none, though more effort brings more benefit. Mariam has not exercised in years. After dinner she walks slowly to the bridge at the end of her road and back. That is aerobic exercise, steady movement that gets the heart and lungs working, and it counts. Months later she walks fast from one lamppost to the next, then slows again. She is already following Ratey's plan.\n\nMost people believe the opposite because exercise advice seems written for the fit. They picture an hour of sweat at a gym, so a slow walk looks pointless. They wait until they feel ready, or they leap into a punishing workout, ache for a week and quit. Either way the brain gets nothing, and waiting would have cost Mariam months.\n\nRatey's ideal week holds six aerobic workouts of about 45 minutes to an hour, plus strength and skill work, and ten easy minutes can begin it. Pick a walk you can manage today, even just five minutes. Every few weeks, make it a bit longer or a bit faster. A brain starts gaining on the first easy walk and gains more as the effort creeps up over the months.",
+        "deepRead": "Being out of shape is no reason to put off exercise for your brain. John J. Ratey's plan starts from the fitness you have today, not from an athlete's. He says more effort brings the brain more benefit, but any movement beats none, so even a slow start counts. Mariam has not exercised in years, and the short hill to her bus stop leaves her gasping. After dinner one evening she walks slowly to the bridge at the end of her road and back. That is aerobic exercise, steady movement that gets the heart and lungs working, and it is the base of Ratey's whole plan.\n\nShe keeps it up most evenings, and after a few weeks she goes on past the bridge and along the river. Months later she walks fast from one lamppost to the next, then slows until her breath settles, and repeats. Those are intervals, short bursts of hard effort mixed with easy recovery, and Ratey uses them on his harder days. She never waited for a fitter body. She climbed from the one she had, and each step up gave her brain a little more.\n\nMost people believe the opposite because exercise advice seems written for the fit. Ratey's ideal week shows why. It holds six days of aerobic exercise for 45 minutes to an hour, four at a moderate pace and two shorter and harder. He adds strength training a couple of days a week. He also adds skill work, activities that take balance and coordination. Aerobic exercise helps the brain make new cells and growth factors, proteins that help those cells grow. Skill work then wires the new cells into networks. Hear all that while gasping on a hill, and it sounds like a plan for someone else. So people wait until they feel ready, or they leap into a punishing workout, ache for a week and quit. Either way the brain gets nothing, and waiting would have cost Mariam months.\n\nRatey's ideal is that whole week of aerobic, strength and skill work, kept for life, and ten easy minutes can begin it. Pick a walk you can manage today, even just five minutes. Do it most days. Every few weeks, make it a bit longer or a bit faster. Once fast walking feels steady, try short bursts with slow walking between them. A brain starts gaining on the first easy walk and gains more as the effort creeps up over the months.",
+        "fullRead": "Being out of shape is no reason to put off exercise for your brain. John J. Ratey's plan starts from the fitness you have today, not from an athlete's. He says more effort brings the brain more benefit, but any movement beats none. So the slowest walk you can manage still does your brain good. It is also the bottom rung of a ladder you can climb at your own speed.\n\nMariam has not exercised in years. She sits at a desk all day, and the short hill to her bus stop leaves her gasping. For months she has told herself she will begin once she loses some weight. Then, one evening after dinner, she walks slowly to the bridge at the end of her road and back. It takes ten minutes. That is aerobic exercise, steady movement that gets the heart and lungs working, and it is the base of Ratey's whole plan.\n\nShe keeps it up most evenings. After a few weeks the walk to the bridge feels easy, so she carries on past it and along the river. Months later she speeds up from one lamppost to the next, then slows until her breath settles, and repeats. Those are intervals, short bursts of hard effort mixed with easy recovery. Ratey uses them on the harder days of his plan. Mariam reached them without once doing a workout that felt beyond her.\n\nEach step up mattered for her brain, not just her legs. Aerobic exercise helps the brain make new cells, which scientists call neurogenesis. It also brings growth factors, proteins that help those new cells grow. Ratey says the harder you work, the more of this you get. So the slow walks gave Mariam's brain something from the first night, and the faster ones give it more.\n\nMost people believe the opposite because exercise advice seems written for the already fit. Ratey's own ideal week shows why it can feel that way. It holds six days of aerobic exercise for 45 minutes to an hour. Four of those days are at a moderate pace, and two are shorter and harder, built on intervals. He adds strength training a couple of days a week. He also adds skill work, activities that take balance and coordination. Aerobic exercise supplies the new cells, and skill work wires them into networks.\n\nHear all of that while gasping on a hill, and it sounds like a plan for someone else. So people do one of two things. They wait until they feel ready, which can take years. Or they leap into a punishing workout, ache for a week and quit. Either way the brain gets nothing. Waiting would have cost Mariam months of help she could have had from her first walk.\n\nRatey's ideal is that whole week of aerobic, strength and skill work, kept for life, and ten easy minutes can begin it. Pick a walk you can manage today, even just five minutes. Do it most days. Every few weeks, make it a bit longer or a bit faster. Once fast walking feels steady, try short bursts with slow walking between them, as Mariam did between lampposts. A brain starts gaining on the first easy walk and gains more as the effort creeps up over the months."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Running times on the office whiteboard",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Laila's sales team has started writing their weekend running times on the whiteboard by the coffee machine. She hasn't run since school, and the brisk walk from the car park leaves her puffing. She keeps saying she'll join in once she's lost some weight. It's 12:30, her lunch hour has just begun, and a quiet park sits five minutes away.",
+          "whatToDo": "Walk one easy lap of the park now, at a pace where you could still chat, and repeat it most lunch hours.",
+          "whyItMatters": "Any movement beats none, so her brain starts gaining on today's slow lap instead of waiting months for a fitter body."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Sore legs after an hour-long workout video",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Anton wanted a clearer head, so on Monday he started an hour-long workout video on the living room TV. It was all squats and sprints on the spot. He hadn't exercised in years. By Wednesday his legs were so sore he groaned bending to plug in the vacuum cleaner. He stopped. Two weeks on, he hasn't moved, and he feels foolish for trying.",
+          "whatToDo": "Drop the hour-long video for now. Walk ten easy minutes tonight, then lengthen or speed up the walk every few weeks.",
+          "whyItMatters": "He leapt past his fitness and quit, so his brain got nothing. A walk he can keep up starts it gaining again."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "A hill, a bus and exam season",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Alina has lectures from nine, a history essay due Friday and evening shifts at the campus bookshop. She hasn't exercised since starting university, and the hill up to the library leaves her out of breath. Every morning she rides the campus bus up it. \"I'll get fit after exams,\" she tells her flatmate.",
+          "whatToDo": "Get off the bus at the bottom and walk the hill at an easy pace. In a few weeks, speed up on the flat stretch.",
+          "whyItMatters": "Any movement beats none, so five minutes of walking she can fit in today helps her brain more than a workout saved for after exams."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Your friend Mikko says, \"Eight months ago I couldn't walk far, so I started strolling to the bakery and back. I still stroll it every morning. My brain's set for life.\" What is your best reply?",
+            "choices": [
+              "\"Great start. Now take a new route each day so it stays fresh.\"",
+              "\"Great start. Keep the stroll the same, since any walk helps.\"",
+              "\"Great start. Now walk a few stretches of it faster than before.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Mikko began at his own level, but eight months of the same stroll means the effort never grew. A few faster stretches give his brain a bit more. A new route changes the view, not the effort.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Your neighbour Sigrid hadn't exercised in years. To get fit fast, she bought a rowing machine and rowed hard for 45 minutes on her first night. She was too sore to climb stairs for days, and the machine now holds coats. Why did her plan fall apart?",
+            "choices": [
+              "She aimed far beyond what her body could do, so soreness stopped her cold.",
+              "Rowing mostly works the arms and back, so it barely helps the brain.",
+              "Forty-five minutes falls short of the full hour a session needs to help the brain."
+            ],
+            "correctIndex": 0,
+            "explanation": "Sigrid went from years of nothing to 45 hard minutes, so soreness ended all her movement. Rowing does get the heart and lungs working, so the machine itself was fine. She simply began too high.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "You haven't exercised in years, and the hill behind your house leaves you puffing. You have twenty free minutes this evening. What do you do with them?",
+            "choices": [
+              "Walk the flat roads nearby at a pace that feels fairly easy.",
+              "Walk up the steep hill twice, pushing hard even when puffing.",
+              "Save them for the weekend, when there's time for a proper long session."
+            ],
+            "correctIndex": 0,
+            "explanation": "Years without exercise and a hill that leaves you puffing put your level at an easy flat walk, and it helps tonight. Saving the minutes for the weekend gives your brain nothing this evening.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Reza meant to get active this spring, but by summer he had not left the house for a single walk. Which of his three reasons was the trap?",
+            "choices": [
+              "\"My knees ache when I run, so I'll stick to walking.\"",
+              "\"A short walk is too little to do my brain any good.\"",
+              "\"A brisk walk gets my heart going, so it counts as aerobic exercise.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Reza never took a single walk, so the trap was the thought that ruled walks out. Sticking to walks for sore knees is sound, because any movement beats none and an easy walk already helps.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "It's October. Your friend Lucy says, \"I'll begin exercising in January, once I've lost a few kilos and can keep up at the gym.\" What do you tell her?",
+            "choices": [
+              "\"Write a list tonight of the workouts you'll do in January.\"",
+              "\"Take an easy walk tonight, and leave the gym till you're ready.\"",
+              "\"Join the gym this week, and push hard to keep up with everyone.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "It's October, so waiting for January leaves Lucy's brain with nothing for three months. An easy walk tonight helps at her fitness today. A list of January workouts still leaves those months empty.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Hassan hadn't exercised in years, so he began with ten slow minutes of walking a day. Two friends began hard hour-long workouts that same week. A year later, only Hassan is still exercising, and he now runs short fast bursts. Why did his way last?",
+            "choices": [
+              "His first walks suited his body, and each later step was small.",
+              "Short daily sessions suit the brain better than long hard ones.",
+              "Slow walking does more for a person's brain than hard workouts ever could."
+            ],
+            "correctIndex": 0,
+            "explanation": "Hassan's ten slow minutes were within his reach, and each step up was small, so he never had a reason to quit. His friends leapt past their fitness. Slow walking isn't better, since more effort brings more benefit.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "For two months you've walked briskly most days, with fast bursts between street corners. Then flu kept you in bed for three weeks. You're well now, but the slope up from the shops leaves you puffing again. How should your first walk back go?",
+            "choices": [
+              "Walk briskly as you did before, but drop the fast bursts for good.",
+              "Wait another few weeks until the slope feels easy again.",
+              "Walk at an easy pace, then bring the bursts back over weeks."
+            ],
+            "correctIndex": 2,
+            "explanation": "You're puffing again on that slope, so your fitness today is lower than before the flu. An easy walk helps now, and the bursts can return over weeks. Waiting for the slope to feel easy gives your brain nothing meanwhile.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "You haven't exercised in years, and a coworker's training plan, an hour of running six days a week, makes you want to skip the whole idea.",
+          "back": "Take a walk you can manage today, even a slow five minutes, and make it a bit longer or faster every few weeks, because any movement starts helping your brain.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Why does a slow ten-minute walk help your brain when you're badly out of shape?",
+          "back": "Because any movement beats none, so the brain gains from the first walk, and more effort later brings it more benefit.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "When an easy daily walk starts to feel effortless after a few months, the next step is ...",
+          "back": "... to make part of it harder, like walking fast between two street corners, because more effort brings the brain more benefit.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "A man who hadn't exercised in years planned to begin once he'd lost some weight. A year later he still hadn't taken a single walk.",
+          "back": "He treated being fit as the entry ticket. Any movement counts from the first day, so a slow walk would have helped his brain all that year.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "In your own words, what does 'start where you are' mean for moving to help your brain?",
+          "back": "Begin with whatever your body can handle today, even a slow walk, then make it a bit harder as the months go by. Every step counts, and more effort brings more.",
+          "difficulty": "easy"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Matching your exercise to the body you have right now, then raising it in small steps over time.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I finish dinner on a weekday evening, I walk for ten minutes at a pace that still lets me chat."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking a short walk isn't worth the bother, I walk for five easy minutes straight away, even just to the corner and back."
+          }
+        ],
+        "twentyFourHourChallenge": "Before today ends, walk at an easy pace until you would honestly rather stop, and check how many minutes that took. That is your starting level.",
+        "weeklyPractice": "Take an easy walk on most days this week. On the last one, pick a short stretch, like the distance between two street corners, and walk it faster."
+      }
+    }
+  ]
+}

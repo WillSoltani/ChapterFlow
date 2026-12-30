@@ -50,6 +50,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "rework",
   "set-boundaries-find-peace",
   "slow-productivity",
+  "spark",
   "talking-to-strangers",
   "tao-te-ching",
   "thanks-for-the-feedback",

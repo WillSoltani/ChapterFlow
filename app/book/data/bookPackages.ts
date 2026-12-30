@@ -189,6 +189,7 @@ import auto_slow_productivity_Json from "@/book-packages/slow-productivity.v21.j
 import auto_discourses_and_enchiridion_Json from "@/book-packages/discourses-and-enchiridion.v21.json";
 import auto_emotional_agility_Json from "@/book-packages/emotional-agility.v21.json";
 import auto_why_we_sleep_Json from "@/book-packages/why-we-sleep.v21.json";
+import auto_spark_Json from "@/book-packages/spark.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1941,6 +1942,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Matthew Walker's case for sleep: what each night does for memory, mood and health, what late screens, caffeine and early alarms take away, and how to guard your hours in bed.",
     pages: 160,
   },
+  spark: {
+    icon: "📘",
+    coverImage: getBookCoverPath("spark"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of John Ratey's case that exercise is for the brain: how a hard walk, run or game gets you ready to learn, steadies worry and low mood, and helps your mind age well.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2963,4 +2972,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_why_we_sleep_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["why-we-sleep"] = (tone) => normalizeAnyPackage(auto_why_we_sleep_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "spark" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_spark_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["spark"] = (tone) => normalizeAnyPackage(auto_spark_Json, tone);
 }

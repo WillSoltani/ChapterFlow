@@ -1247,6 +1247,21 @@
         "book-packages/why-we-sleep.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for why-we-sleep"
       ]
+    },
+    {
+      "recordId": "d04813524a028ec3ad6d50b961ef688160cc2a33a1dbf6581dc301be1f9ef876",
+      "changeId": "v26-site-spark-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "1708657b3144e79114e378d946983d666fd6e51726e6bd546b749724e6e68624",
+      "repairedBlobSha256": "a218dee9548982bbef77406a9b0c75b0a8f62332b75d5d128f6f9d6682718ed7",
+      "evidenceRefs": [
+        "book-packages/spark.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for spark"
+      ]
     }
   ]
 }
