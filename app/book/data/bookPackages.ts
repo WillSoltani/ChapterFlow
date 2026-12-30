@@ -220,6 +220,7 @@ import auto_sources_of_power_Json from "@/book-packages/sources-of-power.v21.jso
 import auto_principles_Json from "@/book-packages/principles.v21.json";
 import auto_the_happiness_trap_Json from "@/book-packages/the-happiness-trap.v21.json";
 import auto_outlive_Json from "@/book-packages/outlive.v21.json";
+import auto_the_richest_man_in_babylon_Json from "@/book-packages/the-richest-man-in-babylon.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2220,6 +2221,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Peter Attia's plan for a longer, healthier life: act on slow diseases decades early, train now for what you want to do at ninety, and give sleep, food and emotional health real attention.",
     pages: 160,
   },
+  "the-richest-man-in-babylon": {
+    icon: "💰",
+    coverImage: getBookCoverPath("the-richest-man-in-babylon"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of George Clason's money parables: keep a part of all you earn, live on less than the rest, pay what you owe, and put your savings to work with people who know the trade.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3459,4 +3468,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_outlive_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["outlive"] = (tone) => normalizeAnyPackage(auto_outlive_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-richest-man-in-babylon" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_richest_man_in_babylon_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-richest-man-in-babylon"] = (tone) => normalizeAnyPackage(auto_the_richest_man_in_babylon_Json, tone);
 }

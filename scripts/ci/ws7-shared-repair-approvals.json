@@ -1712,6 +1712,21 @@
         "book-packages/outlive.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for outlive"
       ]
+    },
+    {
+      "recordId": "a21e114a85cc75f01a372beacca13cb1c607bb187ce25aefd8b0f16806570d67",
+      "changeId": "v26-site-the-richest-man-in-babylon-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "02a7fae6a26554f5dd1c3d9505b9b72b8c7e8f645cc9d146cfbf81dd6248e63f",
+      "repairedBlobSha256": "9c15a242e29c37e51eef76dfcd6cb0e1b75419e5484c1214db00482d830c81d8",
+      "evidenceRefs": [
+        "book-packages/the-richest-man-in-babylon.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-richest-man-in-babylon"
+      ]
     }
   ]
 }
