@@ -1982,6 +1982,21 @@
         "book-packages/poor-charlies-almanack.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for poor-charlies-almanack"
       ]
+    },
+    {
+      "recordId": "c136f5c936dca39a340f255ce6d0677142d0abce91a1c13e3a87f7f7232260fe",
+      "changeId": "v26-site-the-five-dysfunctions-of-a-team-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "758b6f9e8d2e65923faf9fee0234023322a2b7c5cf309f2a1ded616f06e8c15c",
+      "repairedBlobSha256": "5f9b138c5753ec710a70b2271b673e90eba80404a06fd0b10a305dfc4f61339b",
+      "evidenceRefs": [
+        "book-packages/the-five-dysfunctions-of-a-team.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-five-dysfunctions-of-a-team"
+      ]
     }
   ]
 }

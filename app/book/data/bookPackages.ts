@@ -238,6 +238,7 @@ import auto_chatter_Json from "@/book-packages/chatter.v21.json";
 import auto_quit_Json from "@/book-packages/quit.v21.json";
 import auto_turn_the_ship_around_Json from "@/book-packages/turn-the-ship-around.v21.json";
 import auto_poor_charlies_almanack_Json from "@/book-packages/poor-charlies-almanack.v21.json";
+import auto_the_five_dysfunctions_of_a_team_Json from "@/book-packages/the-five-dysfunctions-of-a-team.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2382,6 +2383,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Charlie Munger's life and talks: collect the big ideas from many fields, turn problems upside down, watch what incentives do to people, and win by avoiding plain mistakes.",
     pages: 160,
   },
+  "the-five-dysfunctions-of-a-team": {
+    icon: "💼",
+    coverImage: getBookCoverPath("the-five-dysfunctions-of-a-team"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Patrick Lencioni's story of a new boss and a divided team: build trust first, argue openly, commit, hold each other to it, and care more about shared results than your own corner.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3747,4 +3756,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_poor_charlies_almanack_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["poor-charlies-almanack"] = (tone) => normalizeAnyPackage(auto_poor_charlies_almanack_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-five-dysfunctions-of-a-team" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_five_dysfunctions_of_a_team_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-five-dysfunctions-of-a-team"] = (tone) => normalizeAnyPackage(auto_the_five_dysfunctions_of_a_team_Json, tone);
 }
