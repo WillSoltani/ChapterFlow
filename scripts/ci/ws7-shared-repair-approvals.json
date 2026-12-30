@@ -1622,6 +1622,21 @@
         "book-packages/how-to-read-a-book.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for how-to-read-a-book"
       ]
+    },
+    {
+      "recordId": "2a0bf4fd89ea590df03417d0ca463ced306c86adb661d90c55e7e1749114a665",
+      "changeId": "v26-site-the-upside-of-stress-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "c6693f7a75af5e2a9ce8512a3dd59692d09bf7ec5d13c11a99a21aab456a19ce",
+      "repairedBlobSha256": "b3be5696d28cd8640966ef41ed408133e38713e7716e1acf4b68e9ff7282e504",
+      "evidenceRefs": [
+        "book-packages/the-upside-of-stress.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-upside-of-stress"
+      ]
     }
   ]
 }

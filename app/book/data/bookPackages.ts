@@ -214,6 +214,7 @@ import auto_the_simple_path_to_wealth_Json from "@/book-packages/the-simple-path
 import auto_the_e_myth_revisited_Json from "@/book-packages/the-e-myth-revisited.v21.json";
 import auto_the_demon_haunted_world_Json from "@/book-packages/the-demon-haunted-world.v21.json";
 import auto_how_to_read_a_book_Json from "@/book-packages/how-to-read-a-book.v21.json";
+import auto_the_upside_of_stress_Json from "@/book-packages/the-upside-of-stress.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2166,6 +2167,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Mortimer Adler and Charles Van Doren's classic on active reading: look a book over first, find its main point, talk back only once you understand it, and compare it with others.",
     pages: 182,
   },
+  "the-upside-of-stress": {
+    icon: "⚖️",
+    coverImage: getBookCoverPath("the-upside-of-stress"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Kelly McGonigal's case for a new view of stress: treat a racing heart as energy, reach out to others when pressure rises, and look for the meaning behind what you worry about.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3363,4 +3372,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_how_to_read_a_book_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["how-to-read-a-book"] = (tone) => normalizeAnyPackage(auto_how_to_read_a_book_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-upside-of-stress" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_upside_of_stress_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-upside-of-stress"] = (tone) => normalizeAnyPackage(auto_the_upside_of_stress_Json, tone);
 }
