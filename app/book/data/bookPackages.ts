@@ -204,6 +204,7 @@ import auto_spin_selling_Json from "@/book-packages/spin-selling.v21.json";
 import auto_same_as_ever_Json from "@/book-packages/same-as-ever.v21.json";
 import auto_the_mom_test_Json from "@/book-packages/the-mom-test.v21.json";
 import auto_how_to_lie_with_statistics_Json from "@/book-packages/how-to-lie-with-statistics.v21.json";
+import auto_crossing_the_chasm_Json from "@/book-packages/crossing-the-chasm.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2076,6 +2077,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Darrell Huff's short classic on misleading numbers: spot the biased sample, the convenient average and the stretched graph, and ask five plain questions before you believe a figure.",
     pages: 160,
   },
+  "crossing-the-chasm": {
+    icon: "💡",
+    coverImage: getBookCoverPath("crossing-the-chasm"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Geoffrey Moore's guide to selling new technology: early fans and practical buyers want different things, so win one small market completely before you reach for the rest.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3203,4 +3212,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_how_to_lie_with_statistics_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["how-to-lie-with-statistics"] = (tone) => normalizeAnyPackage(auto_how_to_lie_with_statistics_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "crossing-the-chasm" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_crossing_the_chasm_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["crossing-the-chasm"] = (tone) => normalizeAnyPackage(auto_crossing_the_chasm_Json, tone);
 }

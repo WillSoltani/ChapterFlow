@@ -1472,6 +1472,21 @@
         "book-packages/how-to-lie-with-statistics.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for how-to-lie-with-statistics"
       ]
+    },
+    {
+      "recordId": "ef4a6b36db26dc9d6256df566464ceab5b6b6597fcea393596cfddab9429f498",
+      "changeId": "v26-site-crossing-the-chasm-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "59020afec3a08deff29e7d3f965df20241616cfe5096dcae37166cb42eeea960",
+      "repairedBlobSha256": "ed717409756ed87881678511a618d9ce4b1ff6a73e8e27cddbac4c19c5ba2833",
+      "evidenceRefs": [
+        "book-packages/crossing-the-chasm.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for crossing-the-chasm"
+      ]
     }
   ]
 }
