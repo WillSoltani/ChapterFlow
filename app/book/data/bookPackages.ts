@@ -226,6 +226,7 @@ import auto_a_random_walk_down_wall_street_Json from "@/book-packages/a-random-w
 import auto_thinking_in_systems_Json from "@/book-packages/thinking-in-systems.v21.json";
 import auto_learned_optimism_Json from "@/book-packages/learned-optimism.v21.json";
 import auto_burnout_Json from "@/book-packages/burnout.v21.json";
+import auto_algorithms_to_live_by_Json from "@/book-packages/algorithms-to-live-by.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2274,6 +2275,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Emily and Amelia Nagoski's guide to ending the stress cycle: move, rest, connect and cry if you need to, so that your body learns the hard part is over even when the problem isn't.",
     pages: 160,
   },
+  "algorithms-to-live-by": {
+    icon: "⏱️",
+    coverImage: getBookCoverPath("algorithms-to-live-by"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Brian Christian and Tom Griffiths's tour of computer science for daily life: when to stop looking, when to try something new, how to order your tasks, and when a rough answer is best.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3555,4 +3564,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_burnout_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["burnout"] = (tone) => normalizeAnyPackage(auto_burnout_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "algorithms-to-live-by" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_algorithms_to_live_by_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["algorithms-to-live-by"] = (tone) => normalizeAnyPackage(auto_algorithms_to_live_by_Json, tone);
 }

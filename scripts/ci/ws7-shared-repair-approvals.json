@@ -1802,6 +1802,21 @@
         "book-packages/burnout.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for burnout"
       ]
+    },
+    {
+      "recordId": "1e6ce12fe231462cd9a67141e896bc69d0ba8594f26b9351dd167fb9449fa617",
+      "changeId": "v26-site-algorithms-to-live-by-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "82cb5f62755bef869d4418246211d59a4dfb40945e7ca7df90da91a6fa61c6bb",
+      "repairedBlobSha256": "f8a2a7d51f17750a03d0b56758bd38d671be552be96e5fe835f38aba81cd9507",
+      "evidenceRefs": [
+        "book-packages/algorithms-to-live-by.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for algorithms-to-live-by"
+      ]
     }
   ]
 }

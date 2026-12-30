@@ -124,6 +124,31 @@
     "synopsis": "A modern reading of Lindsay Gibson's guide for people raised by self-absorbed or distant parents: see the pattern clearly, stop playing a role to be loved, and relate to them calmly on your own terms."
   },
   {
+    "id": "algorithms-to-live-by",
+    "title": "Algorithms to Live By",
+    "author": "Brian Christian, Tom Griffiths",
+    "categories": [
+      "Decision Making",
+      "Productivity",
+      "Learning"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "algorithms",
+      "choices",
+      "time",
+      "sorting",
+      "prediction",
+      "game theory"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 30,
+    "icon": "⏱️",
+    "coverImage": "/book-covers/algorithms-to-live-by.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Brian Christian and Tom Griffiths's tour of computer science for daily life: when to stop looking, when to try something new, how to order your tasks, and when a rough answer is best."
+  },
+  {
     "id": "antifragile",
     "title": "Antifragile: Things That Gain from Disorder",
     "author": "Nassim Nicholas Taleb",
