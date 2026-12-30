@@ -1652,6 +1652,21 @@
         "book-packages/the-body-keeps-the-score.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-body-keeps-the-score"
       ]
+    },
+    {
+      "recordId": "c4e0087768a2b53831b3f4f45f5b775f6052de9084e5b52e46d6894996123e3f",
+      "changeId": "v26-site-sources-of-power-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "19e8a31b27519d5eeb52ac738ed6f64754e5dc1b384a3cd9722892c5f2c331db",
+      "repairedBlobSha256": "f9502cdb30e30c949f19248a04daf43adc2eef2e31e1cb372e6c5e5b76b50f69",
+      "evidenceRefs": [
+        "book-packages/sources-of-power.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for sources-of-power"
+      ]
     }
   ]
 }

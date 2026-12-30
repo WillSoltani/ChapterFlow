@@ -59,6 +59,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "self-compassion",
   "set-boundaries-find-peace",
   "slow-productivity",
+  "sources-of-power",
   "spark",
   "spin-selling",
   "talking-to-strangers",

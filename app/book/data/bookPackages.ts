@@ -216,6 +216,7 @@ import auto_the_demon_haunted_world_Json from "@/book-packages/the-demon-haunted
 import auto_how_to_read_a_book_Json from "@/book-packages/how-to-read-a-book.v21.json";
 import auto_the_upside_of_stress_Json from "@/book-packages/the-upside-of-stress.v21.json";
 import auto_the_body_keeps_the_score_Json from "@/book-packages/the-body-keeps-the-score.v21.json";
+import auto_sources_of_power_Json from "@/book-packages/sources-of-power.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2184,6 +2185,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Bessel van der Kolk's book on trauma: why the body stays on alert long after danger has passed, and how safety, movement, rhythm and trusted people help someone feel at home in themselves again.",
     pages: 166,
   },
+  "sources-of-power": {
+    icon: "📘",
+    coverImage: getBookCoverPath("sources-of-power"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Gary Klein's study of how experts decide under pressure: firefighters, nurses and pilots read the situation, picture one action through to the end, and go, and you can train that skill.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3395,4 +3404,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_body_keeps_the_score_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-body-keeps-the-score"] = (tone) => normalizeAnyPackage(auto_the_body_keeps_the_score_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "sources-of-power" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_sources_of_power_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["sources-of-power"] = (tone) => normalizeAnyPackage(auto_sources_of_power_Json, tone);
 }
