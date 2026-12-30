@@ -1727,6 +1727,21 @@
         "book-packages/the-richest-man-in-babylon.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-richest-man-in-babylon"
       ]
+    },
+    {
+      "recordId": "a806683912c7270a853b04e7f8e0a3aa066e9dacdf71b087bfe4009e3fd6a407",
+      "changeId": "v26-site-steal-like-an-artist-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "a21e114a85cc75f01a372beacca13cb1c607bb187ce25aefd8b0f16806570d67",
+      "repairedBlobSha256": "608d6fc45cfdc313cff84991e9778726a626ae6382f4085717de6bb38c79063d",
+      "evidenceRefs": [
+        "book-packages/steal-like-an-artist.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for steal-like-an-artist"
+      ]
     }
   ]
 }

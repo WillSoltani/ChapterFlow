@@ -221,6 +221,7 @@ import auto_principles_Json from "@/book-packages/principles.v21.json";
 import auto_the_happiness_trap_Json from "@/book-packages/the-happiness-trap.v21.json";
 import auto_outlive_Json from "@/book-packages/outlive.v21.json";
 import auto_the_richest_man_in_babylon_Json from "@/book-packages/the-richest-man-in-babylon.v21.json";
+import auto_steal_like_an_artist_Json from "@/book-packages/steal-like-an-artist.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2229,6 +2230,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of George Clason's money parables: keep a part of all you earn, live on less than the rest, pay what you owe, and put your savings to work with people who know the trade.",
     pages: 160,
   },
+  "steal-like-an-artist": {
+    icon: "📌",
+    coverImage: getBookCoverPath("steal-like-an-artist"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Austin Kleon's ten ideas on being creative: collect what you love, copy it to learn, mix it into something of your own, use your hands, and share good work with kind people.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3475,4 +3484,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_richest_man_in_babylon_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-richest-man-in-babylon"] = (tone) => normalizeAnyPackage(auto_the_richest_man_in_babylon_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "steal-like-an-artist" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_steal_like_an_artist_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["steal-like-an-artist"] = (tone) => normalizeAnyPackage(auto_steal_like_an_artist_Json, tone);
 }
