@@ -1442,6 +1442,21 @@
         "book-packages/same-as-ever.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for same-as-ever"
       ]
+    },
+    {
+      "recordId": "01eceebc78966788b0ee6974cb065085bf19c25ea1b4738d48ab16fcb28c4d40",
+      "changeId": "v26-site-the-mom-test-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "b7c91c6188beadf3dcedf6f5cdd98adc7f52d759352f99fb787654f6dba12c8e",
+      "repairedBlobSha256": "99296428bef0c82a2e4b6c0041f7aa48a75a58329b81c6650074b754834ba83c",
+      "evidenceRefs": [
+        "book-packages/the-mom-test.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-mom-test"
+      ]
     }
   ]
 }
