@@ -1382,6 +1382,21 @@
         "book-packages/positioning.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for positioning"
       ]
+    },
+    {
+      "recordId": "cc6a49926de150edab1ec4bb2718135e0258340634bec6dcca25e49bf4e4c5cb",
+      "changeId": "v26-site-the-scout-mindset-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "b57bfd7a1678d0b0603f6f95ea83beb9220cbc30d1bb98fe37a41d40167b53ce",
+      "repairedBlobSha256": "0796de1ee149fa8c3a519f2620722223340665b3af06512b184e43f8816ba580",
+      "evidenceRefs": [
+        "book-packages/the-scout-mindset.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-scout-mindset"
+      ]
     }
   ]
 }

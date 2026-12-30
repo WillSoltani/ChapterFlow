@@ -71,6 +71,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-practice",
   "the-procrastination-equation",
   "the-road-less-traveled",
+  "the-scout-mindset",
   "the-seven-principles-for-making-marriage-work",
   "the-subtle-art-of-not-giving-a-fck",
   "when",

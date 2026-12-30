@@ -198,6 +198,7 @@ import auto_building_a_storybrand_Json from "@/book-packages/building-a-storybra
 import auto_self_compassion_Json from "@/book-packages/self-compassion.v21.json";
 import auto_die_with_zero_Json from "@/book-packages/die-with-zero.v21.json";
 import auto_positioning_Json from "@/book-packages/positioning.v21.json";
+import auto_the_scout_mindset_Json from "@/book-packages/the-scout-mindset.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2022,6 +2023,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Al Ries and Jack Trout's classic on winning a place in the mind: find a gap no rival owns, say one simple thing, choose the name with care, and don't stretch it over everything.",
     pages: 173,
   },
+  "the-scout-mindset": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("the-scout-mindset"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Julia Galef's guide to seeing clearly: notice when you're defending a belief instead of testing it, say how sure you are, and learn to treat being wrong as an update.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3107,4 +3116,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_positioning_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["positioning"] = (tone) => normalizeAnyPackage(auto_positioning_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-scout-mindset" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_scout_mindset_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-scout-mindset"] = (tone) => normalizeAnyPackage(auto_the_scout_mindset_Json, tone);
 }
