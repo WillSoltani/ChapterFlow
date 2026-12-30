@@ -199,6 +199,7 @@ import auto_self_compassion_Json from "@/book-packages/self-compassion.v21.json"
 import auto_die_with_zero_Json from "@/book-packages/die-with-zero.v21.json";
 import auto_positioning_Json from "@/book-packages/positioning.v21.json";
 import auto_the_scout_mindset_Json from "@/book-packages/the-scout-mindset.v21.json";
+import auto_i_will_teach_you_to_be_rich_Json from "@/book-packages/i-will-teach-you-to-be-rich.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2031,6 +2032,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Julia Galef's guide to seeing clearly: notice when you're defending a belief instead of testing it, say how sure you are, and learn to treat being wrong as an update.",
     pages: 160,
   },
+  "i-will-teach-you-to-be-rich": {
+    icon: "💰",
+    coverImage: getBookCoverPath("i-will-teach-you-to-be-rich"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Ramit Sethi's money system: pick good accounts, automate your bills, savings and investing, then spend freely on what you love and cut hard on what you don't care about.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3123,4 +3132,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_scout_mindset_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-scout-mindset"] = (tone) => normalizeAnyPackage(auto_the_scout_mindset_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "i-will-teach-you-to-be-rich" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_i_will_teach_you_to_be_rich_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["i-will-teach-you-to-be-rich"] = (tone) => normalizeAnyPackage(auto_i_will_teach_you_to_be_rich_Json, tone);
 }

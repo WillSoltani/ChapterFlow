@@ -1397,6 +1397,21 @@
         "book-packages/the-scout-mindset.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-scout-mindset"
       ]
+    },
+    {
+      "recordId": "be8430eaa0025936836e41ede3b2e636d6640e9ba56aaceccffce590815e9195",
+      "changeId": "v26-site-i-will-teach-you-to-be-rich-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "cc6a49926de150edab1ec4bb2718135e0258340634bec6dcca25e49bf4e4c5cb",
+      "repairedBlobSha256": "06d194ddf9d2790105bf73f07c2ffe5cc4306d39c17c18948158f69cc43c33ee",
+      "evidenceRefs": [
+        "book-packages/i-will-teach-you-to-be-rich.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for i-will-teach-you-to-be-rich"
+      ]
     }
   ]
 }
