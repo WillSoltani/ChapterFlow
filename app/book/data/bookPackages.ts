@@ -206,6 +206,7 @@ import auto_the_mom_test_Json from "@/book-packages/the-mom-test.v21.json";
 import auto_how_to_lie_with_statistics_Json from "@/book-packages/how-to-lie-with-statistics.v21.json";
 import auto_crossing_the_chasm_Json from "@/book-packages/crossing-the-chasm.v21.json";
 import auto_think_again_Json from "@/book-packages/think-again.v21.json";
+import auto_exercised_Json from "@/book-packages/exercised.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2094,6 +2095,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Adam Grant's case for changing your mind: hold your views like a scientist, enjoy finding out you were wrong, and ask questions that help other people rethink instead of digging in.",
     pages: 160,
   },
+  exercised: {
+    icon: "🧠",
+    coverImage: getBookCoverPath("exercised"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Daniel Lieberman's look at exercise through evolution: wanting to rest is normal, so drop the guilt and the myths, and make moving something you need to do or enjoy with others.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3235,4 +3244,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_think_again_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["think-again"] = (tone) => normalizeAnyPackage(auto_think_again_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "exercised" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_exercised_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["exercised"] = (tone) => normalizeAnyPackage(auto_exercised_Json, tone);
 }

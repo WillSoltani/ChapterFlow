@@ -1502,6 +1502,21 @@
         "book-packages/think-again.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for think-again"
       ]
+    },
+    {
+      "recordId": "3d19f107a8690d56abdb48013f75990a21e8f39c6dd5cdc4bda761b377c448c9",
+      "changeId": "v26-site-exercised-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "65ea1ef556a40a52b40b1552f18a25c7051159794ea497120c74e5dda4c455d0",
+      "repairedBlobSha256": "a581932c4c7cb52459f3c1afb1baf1a4952c67f0f4049afa1f5c21fdf0e4dabf",
+      "evidenceRefs": [
+        "book-packages/exercised.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for exercised"
+      ]
     }
   ]
 }

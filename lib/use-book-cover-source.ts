@@ -34,6 +34,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "effortless",
   "emotional-agility",
   "everything-is-fcked",
+  "exercised",
   "feel-good-productivity",
   "first-things-first",
   "four-thousand-weeks",
