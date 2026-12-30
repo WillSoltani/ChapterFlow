@@ -19,55 +19,68 @@
   "chapters": [
     {
       "number": 1,
-      "title": "A Catastrophic Failure of Prediction"
+      "title": "A Catastrophic Failure of Prediction",
+      "keys": "Before you trust a forecast, ask whether today's situation lies outside the data the forecast was built on. Silver calls that the out-of-sample problem: a forecast made from conditions that do not match the past it learned from. He separates risk, odds you can put a number on, from uncertainty, odds you cannot measure. He warns that a forecast can be precise without being accurate: exact numbers can still be badly wrong. He says the 2008 crisis was a chain of failed predictions: the housing bubble, the rating agencies, the leverage of the banks, and the government's forecasts after the crash. He says the agencies' models failed because they treated each mortgage's default as independent of the others, when a housing collapse would bring many down together. Reversal: none. Story the author tells: S&P gave mortgage-backed securities called CDOs its top AAA rating and put their chance of default at about 0.12 percent, but around 28 percent of them defaulted. He also gives a worked example of a driver who has gotten home safely many times sober and assumes he will get home safely drunk, though he has no experience of that case."
     },
     {
       "number": 2,
-      "title": "Are You Smarter Than a Television Pundit?"
+      "title": "Are You Smarter Than a Television Pundit?",
+      "keys": "Think in probabilities, change your forecast when the facts change, and check your view against a consensus of other forecasts. Silver borrows foxes and hedgehogs from Philip Tetlock: hedgehogs push one big idea through everything, foxes draw on many small ideas and admit doubt. He says foxes forecast better because they adjust to new evidence while hedgehogs bend evidence to fit their theory. He sets out the principles behind his own election forecasts: think probabilistically, treat today's forecast as the first of many and keep updating, and look for consensus. He says TV rewards the confident hedgehog, so pundits are paid for being bold, not right. Reversal: none. Story the author tells: Tetlock tracked experts' political predictions for years and found they did barely better than chance, with the foxes doing best and the hedgehogs worst, and the experts failed to foresee the Soviet Union's collapse. Silver also scored the predictions made on the TV panel show The McLaughlin Group and found them right about as often as wrong."
     },
     {
       "number": 3,
-      "title": "All I Care About Is W's and L's"
+      "title": "All I Care About Is W's and L's",
+      "keys": "Combine hard numbers with expert human judgment instead of picking a side between them. Silver built PECOTA, a baseball system that forecast a player's future by comparing him to similar past players. He used aging curves, the usual pattern by which players improve, peak and decline over a career. He says scouts have real information that statistics miss, and the best forecasts come from blending both. He says more information helps only if you process it well. Reversal: none. Story the author tells: Dustin Pedroia was doubted by scouts because he was small and did not look like a star, but PECOTA rated him highly, and he went on to win the American League MVP award in 2008."
     },
     {
       "number": 4,
-      "title": "For Years You've Been Telling Us That Rain Is Green"
+      "title": "For Years You've Been Telling Us That Rain Is Green",
+      "keys": "Test your forecasts against what actually happened: when you say something has a 70 percent chance, it should happen about 70 percent of the time. Silver calls this calibration, how well your stated odds match real outcomes. He says weather forecasting has really improved, because forecasters combine computer models with human judgment and check themselves constantly. He explains chaos theory: in a system like the weather, a tiny change in the starting conditions grows into a huge change in the result. He says human forecasters improve on the raw computer output, and that some commercial forecasters add a wet bias, deliberately predicting rain more often than it falls, because customers mind a surprise shower more than a dry day. Reversal: none. Story the author tells: Edward Lorenz reran a weather simulation after rounding his inputs to fewer decimal places and got a totally different result. He also tells of Hurricane Katrina, where the forecast of the storm's path was good but many people in New Orleans did not evacuate in time."
     },
     {
       "number": 5,
-      "title": "Desperately Seeking Signal"
+      "title": "Desperately Seeking Signal",
+      "keys": "Keep your model simple and do not twist it to match every bump in past data. Silver calls that mistake overfitting: fitting a model so tightly to old data that it captures the noise, random fluctuation, instead of the signal, the real pattern. He says earthquakes cannot be predicted, meaning a time and place for a specific quake, but they can be forecast as long-run odds. He uses the Gutenberg-Richter law, a rule that big quakes happen at a steady, predictable rate compared to small ones, as the simple model that works. He says overfit models look better on the past and do worse on the future. Reversal: none. Story the author tells: a curve bent to fit the recent quake record said a magnitude 9 quake was nearly impossible, while the simple Gutenberg-Richter line said one was due about every 300 years; the Fukushima nuclear plant in Japan was built to withstand a magnitude 8.6 quake, and the 2011 Tohoku quake was about magnitude 9."
     },
     {
       "number": 6,
-      "title": "How to Drown in Three Feet of Water"
+      "title": "How to Drown in Three Feet of Water",
+      "keys": "When you forecast, state your margin of error along with your best guess, and take others' margins of error seriously. Silver says economic forecasters badly overrate their own accuracy: their stated ranges miss far more often than they claim. He says economic data are noisy and get revised, so even the present is hard to measure. He warns against chasing indicators that lined up with the economy by chance, since many correlations in a huge pile of data are noise. Reversal: none. Story the author tells: in 1997 the National Weather Service forecast the Red River would crest at 49 feet at Grand Forks, North Dakota, without stressing its large margin of error; residents trusted the 51-foot levees, the river reached about 54 feet, and the town flooded."
     },
     {
       "number": 7,
-      "title": "Role Models"
+      "title": "Role Models",
+      "keys": "Treat any model as a rough simplification and ask what it leaves out before acting on it. Silver says all models are wrong but some are useful, and the best ones help you understand the problem, not just produce a number. He describes basic disease models that divide people into the susceptible, the infected and the recovered. He warns about self-fulfilling predictions, which cause what they predict, and self-canceling predictions, which change behavior so the predicted event does not happen. He says disease forecasts are hard because the data are thin and early and people's behavior shifts in response to the forecast itself. Reversal: none. Story the author tells: in 1976 a soldier at Fort Dix died of a swine flu strain, the Ford government launched a mass vaccination program fearing a deadly pandemic, the pandemic never came, and the vaccine was linked to cases of Guillain-Barré syndrome."
     },
     {
       "number": 8,
-      "title": "Less and Less and Less Wrong"
+      "title": "Less and Less and Less Wrong",
+      "keys": "On any uncertain question, write down how likely you think it is before new evidence arrives, then adjust that number by how much the evidence should move it. Silver calls this Bayesian thinking, after Bayes's theorem, a rule for updating odds as evidence comes in. Your starting estimate is your prior, your belief before the new evidence. He says you get less and less wrong by updating step by step instead of jumping to a sure conclusion. He criticizes statistics that ignore priors and treat a single test as proof, and says this is why many published research findings fail to hold up. Reversal: none. Story the author tells: he works through finding strange underwear in your partner's drawer, where a low prior chance of cheating, around 4 percent, rises only to about 29 percent after the evidence. He also works through a mammogram for a woman in her forties, where a positive result still leaves the chance of cancer at only about 10 percent."
     },
     {
       "number": 9,
-      "title": "Rage Against the Machines"
+      "title": "Rage Against the Machines",
+      "keys": "Use computers for what they do well, quick exhaustive calculation, and use human judgment for strategy and spotting a machine's errors. Silver says chess computers win by brute force search, checking huge numbers of moves, while humans rely on heuristics, rules of thumb that cut down the options. He says each has blind spots, and the best results come from people and machines working together. He warns against reading deep meaning into a machine's output that may just be a mistake. Reversal: none. Story the author tells: in the 1997 rematch, IBM's Deep Blue made a strange move in the first game because of a bug, Garry Kasparov took it as a sign the machine understood the game more deeply than he thought, and he went on to lose the match."
     },
     {
       "number": 10,
-      "title": "The Poker Bubble"
+      "title": "The Poker Bubble",
+      "keys": "Judge your decisions by whether the process was sound, not by short-run results, because luck dominates the short run. Silver describes thinking about an opponent's possible cards as a range of hands with odds, not a single guess. He gives the Pareto principle of prediction: the first 20 percent of effort gets you about 80 percent of the skill, and the rest is much harder to gain. He says your profit depends on how much better you are than the others at the table, so an edge can vanish when the weak players leave. Reversal: none. Story the author tells: Silver made his living playing online poker in the mid-2000s, profiting from many weak players; after a 2006 law choked off online gambling and the weak players left, he began losing and quit."
     },
     {
       "number": 11,
-      "title": "If You Can't Beat 'Em..."
+      "title": "If You Can't Beat 'Em...",
+      "keys": "Trust the combined forecast of many people over any single forecaster, and be wary of thinking you can beat the market. Silver says aggregates usually beat individuals because separate errors partly cancel out. He discusses the efficient market hypothesis, the idea that prices already reflect what is known so beating them is very hard. He says markets mostly behave that way but can be gripped by bubbles, when prices race far above what fundamentals justify. He blames herding: a trader who is wrong along with the crowd keeps a job, while one who is wrong alone gets fired. Reversal: Silver says the market's wisdom breaks down in bubbles, when prices can be clearly too high. Story the author tells: Henry Blodget, a stock analyst, tells Silver why investors keep believing that a fund manager can beat the market, even though few do."
     },
     {
       "number": 12,
-      "title": "A Climate of Healthy Skepticism"
+      "title": "A Climate of Healthy Skepticism",
+      "keys": "Trust the simple, well-tested science underneath a forecast more than the exact numbers a complicated model produces. Silver says the greenhouse effect is basic, long-understood physics, which makes the case for warming strong. He says detailed climate models carry much uncertainty and some past forecasts of warming ran too high. He separates healthy skepticism, doubt that tests claims against evidence, from partisan doubt that only serves an agenda. He says uncertainty in the numbers is no reason to throw out the core finding. Reversal: none. Story the author tells: the forecasting scholar J. Scott Armstrong challenged Al Gore to a bet pitting a forecast of no temperature change against warming forecasts, and Gore declined. He also notes that the IPCC's 1990 forecast of warming proved too high."
     },
     {
       "number": 13,
-      "title": "What You Don't Know Can Hurt You"
+      "title": "What You Don't Know Can Hurt You",
+      "keys": "Make a list of the possibilities you have dismissed only because they seem strange, and treat them as real. Silver repeats Thomas Schelling's warning that people confuse the unfamiliar with the improbable. He speaks of unknown unknowns, dangers you do not even know to look for. He says terrorist attacks follow a power law, a pattern where small events are common and huge ones rare but far likelier than intuition says, so a far deadlier attack than 9/11 has to be planned for. He says the signals of an attack are often present but get lost in noise or misread. Reversal: none. Story the author tells: Silver interviews Donald Rumsfeld, who gives Silver a copy from Roberta Wohlstetter's 1962 study of Pearl Harbor and talks about unknown unknowns. Rumsfeld's point is that at Pearl Harbor the US prepared for threats that never came."
     }
   ],
   "briefPath": "../briefs/the-signal-and-the-noise.md",

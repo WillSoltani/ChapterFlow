@@ -19,59 +19,73 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Ten Tales of Strategy"
+      "title": "Ten Tales of Strategy",
+      "keys": "The authors' advice is to think about how the other side will react before you move, because most of life is a game where your result hangs on their choice. They give ten short tales as a preview of the tools the book later explains: guessing a hidden number against someone who picks it on purpose, winning by losing, the hot hand in basketball, whether to copy a rival when leading, committing to a stand, binding yourself to a diet by putting something embarrassing at stake, a billionaire's offer that turns politicians against each other, mixing your plays, refusing a bet from someone who knows more, and how strategy can backfire. The point of the tour is that the same few patterns turn up in sports, business, politics and daily life. Reversal: none. Story the author tells: on the TV show Survivor, Richard Hatch deliberately dropped out of the final endurance challenge, which left the choice of who would go to the final vote to the winner, Kelly. She kept him over Rudy, and Hatch went on to win the million-dollar prize."
     },
     {
       "number": 2,
-      "title": "Games Solvable by Backward Reasoning"
+      "title": "Games Solvable by Backward Reasoning",
+      "keys": "Look forward and reason backward: before you move, trace where each choice leads and work back from the end to find your best first step. Their tool is the game tree, a drawing of who moves when, what each can do, and what each ends up with. Their method, which they call backward reasoning, has three steps: start at the last move, work out what that player will pick, then step back one move at a time and choose knowing those later responses. They say this works because once you know what others will do at the end, you can pick the early move that steers the game where you want it. Reversal: for games too big to trace to the end, such as chess, the authors say you can only look a few moves ahead and must judge positions from experience; in experiments like the ultimatum game, where one person proposes a split and the other can only accept or reject, real people reject offers they see as unfair, so a prediction based on pure self-interest misses. Story the author tells: in the Peanuts strip, Lucy offers to hold the football for Charlie Brown and pulls it away when he runs to kick it."
     },
     {
       "number": 3,
-      "title": "Prisoners' Dilemmas and How to Resolve Them"
+      "title": "Prisoners' Dilemmas and How to Resolve Them",
+      "keys": "When you are caught in a prisoners' dilemma, a game where each side's best move hurts both, find a way to make cooperation pay, not just hope for it. First check for a dominant strategy, a move that is best for you whatever the other side does; their rule is to use one if you have one. In a prisoners' dilemma both sides have a dominant strategy to cheat, so both end up worse than if both had held back. Their steps to escape it are to detect cheating, punish it, and keep the game going over many rounds so the future weighs on today. Their main tool is tit for tat, which means cooperating first and then copying whatever the other side did last time; they say it won Robert Axelrod's computer tournaments because it is nice, punishes quickly, forgives quickly, and is easy to read. Reversal: the authors say tit for tat breaks down when a move is misread, because one mistake sets off an endless chain of revenge, so in a noisy world you need a more forgiving rule. Story the author tells: two catalog sellers of the same shirt, Rainbow's End and B.B. Lean, are each tempted to cut the price from 80 dollars to 70. Cutting is each one's best move whatever the other does, so both cut and both earn less than if both had held their price."
     },
     {
       "number": 4,
-      "title": "A Beautiful Equilibrium"
+      "title": "A Beautiful Equilibrium",
+      "keys": "When you and the other side choose at the same time, look for a Nash equilibrium: a set of choices where each player's choice is the best response to the others', so no one wants to switch alone. Their steps are to use a dominant strategy if you have one, then cross out dominated strategies, moves that are worse than some other move no matter what, and repeat until little is left. Then find the pair of choices that are best responses to each other. When several equilibria exist, look for a focal point, an outcome that stands out to both sides so they can match up without talking, as Thomas Schelling showed. Reversal: the authors say that when a game has more than one equilibrium, the theory alone does not tell you which one people will land on; you need focal points, custom or communication. Story the author tells: in the film A Beautiful Mind, John Nash tells his friends that none of them should go after the blonde, so they all win with her friends; the authors point out this is not a Nash equilibrium, because if the others stay away, any one of them would want to go after the blonde."
     },
     {
       "number": 5,
-      "title": "Choice and Chance"
+      "title": "Choice and Chance",
+      "keys": "When the other side gains by guessing what you will do, mix your moves at random so they cannot read you. This is a mixed strategy: choosing between moves by chance in set proportions, not by habit. Their method is to pick the mix that leaves your opponent with no better reply; at that mix, whatever they do, they gain nothing from guessing. They say it works because any pattern you fall into is a pattern the other side can exploit, while a true random mix gives them nothing to exploit. Randomizing has to be real, so they suggest a device such as the second hand of a watch, since people are bad at being random on their own. Reversal: none. Story the author tells: in soccer penalty kicks, the kicker chooses a side and the goalie must dive before seeing the ball, and data from professional matches showed both kickers and goalies mixing their choices close to what the theory predicts."
     },
     {
       "number": 6,
-      "title": "Strategic Moves"
+      "title": "Strategic Moves",
+      "keys": "Change the game in your favor by moving before the other side does, so that their best reply changes. These are strategic moves: steps you take in advance that change how the other side sees your later behavior. A commitment is an unconditional move, where you lock in your action first. A threat is a conditional move that says you will punish them if they act against you, and a promise says you will reward them if they act as you want. Threats and promises can aim either to deter, which means stopping them from doing something, or to compel, which means making them do something. For any strategic move to work, the other side must see it and believe it. Reversal: the authors say that if you would want to carry out the action anyway, it is not a strategic move at all, only a warning or an assurance, which tells the other side something but changes nothing. Story the author tells: none recalled with confidence; in an everyday deal, a seller who publicly announces a fixed price before haggling starts has made a commitment, and the buyer must now respond to that price, not argue with it."
     },
     {
       "number": 7,
-      "title": "Making Strategies Credible"
+      "title": "Making Strategies Credible",
+      "keys": "A threat or promise is worth nothing unless the other side believes you will carry it out, so build in reasons that make backing down impossible or too costly. Their tool is the eightfold path to credibility, grouped under three principles. First, change your own payoffs: build and use a reputation, and write contracts that make you pay if you break your word. Second, change the game so you cannot back out: cut off communication, burn bridges behind you, leave the outcome partly to chance, and move in small steps so little is at risk each time. Third, use others: rely on teamwork, where group members hold each other to the line, and hire a negotiating agent who is under orders and cannot give in. Reversal: none. Story the author tells: when Hernán Cortés landed in Mexico, he destroyed his own ships, so his soldiers had no way home and had to go forward."
     },
     {
       "number": 8,
-      "title": "Interpreting and Manipulating Information"
+      "title": "Interpreting and Manipulating Information",
+      "keys": "When the other side knows something you do not, do not trust what they say; watch what they do, because talk is cheap and actions cost something. Signaling means the side with the hidden information takes a costly action to show what they are, and it works only if the action would be too costly for someone of the wrong type to copy. Screening means the side without the information sets up a test or a menu of choices, so people reveal their type by what they pick. Signal jamming means the other side muddies the picture to keep you from learning. Their steps are to ask what each side knows, what each would gain by lying, and which actions the honest type can afford but the faker cannot. Reversal: none. Story the author tells: King Lear asks his three daughters to say how much they love him and splits his kingdom by their answers; the two who flatter him get it, while honest Cordelia, who refuses to put on a show, is cut off, and the two flatterers then turn on him."
     },
     {
       "number": 9,
-      "title": "Cooperation and Coordination"
+      "title": "Cooperation and Coordination",
+      "keys": "When the result depends on many people choosing together, do not assume what is good for each person adds up to what is good for all; check whether the group needs a common rule or a joint move. In coordination games, everyone gains by matching what others do, but the group can get stuck on a worse match. Tipping is when a small change in how many choose one way pushes everyone to the same side, as in neighborhoods that shift from mixed to all one group. Their steps are to see how each person's choice affects the others, ask whether the outcome is stuck, and look for a rule, a leader or a joint switch to move everyone at once. Reversal: none. Story the author tells: the QWERTY keyboard layout stayed in use long after typewriter jams stopped being a problem, because each typist learns the layout everyone else uses and each maker builds what typists know, so a layout claimed to be faster never caught on."
     },
     {
       "number": 10,
-      "title": "Auctions, Bidding, and Contests"
+      "title": "Auctions, Bidding, and Contests",
+      "keys": "Before you bid, know the auction's rules, because the right bid depends on them. In an English auction prices rise until one bidder is left; in a Dutch auction the price falls until someone takes it; in a sealed-bid auction everyone writes one bid. In a first-price sealed bid the winner pays their own bid, so you should bid below your true value; in a second-price, or Vickrey, auction the winner pays the second-highest bid, so the best move is simply to bid your true value. The winner's curse is the trap that, when the prize is worth the same to everyone but no one knows exactly how much, winning tells you that you probably guessed too high, so you must bid lower than your estimate. Reversal: the authors say the rule of bidding your true value holds when the item's worth is your own private value; when the item has a common value, you must cut your bid to allow for the winner's curse. Story the author tells: on eBay you enter the most you will pay and the system bids for you only enough to beat the next bidder, which makes it work much like a second-price auction."
     },
     {
       "number": 11,
-      "title": "Bargaining"
+      "title": "Bargaining",
+      "keys": "Before you negotiate, work out what each side gets if talks fail, and bargain over the extra value a deal creates on top of that. Their key term is the BATNA, the best alternative to a negotiated agreement, meaning what you get if you walk away. Their steps are to find both sides' BATNAs, measure how much more the deal is worth than the two walk-away positions combined, and split that extra, while working to raise your own BATNA and lower theirs. In alternating offers, where sides take turns proposing, the cost of delay matters: the more patient side, or the side that loses less from waiting, gets more. They say this works because no one will accept less than they can get by walking away, and each side's power comes from what it gives up by waiting. Reversal: none. Story the author tells: as a worked example, the authors have two sides bargain over an ice cream that melts with each round of offers, and show how the shrinking prize gives an edge to whoever makes the offer, an edge that shrinks as more rounds are allowed."
     },
     {
       "number": 12,
-      "title": "Voting"
+      "title": "Voting",
+      "keys": "When you vote, ask not only whom you like best but what your vote does given how others vote, and when you set the rules, know that the voting method can decide the result. The Condorcet paradox is when a group's majority prefers A to B, B to C and C to A, so there is no clear winner and the order of votes decides. Strategic voting means voting for someone other than your favorite to stop the outcome you like least. Arrow's theorem says no ranked voting method is free of such flaws. The median voter idea says that in a two-way race, candidates move toward the voter in the middle. Their steps are to see who controls the agenda, look ahead at how each vote changes the result, and consider methods such as approval voting, where you can vote for as many candidates as you accept. Reversal: none. Story the author tells: in the 2000 US presidential election, Ralph Nader drew votes in Florida from people who preferred Al Gore to George W. Bush, and Bush won Florida and with it the presidency."
     },
     {
       "number": 13,
-      "title": "Incentives"
+      "title": "Incentives",
+      "keys": "When you hire someone to work for you, pay for results you can see and check that what you measure is what you actually want, because people will deliver the measure, not the goal. The principal is the one who wants the job done, and the agent is the one who does it but knows more about their own effort. Incentive schemes tie pay to the outcome, through piece rates, bonuses or a share of the profit. Their steps are to work out what you can observe, tie reward to that, keep the agent willing to take the job, and watch for ways the measure can be gamed. With several tasks, rewarding only one makes people neglect the rest. Reversal: none. Story the author tells: in the old Soviet Union, a nail factory judged by the weight of its output made a few huge, useless nails, and when it was judged by the number of nails it made masses of tiny, useless ones."
     },
     {
       "number": 14,
-      "title": "Case Studies"
+      "title": "Case Studies",
+      "keys": "Practice the tools on real cases, working out each answer yourself before reading the authors' solution, since strategy is learned by doing. The chapter is a set of short cases that pull together backward reasoning, equilibrium, mixed strategies, commitment, information and incentives. Their method for each case is to name the players and their choices, ask what each one knows, and look ahead to how each will respond. Reversal: none. Story the author tells: in the two envelopes case, one envelope holds twice as much money as the other and each player is offered a trade; the authors show that the other player's willingness to swap tells you something, so the logic that the other envelope is always better falls apart."
     }
   ],
   "briefPath": "../briefs/the-art-of-strategy.md",
