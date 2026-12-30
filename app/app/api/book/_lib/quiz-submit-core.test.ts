@@ -17,6 +17,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   buildPassedRetryBackfill,
+  resolveLoopCompleteGrant,
   runLoopCompletionSaga,
   type LoopCompletionContext,
   type LoopCompletionDeps,
@@ -385,6 +386,37 @@ test("a passed-branch retry also recovers the chapter-complete amount", () => {
   assert.equal(amount(later, "challenge"), 40);
   // An unknown stored mode is paid as standard, like the quiz-pass amount.
   assert.equal(amount(first, "somethingelse"), 40);
+});
+
+test("the chapter-complete amount is the one recorded at the pass, whatever the mode is now", () => {
+  // Passed in Guided; the reader has since switched to Challenge.
+  assert.deepEqual(
+    resolveLoopCompleteGrant({
+      learningMode: "guided", isFirstAttempt: true, loopCompleteIPAmount: 30,
+    }),
+    { amount: 30, learningMode: "guided", isFirstAttempt: true },
+  );
+  // And the other way round: a Challenge pass keeps its larger amount.
+  assert.equal(
+    resolveLoopCompleteGrant({
+      learningMode: "challenge", isFirstAttempt: false, loopCompleteIPAmount: 40,
+    })?.amount,
+    40,
+  );
+});
+
+test("an older record without an amount is paid by its own mode and attempt", () => {
+  assert.equal(resolveLoopCompleteGrant({ learningMode: "guided", isFirstAttempt: true })?.amount, 30);
+  assert.equal(resolveLoopCompleteGrant({ learningMode: "challenge" })?.amount, 40);
+  // No mode, or one this server does not know, is standard and never throws.
+  assert.deepEqual(resolveLoopCompleteGrant({ isFirstAttempt: true }), {
+    amount: 40, learningMode: "standard", isFirstAttempt: true,
+  });
+  assert.equal(resolveLoopCompleteGrant({ learningMode: "constructor" })?.amount, 25);
+});
+
+test("without a loop record there is nothing to read an amount from", () => {
+  assert.equal(resolveLoopCompleteGrant(null), null);
 });
 
 // ── WS4-010: points durability across the persist→award crash window ──────────

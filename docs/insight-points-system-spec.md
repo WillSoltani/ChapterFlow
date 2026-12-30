@@ -39,9 +39,9 @@ The core change from the current system: IP earning splits across **Quiz Pass** 
 | Quiz Pass | Guided | 50 IP | 30 IP | Score ≥ 70% | Per chapter (idempotent) | `quiz_pass` |
 | Quiz Pass | Standard | 60 IP | 35 IP | Score ≥ 80% | Per chapter | `quiz_pass` |
 | Quiz Pass | Challenge | 90 IP | 60 IP | Score ≥ 90% | Per chapter | `quiz_pass` |
-| Loop Complete | Guided | 30 IP | 20 IP | Unlock step finished after quiz pass | Per chapter | `loop_complete` |
-| Loop Complete | Standard | 40 IP | 25 IP | Unlock step finished after quiz pass | Per chapter | `loop_complete` |
-| Loop Complete | Challenge | 60 IP | 40 IP | Unlock step finished after quiz pass | Per chapter | `loop_complete` |
+| Loop Complete | Guided | 30 IP | 20 IP | Quiz passed | Per chapter | `loop_complete` |
+| Loop Complete | Standard | 40 IP | 25 IP | Quiz passed | Per chapter | `loop_complete` |
+| Loop Complete | Challenge | 60 IP | 40 IP | Quiz passed | Per chapter | `loop_complete` |
 | Perfect Score Bonus | Guided | +30 IP | +30 IP | Score = 100% (awarded on quiz pass) | Per chapter | `quiz_pass` (metadata) |
 | Perfect Score Bonus | Standard | +50 IP | +50 IP | Score = 100% | Per chapter | `quiz_pass` (metadata) |
 | Perfect Score Bonus | Challenge | +80 IP | +80 IP | Score = 100% | Per chapter | `quiz_pass` (metadata) |

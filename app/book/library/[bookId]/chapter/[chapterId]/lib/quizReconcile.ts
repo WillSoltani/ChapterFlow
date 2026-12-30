@@ -44,7 +44,7 @@ type SubmitResult = { session: QuizSessionView | null } | null;
 
 export type ReconcileOutcome =
   /** Server accepted the pass: streak/tier/achievements/spark awarded + the
-   *  deferred loop-complete IP claimed; entitlement advanced. */
+   *  loop-complete IP claimed if the submit did not pay it; entitlement advanced. */
   | "confirmed"
   /** Still offline, or `/submit` fell back to a provisional score again — leave
    *  the optimistic state in place and retry on the next reconnect. */
@@ -65,8 +65,9 @@ export type ReconcileDeps = {
   isOnline: () => boolean;
   /** Re-POST the provisional pass (the reader's `quiz.submit`). */
   submit: () => Promise<SubmitResult>;
-  /** Claim the deferred loop-complete Insight Points (the `/unlock` POST).
-   *  Idempotent server-side (grant key), so re-firing is safe. */
+  /** Claim the loop-complete Insight Points (the `/unlock` POST) in case the
+   *  submit did not pay them. Idempotent server-side (grant key), so re-firing
+   *  is safe. */
   claimLoopCompleteIP: () => Promise<unknown>;
 };
 

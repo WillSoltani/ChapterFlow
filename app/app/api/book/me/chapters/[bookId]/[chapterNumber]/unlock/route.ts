@@ -9,8 +9,7 @@ import {
 } from "@/app/app/api/book/_lib/http";
 import { getLoopRecord, getUserQuizState } from "@/app/app/api/book/_lib/repo";
 import { awardFlowPoints } from "@/app/app/api/book/_lib/flow-points-repo";
-import { LOOP_COMPLETE_IP } from "@/app/book/_lib/flow-points-economy";
-import type { LearningMode } from "@/app/book/settings/types/settings";
+import { resolveLoopCompleteGrant } from "@/app/app/api/book/_lib/quiz-submit-core";
 
 export const runtime = "nodejs";
 
@@ -51,9 +50,11 @@ export async function POST(
       );
     }
 
-    // Read the LOOP record to get learning mode and attempt info.
-    const loopRecord = await getLoopRecord(tableName, user.sub, bookId, chapterNumber);
-    if (!loopRecord) {
+    // The LOOP record says what the pass earned.
+    const grant = resolveLoopCompleteGrant(
+      await getLoopRecord(tableName, user.sub, bookId, chapterNumber)
+    );
+    if (!grant) {
       throw new BookApiError(
         400,
         "no_loop_record",
@@ -61,18 +62,7 @@ export async function POST(
       );
     }
 
-    const learningMode =
-      (loopRecord.learningMode as LearningMode) ?? "standard";
-    const isFirstAttempt = loopRecord.isFirstAttempt === true;
-
-    // Compute amount — may have been stored on the LOOP record if available,
-    // otherwise derive from constants.
-    const amount =
-      typeof loopRecord.loopCompleteIPAmount === "number"
-        ? loopRecord.loopCompleteIPAmount
-        : isFirstAttempt
-          ? LOOP_COMPLETE_IP[learningMode].firstAttempt
-          : LOOP_COMPLETE_IP[learningMode].retry;
+    const { amount, learningMode, isFirstAttempt } = grant;
 
     const result = await awardFlowPoints(tableName, {
       userId: user.sub,

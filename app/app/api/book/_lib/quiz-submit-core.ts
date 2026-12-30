@@ -143,8 +143,10 @@ export interface LoopCompletionResult {
 const LEARNING_MODES = CHAPTER_FP.quizPassFirstAttempt;
 type LearningModeKey = keyof typeof LEARNING_MODES;
 
-function toLearningModeKey(mode: string): LearningModeKey {
-  return (mode in LEARNING_MODES ? mode : "standard") as LearningModeKey;
+function toLearningModeKey(mode: unknown): LearningModeKey {
+  return typeof mode === "string" && Object.hasOwn(LEARNING_MODES, mode)
+    ? (mode as LearningModeKey)
+    : "standard";
 }
 
 /** Minimal shape of the persisted quiz state the backfill reads (see repo.ts). */
@@ -207,6 +209,36 @@ export function buildPassedRetryBackfill({
       ? LOOP_COMPLETE_IP[mode].firstAttempt
       : LOOP_COMPLETE_IP[mode].retry,
     includeBookComplete,
+  };
+}
+
+/** What one chapter's loop_complete grant pays, and the facts of the pass it is for. */
+export type LoopCompleteGrant = {
+  amount: number;
+  learningMode: LearningModeKey;
+  isFirstAttempt: boolean;
+};
+
+/**
+ * The loop_complete grant for a chapter that is already passed, read from its LOOP
+ * record: the amount stored at the pass, or, for a record without one, the amount of
+ * the mode and attempt it stores. The reader's current learning mode plays no part,
+ * so switching mode after the pass changes nothing. Null without a record.
+ */
+export function resolveLoopCompleteGrant(
+  loopRecord: Record<string, unknown> | null,
+): LoopCompleteGrant | null {
+  if (!loopRecord) return null;
+  const learningMode = toLearningModeKey(loopRecord.learningMode);
+  const isFirstAttempt = loopRecord.isFirstAttempt === true;
+  const stored = loopRecord.loopCompleteIPAmount;
+  return {
+    amount:
+      typeof stored === "number"
+        ? stored
+        : LOOP_COMPLETE_IP[learningMode][isFirstAttempt ? "firstAttempt" : "retry"],
+    learningMode,
+    isFirstAttempt,
   };
 }
 

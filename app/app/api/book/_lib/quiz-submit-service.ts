@@ -38,6 +38,7 @@ import {
   getUserQuizState,
   getUserSettingsItem,
   incrementDailyReaderMetrics,
+  getLoopRecord,
   listRecentQuizAttempts,
   markLoopPipelineCompleted,
   markLoopStepCompleted,
@@ -70,6 +71,7 @@ import { resolveStreakMode, resolveStreakSkipDays } from "./streak-mode";
 import type { ToneKey } from "@/app/book/data/book-package-core";
 import {
   buildPassedRetryBackfill,
+  resolveLoopCompleteGrant,
   runLoopCompletionSaga,
   type LoopCompletionDeps,
 } from "./quiz-submit-core";
@@ -357,19 +359,6 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
         },
         createdAt: backfillTs,
       });
-      await awardFlowPoints(tableName, {
-        userId: user.sub,
-        amount: backfill.loopCompleteAmount,
-        sourceType: "loop_complete",
-        sourceId: `${bookId}:${chapterNumberInt}`,
-        metadata: {
-          bookId,
-          chapterNumber: chapterNumberInt,
-          learningMode,
-          isFirstAttempt: backfill.isFirstAttempt,
-        },
-        createdAt: backfillTs,
-      });
       if (backfill.includeBookComplete) {
         await awardFlowPoints(tableName, {
           userId: user.sub,
@@ -383,6 +372,29 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
           createdAt: backfillTs,
         });
       }
+      // The points for finishing the chapter are missing for every chapter passed
+      // before quiz submit paid them. The pass recorded their amount, so the mode the
+      // reader uses now does not change it. Last, so its failure skips no other grant.
+      const loopComplete = resolveLoopCompleteGrant(
+        await getLoopRecord(tableName, user.sub, bookId, chapterNumberInt),
+      ) ?? {
+        amount: backfill.loopCompleteAmount,
+        learningMode,
+        isFirstAttempt: backfill.isFirstAttempt,
+      };
+      await awardFlowPoints(tableName, {
+        userId: user.sub,
+        amount: loopComplete.amount,
+        sourceType: "loop_complete",
+        sourceId: `${bookId}:${chapterNumberInt}`,
+        metadata: {
+          bookId,
+          chapterNumber: chapterNumberInt,
+          learningMode: loopComplete.learningMode,
+          isFirstAttempt: loopComplete.isFirstAttempt,
+        },
+        createdAt: backfillTs,
+      });
     }
 
     return {
