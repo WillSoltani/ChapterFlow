@@ -53,6 +53,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "nicomachean-ethics",
   "one-up-on-wall-street",
   "positioning",
+  "principles",
   "range",
   "rework",
   "same-as-ever",

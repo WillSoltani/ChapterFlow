@@ -1667,6 +1667,21 @@
         "book-packages/sources-of-power.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for sources-of-power"
       ]
+    },
+    {
+      "recordId": "a3d3928e356e25f27e3710c93d4e26b8ce2500eb79641441bc51447d3eb9867e",
+      "changeId": "v26-site-principles-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "c4e0087768a2b53831b3f4f45f5b775f6052de9084e5b52e46d6894996123e3f",
+      "repairedBlobSha256": "bd0abc859e8fa44453efac6fa520012011e763afecd8f40b0f91be7247de5a63",
+      "evidenceRefs": [
+        "book-packages/principles.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for principles"
+      ]
     }
   ]
 }
