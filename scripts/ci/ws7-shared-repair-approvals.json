@@ -1427,6 +1427,21 @@
         "book-packages/spin-selling.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for spin-selling"
       ]
+    },
+    {
+      "recordId": "b7c91c6188beadf3dcedf6f5cdd98adc7f52d759352f99fb787654f6dba12c8e",
+      "changeId": "v26-site-same-as-ever-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "ab4e5d0f271a2c39299c06d225b00912c762da18fdab00de164f8566c323753a",
+      "repairedBlobSha256": "628ff4525f3f2dfe8fdee3378c3e4792d71a51eaf1594833d3221e2397564683",
+      "evidenceRefs": [
+        "book-packages/same-as-ever.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for same-as-ever"
+      ]
     }
   ]
 }

@@ -51,6 +51,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "positioning",
   "range",
   "rework",
+  "same-as-ever",
   "self-compassion",
   "set-boundaries-find-peace",
   "slow-productivity",

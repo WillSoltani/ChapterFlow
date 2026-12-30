@@ -201,6 +201,7 @@ import auto_positioning_Json from "@/book-packages/positioning.v21.json";
 import auto_the_scout_mindset_Json from "@/book-packages/the-scout-mindset.v21.json";
 import auto_i_will_teach_you_to_be_rich_Json from "@/book-packages/i-will-teach-you-to-be-rich.v21.json";
 import auto_spin_selling_Json from "@/book-packages/spin-selling.v21.json";
+import auto_same_as_ever_Json from "@/book-packages/same-as-ever.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2049,6 +2050,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Neil Rackham's research on big sales: ask about the situation, the problem, what it costs and what a fix would be worth, and let buyers talk themselves into the answer.",
     pages: 160,
   },
+  "same-as-ever": {
+    icon: "💰",
+    coverImage: getBookCoverPath("same-as-ever"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Morgan Housel's short chapters on what never changes: people chase good stories, forget risk when things are calm and want results too soon, so plan around human nature, not forecasts.",
+    pages: 163,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3155,4 +3164,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_spin_selling_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["spin-selling"] = (tone) => normalizeAnyPackage(auto_spin_selling_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "same-as-ever" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_same_as_ever_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["same-as-ever"] = (tone) => normalizeAnyPackage(auto_same_as_ever_Json, tone);
 }
