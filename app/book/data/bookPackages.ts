@@ -237,6 +237,7 @@ import auto_why_zebras_dont_get_ulcers_Json from "@/book-packages/why-zebras-don
 import auto_chatter_Json from "@/book-packages/chatter.v21.json";
 import auto_quit_Json from "@/book-packages/quit.v21.json";
 import auto_turn_the_ship_around_Json from "@/book-packages/turn-the-ship-around.v21.json";
+import auto_poor_charlies_almanack_Json from "@/book-packages/poor-charlies-almanack.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2373,6 +2374,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of David Marquet's story of a submarine turned from worst to first: stop giving orders, let people say what they intend to do, and build the skill and clarity that make it safe.",
     pages: 218,
   },
+  "poor-charlies-almanack": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("poor-charlies-almanack"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Charlie Munger's life and talks: collect the big ideas from many fields, turn problems upside down, watch what incentives do to people, and win by avoiding plain mistakes.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3731,4 +3740,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_turn_the_ship_around_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["turn-the-ship-around"] = (tone) => normalizeAnyPackage(auto_turn_the_ship_around_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "poor-charlies-almanack" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_poor_charlies_almanack_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["poor-charlies-almanack"] = (tone) => normalizeAnyPackage(auto_poor_charlies_almanack_Json, tone);
 }

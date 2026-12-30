@@ -1967,6 +1967,21 @@
         "book-packages/turn-the-ship-around.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for turn-the-ship-around"
       ]
+    },
+    {
+      "recordId": "758b6f9e8d2e65923faf9fee0234023322a2b7c5cf309f2a1ded616f06e8c15c",
+      "changeId": "v26-site-poor-charlies-almanack-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "26b688dbe60771dbaa9cc16e2603c6a1e52ead1294a59ff4a33574111012dd7b",
+      "repairedBlobSha256": "55e6c26f86d02a640cacfa8b3507c81fffcdaae6dea6990406bacc27a882cc9a",
+      "evidenceRefs": [
+        "book-packages/poor-charlies-almanack.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for poor-charlies-almanack"
+      ]
     }
   ]
 }
