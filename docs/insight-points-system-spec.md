@@ -105,6 +105,8 @@ Perfect score bonuses are intentionally awarded on Quiz Pass (not Loop Complete)
 
 **Loop Complete Implementation:**
 
+> **As built:** quiz submit pays Loop Complete together with Quiz Pass, on every client, because only the website ever claimed it afterwards. `POST /app/api/book/me/chapters/{bookId}/{chapterNumber}/unlock` stays for the website and for chapters passed earlier. Both use the grant key below, so a chapter is paid once. The text that follows is the original design.
+
 A new API endpoint `POST /api/book/me/loop-complete/[bookId]/[chapterNumber]` is called when `handleUnlockComplete()` fires on the client (the Unlock phase completion handler in `ChapterReaderClient.tsx`). The server verifies:
 1. The user has a passing quiz state for this chapter (`BOOK_USER_QUIZ_STATE.passed === true`)
 2. The loop_complete grant doesn't already exist (`POINTSGRANT#loop_complete#{bookId}:{chapter}`)

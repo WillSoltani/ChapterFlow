@@ -16,6 +16,7 @@
 //   awardQuizPassPoints         — CRITICAL
 //   awardBookCompletePoints     — CRITICAL (only when completedBookNow)
 //   Step 1  putLoopRecord       — awaited, idempotent → swallowed
+//   Step1.1 awardLoopCompletePoints — awaited, try/catch → pipelineErrors "loop_complete"
 //   ~       incrementDailyMetrics — FIRE-AND-FORGET (.catch)
 //   ~       readChapterContent  — awaited, try/catch → null on failure
 //   Step1.5 seedFsrsCards       — awaited, try/catch → swallowed (NOT recorded)
@@ -32,7 +33,11 @@
 // Each successful step also stamps a per-step marker via markLoopStep (best-effort;
 // its own rejections are swallowed, mirroring the route's `.catch(() => {})`).
 
-import { CHAPTER_FP, type LoopPipelineResult } from "@/app/book/_lib/flow-points-economy";
+import {
+  CHAPTER_FP,
+  LOOP_COMPLETE_IP,
+  type LoopPipelineResult,
+} from "@/app/book/_lib/flow-points-economy";
 import type {
   BookUserNotificationItem,
   ChapterSummaryPayload,
@@ -66,6 +71,8 @@ export interface LoopCompletionDeps {
 
   // ── Loop pipeline side effects ──
   putLoopRecord: () => Promise<void>;
+  /** Resolves false when the one-time grant already exists (nothing new was paid). */
+  awardLoopCompletePoints: () => Promise<boolean>;
   incrementDailyMetrics: () => Promise<void>;
   markLoopStep: (field: string) => Promise<void>;
   readChapterContent: () => Promise<ChapterSummaryPayload | null>;
@@ -113,6 +120,7 @@ export interface LoopCompletionContext {
   // Amounts for building the LoopPipelineResult response payload.
   quizPassTotalPoints: number;
   perfectBonus: number;
+  loopCompleteIP: number;
   bookCompleteIP: number;
   streakDayBonusIP: number;
   welcomeBackIP: number;
@@ -160,6 +168,8 @@ export interface PassedRetryBackfill {
   isFirstAttempt: boolean;
   /** Perfect-score bonus portion of quizPassAmount (0 when the last score < 100). */
   perfectBonus: number;
+  /** The loop_complete grant for this chapter (first-attempt or retry amount). */
+  loopCompleteAmount: number;
   /** Whether a book_complete grant should also be backfilled. */
   includeBookComplete: boolean;
 }
@@ -193,6 +203,9 @@ export function buildPassedRetryBackfill({
     quizPassAmount: quizPassBase + perfectBonus,
     isFirstAttempt,
     perfectBonus,
+    loopCompleteAmount: isFirstAttempt
+      ? LOOP_COMPLETE_IP[mode].firstAttempt
+      : LOOP_COMPLETE_IP[mode].retry,
     includeBookComplete,
   };
 }
@@ -235,6 +248,21 @@ export async function runLoopCompletionSaga(
     await deps.putLoopRecord();
   } catch {
     // Idempotent — LOOP record already exists.
+  }
+
+  // ── Step 1.1: Chapter-complete points ──
+  // Paid here, at the pass, because the server cannot rely on a client asking for
+  // them: only the website calls POST …/unlock. That route shares this grant key,
+  // so a later claim finds the points already paid and adds nothing.
+  let loopCompleteAwarded = false;
+  try {
+    loopCompleteAwarded = await deps.awardLoopCompletePoints();
+    await markStep("loopCompletePointsAt");
+  } catch (e) {
+    pipelineErrors.push("loop_complete");
+    deps.logError("[loop-pipeline-partial-failure]", {
+      userId, bookId, chapterNumber, failedStep: "loop_complete", error: String(e),
+    });
   }
 
   // Fire-and-forget: increment daily reader metrics for this book.
@@ -461,7 +489,7 @@ export async function runLoopCompletionSaga(
   const loopPipeline: LoopPipelineResult = {
     quizPassIP: quizPassAwarded ? ctx.quizPassTotalPoints - ctx.perfectBonus : 0,
     perfectBonusIP: quizPassAwarded ? ctx.perfectBonus : 0,
-    loopCompleteIP: 0, // Deferred to /unlock endpoint (§1.1)
+    loopCompleteIP: loopCompleteAwarded ? ctx.loopCompleteIP : 0,
     bookCompleteIP: bookCompleteAwarded ? ctx.bookCompleteIP : 0,
     streak: streakResult
       ? {

@@ -110,6 +110,10 @@ function makeDeps(
     putLoopRecord: async () => {
       calls.push("putLoopRecord");
     },
+    awardLoopCompletePoints: async () => {
+      calls.push("awardLoopCompletePoints");
+      return true;
+    },
     incrementDailyMetrics: async () => {
       calls.push("incrementDailyMetrics");
     },
@@ -190,6 +194,7 @@ function passCtx(overrides: Partial<LoopCompletionContext> = {}): LoopCompletion
     pinnedChapterCount: 5,
     quizPassTotalPoints: 20,
     perfectBonus: 5,
+    loopCompleteIP: 40,
     bookCompleteIP: 120,
     streakDayBonusIP: 15,
     welcomeBackIP: 30,
@@ -206,6 +211,8 @@ test("happy path runs every side effect in the shipped order", async () => {
     "awardQuizPassPoints",
     "awardBookCompletePoints",
     "putLoopRecord",
+    "awardLoopCompletePoints",
+    "markLoopStep:loopCompletePointsAt",
     "incrementDailyMetrics",
     "readChapterContent",
     "seedFsrsCards",
@@ -241,6 +248,7 @@ test("happy path runs every side effect in the shipped order", async () => {
   assert.ok(result.loopPipeline);
   assert.equal(result.loopPipeline?.quizPassIP, 15); // 20 total - 5 perfect bonus
   assert.equal(result.loopPipeline?.perfectBonusIP, 5);
+  assert.equal(result.loopPipeline?.loopCompleteIP, 40);
   assert.equal(result.loopPipeline?.bookCompleteIP, 120);
   assert.equal(result.loopPipeline?.streak.currentStreak, 3);
   assert.equal(result.loopPipeline?.streak.streakDayIP, 15);
@@ -317,6 +325,66 @@ test("a failed quiz persists the attempt but runs no awards or loop pipeline", a
   assert.equal(result.loopPipeline, null);
   assert.equal(result.quizPassAwarded, false);
   assert.equal(result.bookCompleteAwarded, false);
+});
+
+// ── Chapter-complete points are paid at the pass, not by a second client call ──
+
+test("points a client already claimed are not reported as paid again", async () => {
+  const calls: string[] = [];
+  const result = await runLoopCompletionSaga(
+    makeDeps(calls, {
+      // The one-time grant key already exists: awardFlowPoints answers awarded=false.
+      awardLoopCompletePoints: async () => {
+        calls.push("awardLoopCompletePoints");
+        return false;
+      },
+    }),
+    passCtx(),
+  );
+
+  assert.equal(result.loopPipeline?.loopCompleteIP, 0);
+  // A grant that already exists is a finished step, not a failure.
+  assert.equal(calls.includes("markLoopStep:loopCompletePointsAt"), true);
+  assert.equal(calls.includes("markLoopPipelineCompleted"), true);
+});
+
+test("failing chapter-complete points never fail the submit, but stay on record", async () => {
+  const calls: string[] = [];
+  const result = await runLoopCompletionSaga(
+    makeDeps(calls, {
+      awardLoopCompletePoints: async () => {
+        calls.push("awardLoopCompletePoints");
+        throw new Error("points boom");
+      },
+    }),
+    passCtx(),
+  );
+
+  assert.ok(result.loopPipeline);
+  assert.equal(result.quizPassAwarded, true);
+  // Nothing is claimed as paid that was not paid.
+  assert.equal(result.loopPipeline?.loopCompleteIP, 0);
+  assert.equal(calls.includes("markLoopStep:loopCompletePointsAt"), false);
+  // The rest of the pipeline still ran, and the completion marker stays unset.
+  assert.equal(calls.includes("updateStreak"), true);
+  assert.equal(calls.includes("markLoopPipelineCompleted"), false);
+});
+
+test("a passed-branch retry also recovers the chapter-complete amount", () => {
+  const base = { completedChapterCount: 1, pinnedChapterCount: 5 };
+  const first = { passed: true, lastAttemptNumber: 1, attemptsCount: 1, lastScorePercent: 90 };
+  const later = { passed: true, lastAttemptNumber: 3, attemptsCount: 3, lastScorePercent: 90 };
+  const amount = (quizState: typeof first, learningMode: string) =>
+    buildPassedRetryBackfill({ ...base, quizState, learningMode })?.loopCompleteAmount;
+
+  assert.equal(amount(first, "guided"), 30);
+  assert.equal(amount(later, "guided"), 20);
+  assert.equal(amount(first, "standard"), 40);
+  assert.equal(amount(later, "standard"), 25);
+  assert.equal(amount(first, "challenge"), 60);
+  assert.equal(amount(later, "challenge"), 40);
+  // An unknown stored mode is paid as standard, like the quiz-pass amount.
+  assert.equal(amount(first, "somethingelse"), 40);
 });
 
 // ── WS4-010: points durability across the persist→award crash window ──────────

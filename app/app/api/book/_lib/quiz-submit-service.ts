@@ -213,6 +213,7 @@ export interface CompleteLearningLoopInput {
  *  11  awardFlowPoints (quiz_pass)      CRITICAL
  *  12  awardFlowPoints (book_complete)  CRITICAL (completedBookNow)
  *  13  putLoopRecord                    idempotent → swallowed
+ *  13a awardFlowPoints (loop_complete)  → pipelineErrors, then its step marker
  *  14  incrementDailyReaderMetrics      fire-and-forget
  *  15  getUserAccessibleChapter         → null on failure
  *  16  initializeCardsForChapter (FSRS) swallowed
@@ -353,6 +354,19 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
           learningMode,
           isFirstAttempt: backfill.isFirstAttempt,
           perfectBonus: backfill.perfectBonus > 0,
+        },
+        createdAt: backfillTs,
+      });
+      await awardFlowPoints(tableName, {
+        userId: user.sub,
+        amount: backfill.loopCompleteAmount,
+        sourceType: "loop_complete",
+        sourceId: `${bookId}:${chapterNumberInt}`,
+        metadata: {
+          bookId,
+          chapterNumber: chapterNumberInt,
+          learningMode,
+          isFirstAttempt: backfill.isFirstAttempt,
         },
         createdAt: backfillTs,
       });
@@ -600,8 +614,9 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
     pinnedChapterCount > 0 &&
     completedChapterCount >= pinnedChapterCount;
 
-  // Loop-complete IP is deferred to the /unlock endpoint (§1.1). Only the LOOP
-  // record is created here (loopCompleteIPAmount is stamped onto it).
+  // Loop-complete IP is paid by the saga below and stamped onto the LOOP record.
+  // The /unlock endpoint still answers clients that claim it; both use the same
+  // one-time grant key.
   const loopCompleteIPAmount = isFirstAttempt
     ? LOOP_COMPLETE_IP[learningMode].firstAttempt
     : LOOP_COMPLETE_IP[learningMode].retry;
@@ -678,6 +693,22 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
         loopCompleteIPAmount,
         createdAt: ts,
       }),
+    awardLoopCompletePoints: async () =>
+      (
+        await awardFlowPoints(tableName, {
+          userId: user.sub,
+          amount: loopCompleteIPAmount,
+          sourceType: "loop_complete",
+          sourceId: `${bookId}:${chapterNumberInt}`,
+          metadata: {
+            bookId,
+            chapterNumber: chapterNumberInt,
+            learningMode,
+            isFirstAttempt,
+          },
+          createdAt: ts,
+        })
+      ).awarded,
     incrementDailyMetrics: () =>
       incrementDailyReaderMetrics(tableName, {
         bookId,
@@ -791,6 +822,7 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
     pinnedChapterCount,
     quizPassTotalPoints: totalQuizPoints,
     perfectBonus,
+    loopCompleteIP: loopCompleteIPAmount,
     bookCompleteIP: INSIGHT_POINTS_AMOUNTS.bookComplete,
     streakDayBonusIP: INSIGHT_POINTS_AMOUNTS.streakDayBonus,
     welcomeBackIP: INSIGHT_POINTS_AMOUNTS.welcomeBack,

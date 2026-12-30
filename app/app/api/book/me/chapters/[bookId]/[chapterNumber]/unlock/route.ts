@@ -14,9 +14,10 @@ import type { LearningMode } from "@/app/book/settings/types/settings";
 
 export const runtime = "nodejs";
 
-// §1.1 — Awards the loop-complete portion of Insight Points when the user
-// finishes the final Unlock phase of a chapter. The quiz-pass portion is
-// awarded at quiz submit; this endpoint awards the remainder.
+// §1.1 — Claims the loop-complete portion of Insight Points for a chapter.
+// Quiz submit now pays it together with the quiz-pass portion, so this claim
+// normally finds it already granted. It still pays a chapter that was passed
+// before that change, or whose grant failed at submit.
 //
 // Idempotent: awardFlowPoints deduplicates via sourceType+sourceId grant key.
 // Double calls return { awarded: false, alreadyClaimed: true, amount: 0 }.
