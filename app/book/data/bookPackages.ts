@@ -192,6 +192,7 @@ import auto_why_we_sleep_Json from "@/book-packages/why-we-sleep.v21.json";
 import auto_spark_Json from "@/book-packages/spark.v21.json";
 import auto_creativity_inc_Json from "@/book-packages/creativity-inc.v21.json";
 import auto_the_making_of_a_manager_Json from "@/book-packages/the-making-of-a-manager.v21.json";
+import auto_moonwalking_with_einstein_Json from "@/book-packages/moonwalking-with-einstein.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1968,6 +1969,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Julie Zhuo's guide for new managers: your job is what the team gets done together, so build trust, give clear feedback, run meetings with a purpose and hire with care.",
     pages: 160,
   },
+  "moonwalking-with-einstein": {
+    icon: "🧪",
+    coverImage: getBookCoverPath("moonwalking-with-einstein"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Joshua Foer's year of memory training: a reporter with an ordinary memory learns to turn facts into strange pictures in familiar rooms, and finds that remembering means paying attention.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3011,4 +3020,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_making_of_a_manager_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-making-of-a-manager"] = (tone) => normalizeAnyPackage(auto_the_making_of_a_manager_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "moonwalking-with-einstein" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_moonwalking_with_einstein_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["moonwalking-with-einstein"] = (tone) => normalizeAnyPackage(auto_moonwalking_with_einstein_Json, tone);
 }

@@ -1292,6 +1292,21 @@
         "book-packages/the-making-of-a-manager.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-making-of-a-manager"
       ]
+    },
+    {
+      "recordId": "01c985e01d371732497d9efe19dee681e19a8dbb68c604c47a16ff6fdd33580c",
+      "changeId": "v26-site-moonwalking-with-einstein-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "78d639a4ab3700b9e9ccae4597ddbcca768ab14f16057d3823cb93e9b10d6041",
+      "repairedBlobSha256": "1eee8095ab280a60ceec1f8156fe68eec91f74143dd1a747096590e79ad427b9",
+      "evidenceRefs": [
+        "book-packages/moonwalking-with-einstein.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for moonwalking-with-einstein"
+      ]
     }
   ]
 }
