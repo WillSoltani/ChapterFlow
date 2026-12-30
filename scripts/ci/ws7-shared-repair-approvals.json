@@ -1877,6 +1877,21 @@
         "book-packages/the-signal-and-the-noise.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-signal-and-the-noise"
       ]
+    },
+    {
+      "recordId": "ce6a10a3cd0df985576c92ff9431e6be873698e80eb0be67abd3e8b176c7aacd",
+      "changeId": "v26-site-option-b-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "5b84836a29a24dd1f81cb2599be0ee17c5da81e9c7f833add5caf590ea040cc8",
+      "repairedBlobSha256": "82b8a351e451a2c5a8ec50382025dcce5497764b92e7e45a676309439f39644b",
+      "evidenceRefs": [
+        "book-packages/option-b.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for option-b"
+      ]
     }
   ]
 }

@@ -231,6 +231,7 @@ import auto_the_art_of_strategy_Json from "@/book-packages/the-art-of-strategy.v
 import auto_feeling_good_Json from "@/book-packages/feeling-good.v21.json";
 import auto_100m_offers_Json from "@/book-packages/100m-offers.v21.json";
 import auto_the_signal_and_the_noise_Json from "@/book-packages/the-signal-and-the-noise.v21.json";
+import auto_option_b_Json from "@/book-packages/option-b.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2319,6 +2320,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Nate Silver's book on prediction: what weather forecasters, poker players and pollsters get right and wrong, and how to think in odds, check your record and update as you learn.",
     pages: 160,
   },
+  "option-b": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("option-b"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Sheryl Sandberg and Adam Grant's book on life after loss: talk about what happened, let small joys back in, and show up for a grieving friend with something real instead of a vague offer.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3635,4 +3644,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_signal_and_the_noise_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-signal-and-the-noise"] = (tone) => normalizeAnyPackage(auto_the_signal_and_the_noise_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "option-b" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_option_b_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["option-b"] = (tone) => normalizeAnyPackage(auto_option_b_Json, tone);
 }
