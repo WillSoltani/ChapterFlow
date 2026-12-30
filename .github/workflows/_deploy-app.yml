@@ -105,6 +105,9 @@ jobs:
           # NEXT_PUBLIC_* values are compiled into the browser bundle. They
           # belong at build time and are never injected into the server Lambda.
           NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+          # Set only once the App Store listing is live. Separate from
+          # IOS_APP_STORE_URL, which a deploy needs before the release.
+          NEXT_PUBLIC_IOS_APP_STORE_URL: ${{ vars.NEXT_PUBLIC_IOS_APP_STORE_URL }}
 
       # Raw Cognito subject IDs exist only in this process environment. The
       # helper validates canonical UUIDs and writes one-way SHA-256 values to

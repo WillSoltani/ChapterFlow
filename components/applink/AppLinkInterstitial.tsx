@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { AuthScreen } from "@/components/auth/AuthScreen";
+import { gatedRoutePrefetchProps } from "@/components/landing/recall/RecallNavModel";
 
 /**
  * Web fallback for a Universal Link path that iOS deep-links into the app.
@@ -11,9 +12,9 @@ import { AuthScreen } from "@/components/auth/AuthScreen";
  * an iPhone without the app yet — sees instead, so the link never dead-ends.
  *
  * Presentational + token-only (no "use client"), matching the referral/gift
- * entry screens. `appStoreUrl` renders the App Store CTA once the app ships
- * (wired from NEXT_PUBLIC_IOS_APP_STORE_URL); until then a quiet "coming soon"
- * line holds its place.
+ * entry screens. `appStoreUrl` renders the App Store CTA once the listing is
+ * live (NEXT_PUBLIC_IOS_APP_STORE_URL, inlined at build). Without it the page
+ * says nothing about the app's release, so it stays true either way.
  */
 export function AppLinkInterstitial({
   icon,
@@ -60,6 +61,7 @@ export function AppLinkInterstitial({
         <div className="flex flex-col gap-3">
           <Link
             href={primaryHref}
+            {...gatedRoutePrefetchProps(primaryHref)}
             className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-(--cf-accent) px-4 text-cf-body-sm font-semibold text-(--cf-accent-contrast) transition duration-(--duration-fast) hover:brightness-110"
           >
             {primaryLabel}
@@ -67,6 +69,7 @@ export function AppLinkInterstitial({
           {secondaryHref && secondaryLabel ? (
             <Link
               href={secondaryHref}
+              {...gatedRoutePrefetchProps(secondaryHref)}
               className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-(--cf-border-strong) bg-(--cf-surface-muted) px-4 text-cf-body-sm font-medium text-(--cf-text-1) transition-colors duration-(--duration-fast) hover:bg-(--cf-surface)"
             >
               {secondaryLabel}
@@ -81,11 +84,7 @@ export function AppLinkInterstitial({
           >
             Open in the App Store
           </a>
-        ) : (
-          <p className="mt-5 text-cf-label-sm text-(--cf-text-3)">
-            The ChapterFlow iOS app is coming soon.
-          </p>
-        )}
+        ) : null}
       </div>
     </AuthScreen>
   );

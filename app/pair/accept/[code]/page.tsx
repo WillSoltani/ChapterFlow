@@ -31,7 +31,7 @@ export default async function PairAcceptFallbackPage({
   return (
     <AppLinkInterstitial
       icon={<Link2 className="h-7 w-7" />}
-      eyebrow="You've been paired"
+      eyebrow="Reading partner invite"
       title="Accept your ChapterFlow invite"
       description="Someone shared a pairing link with you. Continue on the web to accept it now, or open the ChapterFlow app if you have it installed."
       primaryHref={continueHref}

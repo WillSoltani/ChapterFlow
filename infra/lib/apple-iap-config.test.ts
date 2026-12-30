@@ -521,6 +521,14 @@ function stepBody(workflow: string, name: string): string {
   return body.join("\n");
 }
 
+test("the OpenNext build gets the public App Store link from its own optional variable", () => {
+  assert.match(
+    stepBody(DEPLOY_APP, "Build OpenNext (includes Next.js build)"),
+    /^\s+NEXT_PUBLIC_IOS_APP_STORE_URL: \$\{\{ vars\.NEXT_PUBLIC_IOS_APP_STORE_URL \}\}$/m,
+  );
+  assert.equal(DEPLOY_APP.split("NEXT_PUBLIC_IOS_APP_STORE_URL:").length - 1, 1, "build step only");
+});
+
 test("_deploy-app reports push config presence in its own step, before CDK, by name only", () => {
   const presence = stepBody(DEPLOY_APP, "Report Apple push configuration presence");
   for (const name of ["APNS_KEY_ID", "APNS_TEAM_ID", "APNS_AUTH_KEY", "APNS_BUNDLE_ID"]) {

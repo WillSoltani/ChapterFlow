@@ -64,3 +64,9 @@ test("the page itself is public and what it leads to asks for sign-in", () => {
   assert.equal(isProtectedSurfacePath("/pair/accept/ABCD2345"), false);
   assert.equal(isProtectedSurfacePath("/book/pair-accept"), true);
 });
+
+test("the page does not say a pairing exists before the invite is accepted", async () => {
+  await newLinkDestination("ABCD2345");
+  assert.equal(screen.queryByText(/paired/i), null);
+  assert.ok(screen.getByText("Reading partner invite"));
+});
