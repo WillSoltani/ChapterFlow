@@ -1757,6 +1757,21 @@
         "book-packages/a-random-walk-down-wall-street.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for a-random-walk-down-wall-street"
       ]
+    },
+    {
+      "recordId": "45685c90fb07654122f4fd0a7a6a4433a6ebdae464dc46dc79c1b48808c73ecb",
+      "changeId": "v26-site-thinking-in-systems-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "ec8388cc20170ada5eaf0c54f7aed9a3ab4bcc4a72ca44f96492543265b41445",
+      "repairedBlobSha256": "85e069911101ab7fc17e20cbd85578d98a17febbdc5c0ddecd3aae8e7acff4ba",
+      "evidenceRefs": [
+        "book-packages/thinking-in-systems.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for thinking-in-systems"
+      ]
     }
   ]
 }

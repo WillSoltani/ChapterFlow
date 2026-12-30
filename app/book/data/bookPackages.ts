@@ -223,6 +223,7 @@ import auto_outlive_Json from "@/book-packages/outlive.v21.json";
 import auto_the_richest_man_in_babylon_Json from "@/book-packages/the-richest-man-in-babylon.v21.json";
 import auto_steal_like_an_artist_Json from "@/book-packages/steal-like-an-artist.v21.json";
 import auto_a_random_walk_down_wall_street_Json from "@/book-packages/a-random-walk-down-wall-street.v21.json";
+import auto_thinking_in_systems_Json from "@/book-packages/thinking-in-systems.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2247,6 +2248,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Burton Malkiel's classic on investing: a tour of bubbles, stock tips and market theories that ends in calm advice, which is to spread your money widely, keep costs low and wait.",
     pages: 160,
   },
+  "thinking-in-systems": {
+    icon: "🎯",
+    coverImage: getBookCoverPath("thinking-in-systems"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Donella Meadows's primer on systems: look past single events to the stocks, flows and feedback behind them, expect delays, and find the small change that shifts the whole.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3507,4 +3516,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_a_random_walk_down_wall_street_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["a-random-walk-down-wall-street"] = (tone) => normalizeAnyPackage(auto_a_random_walk_down_wall_street_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "thinking-in-systems" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_thinking_in_systems_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["thinking-in-systems"] = (tone) => normalizeAnyPackage(auto_thinking_in_systems_Json, tone);
 }
