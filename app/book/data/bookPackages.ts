@@ -234,6 +234,7 @@ import auto_the_signal_and_the_noise_Json from "@/book-packages/the-signal-and-t
 import auto_option_b_Json from "@/book-packages/option-b.v21.json";
 import auto_mastery_Json from "@/book-packages/mastery.v21.json";
 import auto_why_zebras_dont_get_ulcers_Json from "@/book-packages/why-zebras-dont-get-ulcers.v21.json";
+import auto_chatter_Json from "@/book-packages/chatter.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2346,6 +2347,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Robert Sapolsky's tour of stress and the body: why worry harms us in ways a lion never harms a zebra, and how control, outlets and good company soften the damage.",
     pages: 160,
   },
+  chatter: {
+    icon: "🫀",
+    coverImage: getBookCoverPath("chatter"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Ethan Kross's book on the voice in your head: step back when worry loops, talk to yourself by name, choose who you vent to with care, and let nature and ritual quiet things down.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3683,4 +3692,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_why_zebras_dont_get_ulcers_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["why-zebras-dont-get-ulcers"] = (tone) => normalizeAnyPackage(auto_why_zebras_dont_get_ulcers_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "chatter" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_chatter_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["chatter"] = (tone) => normalizeAnyPackage(auto_chatter_Json, tone);
 }
