@@ -1517,6 +1517,21 @@
         "book-packages/exercised.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for exercised"
       ]
+    },
+    {
+      "recordId": "c316534a5502b87c098480664ff73f497ef8cf859aaf929c183fe20f7b5942ed",
+      "changeId": "v26-site-your-money-or-your-life-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "3d19f107a8690d56abdb48013f75990a21e8f39c6dd5cdc4bda761b377c448c9",
+      "repairedBlobSha256": "5ec8c7bfe5cf49c4f9f131229644f074394b7285820c603a59dc55df66196edf",
+      "evidenceRefs": [
+        "book-packages/your-money-or-your-life.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for your-money-or-your-life"
+      ]
     }
   ]
 }
