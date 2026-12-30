@@ -218,6 +218,7 @@ import auto_the_upside_of_stress_Json from "@/book-packages/the-upside-of-stress
 import auto_the_body_keeps_the_score_Json from "@/book-packages/the-body-keeps-the-score.v21.json";
 import auto_sources_of_power_Json from "@/book-packages/sources-of-power.v21.json";
 import auto_principles_Json from "@/book-packages/principles.v21.json";
+import auto_the_happiness_trap_Json from "@/book-packages/the-happiness-trap.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2202,6 +2203,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Ray Dalio's rules for life and work: face reality as it is, learn from what hurts, ask people who disagree with you, and write down how you decide so that you can do it better.",
     pages: 227,
   },
+  "the-happiness-trap": {
+    icon: "👁️",
+    coverImage: getBookCoverPath("the-happiness-trap"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Russ Harris's guide to living well with hard thoughts: stop fighting every bad feeling, make room for it, come back to the present, and act on what matters to you.",
+    pages: 240,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3427,4 +3436,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_principles_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["principles"] = (tone) => normalizeAnyPackage(auto_principles_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-happiness-trap" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_happiness_trap_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-happiness-trap"] = (tone) => normalizeAnyPackage(auto_the_happiness_trap_Json, tone);
 }

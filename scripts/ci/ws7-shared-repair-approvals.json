@@ -1682,6 +1682,21 @@
         "book-packages/principles.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for principles"
       ]
+    },
+    {
+      "recordId": "7ca9add866cc3cd4ade0d215c681500d2f34a35826711c86d953242a09c6cf0b",
+      "changeId": "v26-site-the-happiness-trap-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "a3d3928e356e25f27e3710c93d4e26b8ce2500eb79641441bc51447d3eb9867e",
+      "repairedBlobSha256": "5c4541eecc89022dd67dcee6497a7e4d78c1aa256a7aaa01f61f219e502497c0",
+      "evidenceRefs": [
+        "book-packages/the-happiness-trap.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-happiness-trap"
+      ]
     }
   ]
 }
