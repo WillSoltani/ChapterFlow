@@ -1338,6 +1338,21 @@
         "book-packages/the-comfort-crisis.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-comfort-crisis"
       ]
+    },
+    {
+      "recordId": "b61f034f577ab8ba7dc23c7e8b4da40b11fb5704ac1f988c7c418fc3396c74be",
+      "changeId": "v26-site-misbehaving-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "aea2c4dfb53b04f3ae53267dc736d85c2ac84ed01812f0c7d579a55042577a86",
+      "repairedBlobSha256": "21538a984fe6021fa6581174896065bd26ddffd7839338b73ea5ee84804231f6",
+      "evidenceRefs": [
+        "book-packages/misbehaving.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for misbehaving"
+      ]
     }
   ]
 }

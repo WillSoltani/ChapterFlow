@@ -241,6 +241,7 @@ import auto_poor_charlies_almanack_Json from "@/book-packages/poor-charlies-alma
 import auto_the_five_dysfunctions_of_a_team_Json from "@/book-packages/the-five-dysfunctions-of-a-team.v21.json";
 import auto_breath_Json from "@/book-packages/breath.v21.json";
 import auto_the_comfort_crisis_Json from "@/book-packages/the-comfort-crisis.v21.json";
+import auto_misbehaving_Json from "@/book-packages/misbehaving.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2409,6 +2410,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Michael Easter's case for choosing discomfort: a hunt in the Alaskan wild shows what cold, hunger, boredom and heavy loads can give back to a life that has become too easy.",
     pages: 160,
   },
+  misbehaving: {
+    icon: "💰",
+    coverImage: getBookCoverPath("misbehaving"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Richard Thaler's story of behavioral economics: why real people hold on to sunk costs, hate losses and care about fairness, and how plans that expect this work better.",
+    pages: 272,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3795,4 +3804,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_comfort_crisis_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-comfort-crisis"] = (tone) => normalizeAnyPackage(auto_the_comfort_crisis_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "misbehaving" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_misbehaving_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["misbehaving"] = (tone) => normalizeAnyPackage(auto_misbehaving_Json, tone);
 }
