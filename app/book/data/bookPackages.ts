@@ -187,6 +187,61 @@ import auto_the_road_less_traveled_Json from "@/book-packages/the-road-less-trav
 import auto_courage_is_calling_Json from "@/book-packages/courage-is-calling.v21.json";
 import auto_slow_productivity_Json from "@/book-packages/slow-productivity.v21.json";
 import auto_discourses_and_enchiridion_Json from "@/book-packages/discourses-and-enchiridion.v21.json";
+import auto_emotional_agility_Json from "@/book-packages/emotional-agility.v21.json";
+import auto_why_we_sleep_Json from "@/book-packages/why-we-sleep.v21.json";
+import auto_spark_Json from "@/book-packages/spark.v21.json";
+import auto_creativity_inc_Json from "@/book-packages/creativity-inc.v21.json";
+import auto_the_making_of_a_manager_Json from "@/book-packages/the-making-of-a-manager.v21.json";
+import auto_moonwalking_with_einstein_Json from "@/book-packages/moonwalking-with-einstein.v21.json";
+import auto_why_has_nobody_told_me_this_before_Json from "@/book-packages/why-has-nobody-told-me-this-before.v21.json";
+import auto_building_a_storybrand_Json from "@/book-packages/building-a-storybrand.v21.json";
+import auto_self_compassion_Json from "@/book-packages/self-compassion.v21.json";
+import auto_die_with_zero_Json from "@/book-packages/die-with-zero.v21.json";
+import auto_positioning_Json from "@/book-packages/positioning.v21.json";
+import auto_the_scout_mindset_Json from "@/book-packages/the-scout-mindset.v21.json";
+import auto_i_will_teach_you_to_be_rich_Json from "@/book-packages/i-will-teach-you-to-be-rich.v21.json";
+import auto_spin_selling_Json from "@/book-packages/spin-selling.v21.json";
+import auto_same_as_ever_Json from "@/book-packages/same-as-ever.v21.json";
+import auto_the_mom_test_Json from "@/book-packages/the-mom-test.v21.json";
+import auto_how_to_lie_with_statistics_Json from "@/book-packages/how-to-lie-with-statistics.v21.json";
+import auto_crossing_the_chasm_Json from "@/book-packages/crossing-the-chasm.v21.json";
+import auto_think_again_Json from "@/book-packages/think-again.v21.json";
+import auto_exercised_Json from "@/book-packages/exercised.v21.json";
+import auto_your_money_or_your_life_Json from "@/book-packages/your-money-or-your-life.v21.json";
+import auto_one_up_on_wall_street_Json from "@/book-packages/one-up-on-wall-street.v21.json";
+import auto_this_is_marketing_Json from "@/book-packages/this-is-marketing.v21.json";
+import auto_the_simple_path_to_wealth_Json from "@/book-packages/the-simple-path-to-wealth.v21.json";
+import auto_the_e_myth_revisited_Json from "@/book-packages/the-e-myth-revisited.v21.json";
+import auto_the_demon_haunted_world_Json from "@/book-packages/the-demon-haunted-world.v21.json";
+import auto_how_to_read_a_book_Json from "@/book-packages/how-to-read-a-book.v21.json";
+import auto_the_upside_of_stress_Json from "@/book-packages/the-upside-of-stress.v21.json";
+import auto_the_body_keeps_the_score_Json from "@/book-packages/the-body-keeps-the-score.v21.json";
+import auto_sources_of_power_Json from "@/book-packages/sources-of-power.v21.json";
+import auto_principles_Json from "@/book-packages/principles.v21.json";
+import auto_the_happiness_trap_Json from "@/book-packages/the-happiness-trap.v21.json";
+import auto_outlive_Json from "@/book-packages/outlive.v21.json";
+import auto_the_richest_man_in_babylon_Json from "@/book-packages/the-richest-man-in-babylon.v21.json";
+import auto_steal_like_an_artist_Json from "@/book-packages/steal-like-an-artist.v21.json";
+import auto_a_random_walk_down_wall_street_Json from "@/book-packages/a-random-walk-down-wall-street.v21.json";
+import auto_thinking_in_systems_Json from "@/book-packages/thinking-in-systems.v21.json";
+import auto_learned_optimism_Json from "@/book-packages/learned-optimism.v21.json";
+import auto_burnout_Json from "@/book-packages/burnout.v21.json";
+import auto_algorithms_to_live_by_Json from "@/book-packages/algorithms-to-live-by.v21.json";
+import auto_the_art_of_strategy_Json from "@/book-packages/the-art-of-strategy.v21.json";
+import auto_feeling_good_Json from "@/book-packages/feeling-good.v21.json";
+import auto_100m_offers_Json from "@/book-packages/100m-offers.v21.json";
+import auto_the_signal_and_the_noise_Json from "@/book-packages/the-signal-and-the-noise.v21.json";
+import auto_option_b_Json from "@/book-packages/option-b.v21.json";
+import auto_mastery_Json from "@/book-packages/mastery.v21.json";
+import auto_why_zebras_dont_get_ulcers_Json from "@/book-packages/why-zebras-dont-get-ulcers.v21.json";
+import auto_chatter_Json from "@/book-packages/chatter.v21.json";
+import auto_quit_Json from "@/book-packages/quit.v21.json";
+import auto_turn_the_ship_around_Json from "@/book-packages/turn-the-ship-around.v21.json";
+import auto_poor_charlies_almanack_Json from "@/book-packages/poor-charlies-almanack.v21.json";
+import auto_the_five_dysfunctions_of_a_team_Json from "@/book-packages/the-five-dysfunctions-of-a-team.v21.json";
+import auto_breath_Json from "@/book-packages/breath.v21.json";
+import auto_the_comfort_crisis_Json from "@/book-packages/the-comfort-crisis.v21.json";
+import auto_misbehaving_Json from "@/book-packages/misbehaving.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1923,6 +1978,446 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Epictetus, the former slave who taught that some things are up to us and others are not: work on your own judgments and choices, and money, praise and bad luck lose their hold on you.",
     pages: 787,
   },
+  "emotional-agility": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("emotional-agility"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Susan David's guide to getting unstuck: face what you feel, name it exactly, put some space between the feeling and the act, and make small changes that match what you value.",
+    pages: 160,
+  },
+  "why-we-sleep": {
+    icon: "✅",
+    coverImage: getBookCoverPath("why-we-sleep"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Matthew Walker's case for sleep: what each night does for memory, mood and health, what late screens, caffeine and early alarms take away, and how to guard your hours in bed.",
+    pages: 160,
+  },
+  spark: {
+    icon: "📘",
+    coverImage: getBookCoverPath("spark"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of John Ratey's case that exercise is for the brain: how a hard walk, run or game gets you ready to learn, steadies worry and low mood, and helps your mind age well.",
+    pages: 160,
+  },
+  "creativity-inc": {
+    icon: "💡",
+    coverImage: getBookCoverPath("creativity-inc"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Ed Catmull's lessons from Pixar: protect rough early ideas, make it safe to give honest notes, look for the problems nobody mentions, and treat failure as the cost of making something new.",
+    pages: 160,
+  },
+  "the-making-of-a-manager": {
+    icon: "📙",
+    coverImage: getBookCoverPath("the-making-of-a-manager"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Julie Zhuo's guide for new managers: your job is what the team gets done together, so build trust, give clear feedback, run meetings with a purpose and hire with care.",
+    pages: 160,
+  },
+  "moonwalking-with-einstein": {
+    icon: "🧪",
+    coverImage: getBookCoverPath("moonwalking-with-einstein"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Joshua Foer's year of memory training: a reporter with an ordinary memory learns to turn facts into strange pictures in familiar rooms, and finds that remembering means paying attention.",
+    pages: 160,
+  },
+  "why-has-nobody-told-me-this-before": {
+    icon: "📘",
+    coverImage: getBookCoverPath("why-has-nobody-told-me-this-before"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Julie Smith's toolbox from the therapy room: plain, small skills for low mood, worry, grief, self-doubt and stress that you can practise on ordinary days, before you need them.",
+    pages: 262,
+  },
+  "building-a-storybrand": {
+    icon: "🗣️",
+    coverImage: getBookCoverPath("building-a-storybrand"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Donald Miller's guide to a clear message: make the customer the hero, name the problem you solve, give them a short plan, and tell them plainly what to do next.",
+    pages: 160,
+  },
+  "self-compassion": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("self-compassion"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Kristin Neff's guide to being on your own side: speak to yourself as you would to a friend, remember that everyone stumbles, and face what hurts without drowning in it.",
+    pages: 160,
+  },
+  "die-with-zero": {
+    icon: "💰",
+    coverImage: getBookCoverPath("die-with-zero"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Bill Perkins's case for spending in time: match your best experiences to the years you can enjoy them, give to children and causes while you live, and stop saving out of habit.",
+    pages: 160,
+  },
+  positioning: {
+    icon: "♟️",
+    coverImage: getBookCoverPath("positioning"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Al Ries and Jack Trout's classic on winning a place in the mind: find a gap no rival owns, say one simple thing, choose the name with care, and don't stretch it over everything.",
+    pages: 173,
+  },
+  "the-scout-mindset": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("the-scout-mindset"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Julia Galef's guide to seeing clearly: notice when you're defending a belief instead of testing it, say how sure you are, and learn to treat being wrong as an update.",
+    pages: 160,
+  },
+  "i-will-teach-you-to-be-rich": {
+    icon: "💰",
+    coverImage: getBookCoverPath("i-will-teach-you-to-be-rich"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Ramit Sethi's money system: pick good accounts, automate your bills, savings and investing, then spend freely on what you love and cut hard on what you don't care about.",
+    pages: 160,
+  },
+  "spin-selling": {
+    icon: "📣",
+    coverImage: getBookCoverPath("spin-selling"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Neil Rackham's research on big sales: ask about the situation, the problem, what it costs and what a fix would be worth, and let buyers talk themselves into the answer.",
+    pages: 160,
+  },
+  "same-as-ever": {
+    icon: "💰",
+    coverImage: getBookCoverPath("same-as-ever"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Morgan Housel's short chapters on what never changes: people chase good stories, forget risk when things are calm and want results too soon, so plan around human nature, not forecasts.",
+    pages: 163,
+  },
+  "the-mom-test": {
+    icon: "🤝",
+    coverImage: getBookCoverPath("the-mom-test"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Rob Fitzpatrick's guide to honest answers about your idea: ask people about their lives, not your plan, ignore compliments, and look for a real commitment of time or money.",
+    pages: 160,
+  },
+  "how-to-lie-with-statistics": {
+    icon: "🧪",
+    coverImage: getBookCoverPath("how-to-lie-with-statistics"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Darrell Huff's short classic on misleading numbers: spot the biased sample, the convenient average and the stretched graph, and ask five plain questions before you believe a figure.",
+    pages: 160,
+  },
+  "crossing-the-chasm": {
+    icon: "💡",
+    coverImage: getBookCoverPath("crossing-the-chasm"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Geoffrey Moore's guide to selling new technology: early fans and practical buyers want different things, so win one small market completely before you reach for the rest.",
+    pages: 160,
+  },
+  "think-again": {
+    icon: "📘",
+    coverImage: getBookCoverPath("think-again"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Adam Grant's case for changing your mind: hold your views like a scientist, enjoy finding out you were wrong, and ask questions that help other people rethink instead of digging in.",
+    pages: 160,
+  },
+  exercised: {
+    icon: "🧠",
+    coverImage: getBookCoverPath("exercised"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Daniel Lieberman's look at exercise through evolution: wanting to rest is normal, so drop the guilt and the myths, and make moving something you need to do or enjoy with others.",
+    pages: 160,
+  },
+  "your-money-or-your-life": {
+    icon: "💰",
+    coverImage: getBookCoverPath("your-money-or-your-life"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Vicki Robin and Joe Dominguez's program for a saner life with money: work out what an hour of your life really earns, ask what each purchase was worth, and find your own enough.",
+    pages: 160,
+  },
+  "one-up-on-wall-street": {
+    icon: "💰",
+    coverImage: getBookCoverPath("one-up-on-wall-street"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Peter Lynch's guide to picking stocks: start with companies you meet in daily life, do the homework on the business, know which kind of company it is, and give it time.",
+    pages: 160,
+  },
+  "this-is-marketing": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("this-is-marketing"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Seth Godin's view of marketing as service: choose the smallest group you can truly help, learn what they fear and want, earn their trust, and make a change they'll tell others about.",
+    pages: 170,
+  },
+  "the-simple-path-to-wealth": {
+    icon: "💰",
+    coverImage: getBookCoverPath("the-simple-path-to-wealth"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of JL Collins's letters on money: stay out of debt, live on less than you earn, put the rest into broad, low-cost index funds, and hold on when the market falls.",
+    pages: 253,
+  },
+  "the-e-myth-revisited": {
+    icon: "📊",
+    coverImage: getBookCoverPath("the-e-myth-revisited"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Michael Gerber's advice for small business owners: being good at the work isn't enough, so step back, write down how each job is done, and build a business that can run without you.",
+    pages: 160,
+  },
+  "the-demon-haunted-world": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("the-demon-haunted-world"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Carl Sagan's defense of science as a way of thinking: keep your sense of wonder, ask for evidence, and use a few simple tests to tell a true claim from one you only want to believe.",
+    pages: 186,
+  },
+  "how-to-read-a-book": {
+    icon: "🧪",
+    coverImage: getBookCoverPath("how-to-read-a-book"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Mortimer Adler and Charles Van Doren's classic on active reading: look a book over first, find its main point, talk back only once you understand it, and compare it with others.",
+    pages: 182,
+  },
+  "the-upside-of-stress": {
+    icon: "⚖️",
+    coverImage: getBookCoverPath("the-upside-of-stress"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Kelly McGonigal's case for a new view of stress: treat a racing heart as energy, reach out to others when pressure rises, and look for the meaning behind what you worry about.",
+    pages: 160,
+  },
+  "the-body-keeps-the-score": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("the-body-keeps-the-score"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Bessel van der Kolk's book on trauma: why the body stays on alert long after danger has passed, and how safety, movement, rhythm and trusted people help someone feel at home in themselves again.",
+    pages: 166,
+  },
+  "sources-of-power": {
+    icon: "📘",
+    coverImage: getBookCoverPath("sources-of-power"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Gary Klein's study of how experts decide under pressure: firefighters, nurses and pilots read the situation, picture one action through to the end, and go, and you can train that skill.",
+    pages: 160,
+  },
+  principles: {
+    icon: "📘",
+    coverImage: getBookCoverPath("principles"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Ray Dalio's rules for life and work: face reality as it is, learn from what hurts, ask people who disagree with you, and write down how you decide so that you can do it better.",
+    pages: 227,
+  },
+  "the-happiness-trap": {
+    icon: "👁️",
+    coverImage: getBookCoverPath("the-happiness-trap"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Russ Harris's guide to living well with hard thoughts: stop fighting every bad feeling, make room for it, come back to the present, and act on what matters to you.",
+    pages: 240,
+  },
+  outlive: {
+    icon: "📕",
+    coverImage: getBookCoverPath("outlive"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Peter Attia's plan for a longer, healthier life: act on slow diseases decades early, train now for what you want to do at ninety, and give sleep, food and emotional health real attention.",
+    pages: 160,
+  },
+  "the-richest-man-in-babylon": {
+    icon: "💰",
+    coverImage: getBookCoverPath("the-richest-man-in-babylon"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of George Clason's money parables: keep a part of all you earn, live on less than the rest, pay what you owe, and put your savings to work with people who know the trade.",
+    pages: 160,
+  },
+  "steal-like-an-artist": {
+    icon: "📌",
+    coverImage: getBookCoverPath("steal-like-an-artist"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Austin Kleon's ten ideas on being creative: collect what you love, copy it to learn, mix it into something of your own, use your hands, and share good work with kind people.",
+    pages: 160,
+  },
+  "a-random-walk-down-wall-street": {
+    icon: "💰",
+    coverImage: getBookCoverPath("a-random-walk-down-wall-street"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Burton Malkiel's classic on investing: a tour of bubbles, stock tips and market theories that ends in calm advice, which is to spread your money widely, keep costs low and wait.",
+    pages: 160,
+  },
+  "thinking-in-systems": {
+    icon: "🎯",
+    coverImage: getBookCoverPath("thinking-in-systems"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Donella Meadows's primer on systems: look past single events to the stocks, flows and feedback behind them, expect delays, and find the small change that shifts the whole.",
+    pages: 160,
+  },
+  "learned-optimism": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("learned-optimism"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Martin Seligman's research on how we explain bad luck: notice when you call a setback permanent or all your fault, argue with that story, and learn a habit that helps you try again.",
+    pages: 160,
+  },
+  burnout: {
+    icon: "🧭",
+    coverImage: getBookCoverPath("burnout"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Emily and Amelia Nagoski's guide to ending the stress cycle: move, rest, connect and cry if you need to, so that your body learns the hard part is over even when the problem isn't.",
+    pages: 160,
+  },
+  "algorithms-to-live-by": {
+    icon: "⏱️",
+    coverImage: getBookCoverPath("algorithms-to-live-by"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Brian Christian and Tom Griffiths's tour of computer science for daily life: when to stop looking, when to try something new, how to order your tasks, and when a rough answer is best.",
+    pages: 160,
+  },
+  "the-art-of-strategy": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("the-art-of-strategy"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Avinash Dixit and Barry Nalebuff's guide to game theory: look ahead and reason back, make promises people believe, and see the choice in front of you from the other side.",
+    pages: 160,
+  },
+  "feeling-good": {
+    icon: "👁️",
+    coverImage: getBookCoverPath("feeling-good"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of David Burns's guide to lifting low mood: catch the thoughts that drag you down, name the twist in each one, write a fairer answer, and take one small step before you feel ready.",
+    pages: 160,
+  },
+  "100m-offers": {
+    icon: "⚖️",
+    coverImage: getBookCoverPath("100m-offers"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Alex Hormozi's guide to offers people want: pick a hungry market, solve every problem between the buyer and the result, and back it with honest limits, bonuses and a guarantee.",
+    pages: 160,
+  },
+  "the-signal-and-the-noise": {
+    icon: "📉",
+    coverImage: getBookCoverPath("the-signal-and-the-noise"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Nate Silver's book on prediction: what weather forecasters, poker players and pollsters get right and wrong, and how to think in odds, check your record and update as you learn.",
+    pages: 160,
+  },
+  "option-b": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("option-b"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Sheryl Sandberg and Adam Grant's book on life after loss: talk about what happened, let small joys back in, and show up for a grieving friend with something real instead of a vague offer.",
+    pages: 160,
+  },
+  mastery: {
+    icon: "📘",
+    coverImage: getBookCoverPath("mastery"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Robert Greene's path to great skill: find the work that pulls you, take your apprenticeship seriously, learn from a mentor, read people well, and then dare to do it your own way.",
+    pages: 160,
+  },
+  "why-zebras-dont-get-ulcers": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("why-zebras-dont-get-ulcers"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Robert Sapolsky's tour of stress and the body: why worry harms us in ways a lion never harms a zebra, and how control, outlets and good company soften the damage.",
+    pages: 160,
+  },
+  chatter: {
+    icon: "🫀",
+    coverImage: getBookCoverPath("chatter"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Ethan Kross's book on the voice in your head: step back when worry loops, talk to yourself by name, choose who you vent to with care, and let nature and ritual quiet things down.",
+    pages: 160,
+  },
+  quit: {
+    icon: "🫀",
+    coverImage: getBookCoverPath("quit"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Annie Duke's case for walking away in time: set the signs that will tell you to stop before you start, test the hardest part first, and let go of what you've already spent.",
+    pages: 160,
+  },
+  "turn-the-ship-around": {
+    icon: "📙",
+    coverImage: getBookCoverPath("turn-the-ship-around"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of David Marquet's story of a submarine turned from worst to first: stop giving orders, let people say what they intend to do, and build the skill and clarity that make it safe.",
+    pages: 218,
+  },
+  "poor-charlies-almanack": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("poor-charlies-almanack"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Charlie Munger's life and talks: collect the big ideas from many fields, turn problems upside down, watch what incentives do to people, and win by avoiding plain mistakes.",
+    pages: 160,
+  },
+  "the-five-dysfunctions-of-a-team": {
+    icon: "💼",
+    coverImage: getBookCoverPath("the-five-dysfunctions-of-a-team"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Patrick Lencioni's story of a new boss and a divided team: build trust first, argue openly, commit, hold each other to it, and care more about shared results than your own corner.",
+    pages: 160,
+  },
+  breath: {
+    icon: "🧠",
+    coverImage: getBookCoverPath("breath"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of James Nestor's journey into breathing: close your mouth, slow down, breathe out longer and take in a little less, and see what these old habits can do for your sleep, calm and energy.",
+    pages: 160,
+  },
+  "the-comfort-crisis": {
+    icon: "📘",
+    coverImage: getBookCoverPath("the-comfort-crisis"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Michael Easter's case for choosing discomfort: a hunt in the Alaskan wild shows what cold, hunger, boredom and heavy loads can give back to a life that has become too easy.",
+    pages: 160,
+  },
+  misbehaving: {
+    icon: "💰",
+    coverImage: getBookCoverPath("misbehaving"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Richard Thaler's story of behavioral economics: why real people hold on to sunk costs, hate losses and care about fairness, and how plans that expect this work better.",
+    pages: 272,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2931,4 +3426,389 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_discourses_and_enchiridion_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["discourses-and-enchiridion"] = (tone) => normalizeAnyPackage(auto_discourses_and_enchiridion_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "emotional-agility" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_emotional_agility_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["emotional-agility"] = (tone) => normalizeAnyPackage(auto_emotional_agility_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "why-we-sleep" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_why_we_sleep_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["why-we-sleep"] = (tone) => normalizeAnyPackage(auto_why_we_sleep_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "spark" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_spark_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["spark"] = (tone) => normalizeAnyPackage(auto_spark_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "creativity-inc" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_creativity_inc_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["creativity-inc"] = (tone) => normalizeAnyPackage(auto_creativity_inc_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-making-of-a-manager" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_making_of_a_manager_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-making-of-a-manager"] = (tone) => normalizeAnyPackage(auto_the_making_of_a_manager_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "moonwalking-with-einstein" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_moonwalking_with_einstein_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["moonwalking-with-einstein"] = (tone) => normalizeAnyPackage(auto_moonwalking_with_einstein_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "why-has-nobody-told-me-this-before" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_why_has_nobody_told_me_this_before_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["why-has-nobody-told-me-this-before"] = (tone) => normalizeAnyPackage(auto_why_has_nobody_told_me_this_before_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "building-a-storybrand" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_building_a_storybrand_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["building-a-storybrand"] = (tone) => normalizeAnyPackage(auto_building_a_storybrand_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "self-compassion" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_self_compassion_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["self-compassion"] = (tone) => normalizeAnyPackage(auto_self_compassion_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "die-with-zero" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_die_with_zero_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["die-with-zero"] = (tone) => normalizeAnyPackage(auto_die_with_zero_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "positioning" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_positioning_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["positioning"] = (tone) => normalizeAnyPackage(auto_positioning_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-scout-mindset" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_scout_mindset_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-scout-mindset"] = (tone) => normalizeAnyPackage(auto_the_scout_mindset_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "i-will-teach-you-to-be-rich" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_i_will_teach_you_to_be_rich_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["i-will-teach-you-to-be-rich"] = (tone) => normalizeAnyPackage(auto_i_will_teach_you_to_be_rich_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "spin-selling" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_spin_selling_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["spin-selling"] = (tone) => normalizeAnyPackage(auto_spin_selling_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "same-as-ever" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_same_as_ever_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["same-as-ever"] = (tone) => normalizeAnyPackage(auto_same_as_ever_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-mom-test" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_mom_test_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-mom-test"] = (tone) => normalizeAnyPackage(auto_the_mom_test_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-to-lie-with-statistics" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_to_lie_with_statistics_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-to-lie-with-statistics"] = (tone) => normalizeAnyPackage(auto_how_to_lie_with_statistics_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "crossing-the-chasm" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_crossing_the_chasm_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["crossing-the-chasm"] = (tone) => normalizeAnyPackage(auto_crossing_the_chasm_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "think-again" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_think_again_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["think-again"] = (tone) => normalizeAnyPackage(auto_think_again_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "exercised" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_exercised_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["exercised"] = (tone) => normalizeAnyPackage(auto_exercised_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "your-money-or-your-life" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_your_money_or_your_life_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["your-money-or-your-life"] = (tone) => normalizeAnyPackage(auto_your_money_or_your_life_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "one-up-on-wall-street" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_one_up_on_wall_street_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["one-up-on-wall-street"] = (tone) => normalizeAnyPackage(auto_one_up_on_wall_street_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "this-is-marketing" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_this_is_marketing_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["this-is-marketing"] = (tone) => normalizeAnyPackage(auto_this_is_marketing_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-simple-path-to-wealth" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_simple_path_to_wealth_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-simple-path-to-wealth"] = (tone) => normalizeAnyPackage(auto_the_simple_path_to_wealth_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-e-myth-revisited" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_e_myth_revisited_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-e-myth-revisited"] = (tone) => normalizeAnyPackage(auto_the_e_myth_revisited_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-demon-haunted-world" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_demon_haunted_world_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-demon-haunted-world"] = (tone) => normalizeAnyPackage(auto_the_demon_haunted_world_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-to-read-a-book" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_to_read_a_book_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-to-read-a-book"] = (tone) => normalizeAnyPackage(auto_how_to_read_a_book_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-upside-of-stress" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_upside_of_stress_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-upside-of-stress"] = (tone) => normalizeAnyPackage(auto_the_upside_of_stress_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-body-keeps-the-score" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_body_keeps_the_score_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-body-keeps-the-score"] = (tone) => normalizeAnyPackage(auto_the_body_keeps_the_score_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "sources-of-power" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_sources_of_power_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["sources-of-power"] = (tone) => normalizeAnyPackage(auto_sources_of_power_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "principles" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_principles_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["principles"] = (tone) => normalizeAnyPackage(auto_principles_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-happiness-trap" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_happiness_trap_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-happiness-trap"] = (tone) => normalizeAnyPackage(auto_the_happiness_trap_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "outlive" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_outlive_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["outlive"] = (tone) => normalizeAnyPackage(auto_outlive_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-richest-man-in-babylon" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_richest_man_in_babylon_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-richest-man-in-babylon"] = (tone) => normalizeAnyPackage(auto_the_richest_man_in_babylon_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "steal-like-an-artist" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_steal_like_an_artist_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["steal-like-an-artist"] = (tone) => normalizeAnyPackage(auto_steal_like_an_artist_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "a-random-walk-down-wall-street" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_a_random_walk_down_wall_street_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["a-random-walk-down-wall-street"] = (tone) => normalizeAnyPackage(auto_a_random_walk_down_wall_street_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "thinking-in-systems" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_thinking_in_systems_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["thinking-in-systems"] = (tone) => normalizeAnyPackage(auto_thinking_in_systems_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "learned-optimism" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_learned_optimism_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["learned-optimism"] = (tone) => normalizeAnyPackage(auto_learned_optimism_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "burnout" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_burnout_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["burnout"] = (tone) => normalizeAnyPackage(auto_burnout_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "algorithms-to-live-by" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_algorithms_to_live_by_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["algorithms-to-live-by"] = (tone) => normalizeAnyPackage(auto_algorithms_to_live_by_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-art-of-strategy" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_art_of_strategy_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-art-of-strategy"] = (tone) => normalizeAnyPackage(auto_the_art_of_strategy_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "feeling-good" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_feeling_good_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["feeling-good"] = (tone) => normalizeAnyPackage(auto_feeling_good_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "100m-offers" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_100m_offers_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["100m-offers"] = (tone) => normalizeAnyPackage(auto_100m_offers_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-signal-and-the-noise" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_signal_and_the_noise_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-signal-and-the-noise"] = (tone) => normalizeAnyPackage(auto_the_signal_and_the_noise_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "option-b" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_option_b_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["option-b"] = (tone) => normalizeAnyPackage(auto_option_b_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "mastery" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_mastery_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["mastery"] = (tone) => normalizeAnyPackage(auto_mastery_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "why-zebras-dont-get-ulcers" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_why_zebras_dont_get_ulcers_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["why-zebras-dont-get-ulcers"] = (tone) => normalizeAnyPackage(auto_why_zebras_dont_get_ulcers_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "chatter" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_chatter_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["chatter"] = (tone) => normalizeAnyPackage(auto_chatter_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "quit" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_quit_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["quit"] = (tone) => normalizeAnyPackage(auto_quit_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "turn-the-ship-around" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_turn_the_ship_around_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["turn-the-ship-around"] = (tone) => normalizeAnyPackage(auto_turn_the_ship_around_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "poor-charlies-almanack" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_poor_charlies_almanack_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["poor-charlies-almanack"] = (tone) => normalizeAnyPackage(auto_poor_charlies_almanack_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-five-dysfunctions-of-a-team" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_five_dysfunctions_of_a_team_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-five-dysfunctions-of-a-team"] = (tone) => normalizeAnyPackage(auto_the_five_dysfunctions_of_a_team_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "breath" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_breath_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["breath"] = (tone) => normalizeAnyPackage(auto_breath_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-comfort-crisis" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_comfort_crisis_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-comfort-crisis"] = (tone) => normalizeAnyPackage(auto_the_comfort_crisis_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "misbehaving" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_misbehaving_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["misbehaving"] = (tone) => normalizeAnyPackage(auto_misbehaving_Json, tone);
 }

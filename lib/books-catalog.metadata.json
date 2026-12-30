@@ -1,5 +1,30 @@
 [
   {
+    "id": "100m-offers",
+    "title": "$100M Offers",
+    "author": "Alex Hormozi",
+    "categories": [
+      "Business",
+      "Entrepreneurship",
+      "Strategy"
+    ],
+    "category": "Business",
+    "tags": [
+      "offers",
+      "pricing",
+      "sales",
+      "value",
+      "guarantees",
+      "small business"
+    ],
+    "chapterCount": 16,
+    "estimatedMinutes": 40,
+    "icon": "⚖️",
+    "coverImage": "/book-covers/100m-offers.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Alex Hormozi's guide to offers people want: pick a hungry market, solve every problem between the buyer and the result, and back it with honest limits, bonuses and a guarantee."
+  },
+  {
     "id": "12-rules-for-life",
     "title": "12 Rules for Life",
     "author": "Jordan B. Peterson",
@@ -74,6 +99,31 @@
     "synopsis": "A modern reading of William Irvine's introduction to Stoic practice: picture losing what you have so you value it, sort what you control from what you don't, and meet insults, grief and age with more calm."
   },
   {
+    "id": "a-random-walk-down-wall-street",
+    "title": "A Random Walk Down Wall Street",
+    "author": "Burton G. Malkiel",
+    "categories": [
+      "Investing",
+      "Personal Finance",
+      "Behavioral Economics"
+    ],
+    "category": "Investing",
+    "tags": [
+      "investing",
+      "index funds",
+      "markets",
+      "bubbles",
+      "risk",
+      "diversification"
+    ],
+    "chapterCount": 15,
+    "estimatedMinutes": 43,
+    "icon": "💰",
+    "coverImage": "/book-covers/a-random-walk-down-wall-street.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Burton Malkiel's classic on investing: a tour of bubbles, stock tips and market theories that ends in calm advice, which is to spread your money widely, keep costs low and wait."
+  },
+  {
     "id": "adult-children-of-emotionally-immature-parents",
     "title": "Adult Children of Emotionally Immature Parents",
     "author": "Lindsay C. Gibson",
@@ -97,6 +147,31 @@
     "coverImage": "/book-covers/adult-children-of-emotionally-immature-parents.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Lindsay Gibson's guide for people raised by self-absorbed or distant parents: see the pattern clearly, stop playing a role to be loved, and relate to them calmly on your own terms."
+  },
+  {
+    "id": "algorithms-to-live-by",
+    "title": "Algorithms to Live By",
+    "author": "Brian Christian, Tom Griffiths",
+    "categories": [
+      "Decision Making",
+      "Productivity",
+      "Learning"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "algorithms",
+      "choices",
+      "time",
+      "sorting",
+      "prediction",
+      "game theory"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 30,
+    "icon": "⏱️",
+    "coverImage": "/book-covers/algorithms-to-live-by.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Brian Christian and Tom Griffiths's tour of computer science for daily life: when to stop looking, when to try something new, how to order your tasks, and when a rough answer is best."
   },
   {
     "id": "antifragile",
@@ -248,6 +323,30 @@
     "synopsis": "A modern reading of value innovation, strategy canvases, noncustomers, fair process, renewal, and the traps that pull market creation back into rivalry."
   },
   {
+    "id": "breath",
+    "title": "Breath",
+    "author": "James Nestor",
+    "categories": [
+      "Self Improvement",
+      "Learning"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "breathing",
+      "health",
+      "calm",
+      "nose",
+      "body",
+      "practice"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 22,
+    "icon": "🧠",
+    "coverImage": "/book-covers/breath.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of James Nestor's journey into breathing: close your mouth, slow down, breathe out longer and take in a little less, and see what these old habits can do for your sleep, calm and energy."
+  },
+  {
     "id": "building-a-second-brain",
     "title": "Building a Second Brain",
     "author": "Tiago Forte",
@@ -270,6 +369,31 @@
     "coverImage": "/book-covers/building-a-second-brain.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Tiago Forte's system for notes: save only what strikes you, sort it by the project it helps, boil it down to the main point, and turn what you've kept into work you can share."
+  },
+  {
+    "id": "building-a-storybrand",
+    "title": "Building a StoryBrand",
+    "author": "Donald Miller",
+    "categories": [
+      "Business",
+      "Communication",
+      "Entrepreneurship"
+    ],
+    "category": "Business",
+    "tags": [
+      "marketing",
+      "story",
+      "message",
+      "customers",
+      "brand",
+      "websites"
+    ],
+    "chapterCount": 13,
+    "estimatedMinutes": 32,
+    "icon": "🗣️",
+    "coverImage": "/book-covers/building-a-storybrand.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Donald Miller's guide to a clear message: make the customer the hero, name the problem you solve, give them a short plan, and tell them plainly what to do next."
   },
   {
     "id": "built-to-last",
@@ -296,6 +420,30 @@
     "coverImage": "/book-covers/built-to-last.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of Jim Collins and Jerry I. Porras's ten chapters on clock building, core ideology, experimentation, internal development, and the habits that help institutions outlast founders and cycles."
+  },
+  {
+    "id": "burnout",
+    "title": "Burnout",
+    "author": "Emily Nagoski, Amelia Nagoski",
+    "categories": [
+      "Psychology",
+      "Self Improvement"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "burnout",
+      "stress",
+      "rest",
+      "body",
+      "women",
+      "connection"
+    ],
+    "chapterCount": 8,
+    "estimatedMinutes": 18,
+    "icon": "🧭",
+    "coverImage": "/book-covers/burnout.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Emily and Amelia Nagoski's guide to ending the stress cycle: move, rest, connect and cry if you need to, so that your body learns the hard part is over even when the problem isn't."
   },
   {
     "id": "buy-back-your-time",
@@ -372,6 +520,31 @@
     "coverImage": "/book-covers/captivate.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Vanessa Van Edwards's fourteen social skills: pick the rooms that suit you, make a strong first impression, ask questions that spark interest, read faces and learn what other people value."
+  },
+  {
+    "id": "chatter",
+    "title": "Chatter",
+    "author": "Ethan Kross",
+    "categories": [
+      "Psychology",
+      "Self Improvement",
+      "Mental Toughness"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "inner voice",
+      "worry",
+      "distance",
+      "emotions",
+      "focus",
+      "calm"
+    ],
+    "chapterCount": 7,
+    "estimatedMinutes": 18,
+    "icon": "🫀",
+    "coverImage": "/book-covers/chatter.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Ethan Kross's book on the voice in your head: step back when worry loops, talk to yourself by name, choose who you vent to with care, and let nature and ritual quiet things down."
   },
   {
     "id": "clear-thinking",
@@ -473,6 +646,56 @@
     "coverImage": "/book-covers/courage-is-calling.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of Ryan Holiday's book on courage: take fear apart until you can act on it, speak up when it costs you something, and see how the bravest acts are done for other people, not for yourself."
+  },
+  {
+    "id": "creativity-inc",
+    "title": "Creativity, Inc.",
+    "author": "Ed Catmull, Amy Wallace",
+    "categories": [
+      "Leadership",
+      "Management",
+      "Innovation"
+    ],
+    "category": "Leadership",
+    "tags": [
+      "creativity",
+      "teams",
+      "candor",
+      "failure",
+      "culture",
+      "management"
+    ],
+    "chapterCount": 13,
+    "estimatedMinutes": 29,
+    "icon": "💡",
+    "coverImage": "/book-covers/creativity-inc.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Ed Catmull's lessons from Pixar: protect rough early ideas, make it safe to give honest notes, look for the problems nobody mentions, and treat failure as the cost of making something new."
+  },
+  {
+    "id": "crossing-the-chasm",
+    "title": "Crossing the Chasm",
+    "author": "Geoffrey A. Moore",
+    "categories": [
+      "Business",
+      "Strategy",
+      "Innovation"
+    ],
+    "category": "Business",
+    "tags": [
+      "marketing",
+      "technology",
+      "startups",
+      "customers",
+      "growth",
+      "positioning"
+    ],
+    "chapterCount": 8,
+    "estimatedMinutes": 23,
+    "icon": "💡",
+    "coverImage": "/book-covers/crossing-the-chasm.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Geoffrey Moore's guide to selling new technology: early fans and practical buyers want different things, so win one small market completely before you reach for the rest."
   },
   {
     "id": "crucial-conversations",
@@ -596,6 +819,31 @@
     "coverImage": "/book-covers/deep-work.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of focus, distraction, scheduling, boredom training, tool selection, and shallow-work control for people trying to build a deeper working life."
+  },
+  {
+    "id": "die-with-zero",
+    "title": "Die With Zero",
+    "author": "Bill Perkins",
+    "categories": [
+      "Personal Finance",
+      "Self Improvement",
+      "Philosophy"
+    ],
+    "category": "Personal Finance",
+    "tags": [
+      "money",
+      "experiences",
+      "time",
+      "giving",
+      "retirement",
+      "memories"
+    ],
+    "chapterCount": 9,
+    "estimatedMinutes": 23,
+    "icon": "💰",
+    "coverImage": "/book-covers/die-with-zero.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Bill Perkins's case for spending in time: match your best experiences to the years you can enjoy them, give to children and causes while you live, and stop saving out of habit."
   },
   {
     "id": "difficult-conversations",
@@ -849,6 +1097,31 @@
     "synopsis": "Ryan Holiday argues that ego, the voice that tells you that you matter more than you do, works against you at every stage: when you aspire, when you succeed, and when you fail. Learn to keep it in check."
   },
   {
+    "id": "emotional-agility",
+    "title": "Emotional Agility",
+    "author": "Susan David",
+    "categories": [
+      "Psychology",
+      "Self Improvement",
+      "Career"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "emotions",
+      "values",
+      "change",
+      "habits",
+      "acceptance",
+      "work"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 27,
+    "icon": "🧠",
+    "coverImage": "/book-covers/emotional-agility.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Susan David's guide to getting unstuck: face what you feel, name it exactly, put some space between the feeling and the act, and make small changes that match what you value."
+  },
+  {
     "id": "emotional-intelligence",
     "title": "Emotional Intelligence: Why It Can Matter More Than IQ",
     "author": "Daniel Goleman",
@@ -950,6 +1223,30 @@
     "synopsis": "A modern reading of the discipline that links strategy to results through leadership, cultural realism, people processes, operating cadence, and follow-through."
   },
   {
+    "id": "exercised",
+    "title": "Exercised",
+    "author": "Daniel E. Lieberman",
+    "categories": [
+      "Self Improvement",
+      "Learning"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "exercise",
+      "evolution",
+      "health",
+      "strength",
+      "aging",
+      "motivation"
+    ],
+    "chapterCount": 13,
+    "estimatedMinutes": 29,
+    "icon": "🧠",
+    "coverImage": "/book-covers/exercised.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Daniel Lieberman's look at exercise through evolution: wanting to rest is normal, so drop the guilt and the myths, and make moving something you need to do or enjoy with others."
+  },
+  {
     "id": "extreme-ownership",
     "title": "Extreme Ownership",
     "author": "Jocko Willink, Leif Babin",
@@ -1025,6 +1322,30 @@
     "coverImage": "/book-covers/feel-good-productivity.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Ali Abdaal's case that feeling good helps you do more: bring play, confidence and people into your work, clear what makes you stall, and keep going without burning out."
+  },
+  {
+    "id": "feeling-good",
+    "title": "Feeling Good",
+    "author": "David D. Burns",
+    "categories": [
+      "Psychology",
+      "Self Improvement"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "depression",
+      "mood",
+      "cognitive therapy",
+      "self-esteem",
+      "guilt",
+      "thinking errors"
+    ],
+    "chapterCount": 16,
+    "estimatedMinutes": 43,
+    "icon": "👁️",
+    "coverImage": "/book-covers/feeling-good.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of David Burns's guide to lifting low mood: catch the thoughts that drag you down, name the twist in each one, write a fairer answer, and take one small step before you feel ready."
   },
   {
     "id": "first-things-first",
@@ -1432,6 +1753,55 @@
     "synopsis": "A modern reading of David Brooks's guide to seeing people deeply and helping them feel seen: patient attention, better questions, company in hard times and an ear for the story someone tells about their life."
   },
   {
+    "id": "how-to-lie-with-statistics",
+    "title": "How to Lie with Statistics",
+    "author": "Darrell Huff",
+    "categories": [
+      "Decision Making",
+      "Learning",
+      "Classics"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "statistics",
+      "graphs",
+      "averages",
+      "skepticism",
+      "news",
+      "numbers"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 23,
+    "icon": "🧪",
+    "coverImage": "/book-covers/how-to-lie-with-statistics.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Darrell Huff's short classic on misleading numbers: spot the biased sample, the convenient average and the stretched graph, and ask five plain questions before you believe a figure."
+  },
+  {
+    "id": "how-to-read-a-book",
+    "title": "How to Read a Book",
+    "author": "Mortimer J. Adler, Charles Van Doren",
+    "categories": [
+      "Learning",
+      "Classics"
+    ],
+    "category": "Learning",
+    "tags": [
+      "reading",
+      "learning",
+      "books",
+      "understanding",
+      "notes",
+      "thinking"
+    ],
+    "chapterCount": 21,
+    "estimatedMinutes": 57,
+    "icon": "🧪",
+    "coverImage": "/book-covers/how-to-read-a-book.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Mortimer Adler and Charles Van Doren's classic on active reading: look a book over first, find its main point, talk back only once you understand it, and compare it with others."
+  },
+  {
     "id": "how-to-talk-to-anyone",
     "title": "How to Talk to Anyone",
     "author": "Leil Lowndes",
@@ -1528,6 +1898,30 @@
     "coverImage": "/book-covers/hyperfocus.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of attention-autopilot, attentional-space, hyperfocus, distraction-taming, and focus-habit with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "i-will-teach-you-to-be-rich",
+    "title": "I Will Teach You to Be Rich",
+    "author": "Ramit Sethi",
+    "categories": [
+      "Personal Finance",
+      "Investing"
+    ],
+    "category": "Personal Finance",
+    "tags": [
+      "money",
+      "saving",
+      "credit cards",
+      "automation",
+      "investing",
+      "spending"
+    ],
+    "chapterCount": 9,
+    "estimatedMinutes": 23,
+    "icon": "💰",
+    "coverImage": "/book-covers/i-will-teach-you-to-be-rich.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Ramit Sethi's money system: pick good accounts, automate your bills, savings and investing, then spend freely on what you love and cut hard on what you don't care about."
   },
   {
     "id": "indistractable",
@@ -1627,6 +2021,31 @@
     "coverImage": "/book-covers/leaders-eat-last.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Simon Sinek's twenty-seven chapters on trust, leadership, cortisol, culture, sacrifice, and building circles of safety inside groups."
+  },
+  {
+    "id": "learned-optimism",
+    "title": "Learned Optimism",
+    "author": "Martin E. P. Seligman",
+    "categories": [
+      "Psychology",
+      "Self Improvement",
+      "Mental Toughness"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "optimism",
+      "resilience",
+      "helplessness",
+      "depression",
+      "explanatory style",
+      "children"
+    ],
+    "chapterCount": 15,
+    "estimatedMinutes": 40,
+    "icon": "🧩",
+    "coverImage": "/book-covers/learned-optimism.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Martin Seligman's research on how we explain bad luck: notice when you call a setback permanent or all your fault, argue with that story, and learn a habit that helps you try again."
   },
   {
     "id": "letters-from-a-stoic",
@@ -1776,6 +2195,31 @@
     "synopsis": "A modern reading of meaning, logotherapy, suffering, resilience, and attitude with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "mastery",
+    "title": "Mastery",
+    "author": "Robert Greene",
+    "categories": [
+      "Learning",
+      "Self Improvement",
+      "Career"
+    ],
+    "category": "Learning",
+    "tags": [
+      "mastery",
+      "apprenticeship",
+      "skill",
+      "mentors",
+      "creativity",
+      "calling"
+    ],
+    "chapterCount": 6,
+    "estimatedMinutes": 16,
+    "icon": "📘",
+    "coverImage": "/book-covers/mastery.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Robert Greene's path to great skill: find the work that pulls you, take your apprenticeship seriously, learn from a mentor, read people well, and then dare to do it your own way."
+  },
+  {
     "id": "mating-in-captivity",
     "title": "Mating in Captivity",
     "author": "Esther Perel",
@@ -1876,6 +2320,31 @@
     "synopsis": "A modern reading of growth mindset, fixed mindset, learning, effort, and resilience with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "misbehaving",
+    "title": "Misbehaving",
+    "author": "Richard H. Thaler",
+    "categories": [
+      "Behavioral Economics",
+      "Decision Making",
+      "Psychology"
+    ],
+    "category": "Behavioral Economics",
+    "tags": [
+      "behavioral economics",
+      "money",
+      "bias",
+      "self-control",
+      "markets",
+      "fairness"
+    ],
+    "chapterCount": 33,
+    "estimatedMinutes": 85,
+    "icon": "💰",
+    "coverImage": "/book-covers/misbehaving.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Richard Thaler's story of behavioral economics: why real people hold on to sunk costs, hate losses and care about fairness, and how plans that expect this work better."
+  },
+  {
     "id": "mistakes-were-made-but-not-by-me",
     "title": "Mistakes Were Made (but Not by Me)",
     "author": "Carol Tavris; Elliot Aronson",
@@ -1899,6 +2368,31 @@
     "coverImage": "/book-covers/mistakes-were-made-but-not-by-me.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of self-justification, cognitive dissonance, bias, memory, blame, conflict, and the hard practice of owning mistakes before they harden into identity."
+  },
+  {
+    "id": "moonwalking-with-einstein",
+    "title": "Moonwalking with Einstein",
+    "author": "Joshua Foer",
+    "categories": [
+      "Learning",
+      "Memoir",
+      "Psychology"
+    ],
+    "category": "Learning",
+    "tags": [
+      "memory",
+      "learning",
+      "practice",
+      "attention",
+      "memory palace",
+      "expertise"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 29,
+    "icon": "🧪",
+    "coverImage": "/book-covers/moonwalking-with-einstein.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Joshua Foer's year of memory training: a reporter with an ordinary memory learns to turn facts into strange pictures in familiar rooms, and finds that remembering means paying attention."
   },
   {
     "id": "multipliers",
@@ -2105,6 +2599,55 @@
     "synopsis": "A modern reading of psychotherapy, personal growth, empathy, acceptance, and listening with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "one-up-on-wall-street",
+    "title": "One Up on Wall Street",
+    "author": "Peter Lynch, John Rothchild",
+    "categories": [
+      "Investing",
+      "Personal Finance"
+    ],
+    "category": "Investing",
+    "tags": [
+      "stocks",
+      "investing",
+      "research",
+      "companies",
+      "patience",
+      "growth"
+    ],
+    "chapterCount": 20,
+    "estimatedMinutes": 50,
+    "icon": "💰",
+    "coverImage": "/book-covers/one-up-on-wall-street.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Peter Lynch's guide to picking stocks: start with companies you meet in daily life, do the homework on the business, know which kind of company it is, and give it time."
+  },
+  {
+    "id": "option-b",
+    "title": "Option B",
+    "author": "Sheryl Sandberg, Adam Grant",
+    "categories": [
+      "Psychology",
+      "Self Improvement",
+      "Relationships"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "grief",
+      "resilience",
+      "loss",
+      "friendship",
+      "recovery",
+      "joy"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 22,
+    "icon": "🧭",
+    "coverImage": "/book-covers/option-b.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Sheryl Sandberg and Adam Grant's book on life after loss: talk about what happened, let small joys back in, and show up for a grieving friend with something real instead of a vague offer."
+  },
+  {
     "id": "outliers",
     "title": "Outliers",
     "author": "Malcolm Gladwell",
@@ -2128,6 +2671,30 @@
     "coverImage": "/book-covers/outliers.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Malcolm Gladwell's case that success comes from more than talent: birth dates, hours of practice, family, culture and lucky timing, told through hockey players, lawyers, pilots and rice farmers."
+  },
+  {
+    "id": "outlive",
+    "title": "Outlive",
+    "author": "Peter Attia, Bill Gifford",
+    "categories": [
+      "Self Improvement",
+      "Decision Making"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "longevity",
+      "health",
+      "exercise",
+      "nutrition",
+      "sleep",
+      "prevention"
+    ],
+    "chapterCount": 17,
+    "estimatedMinutes": 42,
+    "icon": "📕",
+    "coverImage": "/book-covers/outlive.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Peter Attia's plan for a longer, healthier life: act on slow diseases decades early, train now for what you want to do at ninety, and give sleep, food and emotional health real attention."
   },
   {
     "id": "peak",
@@ -2207,6 +2774,56 @@
     "synopsis": "A practical guide to strategy as integrated choice: defining a winning aspiration, choosing where to play, deciding how to win, building capabilities, and aligning management systems around the game you mean to win."
   },
   {
+    "id": "poor-charlies-almanack",
+    "title": "Poor Charlie's Almanack",
+    "author": "Charles T. Munger, Peter D. Kaufman",
+    "categories": [
+      "Decision Making",
+      "Investing",
+      "Business"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "mental models",
+      "investing",
+      "judgment",
+      "patience",
+      "incentives",
+      "learning"
+    ],
+    "chapterCount": 13,
+    "estimatedMinutes": 35,
+    "icon": "🧩",
+    "coverImage": "/book-covers/poor-charlies-almanack.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Charlie Munger's life and talks: collect the big ideas from many fields, turn problems upside down, watch what incentives do to people, and win by avoiding plain mistakes."
+  },
+  {
+    "id": "positioning",
+    "title": "Positioning",
+    "author": "Al Ries, Jack Trout",
+    "categories": [
+      "Business",
+      "Strategy",
+      "Communication"
+    ],
+    "category": "Business",
+    "tags": [
+      "marketing",
+      "brands",
+      "advertising",
+      "names",
+      "competition",
+      "attention"
+    ],
+    "chapterCount": 25,
+    "estimatedMinutes": 54,
+    "icon": "♟️",
+    "coverImage": "/book-covers/positioning.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Al Ries and Jack Trout's classic on winning a place in the mind: find a gap no rival owns, say one simple thing, choose the name with care, and don't stretch it over everything."
+  },
+  {
     "id": "pre-suasion",
     "title": "Pre-Suasion",
     "author": "Robert Cialdini",
@@ -2258,6 +2875,31 @@
     "synopsis": "A modern reading of Dan Ariely's thirteen chapters on relativity, anchoring, zero price, norms, expectations, dishonesty, and practical design fixes for predictable decision errors."
   },
   {
+    "id": "principles",
+    "title": "Principles",
+    "author": "Ray Dalio",
+    "categories": [
+      "Management",
+      "Decision Making",
+      "Leadership"
+    ],
+    "category": "Management",
+    "tags": [
+      "principles",
+      "decisions",
+      "work",
+      "truth",
+      "mistakes",
+      "culture"
+    ],
+    "chapterCount": 29,
+    "estimatedMinutes": 71,
+    "icon": "📘",
+    "coverImage": "/book-covers/principles.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Ray Dalio's rules for life and work: face reality as it is, learn from what hurts, ask people who disagree with you, and write down how you decide so that you can do it better."
+  },
+  {
     "id": "quiet",
     "title": "Quiet: The Power of Introverts in a World That Can't Stop Talking",
     "author": "Susan Cain",
@@ -2283,6 +2925,31 @@
     "coverImage": "/book-covers/quiet.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of extrovert-ideal, context-dependent-leadership, new-groupthink, high-reactivity, and sweet-spot-of-stimulation with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "quit",
+    "title": "Quit",
+    "author": "Annie Duke",
+    "categories": [
+      "Decision Making",
+      "Psychology",
+      "Career"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "quitting",
+      "sunk costs",
+      "goals",
+      "decisions",
+      "persistence",
+      "change"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 27,
+    "icon": "🫀",
+    "coverImage": "/book-covers/quit.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Annie Duke's case for walking away in time: set the signs that will tell you to stop before you start, test the hardest part first, and let go of what you've already spent."
   },
   {
     "id": "radical-candor",
@@ -2390,6 +3057,31 @@
     "synopsis": "A modern reading of money-as-emotional-leverage, asset-liability-literacy, asset-column-ownership, legal-structure-leverage, and financial-creativity with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "same-as-ever",
+    "title": "Same as Ever",
+    "author": "Morgan Housel",
+    "categories": [
+      "Psychology",
+      "Decision Making",
+      "Investing"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "human nature",
+      "risk",
+      "history",
+      "money",
+      "patience",
+      "stories"
+    ],
+    "chapterCount": 23,
+    "estimatedMinutes": 51,
+    "icon": "💰",
+    "coverImage": "/book-covers/same-as-ever.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Morgan Housel's short chapters on what never changes: people chase good stories, forget risk when things are calm and want results too soon, so plan around human nature, not forecasts."
+  },
+  {
     "id": "seeking-wisdom",
     "title": "Seeking Wisdom",
     "author": "Peter Bevelin",
@@ -2413,6 +3105,30 @@
     "coverImage": "/book-covers/seeking-wisdom.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Peter Bevelin's practical mental models for judgment: misjudgment patterns, incentives, probability, consequences, checklists, and temperament."
+  },
+  {
+    "id": "self-compassion",
+    "title": "Self-Compassion",
+    "author": "Kristin Neff",
+    "categories": [
+      "Psychology",
+      "Self Improvement"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "self-compassion",
+      "kindness",
+      "self-criticism",
+      "mindfulness",
+      "self-esteem",
+      "parenting"
+    ],
+    "chapterCount": 13,
+    "estimatedMinutes": 34,
+    "icon": "🧭",
+    "coverImage": "/book-covers/self-compassion.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Kristin Neff's guide to being on your own side: speak to yourself as you would to a friend, remember that everyone stumbles, and face what hurts without drowning in it."
   },
   {
     "id": "set-boundaries-find-peace",
@@ -2540,6 +3256,81 @@
     "synopsis": "A practical reading of the passion hypothesis, craftsman mindset, career capital, control, and mission as a sequenced path to work that becomes compelling over time."
   },
   {
+    "id": "sources-of-power",
+    "title": "Sources of Power",
+    "author": "Gary Klein",
+    "categories": [
+      "Decision Making",
+      "Psychology",
+      "Learning"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "intuition",
+      "expertise",
+      "decisions",
+      "pressure",
+      "experience",
+      "teams"
+    ],
+    "chapterCount": 17,
+    "estimatedMinutes": 47,
+    "icon": "📘",
+    "coverImage": "/book-covers/sources-of-power.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Gary Klein's study of how experts decide under pressure: firefighters, nurses and pilots read the situation, picture one action through to the end, and go, and you can train that skill."
+  },
+  {
+    "id": "spark",
+    "title": "Spark",
+    "author": "John J. Ratey",
+    "categories": [
+      "Psychology",
+      "Learning",
+      "Self Improvement"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "exercise",
+      "brain",
+      "learning",
+      "mood",
+      "attention",
+      "aging"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 22,
+    "icon": "📘",
+    "coverImage": "/book-covers/spark.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of John Ratey's case that exercise is for the brain: how a hard walk, run or game gets you ready to learn, steadies worry and low mood, and helps your mind age well."
+  },
+  {
+    "id": "spin-selling",
+    "title": "SPIN Selling",
+    "author": "Neil Rackham",
+    "categories": [
+      "Business",
+      "Communication",
+      "Negotiation"
+    ],
+    "category": "Business",
+    "tags": [
+      "sales",
+      "questions",
+      "customers",
+      "listening",
+      "needs",
+      "commitment"
+    ],
+    "chapterCount": 8,
+    "estimatedMinutes": 20,
+    "icon": "📣",
+    "coverImage": "/book-covers/spin-selling.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Neil Rackham's research on big sales: ask about the situation, the problem, what it costs and what a fix would be worth, and let buyers talk themselves into the answer."
+  },
+  {
     "id": "start-with-why",
     "title": "Start With Why",
     "author": "Simon Sinek",
@@ -2564,6 +3355,31 @@
     "coverImage": "/book-covers/start-with-why.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of purpose, why, golden circle, leadership, and brand trust with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "steal-like-an-artist",
+    "title": "Steal Like an Artist",
+    "author": "Austin Kleon",
+    "categories": [
+      "Learning",
+      "Self Improvement",
+      "Productivity"
+    ],
+    "category": "Learning",
+    "tags": [
+      "creativity",
+      "art",
+      "influence",
+      "practice",
+      "side projects",
+      "sharing"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 21,
+    "icon": "📌",
+    "coverImage": "/book-covers/steal-like-an-artist.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Austin Kleon's ten ideas on being creative: collect what you love, copy it to learn, mix it into something of your own, use your hands, and share good work with kind people."
   },
   {
     "id": "stillness-is-the-key",
@@ -3043,6 +3859,31 @@
     "synopsis": "A modern reading of Priya Parker's guide to meetings, dinners and events that matter: choose a real purpose, decide who should be there, host with care, open strongly, welcome honest talk and close well."
   },
   {
+    "id": "the-art-of-strategy",
+    "title": "The Art of Strategy",
+    "author": "Avinash K. Dixit, Barry J. Nalebuff",
+    "categories": [
+      "Strategy",
+      "Decision Making",
+      "Business"
+    ],
+    "category": "Strategy",
+    "tags": [
+      "game theory",
+      "strategy",
+      "bargaining",
+      "incentives",
+      "competition",
+      "cooperation"
+    ],
+    "chapterCount": 14,
+    "estimatedMinutes": 35,
+    "icon": "🧠",
+    "coverImage": "/book-covers/the-art-of-strategy.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Avinash Dixit and Barry Nalebuff's guide to game theory: look ahead and reason back, make promises people believe, and see the choice in front of you from the other side."
+  },
+  {
     "id": "the-art-of-thinking-clearly",
     "title": "The Art of Thinking Clearly",
     "author": "Rolf Dobelli",
@@ -3118,6 +3959,30 @@
     "synopsis": "A modern reading of Taleb's nineteen chapters on rare events, narrative error, silent evidence, extremistan, and the practical stance of limiting downside while staying open to upside."
   },
   {
+    "id": "the-body-keeps-the-score",
+    "title": "The Body Keeps the Score",
+    "author": "Bessel van der Kolk",
+    "categories": [
+      "Psychology",
+      "Self Improvement"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "trauma",
+      "healing",
+      "brain",
+      "body",
+      "memory",
+      "safety"
+    ],
+    "chapterCount": 20,
+    "estimatedMinutes": 52,
+    "icon": "🧩",
+    "coverImage": "/book-covers/the-body-keeps-the-score.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Bessel van der Kolk's book on trauma: why the body stays on alert long after danger has passed, and how safety, movement, rhythm and trusted people help someone feel at home in themselves again."
+  },
+  {
     "id": "the-catalyst",
     "title": "The Catalyst",
     "author": "Jonah Berger",
@@ -3190,6 +4055,30 @@
     "coverImage": "/book-covers/the-checklist-manifesto.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Atul Gawande's nine chapters on complexity, omission, team pause points, disciplined checklists, resistance, and carrying structured safeguards into other high-stakes fields."
+  },
+  {
+    "id": "the-comfort-crisis",
+    "title": "The Comfort Crisis",
+    "author": "Michael Easter",
+    "categories": [
+      "Mental Toughness",
+      "Self Improvement"
+    ],
+    "category": "Mental Toughness",
+    "tags": [
+      "discomfort",
+      "nature",
+      "boredom",
+      "fitness",
+      "challenge",
+      "hunger"
+    ],
+    "chapterCount": 21,
+    "estimatedMinutes": 44,
+    "icon": "📘",
+    "coverImage": "/book-covers/the-comfort-crisis.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Michael Easter's case for choosing discomfort: a hunt in the Alaskan wild shows what cold, hunger, boredom and heavy loads can give back to a life that has become too easy."
   },
   {
     "id": "the-compound-effect",
@@ -3269,6 +4158,31 @@
     "synopsis": "A modern reading of belonging-cues, safety-over-status, proximity-created-trust, active-belonging-signals, and belonging-architecture with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "the-demon-haunted-world",
+    "title": "The Demon-Haunted World",
+    "author": "Carl Sagan",
+    "categories": [
+      "Learning",
+      "Philosophy",
+      "Decision Making"
+    ],
+    "category": "Learning",
+    "tags": [
+      "science",
+      "skepticism",
+      "critical thinking",
+      "superstition",
+      "evidence",
+      "wonder"
+    ],
+    "chapterCount": 25,
+    "estimatedMinutes": 58,
+    "icon": "🧠",
+    "coverImage": "/book-covers/the-demon-haunted-world.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Carl Sagan's defense of science as a way of thinking: keep your sense of wonder, ask for evidence, and use a few simple tests to tell a true claim from one you only want to believe."
+  },
+  {
     "id": "the-denial-of-death",
     "title": "The Denial of Death",
     "author": "Ernest Becker",
@@ -3291,6 +4205,31 @@
     "coverImage": "/book-covers/the-denial-of-death.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of death, heroism, anxiety, character, and meaning with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "the-e-myth-revisited",
+    "title": "The E-Myth Revisited",
+    "author": "Michael E. Gerber",
+    "categories": [
+      "Entrepreneurship",
+      "Business",
+      "Management"
+    ],
+    "category": "Entrepreneurship",
+    "tags": [
+      "small business",
+      "systems",
+      "franchise",
+      "owners",
+      "delegation",
+      "growth"
+    ],
+    "chapterCount": 19,
+    "estimatedMinutes": 45,
+    "icon": "📊",
+    "coverImage": "/book-covers/the-e-myth-revisited.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Michael Gerber's advice for small business owners: being good at the work isn't enough, so step back, write down how each job is done, and build a business that can run without you."
   },
   {
     "id": "the-effective-executive",
@@ -3416,6 +4355,31 @@
     "coverImage": "/book-covers/the-first-90-days.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of role-break-discipline, accelerated-learning-agenda, stars-situation-diagnosis, credibility-building-wins, and boss-alignment-negotiation with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "the-five-dysfunctions-of-a-team",
+    "title": "The Five Dysfunctions of a Team",
+    "author": "Patrick Lencioni",
+    "categories": [
+      "Leadership",
+      "Management",
+      "Business"
+    ],
+    "category": "Leadership",
+    "tags": [
+      "teams",
+      "trust",
+      "conflict",
+      "commitment",
+      "accountability",
+      "results"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 26,
+    "icon": "💼",
+    "coverImage": "/book-covers/the-five-dysfunctions-of-a-team.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Patrick Lencioni's story of a new boss and a divided team: build trust first, argue openly, commit, hold each other to it, and care more about shared results than your own corner."
   },
   {
     "id": "the-four-agreements",
@@ -3568,6 +4532,30 @@
     "coverImage": "/book-covers/the-happiness-hypothesis.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of divided-self, trained-appraisal, reciprocal-ultrasociality, moral-self-blindness, and happiness-formula with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "the-happiness-trap",
+    "title": "The Happiness Trap",
+    "author": "Russ Harris",
+    "categories": [
+      "Psychology",
+      "Self Improvement"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "acceptance",
+      "anxiety",
+      "values",
+      "mindfulness",
+      "thoughts",
+      "action"
+    ],
+    "chapterCount": 30,
+    "estimatedMinutes": 75,
+    "icon": "👁️",
+    "coverImage": "/book-covers/the-happiness-trap.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Russ Harris's guide to living well with hard thoughts: stop fighting every bad feeling, make room for it, come back to the present, and act on what matters to you."
   },
   {
     "id": "the-hard-thing-about-hard-things",
@@ -3750,6 +4738,31 @@
     "synopsis": "A modern reading of Jack Schafer and Marvin Karlins's eight chapters on first impressions, rapport, attraction, conversation, closeness, maintenance, and the promise and peril of trust."
   },
   {
+    "id": "the-making-of-a-manager",
+    "title": "The Making of a Manager",
+    "author": "Julie Zhuo",
+    "categories": [
+      "Management",
+      "Leadership",
+      "Career"
+    ],
+    "category": "Management",
+    "tags": [
+      "management",
+      "feedback",
+      "meetings",
+      "hiring",
+      "teams",
+      "new managers"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 21,
+    "icon": "📙",
+    "coverImage": "/book-covers/the-making-of-a-manager.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Julie Zhuo's guide for new managers: your job is what the team gets done together, so build trust, give clear feedback, run meetings with a purpose and hire with care."
+  },
+  {
     "id": "the-millionaire-next-door",
     "title": "The Millionaire Next Door",
     "author": "Thomas J. Stanley and William D. Danko",
@@ -3799,6 +4812,31 @@
     "coverImage": "/book-covers/the-molecule-of-more.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of anticipatory-wanting, pathological-wanting, control-dopamine, salience-without-sufficient-filtering, and political-temperament with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "the-mom-test",
+    "title": "The Mom Test",
+    "author": "Rob Fitzpatrick",
+    "categories": [
+      "Entrepreneurship",
+      "Business",
+      "Communication"
+    ],
+    "category": "Entrepreneurship",
+    "tags": [
+      "customers",
+      "interviews",
+      "startups",
+      "questions",
+      "feedback",
+      "ideas"
+    ],
+    "chapterCount": 8,
+    "estimatedMinutes": 18,
+    "icon": "🤝",
+    "coverImage": "/book-covers/the-mom-test.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Rob Fitzpatrick's guide to honest answers about your idea: ask people about their lives, not your plan, ignore compliments, and look for a real commitment of time or money."
   },
   {
     "id": "the-mountain-is-you",
@@ -4210,6 +5248,30 @@
     "synopsis": "A modern reading of business writing, structured thinking, logic, presentations, and problem solving with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "the-richest-man-in-babylon",
+    "title": "The Richest Man in Babylon",
+    "author": "George S. Clason",
+    "categories": [
+      "Personal Finance",
+      "Classics"
+    ],
+    "category": "Personal Finance",
+    "tags": [
+      "saving",
+      "debt",
+      "money",
+      "work",
+      "wealth",
+      "parables"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 23,
+    "icon": "💰",
+    "coverImage": "/book-covers/the-richest-man-in-babylon.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of George Clason's money parables: keep a part of all you earn, live on less than the rest, pay what you owe, and put your savings to work with people who know the trade."
+  },
+  {
     "id": "the-righteous-mind",
     "title": "The Righteous Mind",
     "author": "Jonathan Haidt",
@@ -4260,6 +5322,30 @@
     "synopsis": "A modern reading of M. Scott Peck's book on growing up in spirit: accept that life is difficult, face problems with discipline and honesty, and treat love as work you choose for someone's growth, not a feeling."
   },
   {
+    "id": "the-scout-mindset",
+    "title": "The Scout Mindset",
+    "author": "Julia Galef",
+    "categories": [
+      "Decision Making",
+      "Psychology"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "clear thinking",
+      "bias",
+      "honesty",
+      "beliefs",
+      "judgment",
+      "self-deception"
+    ],
+    "chapterCount": 15,
+    "estimatedMinutes": 37,
+    "icon": "🧩",
+    "coverImage": "/book-covers/the-scout-mindset.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Julia Galef's guide to seeing clearly: notice when you're defending a belief instead of testing it, say how sure you are, and learn to treat being wrong as an update."
+  },
+  {
     "id": "the-seven-principles-for-making-marriage-work",
     "title": "The Seven Principles for Making Marriage Work",
     "author": "John Gottman, Nan Silver",
@@ -4283,6 +5369,55 @@
     "coverImage": "/book-covers/the-seven-principles-for-making-marriage-work.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of John Gottman and Nan Silver's research on couples: know each other's world, show fondness, answer small bids for attention, start hard talks gently and live well with problems that stay."
+  },
+  {
+    "id": "the-signal-and-the-noise",
+    "title": "The Signal and the Noise",
+    "author": "Nate Silver",
+    "categories": [
+      "Decision Making",
+      "Learning",
+      "Behavioral Economics"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "prediction",
+      "probability",
+      "data",
+      "uncertainty",
+      "judgment",
+      "forecasting"
+    ],
+    "chapterCount": 13,
+    "estimatedMinutes": 33,
+    "icon": "📉",
+    "coverImage": "/book-covers/the-signal-and-the-noise.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Nate Silver's book on prediction: what weather forecasters, poker players and pollsters get right and wrong, and how to think in odds, check your record and update as you learn."
+  },
+  {
+    "id": "the-simple-path-to-wealth",
+    "title": "The Simple Path to Wealth",
+    "author": "JL Collins",
+    "categories": [
+      "Personal Finance",
+      "Investing"
+    ],
+    "category": "Personal Finance",
+    "tags": [
+      "investing",
+      "index funds",
+      "saving",
+      "debt",
+      "financial independence",
+      "retirement"
+    ],
+    "chapterCount": 35,
+    "estimatedMinutes": 79,
+    "icon": "💰",
+    "coverImage": "/book-covers/the-simple-path-to-wealth.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of JL Collins's letters on money: stay out of debt, live on less than you earn, put the rest into broad, low-cost index funds, and hold on when the market falls."
   },
   {
     "id": "the-slight-edge",
@@ -4390,6 +5525,31 @@
     "synopsis": "A modern reading of expert-judgment-needs-an-audit, outsider-sensitivity, insider-charisma, error-with-structure, and collaborative-ignition with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "the-upside-of-stress",
+    "title": "The Upside of Stress",
+    "author": "Kelly McGonigal",
+    "categories": [
+      "Psychology",
+      "Self Improvement",
+      "Mental Toughness"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "stress",
+      "mindset",
+      "courage",
+      "meaning",
+      "connection",
+      "growth"
+    ],
+    "chapterCount": 6,
+    "estimatedMinutes": 14,
+    "icon": "⚖️",
+    "coverImage": "/book-covers/the-upside-of-stress.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Kelly McGonigal's case for a new view of stress: treat a racing heart as energy, reach out to others when pressure rises, and look for the meaning behind what you worry about."
+  },
+  {
     "id": "the-war-of-art",
     "title": "The War of Art",
     "author": "Steven Pressfield",
@@ -4467,6 +5627,31 @@
     "synopsis": "A modern reading of objects-as-emotional-coping, comfort-loop-substitution, retail-therapy-as-emotional-proxy, shared-script-pressure, and shame-to-permission-spiral with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "think-again",
+    "title": "Think Again",
+    "author": "Adam Grant",
+    "categories": [
+      "Psychology",
+      "Decision Making",
+      "Learning"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "rethinking",
+      "open mind",
+      "humility",
+      "persuasion",
+      "learning",
+      "debate"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 28,
+    "icon": "📘",
+    "coverImage": "/book-covers/think-again.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Adam Grant's case for changing your mind: hold your views like a scientist, enjoy finding out you were wrong, and ask questions that help other people rethink instead of digging in."
+  },
+  {
     "id": "think-and-grow-rich",
     "title": "Think and Grow Rich",
     "author": "Napoleon Hill",
@@ -4516,6 +5701,31 @@
     "synopsis": "A modern reading of Annie Duke's seven chapters on resulting, probabilistic thinking, calibration, truth-seeking disagreement, and making better decisions when certainty is unavailable."
   },
   {
+    "id": "thinking-in-systems",
+    "title": "Thinking in Systems",
+    "author": "Donella H. Meadows",
+    "categories": [
+      "Decision Making",
+      "Strategy",
+      "Learning"
+    ],
+    "category": "Decision Making",
+    "tags": [
+      "systems",
+      "feedback",
+      "problems",
+      "change",
+      "leverage",
+      "complexity"
+    ],
+    "chapterCount": 7,
+    "estimatedMinutes": 20,
+    "icon": "🎯",
+    "coverImage": "/book-covers/thinking-in-systems.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Donella Meadows's primer on systems: look past single events to the stocks, flows and feedback behind them, expect delays, and find the small change that shifts the whole."
+  },
+  {
     "id": "thinking-fast-and-slow",
     "title": "Thinking, Fast and Slow",
     "author": "Daniel Kahneman",
@@ -4542,6 +5752,31 @@
     "synopsis": "A modern reading of Kahneman's thirty-eight chapters on System 1 and System 2, heuristics, bias, prospect theory, overconfidence, and the limits of judgment under uncertainty."
   },
   {
+    "id": "this-is-marketing",
+    "title": "This Is Marketing",
+    "author": "Seth Godin",
+    "categories": [
+      "Business",
+      "Communication",
+      "Entrepreneurship"
+    ],
+    "category": "Business",
+    "tags": [
+      "marketing",
+      "empathy",
+      "audience",
+      "trust",
+      "change",
+      "stories"
+    ],
+    "chapterCount": 23,
+    "estimatedMinutes": 53,
+    "icon": "🎤",
+    "coverImage": "/book-covers/this-is-marketing.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Seth Godin's view of marketing as service: choose the smallest group you can truly help, learn what they fear and want, earn their trust, and make a change they'll tell others about."
+  },
+  {
     "id": "tiny-habits",
     "title": "Tiny Habits",
     "author": "BJ Fogg",
@@ -4563,6 +5798,30 @@
     "coverImage": "/book-covers/tiny-habits.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of BJ Fogg's behavior design method: matching motivation, making habits tiny, anchoring prompts, using celebration, untangling bad loops, and growing change through shared support."
+  },
+  {
+    "id": "turn-the-ship-around",
+    "title": "Turn the Ship Around!",
+    "author": "L. David Marquet",
+    "categories": [
+      "Leadership",
+      "Management"
+    ],
+    "category": "Leadership",
+    "tags": [
+      "leadership",
+      "control",
+      "trust",
+      "teams",
+      "competence",
+      "clarity"
+    ],
+    "chapterCount": 29,
+    "estimatedMinutes": 68,
+    "icon": "📙",
+    "coverImage": "/book-covers/turn-the-ship-around.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of David Marquet's story of a submarine turned from worst to first: stop giving orders, let people say what they intend to do, and build the skill and clarity that make it safe."
   },
   {
     "id": "ultralearning",
@@ -4668,6 +5927,79 @@
     "synopsis": "A modern reading of Daniel Pink's book on timing: find the peak, slump and recovery in your day, match your work to them, take proper breaks, and use beginnings, midpoints and endings to your advantage."
   },
   {
+    "id": "why-has-nobody-told-me-this-before",
+    "title": "Why Has Nobody Told Me This Before?",
+    "author": "Julie Smith",
+    "categories": [
+      "Psychology",
+      "Self Improvement"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "low mood",
+      "anxiety",
+      "motivation",
+      "grief",
+      "self-doubt",
+      "coping skills"
+    ],
+    "chapterCount": 36,
+    "estimatedMinutes": 82,
+    "icon": "📘",
+    "coverImage": "/book-covers/why-has-nobody-told-me-this-before.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Julie Smith's toolbox from the therapy room: plain, small skills for low mood, worry, grief, self-doubt and stress that you can practise on ordinary days, before you need them."
+  },
+  {
+    "id": "why-we-sleep",
+    "title": "Why We Sleep",
+    "author": "Matthew Walker",
+    "categories": [
+      "Self Improvement",
+      "Psychology",
+      "Productivity"
+    ],
+    "category": "Self Improvement",
+    "tags": [
+      "sleep",
+      "health",
+      "memory",
+      "dreams",
+      "brain",
+      "energy"
+    ],
+    "chapterCount": 16,
+    "estimatedMinutes": 41,
+    "icon": "✅",
+    "coverImage": "/book-covers/why-we-sleep.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Matthew Walker's case for sleep: what each night does for memory, mood and health, what late screens, caffeine and early alarms take away, and how to guard your hours in bed."
+  },
+  {
+    "id": "why-zebras-dont-get-ulcers",
+    "title": "Why Zebras Don't Get Ulcers",
+    "author": "Robert M. Sapolsky",
+    "categories": [
+      "Psychology",
+      "Self Improvement"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "stress",
+      "health",
+      "hormones",
+      "body",
+      "aging",
+      "coping"
+    ],
+    "chapterCount": 18,
+    "estimatedMinutes": 47,
+    "icon": "🧭",
+    "coverImage": "/book-covers/why-zebras-dont-get-ulcers.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Robert Sapolsky's tour of stress and the body: why worry harms us in ways a lion never harms a zebra, and how control, outlets and good company soften the damage."
+  },
+  {
     "id": "willpower",
     "title": "Willpower: Rediscovering the Greatest Human Strength",
     "author": "Roy F. Baumeister and John Tierney",
@@ -4716,6 +6048,30 @@
     "coverImage": "/book-covers/youre-not-listening.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Kate Murphy's case for listening as a lost skill: why we drift off, assume and interrupt, what curiosity and silence can bring out in others, and when it is right to stop listening."
+  },
+  {
+    "id": "your-money-or-your-life",
+    "title": "Your Money or Your Life",
+    "author": "Vicki Robin, Joe Dominguez",
+    "categories": [
+      "Personal Finance",
+      "Self Improvement"
+    ],
+    "category": "Personal Finance",
+    "tags": [
+      "money",
+      "work",
+      "values",
+      "spending",
+      "enough",
+      "financial independence"
+    ],
+    "chapterCount": 9,
+    "estimatedMinutes": 24,
+    "icon": "💰",
+    "coverImage": "/book-covers/your-money-or-your-life.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Vicki Robin and Joe Dominguez's program for a saner life with money: work out what an hour of your life really earns, ask what each purchase was worth, and find your own enough."
   },
   {
     "id": "zero-to-one",
