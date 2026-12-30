@@ -205,6 +205,7 @@ import auto_same_as_ever_Json from "@/book-packages/same-as-ever.v21.json";
 import auto_the_mom_test_Json from "@/book-packages/the-mom-test.v21.json";
 import auto_how_to_lie_with_statistics_Json from "@/book-packages/how-to-lie-with-statistics.v21.json";
 import auto_crossing_the_chasm_Json from "@/book-packages/crossing-the-chasm.v21.json";
+import auto_think_again_Json from "@/book-packages/think-again.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2085,6 +2086,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Geoffrey Moore's guide to selling new technology: early fans and practical buyers want different things, so win one small market completely before you reach for the rest.",
     pages: 160,
   },
+  "think-again": {
+    icon: "📘",
+    coverImage: getBookCoverPath("think-again"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Adam Grant's case for changing your mind: hold your views like a scientist, enjoy finding out you were wrong, and ask questions that help other people rethink instead of digging in.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3219,4 +3228,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_crossing_the_chasm_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["crossing-the-chasm"] = (tone) => normalizeAnyPackage(auto_crossing_the_chasm_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "think-again" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_think_again_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["think-again"] = (tone) => normalizeAnyPackage(auto_think_again_Json, tone);
 }

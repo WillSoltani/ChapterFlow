@@ -1487,6 +1487,21 @@
         "book-packages/crossing-the-chasm.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for crossing-the-chasm"
       ]
+    },
+    {
+      "recordId": "65ea1ef556a40a52b40b1552f18a25c7051159794ea497120c74e5dda4c455d0",
+      "changeId": "v26-site-think-again-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "ef4a6b36db26dc9d6256df566464ceab5b6b6597fcea393596cfddab9429f498",
+      "repairedBlobSha256": "fc6c80fd85d3b3df09c1d1dc06d2d804b451c14144d9c7a9b9731740ecccd904",
+      "evidenceRefs": [
+        "book-packages/think-again.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for think-again"
+      ]
     }
   ]
 }
