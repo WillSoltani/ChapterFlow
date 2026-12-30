@@ -1386,6 +1386,21 @@
         "book-packages/misbehaving.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for misbehaving"
       ]
+    },
+    {
+      "recordId": "21cf335a225654637fa8286535f2486211ef27b9cd120961ea1abf5e023a5290",
+      "changeId": "register-catalog-index-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/library-catalog-index-core.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "c2fcb760be951ab47597582f1e4fad7965a7b0f58e02c3d3395320e6907d3db9",
+      "repairedBlobSha256": "42b2ea631706150e6aadee8a239a86708c08c2c00b93d0372fec28c626de0f09",
+      "evidenceRefs": [
+        "fix(catalog): put every registered book in the live book list",
+        "The owner's merge of the pull request that adds this record is the approval"
+      ]
     }
   ]
 }
