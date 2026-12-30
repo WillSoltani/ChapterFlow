@@ -1547,6 +1547,21 @@
         "book-packages/one-up-on-wall-street.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for one-up-on-wall-street"
       ]
+    },
+    {
+      "recordId": "774211d93900e8572cf632c936dd54c8057d4292b3dcdc3847f310ec0d0ee2a4",
+      "changeId": "v26-site-this-is-marketing-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "141852dc72a6e6d6d9616e74e63d90ebefd5b9b5905fbd292c534f7c30cf2106",
+      "repairedBlobSha256": "f1d1c049109febe658fcf4bd7c296ed5a982cef8095bbc77522630535d514bca",
+      "evidenceRefs": [
+        "book-packages/this-is-marketing.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for this-is-marketing"
+      ]
     }
   ]
 }

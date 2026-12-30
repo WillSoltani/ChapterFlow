@@ -209,6 +209,7 @@ import auto_think_again_Json from "@/book-packages/think-again.v21.json";
 import auto_exercised_Json from "@/book-packages/exercised.v21.json";
 import auto_your_money_or_your_life_Json from "@/book-packages/your-money-or-your-life.v21.json";
 import auto_one_up_on_wall_street_Json from "@/book-packages/one-up-on-wall-street.v21.json";
+import auto_this_is_marketing_Json from "@/book-packages/this-is-marketing.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2121,6 +2122,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Peter Lynch's guide to picking stocks: start with companies you meet in daily life, do the homework on the business, know which kind of company it is, and give it time.",
     pages: 160,
   },
+  "this-is-marketing": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("this-is-marketing"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Seth Godin's view of marketing as service: choose the smallest group you can truly help, learn what they fear and want, earn their trust, and make a change they'll tell others about.",
+    pages: 170,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3283,4 +3292,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_one_up_on_wall_street_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["one-up-on-wall-street"] = (tone) => normalizeAnyPackage(auto_one_up_on_wall_street_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "this-is-marketing" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_this_is_marketing_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["this-is-marketing"] = (tone) => normalizeAnyPackage(auto_this_is_marketing_Json, tone);
 }
