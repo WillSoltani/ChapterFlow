@@ -23,6 +23,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "adult-children-of-emotionally-immature-parents",
   "behave",
   "building-a-second-brain",
+  "burnout",
   "buy-back-your-time",
   "captivate",
   "courage-is-calling",

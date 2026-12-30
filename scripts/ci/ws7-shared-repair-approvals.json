@@ -1787,6 +1787,21 @@
         "book-packages/learned-optimism.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for learned-optimism"
       ]
+    },
+    {
+      "recordId": "82cb5f62755bef869d4418246211d59a4dfb40945e7ca7df90da91a6fa61c6bb",
+      "changeId": "v26-site-burnout-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "804f08633474a45406e70a933404deb34f0e05a3c0e0a6dfa1c129860e076214",
+      "repairedBlobSha256": "2ac38c6ff15364a5eae92f9a1d484c511dda90c1cd71a211b1fb2885f2f40dcb",
+      "evidenceRefs": [
+        "book-packages/burnout.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for burnout"
+      ]
     }
   ]
 }
