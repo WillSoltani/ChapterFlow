@@ -197,6 +197,7 @@ import auto_why_has_nobody_told_me_this_before_Json from "@/book-packages/why-ha
 import auto_building_a_storybrand_Json from "@/book-packages/building-a-storybrand.v21.json";
 import auto_self_compassion_Json from "@/book-packages/self-compassion.v21.json";
 import auto_die_with_zero_Json from "@/book-packages/die-with-zero.v21.json";
+import auto_positioning_Json from "@/book-packages/positioning.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2013,6 +2014,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Bill Perkins's case for spending in time: match your best experiences to the years you can enjoy them, give to children and causes while you live, and stop saving out of habit.",
     pages: 160,
   },
+  positioning: {
+    icon: "♟️",
+    coverImage: getBookCoverPath("positioning"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Al Ries and Jack Trout's classic on winning a place in the mind: find a gap no rival owns, say one simple thing, choose the name with care, and don't stretch it over everything.",
+    pages: 173,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3091,4 +3100,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_die_with_zero_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["die-with-zero"] = (tone) => normalizeAnyPackage(auto_die_with_zero_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "positioning" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_positioning_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["positioning"] = (tone) => normalizeAnyPackage(auto_positioning_Json, tone);
 }

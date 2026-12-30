@@ -1367,6 +1367,21 @@
         "book-packages/die-with-zero.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for die-with-zero"
       ]
+    },
+    {
+      "recordId": "b57bfd7a1678d0b0603f6f95ea83beb9220cbc30d1bb98fe37a41d40167b53ce",
+      "changeId": "v26-site-positioning-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "75a5f66a373d45a70b31c0c8a0d94898e4d268ea3dc99212ba7ce9083215b863",
+      "repairedBlobSha256": "da580e3dca1d7a378db05dbff4befdd4a52693f5f3ed3b4815ee699e8eaf66c2",
+      "evidenceRefs": [
+        "book-packages/positioning.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for positioning"
+      ]
     }
   ]
 }

@@ -48,6 +48,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "mating-in-captivity",
   "multipliers",
   "nicomachean-ethics",
+  "positioning",
   "range",
   "rework",
   "self-compassion",
