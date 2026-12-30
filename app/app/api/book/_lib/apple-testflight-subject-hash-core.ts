@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 
+// Same shape rule as `normalizeAppleAccountToken`: Cognito `sub` values do not
+// conform to an RFC UUID, so version and variant digits are not checked.
 const CANONICAL_COGNITO_UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const APPLE_TESTFLIGHT_SUBJECT_HASH_PATTERN = /^[0-9a-f]{64}$/;
 
 /** One-way deployment representation of a high-entropy Cognito UUID. */

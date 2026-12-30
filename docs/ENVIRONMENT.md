@@ -359,7 +359,7 @@ the Sign-in-with-Apple Services ID and is never an IAP fallback.
    direct verification and Sandbox notifications, and uses separately namespaced
    rows.
 5. **Bind purchases to the initiating account.** The authenticated Cognito
-   `sub` must be an RFC UUID and the native app must pass it through StoreKit's
+   `sub` must be UUID-shaped (Cognito does not guarantee an RFC UUID) and the native app must pass it through StoreKit's
    `.appAccountToken` purchase option. First claims without an exact signed
    match fail closed. Tokenless transactions (including offer-code events) are
    accepted only for a reverse map already owned by that same account.
