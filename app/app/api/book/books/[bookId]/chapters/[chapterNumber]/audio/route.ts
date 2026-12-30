@@ -19,7 +19,8 @@ import {
   getUserProfileItem,
   getUserSettingsItem,
 } from "@/app/app/api/book/_lib/repo";
-import { getOrCreateStreak } from "@/app/app/api/book/_lib/streak-repo";
+import { resolveStreakMode } from "@/app/app/api/book/_lib/streak-mode";
+import { getOrCreateStreak, getTodayInTimezone } from "@/app/app/api/book/_lib/streak-repo";
 import { getOrCreateTier } from "@/app/app/api/book/_lib/tier-repo";
 import { GetObjectCommand, PutObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
 import { s3 } from "@/app/app/api/_lib/aws";
@@ -28,6 +29,7 @@ import { getServerBookPackage } from "@/app/app/api/book/_lib/book-package-sourc
 import type { ToneKey, VariantKey } from "@/app/book/data/book-package-core";
 import {
   buildSegmentPlan,
+  isDailyStreak,
   getSegmentKeys,
   getSegmentDescriptors,
   buildAudioPlan,
@@ -382,6 +384,11 @@ async function handleAudioGet(req: Request, ctx: Params): Promise<NextResponse<u
       previousChapterScoreBefore: prevPrevQuizState?.highestScorePercent ?? null,
       currentStreak: streak.currentStreak,
       daysSinceLastSession,
+      isDailyStreak: isDailyStreak(
+        streak,
+        resolveStreakMode(userSettings?.settings),
+        getTodayInTimezone(streak.lastActiveTimezone ?? "UTC"),
+      ),
       totalChaptersCompleted: tier.totalLoopsCompleted,
       booksCompleted,
       // SET-1: resolve through the shared core so narration context

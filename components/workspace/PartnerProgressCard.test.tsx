@@ -20,7 +20,7 @@ function mockServer() {
   globalThis.fetch = (async (input: RequestInfo | URL) => {
     const url = String(input);
     const body = url.endsWith("/me/pairs/invite")
-      ? { inviteUrl: "https://chapterflow.test/pair/abc" }
+      ? { inviteUrl: "https://chapterflow.test/pair/accept/abc" }
       : { pair: null, partner: null };
     return new Response(JSON.stringify(body), {
       status: 200,
@@ -56,6 +56,6 @@ test("a working clipboard copies the new invite link", async () => {
   render(<PartnerProgressCard enabled />);
   fireEvent.click(await screen.findByText("Invite"));
   await screen.findByText("Invite Sent");
-  await waitFor(() => assert.deepEqual(copied, ["https://chapterflow.test/pair/abc"]));
+  await waitFor(() => assert.deepEqual(copied, ["https://chapterflow.test/pair/accept/abc"]));
   assert.ok(screen.getByText("Copied!"));
 });

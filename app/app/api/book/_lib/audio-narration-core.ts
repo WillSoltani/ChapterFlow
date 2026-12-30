@@ -15,6 +15,8 @@
 
 import { createHash } from "node:crypto";
 
+import type { StreakMode } from "@/app/app/api/book/_lib/streak-mode";
+
 // ── Segment types ────────────────────────────────────────────────────
 
 export type TimeOfDay = "morning" | "afternoon" | "evening";
@@ -33,6 +35,8 @@ export type NarrationContext = {
   previousChapterScoreBefore: number | null;
   currentStreak: number;
   daysSinceLastSession: number;
+  /** See `isDailyStreak`: no day was missed. */
+  isDailyStreak: boolean;
   totalChaptersCompleted: number;
   booksCompleted: number;
   learningMode: "guided" | "standard" | "challenge";
@@ -232,13 +236,34 @@ export function getTimeOfDay(): TimeOfDay {
   return "evening";
 }
 
+// ── Streak without a missed day ──────────────────────────────────────
+
+/**
+ * True when the streak has no missed day in it. The number alone cannot say
+ * that: it stays as it is until the next passed quiz, a shield adds the missed
+ * day it covers, and flexible mode counts across skipped days without
+ * recording them. Dates are YYYY-MM-DD in the reader's time zone.
+ */
+export function isDailyStreak(
+  streak: { currentStreak: number; lastActiveDate: string | null; shieldUsedDates: string[] },
+  mode: StreakMode,
+  today: string,
+): boolean {
+  if (mode !== "standard" || !streak.lastActiveDate) return false;
+  const last = Date.parse(`${streak.lastActiveDate}T00:00:00Z`);
+  const daysAgo = (date: string, from: number) => (from - Date.parse(`${date}T00:00:00Z`)) / 86_400_000;
+  if (daysAgo(streak.lastActiveDate, Date.parse(`${today}T00:00:00Z`)) > 1) return false;
+  return streak.shieldUsedDates.every((date) => daysAgo(date, last) >= streak.currentStreak);
+}
+
 // ── Greeting selection ───────────────────────────────────────────────
 
 function selectGreeting(ctx: NarrationContext): string {
   if (ctx.isFirstEverChapter) return "ctx-first-ever";
   if (ctx.isFirstChapterOfBook && ctx.booksCompleted > 0) return "ctx-new-book";
   if (ctx.daysSinceLastSession >= 7) return "ctx-returning";
-  if (ctx.currentStreak >= 7) return "ctx-hot-streak";
+  // The clip says "every single day".
+  if (ctx.currentStreak >= 7 && ctx.isDailyStreak) return "ctx-hot-streak";
   if (ctx.isWeekend) return "ctx-weekend";
 
   const index = Math.floor(Math.random() * 10) + 1;
@@ -290,7 +315,8 @@ function selectTransition(ctx: NarrationContext): string {
 function selectClosing(ctx: NarrationContext): string {
   if (ctx.isLastChapterOfBook) return "ctx-last-chapter";
   if (ctx.isHalfwayThroughBook) return "ctx-halfway";
-  if (ctx.currentStreak >= 3) return "ctx-on-streak";
+  // Nothing here may speak of the streak: this clip plays before the quiz, and
+  // only a passed quiz counts the day.
   if (ctx.isLateNight) return "ctx-late-night";
 
   const index = Math.floor(Math.random() * 10) + 1;
@@ -322,7 +348,7 @@ export function buildSegmentPlan(ctx: NarrationContext): SegmentPlan {
 //   8. TRANSITION          "Got the gist? Good. Let's pull out the ideas..."
 //   9. TAKEAWAYS body      [keyTakeaways with connectors]
 //  10. RECAP body          [oneMinuteRecap audio]
-//  11. CLOSING CTA         "Another chapter down, another day on your streak..."
+//  11. CLOSING CTA         "Another chapter down! Check out the examples..."
 
 /** Body clip key per body segment, present only for segments that have text. */
 export type BodyClipKeys = Partial<Record<BodySegmentType, string>>;
@@ -584,8 +610,6 @@ export const CLOSING_SCRIPTS: Record<string, string> = {
     "That's the final chapter. You just finished an entire book — and honestly, most people never make it this far. Go take the quiz, close it out, and grab your badge. You earned it.",
   "ctx-halfway":
     "You're halfway through the book! The second half is where everything starts clicking. Check out the examples or go take the quiz — your call.",
-  "ctx-on-streak":
-    "Another chapter down, another day on your streak. You keep this up? You'll be done with the book before you know it.",
   "ctx-late-night":
     "That's a wrap for tonight. Seriously — get some sleep. Your brain needs time to process all this. The quiz will be here tomorrow.",
   "generic-01": "And that's this chapter! If you want to see how any of this plays out in real life — check out the examples. Or if you're feeling good about it, go take the quiz.",

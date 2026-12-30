@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import fs from "node:fs";
+import path from "node:path";
 
 import {
   RUNTIME_ENV_REQUIREMENTS,
   buildSyntheticRuntimeEnvironment,
   validateRuntimeEnvironment,
 } from "../../app/app/api/_lib/boot-env-core";
+import { buildIosAppConfig } from "../../app/app/api/book/config/ios/config-core";
 import {
   FRONTEND_SSM_RUNTIME_SECRET_NAMES,
   FRONTEND_RUNTIME_ENV_REQUIREMENTS,
@@ -192,4 +195,81 @@ test("production synth fails closed without the runtime SSM prefix", () => {
       }),
     /runtime-secret-prefix:missing:SSM_PARAMETER_PREFIX/,
   );
+});
+
+// The remote switches the iOS launch config serves. Each one has to pass three
+// places to reach the app: the workflow's CDK step env, the server passthrough,
+// and config-core.ts.
+const IOS_REMOTE_SWITCHES = [
+  "IOS_MIN_SUPPORTED_VERSION",
+  "IOS_LATEST_VERSION",
+  "IOS_FEATURE_FLAGS",
+  "IOS_MAINTENANCE_MODE",
+  "IOS_MESSAGE_OF_THE_DAY",
+] as const;
+
+test("every variable the iOS launch config reads reaches the server", () => {
+  const source = fs.readFileSync(
+    path.resolve(__dirname, "../../app/app/api/book/config/ios/config-core.ts"),
+    "utf8",
+  );
+  const read = [...new Set([...source.matchAll(/\benv\.([A-Z][A-Z0-9_]+)/g)].map((m) => m[1]!))];
+  for (const name of IOS_REMOTE_SWITCHES) assert.ok(read.includes(name), `non-vacuous: ${name}`);
+
+  const projected = projectFrontendServerEnv(
+    Object.fromEntries(read.map((name) => [name, `value-of-${name}`])),
+  );
+  assert.deepEqual(
+    read.filter((name) => projected[name] !== `value-of-${name}`),
+    [],
+    "read by config-core.ts but dropped before the server",
+  );
+});
+
+test("a remote switch set for the deploy is what the launch config serves", () => {
+  const message = "Back soon: \"quotes\", $HOME, `ticks` and\na second line";
+  const config = buildIosAppConfig(
+    projectFrontendServerEnv({
+      APPLE_IAP_APP_APPLE_ID: "1234567890",
+      IOS_STOREKIT_PRODUCT_IDS: "com.chapterflow.pro.monthly",
+      IOS_APP_STORE_URL: "https://apps.apple.com/ca/app/chapterflow/id1234567890",
+      IOS_MIN_SUPPORTED_VERSION: "1.2.0",
+      IOS_LATEST_VERSION: "1.5.3",
+      IOS_FEATURE_FLAGS: '{"ai_tutor":false}',
+      IOS_MAINTENANCE_MODE: "true",
+      IOS_MESSAGE_OF_THE_DAY: message,
+    }),
+  );
+  assert.equal(config.minSupportedVersion, "1.2.0");
+  assert.equal(config.latestVersion, "1.5.3");
+  assert.deepEqual(config.featureFlags, { ai_tutor: false });
+  assert.equal(config.maintenanceMode, true);
+  assert.equal(config.messageOfTheDay, message);
+});
+
+test("an unset remote switch stays out of the server environment", () => {
+  // GitHub expands an unset variable to "".
+  const serverEnv = projectFrontendServerEnv(
+    Object.fromEntries(IOS_REMOTE_SWITCHES.map((name) => [name, ""])),
+  );
+  for (const name of IOS_REMOTE_SWITCHES) assert.equal(name in serverEnv, false, name);
+});
+
+test("_deploy-app passes each remote switch only as a CDK step env value", () => {
+  const workflow = fs.readFileSync(
+    path.resolve(__dirname, "../../.github/workflows/_deploy-app.yml"),
+    "utf8",
+  );
+  const cdkStep = workflow
+    .slice(workflow.indexOf("- name: CDK deploy frontend stack"))
+    .split(/\n {6}- name: /)[0]!;
+  for (const name of IOS_REMOTE_SWITCHES) {
+    assert.match(
+      cdkStep,
+      new RegExp(`^ {10}${name}: \\$\\{\\{ vars\\.${name} \\}\\}$`, "m"),
+      `${name} comes from a non-secret environment variable`,
+    );
+    // One interpolation only: free text must never land inside a run script.
+    assert.equal(workflow.split(`vars.${name}`).length - 1, 1, `${name} is interpolated once`);
+  }
 });

@@ -52,13 +52,17 @@ envelope instead of a fabricated configuration.
 ## 3. Caching
 
 `Cache-Control: public, max-age=300` — the CDN and the app may cache for 5 minutes. Long enough to
-shield the origin, short enough that flipping a kill-switch or entering maintenance mode propagates
-within minutes. The app should still fetch on every cold launch and tolerate a stale (cached) copy.
+shield the origin, short enough that a deployed kill-switch or maintenance change propagates
+within minutes. A frontend deploy also clears the CDN when it finishes. The app should still fetch on
+every cold launch and tolerate a stale (cached) copy.
 
 ## 4. Operating it (no app release)
 
-Operational values come from server Lambda environment variables. StoreKit and
-listing identity are required and have no fallback:
+Operational values come from server Lambda environment variables. Each is a
+GitHub Environment variable that the frontend deploy forwards, so a change needs
+an app-only deploy but no app release (see
+[ENVIRONMENT.md §3.H](../ENVIRONMENT.md#h-apple-storekit--in-app-purchase-app-store-subscriptions--pro-entitlement)).
+StoreKit and listing identity are required and have no fallback:
 
 | Env var | Drives | Default |
 | --- | --- | --- |
@@ -72,8 +76,10 @@ listing identity are required and have no fallback:
 | `IOS_MESSAGE_OF_THE_DAY` | `messageOfTheDay` — omitted when blank | (absent) |
 
 Fail-safe parsing: malformed `IOS_FEATURE_FLAGS` JSON, a non-object shape, or
-non-boolean values yield `{}`. A blank, duplicate, malformed, or unsupported
-annual-upfront product list fails closed. The App Store URL must use HTTPS,
+non-boolean values yield `{}`. Because that would hide a mistake, the deploy
+refuses a malformed version, `IOS_FEATURE_FLAGS` or `IOS_MAINTENANCE_MODE` value,
+or a minimum version above the latest one, before it changes anything.
+A blank, duplicate, malformed, or unsupported annual-upfront product list fails closed. The App Store URL must use HTTPS,
 `apps.apple.com`, contain a numeric product ID, and contain no credentials,
 query, fragment, or nondefault port. Its final numeric id must exactly equal
 `APPLE_IAP_APP_APPLE_ID`.

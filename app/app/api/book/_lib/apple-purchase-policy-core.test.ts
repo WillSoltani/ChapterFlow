@@ -191,6 +191,34 @@ test("UUID normalization is exact and case-insensitive", () => {
   assert.equal(normalizeAppleAccountToken(undefined), null);
 });
 
+// Cognito documents `sub` as a Cognito-specific format that does not conform to
+// an RFC UUID: the variant digit (first of group 4) can be any hex digit.
+for (const sub of [
+  "a4c8d4f8-1051-70ab-43ff-0c1d2e3f4a5b",
+  "a4c8d4f8-1051-70ab-c3ff-0c1d2e3f4a5b",
+  "a4c8d4f8-1051-00ab-03ff-0c1d2e3f4a5b",
+]) {
+  test(`a Cognito sub outside the RFC UUID layout still binds its purchase (${sub.slice(14, 23)})`, () => {
+    assert.equal(normalizeAppleAccountToken(sub.toUpperCase()), sub);
+    assert.equal(
+      validateAppleAccountBinding({
+        authenticatedUserId: sub,
+        appAccountToken: sub.toUpperCase(),
+        existingOwnerId: null,
+      }),
+      null,
+    );
+    assert.equal(
+      validateAppleAccountBinding({
+        authenticatedUserId: sub,
+        appAccountToken: USER,
+        existingOwnerId: null,
+      }),
+      "account_token_mismatch",
+    );
+  });
+}
+
 test("new claims require a signed appAccountToken matching the authenticated sub", () => {
   assert.equal(
     validateAppleAccountBinding({

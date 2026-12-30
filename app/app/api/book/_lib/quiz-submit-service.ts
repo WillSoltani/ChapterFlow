@@ -38,6 +38,7 @@ import {
   getUserQuizState,
   getUserSettingsItem,
   incrementDailyReaderMetrics,
+  getLoopRecord,
   listRecentQuizAttempts,
   markLoopPipelineCompleted,
   markLoopStepCompleted,
@@ -70,6 +71,7 @@ import { resolveStreakMode, resolveStreakSkipDays } from "./streak-mode";
 import type { ToneKey } from "@/app/book/data/book-package-core";
 import {
   buildPassedRetryBackfill,
+  resolveLoopCompleteGrant,
   runLoopCompletionSaga,
   type LoopCompletionDeps,
 } from "./quiz-submit-core";
@@ -213,6 +215,7 @@ export interface CompleteLearningLoopInput {
  *  11  awardFlowPoints (quiz_pass)      CRITICAL
  *  12  awardFlowPoints (book_complete)  CRITICAL (completedBookNow)
  *  13  putLoopRecord                    idempotent → swallowed
+ *  13a awardFlowPoints (loop_complete)  → pipelineErrors, then its step marker
  *  14  incrementDailyReaderMetrics      fire-and-forget
  *  15  getUserAccessibleChapter         → null on failure
  *  16  initializeCardsForChapter (FSRS) swallowed
@@ -369,6 +372,29 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
           createdAt: backfillTs,
         });
       }
+      // The points for finishing the chapter are missing for every chapter passed
+      // before quiz submit paid them. The pass recorded their amount, so the mode the
+      // reader uses now does not change it. Last, so its failure skips no other grant.
+      const loopComplete = resolveLoopCompleteGrant(
+        await getLoopRecord(tableName, user.sub, bookId, chapterNumberInt),
+      ) ?? {
+        amount: backfill.loopCompleteAmount,
+        learningMode,
+        isFirstAttempt: backfill.isFirstAttempt,
+      };
+      await awardFlowPoints(tableName, {
+        userId: user.sub,
+        amount: loopComplete.amount,
+        sourceType: "loop_complete",
+        sourceId: `${bookId}:${chapterNumberInt}`,
+        metadata: {
+          bookId,
+          chapterNumber: chapterNumberInt,
+          learningMode: loopComplete.learningMode,
+          isFirstAttempt: loopComplete.isFirstAttempt,
+        },
+        createdAt: backfillTs,
+      });
     }
 
     return {
@@ -600,8 +626,9 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
     pinnedChapterCount > 0 &&
     completedChapterCount >= pinnedChapterCount;
 
-  // Loop-complete IP is deferred to the /unlock endpoint (§1.1). Only the LOOP
-  // record is created here (loopCompleteIPAmount is stamped onto it).
+  // Loop-complete IP is paid by the saga below and stamped onto the LOOP record.
+  // The /unlock endpoint still answers clients that claim it; both use the same
+  // one-time grant key.
   const loopCompleteIPAmount = isFirstAttempt
     ? LOOP_COMPLETE_IP[learningMode].firstAttempt
     : LOOP_COMPLETE_IP[learningMode].retry;
@@ -678,6 +705,22 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
         loopCompleteIPAmount,
         createdAt: ts,
       }),
+    awardLoopCompletePoints: async () =>
+      (
+        await awardFlowPoints(tableName, {
+          userId: user.sub,
+          amount: loopCompleteIPAmount,
+          sourceType: "loop_complete",
+          sourceId: `${bookId}:${chapterNumberInt}`,
+          metadata: {
+            bookId,
+            chapterNumber: chapterNumberInt,
+            learningMode,
+            isFirstAttempt,
+          },
+          createdAt: ts,
+        })
+      ).awarded,
     incrementDailyMetrics: () =>
       incrementDailyReaderMetrics(tableName, {
         bookId,
@@ -791,6 +834,7 @@ export async function completeLearningLoop(input: CompleteLearningLoopInput) {
     pinnedChapterCount,
     quizPassTotalPoints: totalQuizPoints,
     perfectBonus,
+    loopCompleteIP: loopCompleteIPAmount,
     bookCompleteIP: INSIGHT_POINTS_AMOUNTS.bookComplete,
     streakDayBonusIP: INSIGHT_POINTS_AMOUNTS.streakDayBonus,
     welcomeBackIP: INSIGHT_POINTS_AMOUNTS.welcomeBack,

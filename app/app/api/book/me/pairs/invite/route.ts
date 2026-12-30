@@ -22,7 +22,9 @@ export async function POST(req: Request) {
     const origin = await getServerOrigin();
     return bookOk({
       inviteCode: invite.inviteCode,
-      inviteUrl: `${origin}/pair/${invite.inviteCode}`,
+      // /pair/accept/* is the form the Apple association file claims, so the
+      // link opens an installed app; its page is the web fallback.
+      inviteUrl: `${origin}/pair/accept/${invite.inviteCode}`,
       expiresAt: invite.expiresAt,
     });
   });

@@ -280,11 +280,11 @@ test("docs/ios/UNIVERSAL-LINKS.md claimed rows equal the served path list", () =
   assert.equal(new Set(claimed).size, claimed.length, "a pattern may be claimed by one row only");
 });
 
-test("docs/ios/UNIVERSAL-LINKS.md lists the book-library and server invite paths as NOT claimed", () => {
+test("docs/ios/UNIVERSAL-LINKS.md lists the book-library and older invite paths as NOT claimed", () => {
   const rows = universalLinksTable();
   for (const webPath of ["`/book/library/{bookId}[/chapter/{idOrNumber}]`", "`/pair/{code}`"]) {
     const row = rows.find((r) => r["web path"] === webPath);
     assert.ok(row, `${webPath} must have a row`);
-    assert.equal(row["claimed"], "no", `${webPath} must not be claimed until iOS parses it`);
+    assert.equal(row["claimed"], "no", `${webPath} must not be claimed`);
   }
 });

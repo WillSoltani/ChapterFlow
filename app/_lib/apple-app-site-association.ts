@@ -34,9 +34,10 @@
  *     Safari links the app opens back into an app that cannot show them.
  *   • `/gift/*`, `/ref/*` — OD-11 removed in-app gift redemption and cut
  *     referrals; iOS parses both to `unknown`.
- *   • `/pair/{code}` (what the server mints) and `/book/library/...` — no iOS
- *     parser for them at the base. Owner question; adding one is a one-line
- *     change here once an iOS package parses it.
+ *   • `/pair/{code}` — the older invite link. The server now mints
+ *     `/pair/accept/{code}`; links already sent keep their web redirect.
+ *   • `/book/library/...` — no iOS parser for it at the base. Owner question;
+ *     adding it is a one-line change here once an iOS package parses it.
  */
 export const IOS_UNIVERSAL_LINK_PATHS = ["/pair/accept/*", "/review"] as const;
 
