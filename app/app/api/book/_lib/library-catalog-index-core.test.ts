@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { BookApiError } from "./errors";
 import {
   buildLibraryCatalogIndexMap,
+  mergeRegisteredBookIntoIndex,
   resolveListChapterCount,
   shouldDegradeLibraryCatalogIndex,
 } from "./library-catalog-index-core";
@@ -93,4 +94,40 @@ test("detail path stays correct because it passes the manifest chapter count", (
   // buildLibraryCatalogBook's caller overwrites this with the real manifest
   // chapterCount afterward, but the raw resolution must still be sane.
   assert.equal(resolveListChapterCount(undefined, 11), 11);
+});
+
+const registered = { bookId: "misbehaving", chapterCount: 33, estimatedMinutes: 85 };
+const details = { icon: "💰", difficulty: "Hard" as const, synopsis: "Why real people are not rational." };
+
+test("mergeRegisteredBookIntoIndex adds a new book with real numbers before it has a metadata row", () => {
+  // At publish time a new title has no row yet: the site step writes it later.
+  const books = [{ bookId: "deep-work", chapterCount: 7 }];
+  assert.equal(mergeRegisteredBookIntoIndex(books, registered), "added");
+  assert.deepEqual(books[1], registered);
+  assert.deepEqual(books[0], { bookId: "deep-work", chapterCount: 7 });
+});
+
+test("mergeRegisteredBookIntoIndex adds the metadata row's details and the cover when there are any", () => {
+  const books: Parameters<typeof mergeRegisteredBookIntoIndex>[0] = [];
+  mergeRegisteredBookIntoIndex(books, registered, { ...details, coverAssetKey: "covers/m.webp" });
+  assert.deepEqual(books, [{ ...registered, ...details, coverAssetKey: "covers/m.webp" }]);
+});
+
+test("mergeRegisteredBookIntoIndex corrects the numbers of a replaced book and keeps its authored details", () => {
+  // The checkout that publishes can hold an older metadata file than main.
+  const books = [{ bookId: "misbehaving", chapterCount: 8, estimatedMinutes: 20, pages: 272, ...details }];
+  const older = { icon: "📘", difficulty: "Medium" as const, synopsis: "Older text." };
+  assert.equal(mergeRegisteredBookIntoIndex(books, registered, older), "updated");
+  assert.deepEqual(books, [{ ...registered, pages: 272, ...details }]);
+});
+
+test("mergeRegisteredBookIntoIndex fills in only the details an entry lacks", () => {
+  const books = [{ ...registered, icon: "💰", synopsis: " " }];
+  assert.equal(mergeRegisteredBookIntoIndex(books, registered, { ...details, icon: "📘" }), "updated");
+  assert.deepEqual(books, [{ ...registered, ...details }]);
+});
+
+test("mergeRegisteredBookIntoIndex reports an entry that is already right as unchanged", () => {
+  const books = [{ ...registered, ...details }];
+  assert.equal(mergeRegisteredBookIntoIndex(books, registered, details), "unchanged");
 });

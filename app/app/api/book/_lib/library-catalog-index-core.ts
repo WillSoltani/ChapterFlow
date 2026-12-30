@@ -99,3 +99,45 @@ export function resolveListChapterCount(
     extraChapterCount && extraChapterCount > 0 ? extraChapterCount : chapterCountParam ?? 0;
   return Math.max(1, Math.round(resolved || 1));
 }
+
+/** What a published package says about itself: always right, also for a title that has no metadata row yet. */
+export type RegisteredBook = {
+  bookId: string;
+  chapterCount: number;
+  estimatedMinutes: number;
+};
+
+/**
+ * Put one just-published book into the presentation index entries, in place.
+ * Without an entry the book list shows "1 chapter", 24 minutes and a canned
+ * synopsis, so a book is never skipped for want of details.
+ *
+ * The two numbers always follow the package: a replaced book can have another
+ * chapter count. The details (icon, synopsis, difficulty, cover) only fill what
+ * the entry lacks, because the checkout that publishes can hold older ones than
+ * the live index.
+ */
+export function mergeRegisteredBookIntoIndex(
+  books: LibraryCatalogIndexBook[],
+  book: RegisteredBook,
+  details: Partial<
+    Pick<LibraryCatalogIndexBook, "icon" | "difficulty" | "synopsis" | "coverAssetKey">
+  > = {}
+): "added" | "updated" | "unchanged" {
+  const existing = books.find((entry) => entry?.bookId === book.bookId);
+  const entry = existing ?? { bookId: book.bookId };
+  const before = JSON.stringify(entry);
+
+  entry.chapterCount = book.chapterCount;
+  entry.estimatedMinutes = book.estimatedMinutes;
+  if (!entry.icon && details.icon) entry.icon = details.icon;
+  if (!entry.difficulty && details.difficulty) entry.difficulty = details.difficulty;
+  if (!entry.synopsis?.trim() && details.synopsis) entry.synopsis = details.synopsis;
+  if (!entry.coverAssetKey && details.coverAssetKey) entry.coverAssetKey = details.coverAssetKey;
+
+  if (!existing) {
+    books.push(entry);
+    return "added";
+  }
+  return JSON.stringify(entry) === before ? "unchanged" : "updated";
+}
