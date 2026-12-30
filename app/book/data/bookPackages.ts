@@ -190,6 +190,7 @@ import auto_discourses_and_enchiridion_Json from "@/book-packages/discourses-and
 import auto_emotional_agility_Json from "@/book-packages/emotional-agility.v21.json";
 import auto_why_we_sleep_Json from "@/book-packages/why-we-sleep.v21.json";
 import auto_spark_Json from "@/book-packages/spark.v21.json";
+import auto_creativity_inc_Json from "@/book-packages/creativity-inc.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1950,6 +1951,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of John Ratey's case that exercise is for the brain: how a hard walk, run or game gets you ready to learn, steadies worry and low mood, and helps your mind age well.",
     pages: 160,
   },
+  "creativity-inc": {
+    icon: "💡",
+    coverImage: getBookCoverPath("creativity-inc"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Ed Catmull's lessons from Pixar: protect rough early ideas, make it safe to give honest notes, look for the problems nobody mentions, and treat failure as the cost of making something new.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2979,4 +2988,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_spark_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["spark"] = (tone) => normalizeAnyPackage(auto_spark_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "creativity-inc" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_creativity_inc_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["creativity-inc"] = (tone) => normalizeAnyPackage(auto_creativity_inc_Json, tone);
 }

@@ -1262,6 +1262,21 @@
         "book-packages/spark.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for spark"
       ]
+    },
+    {
+      "recordId": "4c3cb3aa5929ae69d7090b47c3cb3dce4d0fd961dc6ced9779732c2b41d10fbc",
+      "changeId": "v26-site-creativity-inc-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "d04813524a028ec3ad6d50b961ef688160cc2a33a1dbf6581dc301be1f9ef876",
+      "repairedBlobSha256": "47e90d409af4a186d1baa9bdfc00fbbc164a385db46e61b0a81c8d4c2bfd6adf",
+      "evidenceRefs": [
+        "book-packages/creativity-inc.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for creativity-inc"
+      ]
     }
   ]
 }
