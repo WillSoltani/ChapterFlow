@@ -191,6 +191,7 @@ import auto_emotional_agility_Json from "@/book-packages/emotional-agility.v21.j
 import auto_why_we_sleep_Json from "@/book-packages/why-we-sleep.v21.json";
 import auto_spark_Json from "@/book-packages/spark.v21.json";
 import auto_creativity_inc_Json from "@/book-packages/creativity-inc.v21.json";
+import auto_the_making_of_a_manager_Json from "@/book-packages/the-making-of-a-manager.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1959,6 +1960,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Ed Catmull's lessons from Pixar: protect rough early ideas, make it safe to give honest notes, look for the problems nobody mentions, and treat failure as the cost of making something new.",
     pages: 160,
   },
+  "the-making-of-a-manager": {
+    icon: "📙",
+    coverImage: getBookCoverPath("the-making-of-a-manager"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Julie Zhuo's guide for new managers: your job is what the team gets done together, so build trust, give clear feedback, run meetings with a purpose and hire with care.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2995,4 +3004,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_creativity_inc_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["creativity-inc"] = (tone) => normalizeAnyPackage(auto_creativity_inc_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-making-of-a-manager" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_making_of_a_manager_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-making-of-a-manager"] = (tone) => normalizeAnyPackage(auto_the_making_of_a_manager_Json, tone);
 }

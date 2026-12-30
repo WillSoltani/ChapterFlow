@@ -1277,6 +1277,21 @@
         "book-packages/creativity-inc.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for creativity-inc"
       ]
+    },
+    {
+      "recordId": "78d639a4ab3700b9e9ccae4597ddbcca768ab14f16057d3823cb93e9b10d6041",
+      "changeId": "v26-site-the-making-of-a-manager-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "4c3cb3aa5929ae69d7090b47c3cb3dce4d0fd961dc6ced9779732c2b41d10fbc",
+      "repairedBlobSha256": "4f60ccfed26b0199252c943213cf90665e3af57a25fed660fd303c8333816965",
+      "evidenceRefs": [
+        "book-packages/the-making-of-a-manager.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-making-of-a-manager"
+      ]
     }
   ]
 }

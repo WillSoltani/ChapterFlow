@@ -61,6 +61,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-fine-art-of-small-talk",
   "the-first-90-days",
   "the-four-agreements",
+  "the-making-of-a-manager",
   "the-mountain-is-you",
   "the-now-habit",
   "the-power-of-now",
