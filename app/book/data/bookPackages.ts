@@ -219,6 +219,7 @@ import auto_the_body_keeps_the_score_Json from "@/book-packages/the-body-keeps-t
 import auto_sources_of_power_Json from "@/book-packages/sources-of-power.v21.json";
 import auto_principles_Json from "@/book-packages/principles.v21.json";
 import auto_the_happiness_trap_Json from "@/book-packages/the-happiness-trap.v21.json";
+import auto_outlive_Json from "@/book-packages/outlive.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2211,6 +2212,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Russ Harris's guide to living well with hard thoughts: stop fighting every bad feeling, make room for it, come back to the present, and act on what matters to you.",
     pages: 240,
   },
+  outlive: {
+    icon: "📕",
+    coverImage: getBookCoverPath("outlive"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Peter Attia's plan for a longer, healthier life: act on slow diseases decades early, train now for what you want to do at ninety, and give sleep, food and emotional health real attention.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3443,4 +3452,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_happiness_trap_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-happiness-trap"] = (tone) => normalizeAnyPackage(auto_the_happiness_trap_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "outlive" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_outlive_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["outlive"] = (tone) => normalizeAnyPackage(auto_outlive_Json, tone);
 }

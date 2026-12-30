@@ -1697,6 +1697,21 @@
         "book-packages/the-happiness-trap.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-happiness-trap"
       ]
+    },
+    {
+      "recordId": "02a7fae6a26554f5dd1c3d9505b9b72b8c7e8f645cc9d146cfbf81dd6248e63f",
+      "changeId": "v26-site-outlive-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "7ca9add866cc3cd4ade0d215c681500d2f34a35826711c86d953242a09c6cf0b",
+      "repairedBlobSha256": "a94ee03cdf7c0f502d7036fa9abe2f592e0ec52bd97d7caa145ff89162ee2bf2",
+      "evidenceRefs": [
+        "book-packages/outlive.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for outlive"
+      ]
     }
   ]
 }
