@@ -187,6 +187,7 @@ import auto_the_road_less_traveled_Json from "@/book-packages/the-road-less-trav
 import auto_courage_is_calling_Json from "@/book-packages/courage-is-calling.v21.json";
 import auto_slow_productivity_Json from "@/book-packages/slow-productivity.v21.json";
 import auto_discourses_and_enchiridion_Json from "@/book-packages/discourses-and-enchiridion.v21.json";
+import auto_emotional_agility_Json from "@/book-packages/emotional-agility.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1923,6 +1924,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Epictetus, the former slave who taught that some things are up to us and others are not: work on your own judgments and choices, and money, praise and bad luck lose their hold on you.",
     pages: 787,
   },
+  "emotional-agility": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("emotional-agility"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Susan David's guide to getting unstuck: face what you feel, name it exactly, put some space between the feeling and the act, and make small changes that match what you value.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2931,4 +2940,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_discourses_and_enchiridion_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["discourses-and-enchiridion"] = (tone) => normalizeAnyPackage(auto_discourses_and_enchiridion_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "emotional-agility" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_emotional_agility_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["emotional-agility"] = (tone) => normalizeAnyPackage(auto_emotional_agility_Json, tone);
 }

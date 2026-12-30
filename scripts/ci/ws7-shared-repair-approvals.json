@@ -1217,6 +1217,21 @@
         "book-packages/discourses-and-enchiridion.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for discourses-and-enchiridion"
       ]
+    },
+    {
+      "recordId": "a2aa94f65da5e5978f9e93b6511aa71d5fa7612d47c2953ad7d56ace9064021b",
+      "changeId": "v26-site-emotional-agility-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "77400ade9d0c38f43bd9ed00d9eb8eff2a605257e26d3f83d4a0656843f4e4c2",
+      "repairedBlobSha256": "7c6ba71162257059e52b776acfbf74b8ada74c1e46fffff8fb323b1d3b6cb8a6",
+      "evidenceRefs": [
+        "book-packages/emotional-agility.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for emotional-agility"
+      ]
     }
   ]
 }

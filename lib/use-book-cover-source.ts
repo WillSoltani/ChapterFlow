@@ -30,6 +30,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "discourses-and-enchiridion",
   "do-hard-things",
   "effortless",
+  "emotional-agility",
   "everything-is-fcked",
   "feel-good-productivity",
   "first-things-first",
