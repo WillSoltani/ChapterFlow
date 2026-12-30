@@ -188,6 +188,7 @@ import auto_courage_is_calling_Json from "@/book-packages/courage-is-calling.v21
 import auto_slow_productivity_Json from "@/book-packages/slow-productivity.v21.json";
 import auto_discourses_and_enchiridion_Json from "@/book-packages/discourses-and-enchiridion.v21.json";
 import auto_emotional_agility_Json from "@/book-packages/emotional-agility.v21.json";
+import auto_why_we_sleep_Json from "@/book-packages/why-we-sleep.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1932,6 +1933,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Susan David's guide to getting unstuck: face what you feel, name it exactly, put some space between the feeling and the act, and make small changes that match what you value.",
     pages: 160,
   },
+  "why-we-sleep": {
+    icon: "✅",
+    coverImage: getBookCoverPath("why-we-sleep"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Matthew Walker's case for sleep: what each night does for memory, mood and health, what late screens, caffeine and early alarms take away, and how to guard your hours in bed.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -2947,4 +2956,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_emotional_agility_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["emotional-agility"] = (tone) => normalizeAnyPackage(auto_emotional_agility_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "why-we-sleep" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_why_we_sleep_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["why-we-sleep"] = (tone) => normalizeAnyPackage(auto_why_we_sleep_Json, tone);
 }

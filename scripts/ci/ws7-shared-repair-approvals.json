@@ -1232,6 +1232,21 @@
         "book-packages/emotional-agility.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for emotional-agility"
       ]
+    },
+    {
+      "recordId": "1708657b3144e79114e378d946983d666fd6e51726e6bd546b749724e6e68624",
+      "changeId": "v26-site-why-we-sleep-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "a2aa94f65da5e5978f9e93b6511aa71d5fa7612d47c2953ad7d56ace9064021b",
+      "repairedBlobSha256": "77928a4519e817e1e8e0778f7f00f344a354c4fc001842891721d8a9f19d20c1",
+      "evidenceRefs": [
+        "book-packages/why-we-sleep.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for why-we-sleep"
+      ]
     }
   ]
 }
