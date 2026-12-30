@@ -361,6 +361,15 @@ test("buildSegmentPlan: context-driven branches are deterministic", () => {
   const lateOnStreak = buildSegmentPlan(makeCtx({ currentStreak: 12, isLateNight: true }));
   assert.equal(lateOnStreak.closingId, "ctx-late-night");
 
+  // "Every single day" only while no day was missed: the stored streak keeps its
+  // number until the next passed quiz, also after days without one.
+  const weekday = { currentStreak: 9, previousChapterScore: 90 };
+  assert.equal(buildSegmentPlan(makeCtx({ ...weekday, daysSinceLastSession: 1 })).greetingId, "ctx-hot-streak");
+  assert.match(
+    buildSegmentPlan(makeCtx({ ...weekday, daysSinceLastSession: 4 })).greetingId,
+    /^generic-\d{2}$/,
+  );
+
   // timeOfDay is passed straight through onto the plan.
   assert.equal(buildSegmentPlan(makeCtx({ timeOfDay: "morning" })).timeOfDay, "morning");
 });

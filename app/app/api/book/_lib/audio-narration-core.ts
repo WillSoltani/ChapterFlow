@@ -238,7 +238,9 @@ function selectGreeting(ctx: NarrationContext): string {
   if (ctx.isFirstEverChapter) return "ctx-first-ever";
   if (ctx.isFirstChapterOfBook && ctx.booksCompleted > 0) return "ctx-new-book";
   if (ctx.daysSinceLastSession >= 7) return "ctx-returning";
-  if (ctx.currentStreak >= 7) return "ctx-hot-streak";
+  // The stored streak keeps its number until the next passed quiz, so a gap must
+  // be ruled out before the clip says "every single day".
+  if (ctx.currentStreak >= 7 && ctx.daysSinceLastSession <= 1) return "ctx-hot-streak";
   if (ctx.isWeekend) return "ctx-weekend";
 
   const index = Math.floor(Math.random() * 10) + 1;
