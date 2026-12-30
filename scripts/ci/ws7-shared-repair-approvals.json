@@ -1592,6 +1592,21 @@
         "book-packages/the-e-myth-revisited.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-e-myth-revisited"
       ]
+    },
+    {
+      "recordId": "0fc5755b2369536e9757ffa5b1f5f1c918e5d4a08bce963355bd1fba98aca671",
+      "changeId": "v26-site-the-demon-haunted-world-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "93e44772e01a5ad9d53086bd8a2200b575f1ee5d4a76c0113eb1f45a9bbc659b",
+      "repairedBlobSha256": "81ec4ce1c64052cbe6ded53d69a66e7252c896cc9f2b31fe334e3afec82c90aa",
+      "evidenceRefs": [
+        "book-packages/the-demon-haunted-world.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-demon-haunted-world"
+      ]
     }
   ]
 }

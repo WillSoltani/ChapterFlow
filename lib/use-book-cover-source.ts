@@ -66,6 +66,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-5-love-languages",
   "the-art-of-thinking-clearly",
   "the-catalyst",
+  "the-demon-haunted-world",
   "the-fine-art-of-small-talk",
   "the-first-90-days",
   "the-four-agreements",

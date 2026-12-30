@@ -212,6 +212,7 @@ import auto_one_up_on_wall_street_Json from "@/book-packages/one-up-on-wall-stre
 import auto_this_is_marketing_Json from "@/book-packages/this-is-marketing.v21.json";
 import auto_the_simple_path_to_wealth_Json from "@/book-packages/the-simple-path-to-wealth.v21.json";
 import auto_the_e_myth_revisited_Json from "@/book-packages/the-e-myth-revisited.v21.json";
+import auto_the_demon_haunted_world_Json from "@/book-packages/the-demon-haunted-world.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2148,6 +2149,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Michael Gerber's advice for small business owners: being good at the work isn't enough, so step back, write down how each job is done, and build a business that can run without you.",
     pages: 160,
   },
+  "the-demon-haunted-world": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("the-demon-haunted-world"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Carl Sagan's defense of science as a way of thinking: keep your sense of wonder, ask for evidence, and use a few simple tests to tell a true claim from one you only want to believe.",
+    pages: 186,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3331,4 +3340,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_e_myth_revisited_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-e-myth-revisited"] = (tone) => normalizeAnyPackage(auto_the_e_myth_revisited_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-demon-haunted-world" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_demon_haunted_world_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-demon-haunted-world"] = (tone) => normalizeAnyPackage(auto_the_demon_haunted_world_Json, tone);
 }
