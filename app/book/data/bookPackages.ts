@@ -233,6 +233,7 @@ import auto_100m_offers_Json from "@/book-packages/100m-offers.v21.json";
 import auto_the_signal_and_the_noise_Json from "@/book-packages/the-signal-and-the-noise.v21.json";
 import auto_option_b_Json from "@/book-packages/option-b.v21.json";
 import auto_mastery_Json from "@/book-packages/mastery.v21.json";
+import auto_why_zebras_dont_get_ulcers_Json from "@/book-packages/why-zebras-dont-get-ulcers.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2337,6 +2338,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Robert Greene's path to great skill: find the work that pulls you, take your apprenticeship seriously, learn from a mentor, read people well, and then dare to do it your own way.",
     pages: 160,
   },
+  "why-zebras-dont-get-ulcers": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("why-zebras-dont-get-ulcers"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Robert Sapolsky's tour of stress and the body: why worry harms us in ways a lion never harms a zebra, and how control, outlets and good company soften the damage.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3667,4 +3676,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_mastery_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["mastery"] = (tone) => normalizeAnyPackage(auto_mastery_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "why-zebras-dont-get-ulcers" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_why_zebras_dont_get_ulcers_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["why-zebras-dont-get-ulcers"] = (tone) => normalizeAnyPackage(auto_why_zebras_dont_get_ulcers_Json, tone);
 }

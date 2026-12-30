@@ -1907,6 +1907,21 @@
         "book-packages/mastery.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for mastery"
       ]
+    },
+    {
+      "recordId": "4bb4291b6d2d42d8469e12c9a6b9db138fe8fce1485a6294559000315d2c314e",
+      "changeId": "v26-site-why-zebras-dont-get-ulcers-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "78aebb4e449d34fcee10ee1b56be796ed2b5a3112745836becb7b57569d7790a",
+      "repairedBlobSha256": "1bd4ae9ce95d5ee029bbd6b2d44cdf665d082a3e73c139ae1438f6d82890702d",
+      "evidenceRefs": [
+        "book-packages/why-zebras-dont-get-ulcers.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for why-zebras-dont-get-ulcers"
+      ]
     }
   ]
 }
