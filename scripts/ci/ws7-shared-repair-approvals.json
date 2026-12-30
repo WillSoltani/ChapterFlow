@@ -1412,6 +1412,21 @@
         "book-packages/i-will-teach-you-to-be-rich.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for i-will-teach-you-to-be-rich"
       ]
+    },
+    {
+      "recordId": "ab4e5d0f271a2c39299c06d225b00912c762da18fdab00de164f8566c323753a",
+      "changeId": "v26-site-spin-selling-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "be8430eaa0025936836e41ede3b2e636d6640e9ba56aaceccffce590815e9195",
+      "repairedBlobSha256": "da8ef3e1f67a07427692fbfc074ba02d692734b528431dfe9f71d6324b5fbcca",
+      "evidenceRefs": [
+        "book-packages/spin-selling.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for spin-selling"
+      ]
     }
   ]
 }

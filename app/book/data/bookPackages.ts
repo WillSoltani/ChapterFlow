@@ -200,6 +200,7 @@ import auto_die_with_zero_Json from "@/book-packages/die-with-zero.v21.json";
 import auto_positioning_Json from "@/book-packages/positioning.v21.json";
 import auto_the_scout_mindset_Json from "@/book-packages/the-scout-mindset.v21.json";
 import auto_i_will_teach_you_to_be_rich_Json from "@/book-packages/i-will-teach-you-to-be-rich.v21.json";
+import auto_spin_selling_Json from "@/book-packages/spin-selling.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2040,6 +2041,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Ramit Sethi's money system: pick good accounts, automate your bills, savings and investing, then spend freely on what you love and cut hard on what you don't care about.",
     pages: 160,
   },
+  "spin-selling": {
+    icon: "📣",
+    coverImage: getBookCoverPath("spin-selling"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Neil Rackham's research on big sales: ask about the situation, the problem, what it costs and what a fix would be worth, and let buyers talk themselves into the answer.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3139,4 +3148,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_i_will_teach_you_to_be_rich_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["i-will-teach-you-to-be-rich"] = (tone) => normalizeAnyPackage(auto_i_will_teach_you_to_be_rich_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "spin-selling" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_spin_selling_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["spin-selling"] = (tone) => normalizeAnyPackage(auto_spin_selling_Json, tone);
 }
