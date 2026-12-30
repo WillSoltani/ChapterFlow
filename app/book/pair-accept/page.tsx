@@ -94,11 +94,14 @@ function friendlyPairError(status: number | null, raw: string): { title: string;
   };
 }
 
-// What a pairing shares, matching the partner card on Home (name, streak,
-// books in progress, last active day). Home shows that card, with its "End
-// partnership" control, only once a book has been started.
+// What a pairing shares (`public-profile-core.ts`): always the name, the reader
+// level and the badge count; the streak, the last active day and the book counts
+// only after their owner turned sharing on, which the iPhone app's Privacy
+// Settings do and the website cannot.
+// Home shows the partner card, with its "End partnership" control, only once a
+// book has been started.
 const SHARED_COPY =
-  "You and your partner will see each other's name, reading streak, how many books you're reading and when you last read. You can end the pairing from the partner card on Home, which appears once you have started a book.";
+  "You and your partner will see each other's name and can nudge each other. The iPhone app also shows each other's reader level and badge count. Your streak, book counts and last active day stay private unless you turn on sharing in the iPhone app. You can end the pairing from the partner card on Home, which appears once you have started a book.";
 
 function normalizeCode(raw: string): string {
   return raw.trim().toUpperCase();

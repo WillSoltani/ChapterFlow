@@ -16,6 +16,7 @@
 //   awardQuizPassPoints         — CRITICAL
 //   awardBookCompletePoints     — CRITICAL (only when completedBookNow)
 //   Step 1  putLoopRecord       — awaited, idempotent → swallowed
+//   Step1.1 awardLoopCompletePoints — awaited, try/catch → pipelineErrors "loop_complete"
 //   ~       incrementDailyMetrics — FIRE-AND-FORGET (.catch)
 //   ~       readChapterContent  — awaited, try/catch → null on failure
 //   Step1.5 seedFsrsCards       — awaited, try/catch → swallowed (NOT recorded)
@@ -32,7 +33,11 @@
 // Each successful step also stamps a per-step marker via markLoopStep (best-effort;
 // its own rejections are swallowed, mirroring the route's `.catch(() => {})`).
 
-import { CHAPTER_FP, type LoopPipelineResult } from "@/app/book/_lib/flow-points-economy";
+import {
+  CHAPTER_FP,
+  LOOP_COMPLETE_IP,
+  type LoopPipelineResult,
+} from "@/app/book/_lib/flow-points-economy";
 import type {
   BookUserNotificationItem,
   ChapterSummaryPayload,
@@ -66,6 +71,8 @@ export interface LoopCompletionDeps {
 
   // ── Loop pipeline side effects ──
   putLoopRecord: () => Promise<void>;
+  /** Resolves false when the one-time grant already exists (nothing new was paid). */
+  awardLoopCompletePoints: () => Promise<boolean>;
   incrementDailyMetrics: () => Promise<void>;
   markLoopStep: (field: string) => Promise<void>;
   readChapterContent: () => Promise<ChapterSummaryPayload | null>;
@@ -113,6 +120,7 @@ export interface LoopCompletionContext {
   // Amounts for building the LoopPipelineResult response payload.
   quizPassTotalPoints: number;
   perfectBonus: number;
+  loopCompleteIP: number;
   bookCompleteIP: number;
   streakDayBonusIP: number;
   welcomeBackIP: number;
@@ -135,8 +143,10 @@ export interface LoopCompletionResult {
 const LEARNING_MODES = CHAPTER_FP.quizPassFirstAttempt;
 type LearningModeKey = keyof typeof LEARNING_MODES;
 
-function toLearningModeKey(mode: string): LearningModeKey {
-  return (mode in LEARNING_MODES ? mode : "standard") as LearningModeKey;
+function toLearningModeKey(mode: unknown): LearningModeKey {
+  return typeof mode === "string" && Object.hasOwn(LEARNING_MODES, mode)
+    ? (mode as LearningModeKey)
+    : "standard";
 }
 
 /** Minimal shape of the persisted quiz state the backfill reads (see repo.ts). */
@@ -160,6 +170,8 @@ export interface PassedRetryBackfill {
   isFirstAttempt: boolean;
   /** Perfect-score bonus portion of quizPassAmount (0 when the last score < 100). */
   perfectBonus: number;
+  /** The loop_complete grant for this chapter (first-attempt or retry amount). */
+  loopCompleteAmount: number;
   /** Whether a book_complete grant should also be backfilled. */
   includeBookComplete: boolean;
 }
@@ -179,8 +191,7 @@ export function buildPassedRetryBackfill({
   if (!quizState?.passed) return null;
 
   const mode = toLearningModeKey(learningMode);
-  const isFirstAttempt =
-    (quizState.lastAttemptNumber ?? quizState.attemptsCount ?? 1) === 1;
+  const { amount: loopCompleteAmount, isFirstAttempt } = loopCompleteGrantForPass(quizState, mode);
   const perfectBonus =
     quizState.lastScorePercent === 100 ? CHAPTER_FP.quizPerfectScore[mode] : 0;
   const quizPassBase = isFirstAttempt
@@ -193,7 +204,52 @@ export function buildPassedRetryBackfill({
     quizPassAmount: quizPassBase + perfectBonus,
     isFirstAttempt,
     perfectBonus,
+    loopCompleteAmount,
     includeBookComplete,
+  };
+}
+
+/** What one chapter's loop_complete grant pays, and the facts of the pass it is for. */
+export type LoopCompleteGrant = {
+  amount: number;
+  learningMode: LearningModeKey;
+  isFirstAttempt: boolean;
+};
+
+/**
+ * The loop_complete grant for a chapter that is already passed, read from its LOOP
+ * record: the amount stored at the pass, or, for a record without one, the amount of
+ * the mode and attempt it stores. The reader's current learning mode plays no part,
+ * so switching mode after the pass changes nothing. Null without a record, or for a
+ * row that only holds step markers: neither says anything about the pass.
+ */
+export function resolveLoopCompleteGrant(
+  loopRecord: Record<string, unknown> | null,
+): LoopCompleteGrant | null {
+  const stored = loopRecord?.loopCompleteIPAmount;
+  if (!loopRecord || (typeof stored !== "number" && !loopRecord.learningMode)) return null;
+  const learningMode = toLearningModeKey(loopRecord.learningMode);
+  const isFirstAttempt = loopRecord.isFirstAttempt === true;
+  return {
+    amount:
+      typeof stored === "number"
+        ? stored
+        : LOOP_COMPLETE_IP[learningMode][isFirstAttempt ? "firstAttempt" : "retry"],
+    learningMode,
+    isFirstAttempt,
+  };
+}
+
+/** What the pass in this quiz state earns, for a chapter without a usable LOOP record. */
+export function loopCompleteGrantForPass(
+  quizState: Pick<PassedRetryBackfillQuizState, "lastAttemptNumber" | "attemptsCount">,
+  mode: LearningModeKey,
+): LoopCompleteGrant {
+  const isFirstAttempt = (quizState.lastAttemptNumber ?? quizState.attemptsCount ?? 1) === 1;
+  return {
+    amount: LOOP_COMPLETE_IP[mode][isFirstAttempt ? "firstAttempt" : "retry"],
+    learningMode: mode,
+    isFirstAttempt,
   };
 }
 
@@ -235,6 +291,21 @@ export async function runLoopCompletionSaga(
     await deps.putLoopRecord();
   } catch {
     // Idempotent — LOOP record already exists.
+  }
+
+  // ── Step 1.1: Chapter-complete points ──
+  // Paid here, at the pass, because the server cannot rely on a client asking for
+  // them: only the website calls POST …/unlock. That route shares this grant key,
+  // so a later claim finds the points already paid and adds nothing.
+  let loopCompleteAwarded = false;
+  try {
+    loopCompleteAwarded = await deps.awardLoopCompletePoints();
+    await markStep("loopCompletePointsAt");
+  } catch (e) {
+    pipelineErrors.push("loop_complete");
+    deps.logError("[loop-pipeline-partial-failure]", {
+      userId, bookId, chapterNumber, failedStep: "loop_complete", error: String(e),
+    });
   }
 
   // Fire-and-forget: increment daily reader metrics for this book.
@@ -461,7 +532,7 @@ export async function runLoopCompletionSaga(
   const loopPipeline: LoopPipelineResult = {
     quizPassIP: quizPassAwarded ? ctx.quizPassTotalPoints - ctx.perfectBonus : 0,
     perfectBonusIP: quizPassAwarded ? ctx.perfectBonus : 0,
-    loopCompleteIP: 0, // Deferred to /unlock endpoint (§1.1)
+    loopCompleteIP: loopCompleteAwarded ? ctx.loopCompleteIP : 0,
     bookCompleteIP: bookCompleteAwarded ? ctx.bookCompleteIP : 0,
     streak: streakResult
       ? {

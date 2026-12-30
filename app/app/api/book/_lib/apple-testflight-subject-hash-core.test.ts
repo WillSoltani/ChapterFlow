@@ -26,6 +26,14 @@ test("CI derivation emits only lowercase SHA-256 hashes", () => {
   assert.equal(JSON.stringify(result).includes(OTHER_USER), false);
 });
 
+test("CI derivation accepts a Cognito sub outside the RFC UUID layout", () => {
+  const sub = "a4c8d4f8-1051-70ab-43ff-0c1d2e3f4a5b";
+  assert.deepEqual(deriveAppleTestFlightSubjectHashes(sub), {
+    valid: true,
+    hashes: [hashAppleTestFlightSubject(sub)],
+  });
+});
+
 for (const [name, raw] of [
   ["missing input", undefined],
   ["blank input", ""],

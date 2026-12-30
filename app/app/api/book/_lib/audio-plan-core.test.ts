@@ -38,6 +38,7 @@ function makeCtx(overrides: Partial<NarrationContext> = {}): NarrationContext {
     previousChapterScoreBefore: 85,
     currentStreak: 2,
     daysSinceLastSession: 1,
+    isDailyStreak: false,
     totalChaptersCompleted: 3,
     booksCompleted: 1,
     learningMode: "challenge",

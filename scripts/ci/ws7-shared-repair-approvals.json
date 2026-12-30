@@ -1219,6 +1219,52 @@
       ]
     },
     {
+      "recordId": "80d29c9b4aa36966eec0cbb4fb2eeb69191e3df835975744c838379b835e5ea2",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/apple-purchase-policy-core.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "b282093dc424e411766b9c1ac0f54d7bb4342d00196fb00c3454ad0943764065",
+      "repairedBlobSha256": "6e9092a65397bb868671c7e4568d28dc38d4fa42df62160e94fdaa07700cf9e0",
+      "evidenceRefs": [
+        "Owner approval 2026-12-30 (WillSoltani) for the shared files changed in this pull request",
+        "99161ac89 fix(billing): accept every Cognito account id when binding an App Store purchase"
+      ]
+    },
+    {
+      "recordId": "971fe41ce8a15b65ac4200992974a3188bd6a4cd0149297a8e76ad107d107cc9",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/app/api/book/_lib/apple-testflight-subject-hash-core.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": null,
+      "repairedBlobSha256": "5c75cfb7d063fd8180cc8da9f7fbb5957b6d65380bd7ac2599027c285805473d",
+      "evidenceRefs": [
+        "Owner approval 2026-12-30 (WillSoltani) for the shared files changed in this pull request",
+        "99161ac89 fix(billing): accept every Cognito account id when binding an App Store purchase"
+      ]
+    },
+    {
+      "recordId": "61c1221492fa387840e7e5472596f3fe44faa7fb9f776eed3a8abd89eb0df5ab",
+      "changeId": "cf-finish-campaign-shared-maintenance-2026-10",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "lib/flow-points-economy.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": null,
+      "repairedBlobSha256": "2b63fbbe46905a2a7e88aa03c7f95881dce3594810ad592650125dbfd1d05802",
+      "evidenceRefs": [
+        "Owner approval 2026-12-30 (WillSoltani) for the shared files changed in this pull request",
+        "d9449fa61 fix(points): pay the chapter-complete points when the quiz is passed",
+        "Comment only; no value changes"
+      ]
+    },
+    {
       "recordId": "e272290b47dc44fd3ed2168a0f2e6d9675f385991a1db816a12439e07d0c9ae4",
       "changeId": "v26-site-batch-2026-12-29",
       "purpose": "shared-maintenance",

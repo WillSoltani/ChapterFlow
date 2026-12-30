@@ -95,7 +95,7 @@ export const CHAPTER_FP = {
   // reviewSessionComplete, reviewAllCorrect
 } as const;
 
-/** Loop completion IP — awarded when Unlock step finishes after quiz pass (§1.1) */
+/** Loop completion IP — awarded at quiz pass, or by a later claim if that failed (§1.1) */
 export const LOOP_COMPLETE_IP = {
   guided: { firstAttempt: 30, retry: 20 },
   standard: { firstAttempt: 40, retry: 25 },

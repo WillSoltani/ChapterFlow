@@ -4,6 +4,11 @@ export type AppleIapDeploymentEnv = {
   APPLE_IAP_SUBSCRIPTION_GROUP_ID?: string;
   IOS_STOREKIT_PRODUCT_IDS?: string;
   IOS_APP_STORE_URL?: string;
+  /** Remote switches served by the iOS launch config. All optional. */
+  IOS_MIN_SUPPORTED_VERSION?: string;
+  IOS_LATEST_VERSION?: string;
+  IOS_FEATURE_FLAGS?: string;
+  IOS_MAINTENANCE_MODE?: string;
   CHAPTERFLOW_ENV?: string;
   APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED?: string;
   APPLE_IAP_TESTFLIGHT_QA_USER_HASHES?: string;
@@ -138,6 +143,71 @@ export function validateAppleIapDeploymentConfig(
   return issues;
 }
 
+/** One to three numeric parts, the form an App Store version has. */
+const APP_VERSION_PATTERN = /^\d{1,6}(?:\.\d{1,6}){0,2}$/;
+
+/** What `/config/ios` serves when IOS_LATEST_VERSION is not set. */
+const DEFAULT_LATEST_VERSION = "1.0.0";
+
+/** Compares part by part as numbers; a missing part is zero, as the app reads it. */
+function isVersionAbove(version: string, other: string): boolean {
+  const left = version.split(".").map(Number);
+  const right = other.split(".").map(Number);
+  for (let part = 0; part < 3; part += 1) {
+    const difference = (left[part] ?? 0) - (right[part] ?? 0);
+    if (difference !== 0) return difference > 0;
+  }
+  return false;
+}
+
+function isBooleanFlagObject(raw: string): boolean {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return false;
+  }
+  return (
+    typeof parsed === "object" &&
+    parsed !== null &&
+    !Array.isArray(parsed) &&
+    Object.values(parsed).every((value) => typeof value === "boolean")
+  );
+}
+
+/**
+ * Nonsecret issue codes for the iOS remote switches. Every one is optional and
+ * a blank value means unset. At runtime a malformed switch is ignored (the app
+ * must never fail to launch over one), so a typo would look like a switch that
+ * was thrown and did nothing. Refusing it here makes the mistake visible while
+ * the previous deployment keeps serving. A minimum above the latest version is
+ * refused too: it would block every reader with no update that lets them back
+ * in. IOS_MESSAGE_OF_THE_DAY is free text and has no malformed form.
+ */
+export function validateIosRemoteSwitches(env: AppleIapDeploymentEnv): string[] {
+  const issues: string[] = [];
+  for (const name of ["IOS_MIN_SUPPORTED_VERSION", "IOS_LATEST_VERSION"] as const) {
+    const version = env[name]?.trim() ?? "";
+    if (version !== "" && !APP_VERSION_PATTERN.test(version)) {
+      issues.push(`E_${name}_INVALID`);
+    }
+  }
+  const minimum = env.IOS_MIN_SUPPORTED_VERSION?.trim() ?? "";
+  const latest = env.IOS_LATEST_VERSION?.trim() || DEFAULT_LATEST_VERSION;
+  if (minimum !== "" && issues.length === 0 && isVersionAbove(minimum, latest)) {
+    issues.push("E_IOS_MIN_SUPPORTED_VERSION_ABOVE_LATEST");
+  }
+  const flags = env.IOS_FEATURE_FLAGS?.trim() ?? "";
+  if (flags !== "" && !isBooleanFlagObject(flags)) {
+    issues.push("E_IOS_FEATURE_FLAGS_INVALID");
+  }
+  const maintenance = env.IOS_MAINTENANCE_MODE?.trim() ?? "";
+  if (maintenance !== "" && !/^(?:1|true|yes|on|0|false|no|off)$/i.test(maintenance)) {
+    issues.push("E_IOS_MAINTENANCE_MODE_INVALID");
+  }
+  return issues;
+}
+
 /**
  * Nonsecret issue codes for the iOS push configuration: the four APNS_*
  * credentials and the Team ID. Presence only; it never reads a value into a
@@ -188,6 +258,7 @@ export function assertAppleIapDeploymentConfig(
     ...env,
     CHAPTERFLOW_ENV: deploymentEnvironment,
   });
+  issues.push(...validateIosRemoteSwitches(env));
   if (deploymentEnvironment === "prod") {
     const flag = env.APPLE_IAP_ENFORCE_PUSH_CONFIG?.trim() ?? "";
     const pushIssues = validateApplePushConfig(env);

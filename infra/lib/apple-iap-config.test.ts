@@ -4,11 +4,13 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { buildIosAppConfig } from "../../app/app/api/book/config/ios/config-core";
 import {
   assertAppleIapDeploymentConfig,
   shouldAssertAppleIapDeploymentConfig,
   validateApplePushConfig,
   validateAppleIapDeploymentConfig,
+  validateIosRemoteSwitches,
 } from "./apple-iap-config";
 
 const VALID = {
@@ -398,6 +400,145 @@ test("validateAppleIapDeploymentConfig itself is unchanged by push config", () =
   assert.deepEqual(validateAppleIapDeploymentConfig(VALID), []);
 });
 
+// The iOS remote switches. The server falls back to a safe default when one is
+// malformed, which hides the mistake, so the deploy has to refuse it instead.
+test("unset, blank and well-formed remote switches are accepted", () => {
+  assert.deepEqual(validateIosRemoteSwitches({}), []);
+  assert.deepEqual(
+    validateIosRemoteSwitches({
+      IOS_MIN_SUPPORTED_VERSION: "",
+      IOS_LATEST_VERSION: " ",
+      IOS_FEATURE_FLAGS: "",
+      IOS_MAINTENANCE_MODE: "",
+    }),
+    [],
+  );
+  for (const version of ["1", "1.2", "1.2.0", " 1.10.3\n"]) {
+    assert.deepEqual(
+      validateIosRemoteSwitches({
+        IOS_MIN_SUPPORTED_VERSION: version,
+        IOS_LATEST_VERSION: version,
+      }),
+      [],
+      version,
+    );
+  }
+  for (const flags of ["{}", '{"ai_tutor":false}', '{ "shop": true, "social": false }\n']) {
+    assert.deepEqual(validateIosRemoteSwitches({ IOS_FEATURE_FLAGS: flags }), [], flags);
+  }
+});
+
+for (const version of ["v1.2.0", "1.2.x", "1.2.0-beta", "1..2", "1.2.0.4", "latest", "\"1.2.0\"", "1,2"]) {
+  test(`a malformed version fails the deploy: ${version}`, () => {
+    assert.deepEqual(
+      validateIosRemoteSwitches({
+        IOS_MIN_SUPPORTED_VERSION: version,
+        IOS_LATEST_VERSION: version,
+      }),
+      ["E_IOS_MIN_SUPPORTED_VERSION_INVALID", "E_IOS_LATEST_VERSION_INVALID"],
+    );
+  });
+}
+
+for (const flags of [
+  "not json",
+  "{'ai_tutor':false}",
+  '{"ai_tutor":false',
+  '{"ai_tutor":"false"}',
+  '{"ai_tutor":false,"shop":0}',
+  "[]",
+  "null",
+  "false",
+]) {
+  test(`malformed feature flags fail the deploy: ${flags}`, () => {
+    assert.deepEqual(validateIosRemoteSwitches({ IOS_FEATURE_FLAGS: flags }), [
+      "E_IOS_FEATURE_FLAGS_INVALID",
+    ]);
+  });
+}
+
+test("the maintenance switch accepts plain on and off words, read the way the server reads them", () => {
+  const served = (value: string) =>
+    buildIosAppConfig({ ...VALID, IOS_MAINTENANCE_MODE: value }).maintenanceMode;
+  for (const value of ["1", "true", "TRUE", " yes ", "on"]) {
+    assert.deepEqual(validateIosRemoteSwitches({ IOS_MAINTENANCE_MODE: value }), [], value);
+    assert.equal(served(value), true, value);
+  }
+  for (const value of ["0", "false", "No", "off"]) {
+    assert.deepEqual(validateIosRemoteSwitches({ IOS_MAINTENANCE_MODE: value }), [], value);
+    assert.equal(served(value), false, value);
+  }
+  for (const value of ["ture", "enabled", "2", "on;"]) {
+    assert.deepEqual(
+      validateIosRemoteSwitches({ IOS_MAINTENANCE_MODE: value }),
+      ["E_IOS_MAINTENANCE_MODE_INVALID"],
+      value,
+    );
+  }
+});
+
+// Above the latest version there is no update that clears the blocking screen.
+for (const [minimum, latest] of [
+  ["10.0.0", "1.0.1"],
+  ["1.10.0", "1.9.0"],
+  ["1.0.1", "1"],
+  ["1.0.1", undefined],
+  ["1.2.0", " "],
+] as const) {
+  test(`a minimum version above the latest fails the deploy: ${minimum} over ${latest}`, () => {
+    assert.deepEqual(
+      validateIosRemoteSwitches({
+        IOS_MIN_SUPPORTED_VERSION: minimum,
+        IOS_LATEST_VERSION: latest,
+      }),
+      ["E_IOS_MIN_SUPPORTED_VERSION_ABOVE_LATEST"],
+    );
+  });
+}
+
+test("a minimum version at or below the latest is accepted", () => {
+  for (const [minimum, latest] of [
+    ["1.9.0", "1.10.0"],
+    ["1.2", "1.2.0"],
+    ["1.2.0", "1.2"],
+    ["1.0.0", undefined],
+    [undefined, "2.0.0"],
+  ] as const) {
+    assert.deepEqual(
+      validateIosRemoteSwitches({
+        IOS_MIN_SUPPORTED_VERSION: minimum,
+        IOS_LATEST_VERSION: latest,
+      }),
+      [],
+      `${minimum} under ${latest}`,
+    );
+  }
+});
+
+for (const deploymentEnvironment of ["dev", "staging", "prod"]) {
+  test(`${deploymentEnvironment} refuses malformed remote switches by code, without printing a value`, () => {
+    assert.throws(
+      () =>
+        assertAppleIapDeploymentConfig(deploymentEnvironment, {
+          ...VALID,
+          ...PUSH_FULL,
+          IOS_MIN_SUPPORTED_VERSION: "sentinel-version",
+          IOS_FEATURE_FLAGS: "sentinel-flags",
+          IOS_MAINTENANCE_MODE: "sentinel-mode",
+        }),
+      (error: unknown) => {
+        assert.ok(error instanceof Error);
+        assert.match(
+          error.message,
+          /E_IOS_MIN_SUPPORTED_VERSION_INVALID, E_IOS_FEATURE_FLAGS_INVALID, E_IOS_MAINTENANCE_MODE_INVALID/,
+        );
+        assert.doesNotMatch(error.message, /sentinel/);
+        return true;
+      },
+    );
+  });
+}
+
 // The deploy workflow half of V1-01. The CDK step cannot hold the APNs secrets
 // (runtime-secrets-sync.test.ts), so a pre-CDK step reports presence by name.
 const DEPLOY_APP = fs.readFileSync(
@@ -417,6 +558,14 @@ function stepBody(workflow: string, name: string): string {
   }
   return body.join("\n");
 }
+
+test("the OpenNext build gets the public App Store link from its own optional variable", () => {
+  assert.match(
+    stepBody(DEPLOY_APP, "Build OpenNext (includes Next.js build)"),
+    /^\s+NEXT_PUBLIC_IOS_APP_STORE_URL: \$\{\{ vars\.NEXT_PUBLIC_IOS_APP_STORE_URL \}\}$/m,
+  );
+  assert.equal(DEPLOY_APP.split("NEXT_PUBLIC_IOS_APP_STORE_URL:").length - 1, 1, "build step only");
+});
 
 test("_deploy-app reports push config presence in its own step, before CDK, by name only", () => {
   const presence = stepBody(DEPLOY_APP, "Report Apple push configuration presence");

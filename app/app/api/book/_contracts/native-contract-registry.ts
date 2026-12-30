@@ -2031,7 +2031,7 @@ nativeContractOperationDefinitions.push(
       invite: {
         code: "PAIR-SYNTHETIC",
         expiresAt: "2026-01-02T00:00:00.000Z",
-        url: "https://example.invalid/pair/PAIR-SYNTHETIC",
+        url: "https://example.invalid/pair/accept/PAIR-SYNTHETIC",
       },
     }),
     responseSources: [

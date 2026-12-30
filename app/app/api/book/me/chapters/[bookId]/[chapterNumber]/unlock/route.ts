@@ -9,14 +9,14 @@ import {
 } from "@/app/app/api/book/_lib/http";
 import { getLoopRecord, getUserQuizState } from "@/app/app/api/book/_lib/repo";
 import { awardFlowPoints } from "@/app/app/api/book/_lib/flow-points-repo";
-import { LOOP_COMPLETE_IP } from "@/app/book/_lib/flow-points-economy";
-import type { LearningMode } from "@/app/book/settings/types/settings";
+import { loopCompleteGrantForPass, resolveLoopCompleteGrant } from "@/app/app/api/book/_lib/quiz-submit-core";
 
 export const runtime = "nodejs";
 
-// §1.1 — Awards the loop-complete portion of Insight Points when the user
-// finishes the final Unlock phase of a chapter. The quiz-pass portion is
-// awarded at quiz submit; this endpoint awards the remainder.
+// §1.1 — Claims the loop-complete portion of Insight Points for a chapter.
+// Quiz submit now pays it together with the quiz-pass portion, so this claim
+// normally finds it already granted. It still pays a chapter that was passed
+// before that change, or whose grant failed at submit.
 //
 // Idempotent: awardFlowPoints deduplicates via sourceType+sourceId grant key.
 // Double calls return { awarded: false, alreadyClaimed: true, amount: 0 }.
@@ -50,8 +50,12 @@ export async function POST(
       );
     }
 
-    // Read the LOOP record to get learning mode and attempt info.
-    const loopRecord = await getLoopRecord(tableName, user.sub, bookId, chapterNumber);
+    const loopRecord = await getLoopRecord(
+      tableName,
+      user.sub,
+      bookId,
+      chapterNumber
+    );
     if (!loopRecord) {
       throw new BookApiError(
         400,
@@ -60,18 +64,12 @@ export async function POST(
       );
     }
 
-    const learningMode =
-      (loopRecord.learningMode as LearningMode) ?? "standard";
-    const isFirstAttempt = loopRecord.isFirstAttempt === true;
-
-    // Compute amount — may have been stored on the LOOP record if available,
-    // otherwise derive from constants.
-    const amount =
-      typeof loopRecord.loopCompleteIPAmount === "number"
-        ? loopRecord.loopCompleteIPAmount
-        : isFirstAttempt
-          ? LOOP_COMPLETE_IP[learningMode].firstAttempt
-          : LOOP_COMPLETE_IP[learningMode].retry;
+    // The LOOP record says what the pass earned. One with only step markers does
+    // not (its write failed at the pass), so the quiz state decides; the mode of
+    // that pass is unknown then and counts as standard.
+    const { amount, learningMode, isFirstAttempt } =
+      resolveLoopCompleteGrant(loopRecord) ??
+      loopCompleteGrantForPass(quizState, "standard");
 
     const result = await awardFlowPoints(tableName, {
       userId: user.sub,

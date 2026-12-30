@@ -39,9 +39,9 @@ The core change from the current system: IP earning splits across **Quiz Pass** 
 | Quiz Pass | Guided | 50 IP | 30 IP | Score ≥ 70% | Per chapter (idempotent) | `quiz_pass` |
 | Quiz Pass | Standard | 60 IP | 35 IP | Score ≥ 80% | Per chapter | `quiz_pass` |
 | Quiz Pass | Challenge | 90 IP | 60 IP | Score ≥ 90% | Per chapter | `quiz_pass` |
-| Loop Complete | Guided | 30 IP | 20 IP | Unlock step finished after quiz pass | Per chapter | `loop_complete` |
-| Loop Complete | Standard | 40 IP | 25 IP | Unlock step finished after quiz pass | Per chapter | `loop_complete` |
-| Loop Complete | Challenge | 60 IP | 40 IP | Unlock step finished after quiz pass | Per chapter | `loop_complete` |
+| Loop Complete | Guided | 30 IP | 20 IP | Quiz passed | Per chapter | `loop_complete` |
+| Loop Complete | Standard | 40 IP | 25 IP | Quiz passed | Per chapter | `loop_complete` |
+| Loop Complete | Challenge | 60 IP | 40 IP | Quiz passed | Per chapter | `loop_complete` |
 | Perfect Score Bonus | Guided | +30 IP | +30 IP | Score = 100% (awarded on quiz pass) | Per chapter | `quiz_pass` (metadata) |
 | Perfect Score Bonus | Standard | +50 IP | +50 IP | Score = 100% | Per chapter | `quiz_pass` (metadata) |
 | Perfect Score Bonus | Challenge | +80 IP | +80 IP | Score = 100% | Per chapter | `quiz_pass` (metadata) |
@@ -104,6 +104,8 @@ Perfect score bonuses are intentionally awarded on Quiz Pass (not Loop Complete)
 | 6 unused `CHAPTER_FP` fields | Dead code | Removed (`quizSpeedBonus`, `quizScoreImproved`, `scenarioSubmitted`, `streakBonus`, `reviewSessionComplete`, `reviewAllCorrect`) | Clean up dead constants |
 
 **Loop Complete Implementation:**
+
+> **As built:** quiz submit pays Loop Complete together with Quiz Pass, on every client, because only the website ever claimed it afterwards. `POST /app/api/book/me/chapters/{bookId}/{chapterNumber}/unlock` stays for the website and for chapters passed earlier. Both use the grant key below, so a chapter is paid once. The text that follows is the original design.
 
 A new API endpoint `POST /api/book/me/loop-complete/[bookId]/[chapterNumber]` is called when `handleUnlockComplete()` fires on the client (the Unlock phase completion handler in `ChapterReaderClient.tsx`). The server verifies:
 1. The user has a passing quiz state for this chapter (`BOOK_USER_QUIZ_STATE.passed === true`)

@@ -5,8 +5,10 @@ import {
   hashAppleTestFlightSubject,
 } from "./apple-testflight-subject-hash-core";
 
+// Any 128-bit value in UUID text form. Cognito documents that `sub` does not
+// conform to an RFC UUID, so its version and variant digits are not checked.
 const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const APPLE_ACCOUNT_BINDING_VERSION = "cognito_sub_v1";
 
@@ -42,7 +44,7 @@ export type AppleAccountBindingViolation =
   | "account_token_mismatch";
 
 /**
- * Canonicalise an RFC UUID without accepting partial UUIDs or arbitrary
+ * Canonicalise a UUID-shaped value without accepting partial UUIDs or arbitrary
  * account identifiers. Cognito-generated `sub` values and StoreKit
  * `appAccountToken` values are compared only in this canonical form.
  */
