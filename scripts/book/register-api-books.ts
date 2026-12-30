@@ -5,7 +5,7 @@
  * native iOS app consumes.
  *
  * Why this exists: the web app reads the BUNDLE catalog
- * (app/book/data/booksCatalog.metadata.json + bookPackages.ts), but the API
+ * (lib/books-catalog.metadata.json + bookPackages.ts), but the API
  * routes (`GET /book/books`, detail, chapters, quizzes) serve from DynamoDB
  * ingest registrations + per-version S3 artifacts. Books published bundle-only
  * (every v21-pipeline publish since 2026-06-25) are therefore invisible to the
@@ -28,12 +28,17 @@
  * reports what would happen, without touching AWS.
  *
  * Idempotent: identical re-runs reuse the existing version (packageId match)
- * rather than allocating duplicates; the presentation index merge is additive
- * by bookId; cover uploads skip existing objects.
+ * rather than allocating duplicates; the presentation index merge is by bookId;
+ * cover uploads skip existing objects.
+ *
+ * Exit codes: 0 all done; 1 bad usage or a crash; 2 a book was not registered;
+ * 3 every book is registered and live, but the presentation index was not
+ * refreshed, so the book list shows them as "1 chapter" until a re-run.
  */
 import { createRequire } from "node:module";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import type { RegisteredBook } from "@/app/app/api/book/_lib/library-catalog-index-core";
 
 const require = createRequire(import.meta.url);
 
@@ -99,9 +104,7 @@ async function main() {
   const { rebuildSearchIndex } = await import(
     "@/app/app/api/book/admin/books/[bookId]/versions/[version]/publish/search-index-builder"
   );
-  const { readJsonFromS3, writeJsonToS3 } = await import(
-    "@/app/app/api/book/_lib/storage"
-  );
+  const { refreshLibraryIndex } = await import("./refresh-library-index");
   const { s3 } = await import("@/app/app/api/_lib/aws");
   const { PutObjectCommand, HeadObjectCommand } = await import("@aws-sdk/client-s3");
   restore();
@@ -110,6 +113,7 @@ async function main() {
   const contentBucket = process.env.BOOK_CONTENT_BUCKET ?? "";
   const ingestBucket = process.env.BOOK_INGEST_BUCKET ?? "";
   const results: Result[] = [];
+  const registered: RegisteredBook[] = [];
 
   // ── Phase 1: per-book validation (+ registration unless --dry-run) ────────
   for (const slug of targets) {
@@ -122,6 +126,7 @@ async function main() {
 
     // Pre-flight the same gates ingestBookPackageFromS3 enforces, so a dry run
     // reports every rejection the real run would hit.
+    let numbers: RegisteredBook;
     try {
       const pkg = validateBookPackage(JSON.parse(rawText));
       if (!/^[a-z0-9._-]+$/.test(pkg.book.bookId)) {
@@ -135,6 +140,14 @@ async function main() {
       if (guard.action === "reject") {
         throw new Error(`publish guard: ${guard.code} — ${guard.message}`);
       }
+      numbers = {
+        bookId: slug,
+        chapterCount: pkg.chapters.length,
+        estimatedMinutes: pkg.chapters.reduce(
+          (sum, chapter) => sum + Math.max(chapter.readingTimeMinutes, 1),
+          0,
+        ),
+      };
       if (dryRun) {
         results.push({
           bookId: slug,
@@ -177,6 +190,7 @@ async function main() {
       });
       const catalogRow = await getCatalogBook(tableName, slug);
       const published = catalogRow?.status === "PUBLISHED" && !!catalogRow.currentPublishedVersion;
+      if (published) registered.push(numbers);
       results.push({
         bookId: slug,
         ok: published,
@@ -242,53 +256,24 @@ async function main() {
   }
   console.log(`\nCovers uploaded: ${coversUploaded}`);
 
-  // ── Phase 3: presentation index (best-effort decoration) ─────────────────
-  // book-content/library/catalog.json feeds icon/synopsis/difficulty/cover in
-  // API catalog responses. Merge entries for the registered books from the
-  // bundle metadata; existing entries are preserved untouched.
+  // ── Phase 3: presentation index ──────────────────────────────────────────
+  // The books are live by now, so a failure here does not undo them, but it is
+  // reported in the last line and in the exit code.
+  let indexError = "";
   try {
-    const metadataRows = JSON.parse(
-      readFileSync(path.join(process.cwd(), "app", "book", "data", "booksCatalog.metadata.json"), "utf-8"),
-    ) as Array<Record<string, unknown>>;
-    const byId = new Map(metadataRows.map((row) => [String(row.id), row]));
-    const indexKey = "book-content/library/catalog.json";
-    const index = await readJsonFromS3<{
-      schemaVersion: string;
-      generatedAt: string;
-      books: Array<Record<string, unknown>>;
-    }>(contentBucket, indexKey);
-    const have = new Set(index.books.map((b) => String(b.bookId)));
-    let added = 0;
-    for (const slug of succeeded) {
-      if (have.has(slug)) continue;
-      const meta = byId.get(slug);
-      if (!meta) continue;
-      const coverKey = `book-content/library/covers/${slug}.webp`;
-      let hasCover = false;
-      try {
-        await s3.send(new HeadObjectCommand({ Bucket: contentBucket, Key: coverKey }));
-        hasCover = true;
-      } catch {
-        /* no cover asset */
-      }
-      index.books.push({
-        bookId: slug,
-        icon: meta.icon,
-        difficulty: meta.difficulty,
-        synopsis: meta.synopsis,
-        estimatedMinutes: meta.estimatedMinutes,
-        chapterCount: meta.chapterCount,
-        ...(hasCover ? { coverAssetKey: coverKey } : {}),
-      });
-      added += 1;
+    const index = await refreshLibraryIndex(s3, contentBucket, registered);
+    console.log(
+      `Presentation index: ${index.added} added, ${index.updated} updated (total ${index.total}).`,
+    );
+    if (index.withoutSynopsis.length > 0) {
+      console.log(
+        `  No authored synopsis yet: ${index.withoutSynopsis.join(", ")}. ` +
+          "Run publish-library-assets.ts from main once their catalog rows are merged.",
+      );
     }
-    if (added > 0) {
-      index.generatedAt = new Date().toISOString();
-      await writeJsonToS3(contentBucket, indexKey, index);
-    }
-    console.log(`Presentation index: +${added} entries (total ${index.books.length}).`);
   } catch (error: unknown) {
-    console.warn("⚠ presentation-index refresh failed (non-fatal):", (error as Error).message);
+    indexError = error instanceof Error ? error.message : String(error);
+    console.error("✗ presentation-index refresh FAILED (books are published):", indexError);
   }
 
   // ── Phase 4: search index (same rebuild the admin publish route runs) ────
@@ -302,9 +287,12 @@ async function main() {
 
   console.log(
     `\nDone: ${succeeded.length} registered, ${failed.length} failed.` +
-      (failed.length ? " Failed books remain web-only; fix and re-run (idempotent)." : ""),
+      (failed.length ? " Failed books remain web-only; fix and re-run (idempotent)." : "") +
+      (indexError
+        ? ` BOOK LIST NOT REFRESHED: it shows "1 chapter" or old numbers until a re-run (${indexError}).`
+        : ""),
   );
-  process.exit(failed.length > 0 ? 2 : 0);
+  process.exit(failed.length > 0 ? 2 : indexError ? 3 : 0);
 }
 
 main().catch((err) => {
