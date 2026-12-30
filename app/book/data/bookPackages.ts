@@ -235,6 +235,7 @@ import auto_option_b_Json from "@/book-packages/option-b.v21.json";
 import auto_mastery_Json from "@/book-packages/mastery.v21.json";
 import auto_why_zebras_dont_get_ulcers_Json from "@/book-packages/why-zebras-dont-get-ulcers.v21.json";
 import auto_chatter_Json from "@/book-packages/chatter.v21.json";
+import auto_quit_Json from "@/book-packages/quit.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2355,6 +2356,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Ethan Kross's book on the voice in your head: step back when worry loops, talk to yourself by name, choose who you vent to with care, and let nature and ritual quiet things down.",
     pages: 160,
   },
+  quit: {
+    icon: "🫀",
+    coverImage: getBookCoverPath("quit"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Annie Duke's case for walking away in time: set the signs that will tell you to stop before you start, test the hardest part first, and let go of what you've already spent.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3699,4 +3708,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_chatter_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["chatter"] = (tone) => normalizeAnyPackage(auto_chatter_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "quit" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_quit_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["quit"] = (tone) => normalizeAnyPackage(auto_quit_Json, tone);
 }

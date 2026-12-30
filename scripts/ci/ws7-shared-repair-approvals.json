@@ -1937,6 +1937,21 @@
         "book-packages/chatter.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for chatter"
       ]
+    },
+    {
+      "recordId": "dabd1314d46d775b22179d69b8a6eaa6bc546f269976686e9c16547acaa94b3a",
+      "changeId": "v26-site-quit-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "30c174da36523aacd569b2a0f14cc91aa4745eef139eba9d46597e87b68f6e97",
+      "repairedBlobSha256": "1c53fab17b7eede3be0b9102aac05f85fa91c1ddb535415c76d366b1355f1e1c",
+      "evidenceRefs": [
+        "book-packages/quit.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for quit"
+      ]
     }
   ]
 }
