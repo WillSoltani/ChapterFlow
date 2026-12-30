@@ -1532,6 +1532,21 @@
         "book-packages/your-money-or-your-life.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for your-money-or-your-life"
       ]
+    },
+    {
+      "recordId": "141852dc72a6e6d6d9616e74e63d90ebefd5b9b5905fbd292c534f7c30cf2106",
+      "changeId": "v26-site-one-up-on-wall-street-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "c316534a5502b87c098480664ff73f497ef8cf859aaf929c183fe20f7b5942ed",
+      "repairedBlobSha256": "f0d916f34b0d8d5edf8369d0affa56c314ac6d5feaf5d7d45419bb9db5da6960",
+      "evidenceRefs": [
+        "book-packages/one-up-on-wall-street.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for one-up-on-wall-street"
+      ]
     }
   ]
 }

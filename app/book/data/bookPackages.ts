@@ -208,6 +208,7 @@ import auto_crossing_the_chasm_Json from "@/book-packages/crossing-the-chasm.v21
 import auto_think_again_Json from "@/book-packages/think-again.v21.json";
 import auto_exercised_Json from "@/book-packages/exercised.v21.json";
 import auto_your_money_or_your_life_Json from "@/book-packages/your-money-or-your-life.v21.json";
+import auto_one_up_on_wall_street_Json from "@/book-packages/one-up-on-wall-street.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2112,6 +2113,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Vicki Robin and Joe Dominguez's program for a saner life with money: work out what an hour of your life really earns, ask what each purchase was worth, and find your own enough.",
     pages: 160,
   },
+  "one-up-on-wall-street": {
+    icon: "💰",
+    coverImage: getBookCoverPath("one-up-on-wall-street"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Peter Lynch's guide to picking stocks: start with companies you meet in daily life, do the homework on the business, know which kind of company it is, and give it time.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3267,4 +3276,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_your_money_or_your_life_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["your-money-or-your-life"] = (tone) => normalizeAnyPackage(auto_your_money_or_your_life_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "one-up-on-wall-street" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_one_up_on_wall_street_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["one-up-on-wall-street"] = (tone) => normalizeAnyPackage(auto_one_up_on_wall_street_Json, tone);
 }
