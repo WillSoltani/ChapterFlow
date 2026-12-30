@@ -1219,7 +1219,7 @@
       ]
     },
     {
-      "recordId": "aea2c4dfb53b04f3ae53267dc736d85c2ac84ed01812f0c7d579a55042577a86",
+      "recordId": "e272290b47dc44fd3ed2168a0f2e6d9675f385991a1db816a12439e07d0c9ae4",
       "changeId": "v26-site-batch-2026-12-29",
       "purpose": "shared-maintenance",
       "flag": null,
@@ -1227,7 +1227,7 @@
       "appOwner": "WillSoltani",
       "bookOwner": "WillSoltani",
       "supersedesRecordId": "77400ade9d0c38f43bd9ed00d9eb8eff2a605257e26d3f83d4a0656843f4e4c2",
-      "repairedBlobSha256": "7be096497f0e619ec343fada1ca88f383688f26d05e9857f563cdab4620f27a9",
+      "repairedBlobSha256": "21538a984fe6021fa6581174896065bd26ddffd7839338b73ea5ee84804231f6",
       "evidenceRefs": [
         "book-packages/emotional-agility.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for emotional-agility",
@@ -1336,20 +1336,7 @@
         "book-packages/breath.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for breath",
         "book-packages/the-comfort-crisis.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-comfort-crisis"
-      ]
-    },
-    {
-      "recordId": "b61f034f577ab8ba7dc23c7e8b4da40b11fb5704ac1f988c7c418fc3396c74be",
-      "changeId": "v26-site-misbehaving-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "aea2c4dfb53b04f3ae53267dc736d85c2ac84ed01812f0c7d579a55042577a86",
-      "repairedBlobSha256": "21538a984fe6021fa6581174896065bd26ddffd7839338b73ea5ee84804231f6",
-      "evidenceRefs": [
+        "scripts/book/v26 site verb: public catalog wiring for the-comfort-crisis",
         "book-packages/misbehaving.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for misbehaving"
       ]

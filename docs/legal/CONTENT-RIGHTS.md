@@ -142,6 +142,7 @@ register.
 | `measure-what-matters` | Measure What Matters (John Doerr) | `UNRESOLVED` | none | `public/book-covers/measure-what-matters.avif`, `public/book-covers/measure-what-matters.webp` |
 | `meditations` | Meditations (Marcus Aurelius) | `UNRESOLVED` | none | `public/book-covers/meditations.avif`, `public/book-covers/meditations.webp` |
 | `mindset` | Mindset (Carol S. Dweck) | `UNRESOLVED` | none | `public/book-covers/mindset.avif`, `public/book-covers/mindset.webp` |
+| `misbehaving` | Misbehaving (Richard H. Thaler) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `mistakes-were-made-but-not-by-me` | Mistakes Were Made (but Not by Me) (Carol Tavris; Elliot Aronson) | `UNRESOLVED` | none | `public/book-covers/mistakes-were-made-but-not-by-me.avif`, `public/book-covers/mistakes-were-made-but-not-by-me.webp` |
 | `moonwalking-with-einstein` | Moonwalking with Einstein (Joshua Foer) | `UNRESOLVED` | none | `public/book-covers/moonwalking-with-einstein.avif`, `public/book-covers/moonwalking-with-einstein.webp` |
 | `multipliers` | Multipliers, Revised and Updated (Liz Wiseman) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
