@@ -1219,811 +1219,122 @@
       ]
     },
     {
-      "recordId": "a2aa94f65da5e5978f9e93b6511aa71d5fa7612d47c2953ad7d56ace9064021b",
-      "changeId": "v26-site-emotional-agility-2026-12-30",
+      "recordId": "aea2c4dfb53b04f3ae53267dc736d85c2ac84ed01812f0c7d579a55042577a86",
+      "changeId": "v26-site-batch-2026-12-29",
       "purpose": "shared-maintenance",
       "flag": null,
       "path": "app/book/data/bookPackages.ts",
       "appOwner": "WillSoltani",
       "bookOwner": "WillSoltani",
       "supersedesRecordId": "77400ade9d0c38f43bd9ed00d9eb8eff2a605257e26d3f83d4a0656843f4e4c2",
-      "repairedBlobSha256": "7c6ba71162257059e52b776acfbf74b8ada74c1e46fffff8fb323b1d3b6cb8a6",
-      "evidenceRefs": [
-        "book-packages/emotional-agility.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for emotional-agility"
-      ]
-    },
-    {
-      "recordId": "1708657b3144e79114e378d946983d666fd6e51726e6bd546b749724e6e68624",
-      "changeId": "v26-site-why-we-sleep-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "a2aa94f65da5e5978f9e93b6511aa71d5fa7612d47c2953ad7d56ace9064021b",
-      "repairedBlobSha256": "77928a4519e817e1e8e0778f7f00f344a354c4fc001842891721d8a9f19d20c1",
-      "evidenceRefs": [
-        "book-packages/why-we-sleep.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for why-we-sleep"
-      ]
-    },
-    {
-      "recordId": "d04813524a028ec3ad6d50b961ef688160cc2a33a1dbf6581dc301be1f9ef876",
-      "changeId": "v26-site-spark-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "1708657b3144e79114e378d946983d666fd6e51726e6bd546b749724e6e68624",
-      "repairedBlobSha256": "a218dee9548982bbef77406a9b0c75b0a8f62332b75d5d128f6f9d6682718ed7",
-      "evidenceRefs": [
-        "book-packages/spark.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for spark"
-      ]
-    },
-    {
-      "recordId": "4c3cb3aa5929ae69d7090b47c3cb3dce4d0fd961dc6ced9779732c2b41d10fbc",
-      "changeId": "v26-site-creativity-inc-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "d04813524a028ec3ad6d50b961ef688160cc2a33a1dbf6581dc301be1f9ef876",
-      "repairedBlobSha256": "47e90d409af4a186d1baa9bdfc00fbbc164a385db46e61b0a81c8d4c2bfd6adf",
-      "evidenceRefs": [
-        "book-packages/creativity-inc.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for creativity-inc"
-      ]
-    },
-    {
-      "recordId": "78d639a4ab3700b9e9ccae4597ddbcca768ab14f16057d3823cb93e9b10d6041",
-      "changeId": "v26-site-the-making-of-a-manager-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "4c3cb3aa5929ae69d7090b47c3cb3dce4d0fd961dc6ced9779732c2b41d10fbc",
-      "repairedBlobSha256": "4f60ccfed26b0199252c943213cf90665e3af57a25fed660fd303c8333816965",
-      "evidenceRefs": [
-        "book-packages/the-making-of-a-manager.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-making-of-a-manager"
-      ]
-    },
-    {
-      "recordId": "01c985e01d371732497d9efe19dee681e19a8dbb68c604c47a16ff6fdd33580c",
-      "changeId": "v26-site-moonwalking-with-einstein-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "78d639a4ab3700b9e9ccae4597ddbcca768ab14f16057d3823cb93e9b10d6041",
-      "repairedBlobSha256": "1eee8095ab280a60ceec1f8156fe68eec91f74143dd1a747096590e79ad427b9",
-      "evidenceRefs": [
-        "book-packages/moonwalking-with-einstein.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for moonwalking-with-einstein"
-      ]
-    },
-    {
-      "recordId": "d76264ca9119a4f2d6caa5124220556436a46754e6b36b662fd3feab63ca0c52",
-      "changeId": "v26-site-why-has-nobody-told-me-this-before-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "01c985e01d371732497d9efe19dee681e19a8dbb68c604c47a16ff6fdd33580c",
-      "repairedBlobSha256": "4f7c2d62b91db464e97907cb1059d9e7d2d9a42f75e3a5fe552246cfb0e49cb9",
-      "evidenceRefs": [
-        "book-packages/why-has-nobody-told-me-this-before.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for why-has-nobody-told-me-this-before"
-      ]
-    },
-    {
-      "recordId": "122a81692917ed6dbb2b2a5bd8dae928c203cce4c5321975369f8c3fd2c1f7ad",
-      "changeId": "v26-site-building-a-storybrand-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "d76264ca9119a4f2d6caa5124220556436a46754e6b36b662fd3feab63ca0c52",
-      "repairedBlobSha256": "4cc763c75a7a7c35d0a7c125d369f44c885ec9b77218eb82896235b30cdf38bc",
-      "evidenceRefs": [
-        "book-packages/building-a-storybrand.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for building-a-storybrand"
-      ]
-    },
-    {
-      "recordId": "a815ea242137cfa4c462e0a83e9c92d67b6a5417c863afa814155c463fcdfe59",
-      "changeId": "v26-site-self-compassion-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "122a81692917ed6dbb2b2a5bd8dae928c203cce4c5321975369f8c3fd2c1f7ad",
-      "repairedBlobSha256": "2091355bec98838db3ab962c67113a85b77e2af2d07fe3c91425c73e0bbe5aed",
-      "evidenceRefs": [
-        "book-packages/self-compassion.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for self-compassion"
-      ]
-    },
-    {
-      "recordId": "75a5f66a373d45a70b31c0c8a0d94898e4d268ea3dc99212ba7ce9083215b863",
-      "changeId": "v26-site-die-with-zero-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "a815ea242137cfa4c462e0a83e9c92d67b6a5417c863afa814155c463fcdfe59",
-      "repairedBlobSha256": "333b16344b23ecfd61d54094bf8e12c6df052d65cc4f4fb127f28579ab4acbd0",
-      "evidenceRefs": [
-        "book-packages/die-with-zero.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for die-with-zero"
-      ]
-    },
-    {
-      "recordId": "b57bfd7a1678d0b0603f6f95ea83beb9220cbc30d1bb98fe37a41d40167b53ce",
-      "changeId": "v26-site-positioning-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "75a5f66a373d45a70b31c0c8a0d94898e4d268ea3dc99212ba7ce9083215b863",
-      "repairedBlobSha256": "da580e3dca1d7a378db05dbff4befdd4a52693f5f3ed3b4815ee699e8eaf66c2",
-      "evidenceRefs": [
-        "book-packages/positioning.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for positioning"
-      ]
-    },
-    {
-      "recordId": "cc6a49926de150edab1ec4bb2718135e0258340634bec6dcca25e49bf4e4c5cb",
-      "changeId": "v26-site-the-scout-mindset-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "b57bfd7a1678d0b0603f6f95ea83beb9220cbc30d1bb98fe37a41d40167b53ce",
-      "repairedBlobSha256": "0796de1ee149fa8c3a519f2620722223340665b3af06512b184e43f8816ba580",
-      "evidenceRefs": [
-        "book-packages/the-scout-mindset.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-scout-mindset"
-      ]
-    },
-    {
-      "recordId": "be8430eaa0025936836e41ede3b2e636d6640e9ba56aaceccffce590815e9195",
-      "changeId": "v26-site-i-will-teach-you-to-be-rich-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "cc6a49926de150edab1ec4bb2718135e0258340634bec6dcca25e49bf4e4c5cb",
-      "repairedBlobSha256": "06d194ddf9d2790105bf73f07c2ffe5cc4306d39c17c18948158f69cc43c33ee",
-      "evidenceRefs": [
-        "book-packages/i-will-teach-you-to-be-rich.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for i-will-teach-you-to-be-rich"
-      ]
-    },
-    {
-      "recordId": "ab4e5d0f271a2c39299c06d225b00912c762da18fdab00de164f8566c323753a",
-      "changeId": "v26-site-spin-selling-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "be8430eaa0025936836e41ede3b2e636d6640e9ba56aaceccffce590815e9195",
-      "repairedBlobSha256": "da8ef3e1f67a07427692fbfc074ba02d692734b528431dfe9f71d6324b5fbcca",
-      "evidenceRefs": [
-        "book-packages/spin-selling.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for spin-selling"
-      ]
-    },
-    {
-      "recordId": "b7c91c6188beadf3dcedf6f5cdd98adc7f52d759352f99fb787654f6dba12c8e",
-      "changeId": "v26-site-same-as-ever-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "ab4e5d0f271a2c39299c06d225b00912c762da18fdab00de164f8566c323753a",
-      "repairedBlobSha256": "628ff4525f3f2dfe8fdee3378c3e4792d71a51eaf1594833d3221e2397564683",
-      "evidenceRefs": [
-        "book-packages/same-as-ever.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for same-as-ever"
-      ]
-    },
-    {
-      "recordId": "01eceebc78966788b0ee6974cb065085bf19c25ea1b4738d48ab16fcb28c4d40",
-      "changeId": "v26-site-the-mom-test-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "b7c91c6188beadf3dcedf6f5cdd98adc7f52d759352f99fb787654f6dba12c8e",
-      "repairedBlobSha256": "99296428bef0c82a2e4b6c0041f7aa48a75a58329b81c6650074b754834ba83c",
-      "evidenceRefs": [
-        "book-packages/the-mom-test.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-mom-test"
-      ]
-    },
-    {
-      "recordId": "59020afec3a08deff29e7d3f965df20241616cfe5096dcae37166cb42eeea960",
-      "changeId": "v26-site-how-to-lie-with-statistics-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "01eceebc78966788b0ee6974cb065085bf19c25ea1b4738d48ab16fcb28c4d40",
-      "repairedBlobSha256": "101d05c19403b6855a26317ddd74e05cb30982c8beea54df42e6e1eab8368171",
-      "evidenceRefs": [
-        "book-packages/how-to-lie-with-statistics.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for how-to-lie-with-statistics"
-      ]
-    },
-    {
-      "recordId": "ef4a6b36db26dc9d6256df566464ceab5b6b6597fcea393596cfddab9429f498",
-      "changeId": "v26-site-crossing-the-chasm-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "59020afec3a08deff29e7d3f965df20241616cfe5096dcae37166cb42eeea960",
-      "repairedBlobSha256": "ed717409756ed87881678511a618d9ce4b1ff6a73e8e27cddbac4c19c5ba2833",
-      "evidenceRefs": [
-        "book-packages/crossing-the-chasm.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for crossing-the-chasm"
-      ]
-    },
-    {
-      "recordId": "65ea1ef556a40a52b40b1552f18a25c7051159794ea497120c74e5dda4c455d0",
-      "changeId": "v26-site-think-again-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "ef4a6b36db26dc9d6256df566464ceab5b6b6597fcea393596cfddab9429f498",
-      "repairedBlobSha256": "fc6c80fd85d3b3df09c1d1dc06d2d804b451c14144d9c7a9b9731740ecccd904",
-      "evidenceRefs": [
-        "book-packages/think-again.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for think-again"
-      ]
-    },
-    {
-      "recordId": "3d19f107a8690d56abdb48013f75990a21e8f39c6dd5cdc4bda761b377c448c9",
-      "changeId": "v26-site-exercised-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "65ea1ef556a40a52b40b1552f18a25c7051159794ea497120c74e5dda4c455d0",
-      "repairedBlobSha256": "a581932c4c7cb52459f3c1afb1baf1a4952c67f0f4049afa1f5c21fdf0e4dabf",
-      "evidenceRefs": [
-        "book-packages/exercised.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for exercised"
-      ]
-    },
-    {
-      "recordId": "c316534a5502b87c098480664ff73f497ef8cf859aaf929c183fe20f7b5942ed",
-      "changeId": "v26-site-your-money-or-your-life-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "3d19f107a8690d56abdb48013f75990a21e8f39c6dd5cdc4bda761b377c448c9",
-      "repairedBlobSha256": "5ec8c7bfe5cf49c4f9f131229644f074394b7285820c603a59dc55df66196edf",
-      "evidenceRefs": [
-        "book-packages/your-money-or-your-life.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for your-money-or-your-life"
-      ]
-    },
-    {
-      "recordId": "141852dc72a6e6d6d9616e74e63d90ebefd5b9b5905fbd292c534f7c30cf2106",
-      "changeId": "v26-site-one-up-on-wall-street-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "c316534a5502b87c098480664ff73f497ef8cf859aaf929c183fe20f7b5942ed",
-      "repairedBlobSha256": "f0d916f34b0d8d5edf8369d0affa56c314ac6d5feaf5d7d45419bb9db5da6960",
-      "evidenceRefs": [
-        "book-packages/one-up-on-wall-street.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for one-up-on-wall-street"
-      ]
-    },
-    {
-      "recordId": "774211d93900e8572cf632c936dd54c8057d4292b3dcdc3847f310ec0d0ee2a4",
-      "changeId": "v26-site-this-is-marketing-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "141852dc72a6e6d6d9616e74e63d90ebefd5b9b5905fbd292c534f7c30cf2106",
-      "repairedBlobSha256": "f1d1c049109febe658fcf4bd7c296ed5a982cef8095bbc77522630535d514bca",
-      "evidenceRefs": [
-        "book-packages/this-is-marketing.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for this-is-marketing"
-      ]
-    },
-    {
-      "recordId": "4919d3b4cd6a29822d6f585ba2c1ba267572c1547016d63599aa55c60803c18b",
-      "changeId": "v26-site-the-simple-path-to-wealth-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "774211d93900e8572cf632c936dd54c8057d4292b3dcdc3847f310ec0d0ee2a4",
-      "repairedBlobSha256": "c11b76219f49c33b341293f56976fcea343e3c1f25b1a99869782a887bce5efb",
-      "evidenceRefs": [
-        "book-packages/the-simple-path-to-wealth.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-simple-path-to-wealth"
-      ]
-    },
-    {
-      "recordId": "93e44772e01a5ad9d53086bd8a2200b575f1ee5d4a76c0113eb1f45a9bbc659b",
-      "changeId": "v26-site-the-e-myth-revisited-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "4919d3b4cd6a29822d6f585ba2c1ba267572c1547016d63599aa55c60803c18b",
-      "repairedBlobSha256": "6c5b593ac385159d3a40d277630348c6858db1c071a983961288a5f8b3410084",
-      "evidenceRefs": [
-        "book-packages/the-e-myth-revisited.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-e-myth-revisited"
-      ]
-    },
-    {
-      "recordId": "0fc5755b2369536e9757ffa5b1f5f1c918e5d4a08bce963355bd1fba98aca671",
-      "changeId": "v26-site-the-demon-haunted-world-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "93e44772e01a5ad9d53086bd8a2200b575f1ee5d4a76c0113eb1f45a9bbc659b",
-      "repairedBlobSha256": "81ec4ce1c64052cbe6ded53d69a66e7252c896cc9f2b31fe334e3afec82c90aa",
-      "evidenceRefs": [
-        "book-packages/the-demon-haunted-world.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-demon-haunted-world"
-      ]
-    },
-    {
-      "recordId": "c6693f7a75af5e2a9ce8512a3dd59692d09bf7ec5d13c11a99a21aab456a19ce",
-      "changeId": "v26-site-how-to-read-a-book-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "0fc5755b2369536e9757ffa5b1f5f1c918e5d4a08bce963355bd1fba98aca671",
-      "repairedBlobSha256": "7f25b0c86eb273ca0e8ee926e288d444248f816e54652d6a404cdf619f1ad880",
-      "evidenceRefs": [
-        "book-packages/how-to-read-a-book.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for how-to-read-a-book"
-      ]
-    },
-    {
-      "recordId": "2a0bf4fd89ea590df03417d0ca463ced306c86adb661d90c55e7e1749114a665",
-      "changeId": "v26-site-the-upside-of-stress-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "c6693f7a75af5e2a9ce8512a3dd59692d09bf7ec5d13c11a99a21aab456a19ce",
-      "repairedBlobSha256": "b3be5696d28cd8640966ef41ed408133e38713e7716e1acf4b68e9ff7282e504",
-      "evidenceRefs": [
-        "book-packages/the-upside-of-stress.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-upside-of-stress"
-      ]
-    },
-    {
-      "recordId": "19e8a31b27519d5eeb52ac738ed6f64754e5dc1b384a3cd9722892c5f2c331db",
-      "changeId": "v26-site-the-body-keeps-the-score-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "2a0bf4fd89ea590df03417d0ca463ced306c86adb661d90c55e7e1749114a665",
-      "repairedBlobSha256": "9fe7f03454ce01c849a43c4a09fffa46cd1b637c5c8cb4e14814acd79ea1ef59",
-      "evidenceRefs": [
-        "book-packages/the-body-keeps-the-score.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-body-keeps-the-score"
-      ]
-    },
-    {
-      "recordId": "c4e0087768a2b53831b3f4f45f5b775f6052de9084e5b52e46d6894996123e3f",
-      "changeId": "v26-site-sources-of-power-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "19e8a31b27519d5eeb52ac738ed6f64754e5dc1b384a3cd9722892c5f2c331db",
-      "repairedBlobSha256": "f9502cdb30e30c949f19248a04daf43adc2eef2e31e1cb372e6c5e5b76b50f69",
-      "evidenceRefs": [
-        "book-packages/sources-of-power.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for sources-of-power"
-      ]
-    },
-    {
-      "recordId": "a3d3928e356e25f27e3710c93d4e26b8ce2500eb79641441bc51447d3eb9867e",
-      "changeId": "v26-site-principles-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "c4e0087768a2b53831b3f4f45f5b775f6052de9084e5b52e46d6894996123e3f",
-      "repairedBlobSha256": "bd0abc859e8fa44453efac6fa520012011e763afecd8f40b0f91be7247de5a63",
-      "evidenceRefs": [
-        "book-packages/principles.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for principles"
-      ]
-    },
-    {
-      "recordId": "7ca9add866cc3cd4ade0d215c681500d2f34a35826711c86d953242a09c6cf0b",
-      "changeId": "v26-site-the-happiness-trap-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "a3d3928e356e25f27e3710c93d4e26b8ce2500eb79641441bc51447d3eb9867e",
-      "repairedBlobSha256": "5c4541eecc89022dd67dcee6497a7e4d78c1aa256a7aaa01f61f219e502497c0",
-      "evidenceRefs": [
-        "book-packages/the-happiness-trap.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-happiness-trap"
-      ]
-    },
-    {
-      "recordId": "02a7fae6a26554f5dd1c3d9505b9b72b8c7e8f645cc9d146cfbf81dd6248e63f",
-      "changeId": "v26-site-outlive-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "7ca9add866cc3cd4ade0d215c681500d2f34a35826711c86d953242a09c6cf0b",
-      "repairedBlobSha256": "a94ee03cdf7c0f502d7036fa9abe2f592e0ec52bd97d7caa145ff89162ee2bf2",
-      "evidenceRefs": [
-        "book-packages/outlive.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for outlive"
-      ]
-    },
-    {
-      "recordId": "a21e114a85cc75f01a372beacca13cb1c607bb187ce25aefd8b0f16806570d67",
-      "changeId": "v26-site-the-richest-man-in-babylon-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "02a7fae6a26554f5dd1c3d9505b9b72b8c7e8f645cc9d146cfbf81dd6248e63f",
-      "repairedBlobSha256": "9c15a242e29c37e51eef76dfcd6cb0e1b75419e5484c1214db00482d830c81d8",
-      "evidenceRefs": [
-        "book-packages/the-richest-man-in-babylon.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-richest-man-in-babylon"
-      ]
-    },
-    {
-      "recordId": "a806683912c7270a853b04e7f8e0a3aa066e9dacdf71b087bfe4009e3fd6a407",
-      "changeId": "v26-site-steal-like-an-artist-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "a21e114a85cc75f01a372beacca13cb1c607bb187ce25aefd8b0f16806570d67",
-      "repairedBlobSha256": "608d6fc45cfdc313cff84991e9778726a626ae6382f4085717de6bb38c79063d",
-      "evidenceRefs": [
-        "book-packages/steal-like-an-artist.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for steal-like-an-artist"
-      ]
-    },
-    {
-      "recordId": "ec8388cc20170ada5eaf0c54f7aed9a3ab4bcc4a72ca44f96492543265b41445",
-      "changeId": "v26-site-a-random-walk-down-wall-street-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "a806683912c7270a853b04e7f8e0a3aa066e9dacdf71b087bfe4009e3fd6a407",
-      "repairedBlobSha256": "2f0bdbac323961125190307ef4dc698a70fcc2c7cc3284b83c4bdd19810747d9",
-      "evidenceRefs": [
-        "book-packages/a-random-walk-down-wall-street.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for a-random-walk-down-wall-street"
-      ]
-    },
-    {
-      "recordId": "45685c90fb07654122f4fd0a7a6a4433a6ebdae464dc46dc79c1b48808c73ecb",
-      "changeId": "v26-site-thinking-in-systems-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "ec8388cc20170ada5eaf0c54f7aed9a3ab4bcc4a72ca44f96492543265b41445",
-      "repairedBlobSha256": "85e069911101ab7fc17e20cbd85578d98a17febbdc5c0ddecd3aae8e7acff4ba",
-      "evidenceRefs": [
-        "book-packages/thinking-in-systems.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for thinking-in-systems"
-      ]
-    },
-    {
-      "recordId": "804f08633474a45406e70a933404deb34f0e05a3c0e0a6dfa1c129860e076214",
-      "changeId": "v26-site-learned-optimism-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "45685c90fb07654122f4fd0a7a6a4433a6ebdae464dc46dc79c1b48808c73ecb",
-      "repairedBlobSha256": "f1daaf66740ab82b423393ec5d4f5042b8b54bdbd8035dd6c8ac405dd55a1738",
-      "evidenceRefs": [
-        "book-packages/learned-optimism.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for learned-optimism"
-      ]
-    },
-    {
-      "recordId": "82cb5f62755bef869d4418246211d59a4dfb40945e7ca7df90da91a6fa61c6bb",
-      "changeId": "v26-site-burnout-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "804f08633474a45406e70a933404deb34f0e05a3c0e0a6dfa1c129860e076214",
-      "repairedBlobSha256": "2ac38c6ff15364a5eae92f9a1d484c511dda90c1cd71a211b1fb2885f2f40dcb",
-      "evidenceRefs": [
-        "book-packages/burnout.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for burnout"
-      ]
-    },
-    {
-      "recordId": "1e6ce12fe231462cd9a67141e896bc69d0ba8594f26b9351dd167fb9449fa617",
-      "changeId": "v26-site-algorithms-to-live-by-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "82cb5f62755bef869d4418246211d59a4dfb40945e7ca7df90da91a6fa61c6bb",
-      "repairedBlobSha256": "f8a2a7d51f17750a03d0b56758bd38d671be552be96e5fe835f38aba81cd9507",
-      "evidenceRefs": [
-        "book-packages/algorithms-to-live-by.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for algorithms-to-live-by"
-      ]
-    },
-    {
-      "recordId": "a0042911e2abd8bef2e8c53f7b1bd302d88e18eb98943d152abd8eebdf09ad59",
-      "changeId": "v26-site-the-art-of-strategy-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "1e6ce12fe231462cd9a67141e896bc69d0ba8594f26b9351dd167fb9449fa617",
-      "repairedBlobSha256": "73f13d527a1fb97a462cf075da1723d0cb259dfd2fc02cccee409355c6096578",
-      "evidenceRefs": [
-        "book-packages/the-art-of-strategy.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-art-of-strategy"
-      ]
-    },
-    {
-      "recordId": "f172e7e498dca030f335d24a84b7f5b6be17a062e4d299a43124c5ee18a2c1da",
-      "changeId": "v26-site-feeling-good-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "a0042911e2abd8bef2e8c53f7b1bd302d88e18eb98943d152abd8eebdf09ad59",
-      "repairedBlobSha256": "4f6acfcd0688b5d6c7953b03ad903cdd10a03c28aaf9fb43251ade6d4e45abef",
-      "evidenceRefs": [
-        "book-packages/feeling-good.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for feeling-good"
-      ]
-    },
-    {
-      "recordId": "48f764a7350ef6c2d17b9e9aac0e80286e5c78367f40d705b4f8b4706357c5ae",
-      "changeId": "v26-site-100m-offers-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "f172e7e498dca030f335d24a84b7f5b6be17a062e4d299a43124c5ee18a2c1da",
-      "repairedBlobSha256": "3dacde6bca7275a494b26c9e0964665469cf89b071d3f1282caebcb3f601d72e",
-      "evidenceRefs": [
-        "book-packages/100m-offers.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for 100m-offers"
-      ]
-    },
-    {
-      "recordId": "5b84836a29a24dd1f81cb2599be0ee17c5da81e9c7f833add5caf590ea040cc8",
-      "changeId": "v26-site-the-signal-and-the-noise-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "48f764a7350ef6c2d17b9e9aac0e80286e5c78367f40d705b4f8b4706357c5ae",
-      "repairedBlobSha256": "7a1ff7e1276a443483460ebbe0426b8560bc825841e153b16e5a30531c67d4bc",
-      "evidenceRefs": [
-        "book-packages/the-signal-and-the-noise.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-signal-and-the-noise"
-      ]
-    },
-    {
-      "recordId": "ce6a10a3cd0df985576c92ff9431e6be873698e80eb0be67abd3e8b176c7aacd",
-      "changeId": "v26-site-option-b-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "5b84836a29a24dd1f81cb2599be0ee17c5da81e9c7f833add5caf590ea040cc8",
-      "repairedBlobSha256": "82b8a351e451a2c5a8ec50382025dcce5497764b92e7e45a676309439f39644b",
-      "evidenceRefs": [
-        "book-packages/option-b.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for option-b"
-      ]
-    },
-    {
-      "recordId": "78aebb4e449d34fcee10ee1b56be796ed2b5a3112745836becb7b57569d7790a",
-      "changeId": "v26-site-mastery-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "ce6a10a3cd0df985576c92ff9431e6be873698e80eb0be67abd3e8b176c7aacd",
-      "repairedBlobSha256": "bcca43a1a543eb09ce14c34f6550eb42e876acc315ddb723cd39f3d89858892c",
-      "evidenceRefs": [
-        "book-packages/mastery.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for mastery"
-      ]
-    },
-    {
-      "recordId": "4bb4291b6d2d42d8469e12c9a6b9db138fe8fce1485a6294559000315d2c314e",
-      "changeId": "v26-site-why-zebras-dont-get-ulcers-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "78aebb4e449d34fcee10ee1b56be796ed2b5a3112745836becb7b57569d7790a",
-      "repairedBlobSha256": "1bd4ae9ce95d5ee029bbd6b2d44cdf665d082a3e73c139ae1438f6d82890702d",
-      "evidenceRefs": [
-        "book-packages/why-zebras-dont-get-ulcers.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for why-zebras-dont-get-ulcers"
-      ]
-    },
-    {
-      "recordId": "30c174da36523aacd569b2a0f14cc91aa4745eef139eba9d46597e87b68f6e97",
-      "changeId": "v26-site-chatter-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "4bb4291b6d2d42d8469e12c9a6b9db138fe8fce1485a6294559000315d2c314e",
-      "repairedBlobSha256": "464059a6d6432c9056aa5291633d86020009a73110f4d014b2a134d62219398e",
-      "evidenceRefs": [
-        "book-packages/chatter.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for chatter"
-      ]
-    },
-    {
-      "recordId": "dabd1314d46d775b22179d69b8a6eaa6bc546f269976686e9c16547acaa94b3a",
-      "changeId": "v26-site-quit-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "30c174da36523aacd569b2a0f14cc91aa4745eef139eba9d46597e87b68f6e97",
-      "repairedBlobSha256": "1c53fab17b7eede3be0b9102aac05f85fa91c1ddb535415c76d366b1355f1e1c",
-      "evidenceRefs": [
-        "book-packages/quit.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for quit"
-      ]
-    },
-    {
-      "recordId": "26b688dbe60771dbaa9cc16e2603c6a1e52ead1294a59ff4a33574111012dd7b",
-      "changeId": "v26-site-turn-the-ship-around-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "dabd1314d46d775b22179d69b8a6eaa6bc546f269976686e9c16547acaa94b3a",
-      "repairedBlobSha256": "c69b219c772b63eb8f5bf1c9a7354e2dc0eb65d1d71b8804497880d40d8998db",
-      "evidenceRefs": [
-        "book-packages/turn-the-ship-around.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for turn-the-ship-around"
-      ]
-    },
-    {
-      "recordId": "758b6f9e8d2e65923faf9fee0234023322a2b7c5cf309f2a1ded616f06e8c15c",
-      "changeId": "v26-site-poor-charlies-almanack-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "26b688dbe60771dbaa9cc16e2603c6a1e52ead1294a59ff4a33574111012dd7b",
-      "repairedBlobSha256": "55e6c26f86d02a640cacfa8b3507c81fffcdaae6dea6990406bacc27a882cc9a",
-      "evidenceRefs": [
-        "book-packages/poor-charlies-almanack.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for poor-charlies-almanack"
-      ]
-    },
-    {
-      "recordId": "c136f5c936dca39a340f255ce6d0677142d0abce91a1c13e3a87f7f7232260fe",
-      "changeId": "v26-site-the-five-dysfunctions-of-a-team-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "758b6f9e8d2e65923faf9fee0234023322a2b7c5cf309f2a1ded616f06e8c15c",
-      "repairedBlobSha256": "5f9b138c5753ec710a70b2271b673e90eba80404a06fd0b10a305dfc4f61339b",
-      "evidenceRefs": [
-        "book-packages/the-five-dysfunctions-of-a-team.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-five-dysfunctions-of-a-team"
-      ]
-    },
-    {
-      "recordId": "4851b7722dc9973c1f0fed8d9d45e1db73c6d6f02a9463d8b4c22dfea0409887",
-      "changeId": "v26-site-breath-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "c136f5c936dca39a340f255ce6d0677142d0abce91a1c13e3a87f7f7232260fe",
-      "repairedBlobSha256": "7f70164a2745c7832d3c5ab8054d2c8b3c75dc492ff1e64d97a610f60f531393",
-      "evidenceRefs": [
-        "book-packages/breath.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for breath"
-      ]
-    },
-    {
-      "recordId": "6102e81b643864ff1d8014b47d95895f5e170f0ab8f95b2f67e71ee1d454b511",
-      "changeId": "v26-site-the-comfort-crisis-2026-12-30",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "4851b7722dc9973c1f0fed8d9d45e1db73c6d6f02a9463d8b4c22dfea0409887",
       "repairedBlobSha256": "7be096497f0e619ec343fada1ca88f383688f26d05e9857f563cdab4620f27a9",
       "evidenceRefs": [
+        "book-packages/emotional-agility.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for emotional-agility",
+        "book-packages/why-we-sleep.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for why-we-sleep",
+        "book-packages/spark.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for spark",
+        "book-packages/creativity-inc.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for creativity-inc",
+        "book-packages/the-making-of-a-manager.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-making-of-a-manager",
+        "book-packages/moonwalking-with-einstein.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for moonwalking-with-einstein",
+        "book-packages/why-has-nobody-told-me-this-before.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for why-has-nobody-told-me-this-before",
+        "book-packages/building-a-storybrand.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for building-a-storybrand",
+        "book-packages/self-compassion.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for self-compassion",
+        "book-packages/die-with-zero.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for die-with-zero",
+        "book-packages/positioning.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for positioning",
+        "book-packages/the-scout-mindset.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-scout-mindset",
+        "book-packages/i-will-teach-you-to-be-rich.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for i-will-teach-you-to-be-rich",
+        "book-packages/spin-selling.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for spin-selling",
+        "book-packages/same-as-ever.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for same-as-ever",
+        "book-packages/the-mom-test.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-mom-test",
+        "book-packages/how-to-lie-with-statistics.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-lie-with-statistics",
+        "book-packages/crossing-the-chasm.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for crossing-the-chasm",
+        "book-packages/think-again.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for think-again",
+        "book-packages/exercised.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for exercised",
+        "book-packages/your-money-or-your-life.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for your-money-or-your-life",
+        "book-packages/one-up-on-wall-street.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for one-up-on-wall-street",
+        "book-packages/this-is-marketing.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for this-is-marketing",
+        "book-packages/the-simple-path-to-wealth.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-simple-path-to-wealth",
+        "book-packages/the-e-myth-revisited.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-e-myth-revisited",
+        "book-packages/the-demon-haunted-world.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-demon-haunted-world",
+        "book-packages/how-to-read-a-book.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-read-a-book",
+        "book-packages/the-upside-of-stress.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-upside-of-stress",
+        "book-packages/the-body-keeps-the-score.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-body-keeps-the-score",
+        "book-packages/sources-of-power.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for sources-of-power",
+        "book-packages/principles.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for principles",
+        "book-packages/the-happiness-trap.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-happiness-trap",
+        "book-packages/outlive.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for outlive",
+        "book-packages/the-richest-man-in-babylon.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-richest-man-in-babylon",
+        "book-packages/steal-like-an-artist.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for steal-like-an-artist",
+        "book-packages/a-random-walk-down-wall-street.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for a-random-walk-down-wall-street",
+        "book-packages/thinking-in-systems.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for thinking-in-systems",
+        "book-packages/learned-optimism.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for learned-optimism",
+        "book-packages/burnout.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for burnout",
+        "book-packages/algorithms-to-live-by.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for algorithms-to-live-by",
+        "book-packages/the-art-of-strategy.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-art-of-strategy",
+        "book-packages/feeling-good.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for feeling-good",
+        "book-packages/100m-offers.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for 100m-offers",
+        "book-packages/the-signal-and-the-noise.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-signal-and-the-noise",
+        "book-packages/option-b.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for option-b",
+        "book-packages/mastery.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for mastery",
+        "book-packages/why-zebras-dont-get-ulcers.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for why-zebras-dont-get-ulcers",
+        "book-packages/chatter.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for chatter",
+        "book-packages/quit.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for quit",
+        "book-packages/turn-the-ship-around.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for turn-the-ship-around",
+        "book-packages/poor-charlies-almanack.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for poor-charlies-almanack",
+        "book-packages/the-five-dysfunctions-of-a-team.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-five-dysfunctions-of-a-team",
+        "book-packages/breath.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for breath",
         "book-packages/the-comfort-crisis.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-comfort-crisis"
       ]
