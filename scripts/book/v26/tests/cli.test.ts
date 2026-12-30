@@ -1258,6 +1258,13 @@ test("publishBook: the auto band runs S3, the catalog registration and the live 
   const r2 = await publishBook(ctx, { packagesDir: path.join(h.dir, "pkgs"), noGit: true, publisher: fake, approve: true });
   assert.equal(r2.outcome, "published");
   assert.match(r2.reasons[0]!, /approved by the owner/);
+  // The register script can publish the book and still fail to refresh the app's book list: published, and said out loud.
+  const stale: Publisher = { ...fake, async register() { return 'Done: 1 registered, 0 failed. BOOK LIST NOT REFRESHED: it shows "1 chapter" or old numbers until a re-run (no access).'; } };
+  const r3 = await publishBook(ctx, { packagesDir: path.join(h.dir, "pkgs"), noGit: true, publisher: stale, approve: true });
+  assert.equal(r3.outcome, "published");
+  assert.match(r3.remaining.join("|"), /the app's book list was not refreshed.*no access/);
+  assert.match(JSON.parse(fs.readFileSync(path.join(h.runDir, "publish.json"), "utf8")).remaining.join("|"), /was not refreshed/);
+  assert.doesNotMatch(r2.remaining.join("|"), /was not refreshed/);
 });
 
 test("publishBook: the AWS names are resolved before anything is committed, so a publish that cannot reach AWS leaves no commit behind", async () => {

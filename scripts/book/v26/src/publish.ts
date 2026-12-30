@@ -181,7 +181,8 @@ export function awsPublisher(): Publisher {
         env: { ...process.env, AWS_PROFILE: names.profile, AWS_REGION: names.region, BOOK_TABLE_NAME: names.table, BOOK_CONTENT_BUCKET: names.contentBucket, BOOK_INGEST_BUCKET: names.ingestBucket },
         maxBuffer: 64 * 1024 * 1024,
       });
-      if (r.status !== 0) throw new Error(`register:api failed (exit ${r.status}): ${(r.stdout + r.stderr).slice(-1500)}`);
+      // Exit 3: the book is registered and live, but the app's book list was not refreshed; the last line says so.
+      if (r.status !== 0 && r.status !== 3) throw new Error(`register:api failed (exit ${r.status}): ${(r.stdout + r.stderr).slice(-1500)}`);
       return r.stdout.trim().split("\n").slice(-5).join("\n");
     },
     async liveVersion(bookId) {
@@ -282,6 +283,8 @@ export async function publishBook(ctx: PipelineCtx, opts: PublishOptions = {}): 
   steps.push(`s3: put s3://${names.contentBucket}/${key}`);
   const reg = await publisher.register(names, bookId);
   steps.push(`catalog: registered ${bookId} (${reg.split("\n").slice(-1)[0]})`);
+  const stale = reg.match(/BOOK LIST NOT REFRESHED.*/)?.[0];
+  if (stale !== undefined) remaining.push(`the app's book list was not refreshed; run the register script again for ${bookId}: ${stale}`);
   const live = await publisher.verifyLive(bookId, pkg.packageId, { chapters: pkg.chapters.length, firstTitle: pkg.chapters[0]?.title ?? "", versionAbove: before });
   steps.push(live.ok ? `verified ${live.detail}` : `not verified: ${live.detail}`);
   const record = { bookId, packageId: pkg.packageId, at: new Date().toISOString(), score: score.score, band: score.band, approved: opts.approve === true, steps, remaining, live };
