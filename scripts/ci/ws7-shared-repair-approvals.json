@@ -1847,6 +1847,21 @@
         "book-packages/feeling-good.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for feeling-good"
       ]
+    },
+    {
+      "recordId": "48f764a7350ef6c2d17b9e9aac0e80286e5c78367f40d705b4f8b4706357c5ae",
+      "changeId": "v26-site-100m-offers-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "f172e7e498dca030f335d24a84b7f5b6be17a062e4d299a43124c5ee18a2c1da",
+      "repairedBlobSha256": "3dacde6bca7275a494b26c9e0964665469cf89b071d3f1282caebcb3f601d72e",
+      "evidenceRefs": [
+        "book-packages/100m-offers.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for 100m-offers"
+      ]
     }
   ]
 }

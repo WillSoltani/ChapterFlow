@@ -229,6 +229,7 @@ import auto_burnout_Json from "@/book-packages/burnout.v21.json";
 import auto_algorithms_to_live_by_Json from "@/book-packages/algorithms-to-live-by.v21.json";
 import auto_the_art_of_strategy_Json from "@/book-packages/the-art-of-strategy.v21.json";
 import auto_feeling_good_Json from "@/book-packages/feeling-good.v21.json";
+import auto_100m_offers_Json from "@/book-packages/100m-offers.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2301,6 +2302,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of David Burns's guide to lifting low mood: catch the thoughts that drag you down, name the twist in each one, write a fairer answer, and take one small step before you feel ready.",
     pages: 160,
   },
+  "100m-offers": {
+    icon: "⚖️",
+    coverImage: getBookCoverPath("100m-offers"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Alex Hormozi's guide to offers people want: pick a hungry market, solve every problem between the buyer and the result, and back it with honest limits, bonuses and a guarantee.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3603,4 +3612,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_feeling_good_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["feeling-good"] = (tone) => normalizeAnyPackage(auto_feeling_good_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "100m-offers" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_100m_offers_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["100m-offers"] = (tone) => normalizeAnyPackage(auto_100m_offers_Json, tone);
 }
