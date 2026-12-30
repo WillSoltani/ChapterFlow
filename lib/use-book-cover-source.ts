@@ -102,6 +102,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-upside-of-stress",
   "think-again",
   "thinking-in-systems",
+  "turn-the-ship-around",
   "when",
   "why-has-nobody-told-me-this-before",
   "why-we-sleep",

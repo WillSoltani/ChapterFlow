@@ -1952,6 +1952,21 @@
         "book-packages/quit.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for quit"
       ]
+    },
+    {
+      "recordId": "26b688dbe60771dbaa9cc16e2603c6a1e52ead1294a59ff4a33574111012dd7b",
+      "changeId": "v26-site-turn-the-ship-around-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "dabd1314d46d775b22179d69b8a6eaa6bc546f269976686e9c16547acaa94b3a",
+      "repairedBlobSha256": "c69b219c772b63eb8f5bf1c9a7354e2dc0eb65d1d71b8804497880d40d8998db",
+      "evidenceRefs": [
+        "book-packages/turn-the-ship-around.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for turn-the-ship-around"
+      ]
     }
   ]
 }
