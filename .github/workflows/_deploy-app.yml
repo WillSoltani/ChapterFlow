@@ -203,6 +203,16 @@ jobs:
           APPLE_IAP_SUBSCRIPTION_GROUP_ID: ${{ vars.APPLE_IAP_SUBSCRIPTION_GROUP_ID }}
           IOS_STOREKIT_PRODUCT_IDS: ${{ vars.IOS_STOREKIT_PRODUCT_IDS }}
           IOS_APP_STORE_URL: ${{ vars.IOS_APP_STORE_URL }}
+          # Remote switches for the iOS app (docs/ENVIRONMENT.md §H). Not secret,
+          # all optional: an unset variable expands to "" and is not forwarded.
+          # A malformed one fails the CDK step by code before any AWS change.
+          # The message is free text: pass it only as an env value, never inside
+          # a run script.
+          IOS_MIN_SUPPORTED_VERSION: ${{ vars.IOS_MIN_SUPPORTED_VERSION }}
+          IOS_LATEST_VERSION: ${{ vars.IOS_LATEST_VERSION }}
+          IOS_FEATURE_FLAGS: ${{ vars.IOS_FEATURE_FLAGS }}
+          IOS_MAINTENANCE_MODE: ${{ vars.IOS_MAINTENANCE_MODE }}
+          IOS_MESSAGE_OF_THE_DAY: ${{ vars.IOS_MESSAGE_OF_THE_DAY }}
           APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED: ${{ vars.APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED || '0' }}
           # Opt-in (prod only): exact 1 makes a missing APNS_* or IOS_APP_TEAM_ID
           # fail this deploy before CDK touches AWS; unset warns. The owner sets
