@@ -77,9 +77,9 @@ StoreKit and listing identity are required and have no fallback:
 
 Fail-safe parsing: malformed `IOS_FEATURE_FLAGS` JSON, a non-object shape, or
 non-boolean values yield `{}`. Because that would hide a mistake, the deploy
-refuses a malformed version, `IOS_FEATURE_FLAGS` or `IOS_MAINTENANCE_MODE` value
-before it changes anything. A blank, duplicate, malformed, or unsupported
-annual-upfront product list fails closed. The App Store URL must use HTTPS,
+refuses a malformed version, `IOS_FEATURE_FLAGS` or `IOS_MAINTENANCE_MODE` value,
+or a minimum version above the latest one, before it changes anything.
+A blank, duplicate, malformed, or unsupported annual-upfront product list fails closed. The App Store URL must use HTTPS,
 `apps.apple.com`, contain a numeric product ID, and contain no credentials,
 query, fragment, or nondefault port. Its final numeric id must exactly equal
 `APPLE_IAP_APP_APPLE_ID`.

@@ -146,6 +146,20 @@ export function validateAppleIapDeploymentConfig(
 /** One to three numeric parts, the form an App Store version has. */
 const APP_VERSION_PATTERN = /^\d{1,6}(?:\.\d{1,6}){0,2}$/;
 
+/** What `/config/ios` serves when IOS_LATEST_VERSION is not set. */
+const DEFAULT_LATEST_VERSION = "1.0.0";
+
+/** Compares part by part as numbers; a missing part is zero, as the app reads it. */
+function isVersionAbove(version: string, other: string): boolean {
+  const left = version.split(".").map(Number);
+  const right = other.split(".").map(Number);
+  for (let part = 0; part < 3; part += 1) {
+    const difference = (left[part] ?? 0) - (right[part] ?? 0);
+    if (difference !== 0) return difference > 0;
+  }
+  return false;
+}
+
 function isBooleanFlagObject(raw: string): boolean {
   let parsed: unknown;
   try {
@@ -166,8 +180,9 @@ function isBooleanFlagObject(raw: string): boolean {
  * a blank value means unset. At runtime a malformed switch is ignored (the app
  * must never fail to launch over one), so a typo would look like a switch that
  * was thrown and did nothing. Refusing it here makes the mistake visible while
- * the previous deployment keeps serving. IOS_MESSAGE_OF_THE_DAY is free text
- * and has no malformed form.
+ * the previous deployment keeps serving. A minimum above the latest version is
+ * refused too: it would block every reader with no update that lets them back
+ * in. IOS_MESSAGE_OF_THE_DAY is free text and has no malformed form.
  */
 export function validateIosRemoteSwitches(env: AppleIapDeploymentEnv): string[] {
   const issues: string[] = [];
@@ -176,6 +191,11 @@ export function validateIosRemoteSwitches(env: AppleIapDeploymentEnv): string[] 
     if (version !== "" && !APP_VERSION_PATTERN.test(version)) {
       issues.push(`E_${name}_INVALID`);
     }
+  }
+  const minimum = env.IOS_MIN_SUPPORTED_VERSION?.trim() ?? "";
+  const latest = env.IOS_LATEST_VERSION?.trim() || DEFAULT_LATEST_VERSION;
+  if (minimum !== "" && issues.length === 0 && isVersionAbove(minimum, latest)) {
+    issues.push("E_IOS_MIN_SUPPORTED_VERSION_ABOVE_LATEST");
   }
   const flags = env.IOS_FEATURE_FLAGS?.trim() ?? "";
   if (flags !== "" && !isBooleanFlagObject(flags)) {

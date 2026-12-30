@@ -311,9 +311,9 @@ the Sign-in-with-Apple Services ID and is never an IAP fallback.
 | `APPLE_IAP_SUBSCRIPTION_GROUP_ID` | **R (prod)** | GitHub environment variable → `serverEnv` | Exact App Store Connect subscription-group identifier required in every signed transaction. |
 | `IOS_STOREKIT_PRODUCT_IDS` | **R (prod)** | GitHub environment variable → `serverEnv` | Comma-separated exact allowlist shared by `/config/ios`, direct verification, and notifications. Duplicate/malformed IDs and `annual_upfront` are rejected. |
 | `IOS_APP_STORE_URL` | **R (prod)** | GitHub environment variable → `serverEnv` | Exact product-specific HTTPS `apps.apple.com/.../id<number>` URL returned to native clients. Search/publisher URLs, query strings, and foreign hosts are rejected. |
-| `IOS_MIN_SUPPORTED_VERSION` | O | GitHub environment variable → `serverEnv` | Remote switch, served by `/config/ios`. An app older than this shows a blocking update screen. One to three numeric parts, for example `1.2.0`. Unset: `1.0.0`. |
+| `IOS_MIN_SUPPORTED_VERSION` | O | GitHub environment variable → `serverEnv` | Remote switch, served by `/config/ios`. An app older than this shows a blocking update screen. One to three numeric parts, for example `1.2.0`. It must not be above `IOS_LATEST_VERSION`, so set both. Unset: `1.0.0`. |
 | `IOS_LATEST_VERSION` | O | GitHub environment variable → `serverEnv` | Remote switch, served by `/config/ios`. An app older than this shows a dismissible update note. Same form. Unset: `1.0.0`. |
-| `IOS_FEATURE_FLAGS` | O | GitHub environment variable → `serverEnv` | Remote switch, served by `/config/ios`. A JSON object whose values are all `true` or `false`, for example `{"ai_tutor":false}`. The app reads `ai_tutor`, `social`, `audio_narration` and `shop`; it ignores any other key, and so does the deploy check, so check the spelling. Unset: `{}`. |
+| `IOS_FEATURE_FLAGS` | O | GitHub environment variable → `serverEnv` | Remote switch, served by `/config/ios`. A JSON object whose values are all `true` or `false`, for example `{"ai_tutor":false}`. The app reads `ai_tutor`, `social`, `audio_narration` and `shop`; it ignores any other key, and so does the deploy check, so check the spelling. Leave a key out to keep that feature as it is: `"shop":true` is not the same as no `shop` key, because it also shows a cosmetics section that is hidden otherwise. Unset: `{}`. |
 | `IOS_MAINTENANCE_MODE` | O | GitHub environment variable → `serverEnv` | Remote switch, served by `/config/ios`. On (`1`, `true`, `yes`, `on`) blocks the whole app with a maintenance screen. Off is `0`, `false`, `no`, `off` or unset. |
 | `IOS_MESSAGE_OF_THE_DAY` | O | GitHub environment variable → `serverEnv` | Text the app shows on the update and maintenance screens. Free text and public: anyone can read it from `/config/ios`. Unset: the key is absent from the response. |
 | `APPLE_IAP_TESTFLIGHT_SANDBOX_ENABLED` | O (prod only) | GitHub environment variable → `serverEnv` | Exact `1` opt-in for the isolated Production TestFlight Sandbox lane; unset/`0` is off. Any other value fails deployment/runtime validation. Never enable outside `prod`. |
@@ -329,10 +329,17 @@ variable in the GitHub Environment, then run an app-only deploy of the release
 that is already live (`deploy_infra=false`, `deploy_app=true`). To undo a switch,
 delete the variable and deploy again.
 
+- **What the deploy needs.** The live release must already forward these variables
+  (check that its `_deploy-app.yml` names them); an older release deploys without
+  an error and the switch does nothing. The deploy also needs every required check
+  green on that commit.
 - **A malformed value fails the deploy.** The CDK step stops before any AWS change
   and prints a code only, for example `E_IOS_FEATURE_FLAGS_INVALID`. The previous
   deployment keeps serving. At runtime the route would ignore the same value and
   answer with the default, which is why the deploy checks it.
+- **A minimum version above the latest also fails the deploy**
+  (`E_IOS_MIN_SUPPORTED_VERSION_ABOVE_LATEST`). It would block every reader, and no
+  update could clear the screen.
 - **How long it takes.** Allow for the whole deploy, including the `prod`
   approval. The deploy then clears the CDN. CloudFront may otherwise keep the
   response for up to 5 minutes (`max-age=300`). The app keeps no HTTP cache for API

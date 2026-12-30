@@ -477,6 +477,44 @@ test("the maintenance switch accepts plain on and off words, read the way the se
   }
 });
 
+// Above the latest version there is no update that clears the blocking screen.
+for (const [minimum, latest] of [
+  ["10.0.0", "1.0.1"],
+  ["1.10.0", "1.9.0"],
+  ["1.0.1", "1"],
+  ["1.0.1", undefined],
+  ["1.2.0", " "],
+] as const) {
+  test(`a minimum version above the latest fails the deploy: ${minimum} over ${latest}`, () => {
+    assert.deepEqual(
+      validateIosRemoteSwitches({
+        IOS_MIN_SUPPORTED_VERSION: minimum,
+        IOS_LATEST_VERSION: latest,
+      }),
+      ["E_IOS_MIN_SUPPORTED_VERSION_ABOVE_LATEST"],
+    );
+  });
+}
+
+test("a minimum version at or below the latest is accepted", () => {
+  for (const [minimum, latest] of [
+    ["1.9.0", "1.10.0"],
+    ["1.2", "1.2.0"],
+    ["1.2.0", "1.2"],
+    ["1.0.0", undefined],
+    [undefined, "2.0.0"],
+  ] as const) {
+    assert.deepEqual(
+      validateIosRemoteSwitches({
+        IOS_MIN_SUPPORTED_VERSION: minimum,
+        IOS_LATEST_VERSION: latest,
+      }),
+      [],
+      `${minimum} under ${latest}`,
+    );
+  }
+});
+
 for (const deploymentEnvironment of ["dev", "staging", "prod"]) {
   test(`${deploymentEnvironment} refuses malformed remote switches by code, without printing a value`, () => {
     assert.throws(
