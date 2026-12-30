@@ -19,6 +19,7 @@ function externalImageLoader({ src }: { src: string }): string {
 const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "12-rules-for-life",
   "a-guide-to-the-good-life",
+  "a-random-walk-down-wall-street",
   "adult-children-of-emotionally-immature-parents",
   "behave",
   "building-a-second-brain",

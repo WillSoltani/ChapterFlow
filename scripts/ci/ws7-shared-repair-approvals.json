@@ -1742,6 +1742,21 @@
         "book-packages/steal-like-an-artist.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for steal-like-an-artist"
       ]
+    },
+    {
+      "recordId": "ec8388cc20170ada5eaf0c54f7aed9a3ab4bcc4a72ca44f96492543265b41445",
+      "changeId": "v26-site-a-random-walk-down-wall-street-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "a806683912c7270a853b04e7f8e0a3aa066e9dacdf71b087bfe4009e3fd6a407",
+      "repairedBlobSha256": "2f0bdbac323961125190307ef4dc698a70fcc2c7cc3284b83c4bdd19810747d9",
+      "evidenceRefs": [
+        "book-packages/a-random-walk-down-wall-street.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for a-random-walk-down-wall-street"
+      ]
     }
   ]
 }
