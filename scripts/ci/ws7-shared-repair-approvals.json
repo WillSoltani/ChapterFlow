@@ -1772,6 +1772,21 @@
         "book-packages/thinking-in-systems.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for thinking-in-systems"
       ]
+    },
+    {
+      "recordId": "804f08633474a45406e70a933404deb34f0e05a3c0e0a6dfa1c129860e076214",
+      "changeId": "v26-site-learned-optimism-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "45685c90fb07654122f4fd0a7a6a4433a6ebdae464dc46dc79c1b48808c73ecb",
+      "repairedBlobSha256": "f1daaf66740ab82b423393ec5d4f5042b8b54bdbd8035dd6c8ac405dd55a1738",
+      "evidenceRefs": [
+        "book-packages/learned-optimism.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for learned-optimism"
+      ]
     }
   ]
 }
