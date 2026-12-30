@@ -1337,6 +1337,21 @@
         "book-packages/building-a-storybrand.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for building-a-storybrand"
       ]
+    },
+    {
+      "recordId": "a815ea242137cfa4c462e0a83e9c92d67b6a5417c863afa814155c463fcdfe59",
+      "changeId": "v26-site-self-compassion-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "122a81692917ed6dbb2b2a5bd8dae928c203cce4c5321975369f8c3fd2c1f7ad",
+      "repairedBlobSha256": "2091355bec98838db3ab962c67113a85b77e2af2d07fe3c91425c73e0bbe5aed",
+      "evidenceRefs": [
+        "book-packages/self-compassion.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for self-compassion"
+      ]
     }
   ]
 }

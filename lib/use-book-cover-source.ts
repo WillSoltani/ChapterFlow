@@ -49,6 +49,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "nicomachean-ethics",
   "range",
   "rework",
+  "self-compassion",
   "set-boundaries-find-peace",
   "slow-productivity",
   "spark",
