@@ -194,6 +194,7 @@ import auto_creativity_inc_Json from "@/book-packages/creativity-inc.v21.json";
 import auto_the_making_of_a_manager_Json from "@/book-packages/the-making-of-a-manager.v21.json";
 import auto_moonwalking_with_einstein_Json from "@/book-packages/moonwalking-with-einstein.v21.json";
 import auto_why_has_nobody_told_me_this_before_Json from "@/book-packages/why-has-nobody-told-me-this-before.v21.json";
+import auto_building_a_storybrand_Json from "@/book-packages/building-a-storybrand.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -1986,6 +1987,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Julie Smith's toolbox from the therapy room: plain, small skills for low mood, worry, grief, self-doubt and stress that you can practise on ordinary days, before you need them.",
     pages: 262,
   },
+  "building-a-storybrand": {
+    icon: "🗣️",
+    coverImage: getBookCoverPath("building-a-storybrand"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Donald Miller's guide to a clear message: make the customer the hero, name the problem you solve, give them a short plan, and tell them plainly what to do next.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3043,4 +3052,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_why_has_nobody_told_me_this_before_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["why-has-nobody-told-me-this-before"] = (tone) => normalizeAnyPackage(auto_why_has_nobody_told_me_this_before_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "building-a-storybrand" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_building_a_storybrand_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["building-a-storybrand"] = (tone) => normalizeAnyPackage(auto_building_a_storybrand_Json, tone);
 }

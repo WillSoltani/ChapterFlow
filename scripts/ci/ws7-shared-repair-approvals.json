@@ -1322,6 +1322,21 @@
         "book-packages/why-has-nobody-told-me-this-before.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for why-has-nobody-told-me-this-before"
       ]
+    },
+    {
+      "recordId": "122a81692917ed6dbb2b2a5bd8dae928c203cce4c5321975369f8c3fd2c1f7ad",
+      "changeId": "v26-site-building-a-storybrand-2026-12-30",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "d76264ca9119a4f2d6caa5124220556436a46754e6b36b662fd3feab63ca0c52",
+      "repairedBlobSha256": "4cc763c75a7a7c35d0a7c125d369f44c885ec9b77218eb82896235b30cdf38bc",
+      "evidenceRefs": [
+        "book-packages/building-a-storybrand.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for building-a-storybrand"
+      ]
     }
   ]
 }
