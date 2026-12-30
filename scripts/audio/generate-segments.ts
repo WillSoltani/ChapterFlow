@@ -139,7 +139,6 @@ const TRANSITIONS: Record<string, string> = {
 const CLOSINGS: Record<string, string> = {
   "ctx-last-chapter": "That's the final chapter. You just finished an entire book — and honestly, most people never make it this far. Go take the quiz, close it out, and grab your badge. You earned it.",
   "ctx-halfway": "You're halfway through the book! The second half is where everything starts clicking. Check out the examples or go take the quiz — your call.",
-  "ctx-on-streak": "Another chapter down, another day on your streak. You keep this up? You'll be done with the book before you know it.",
   "ctx-late-night": "That's a wrap for tonight. Seriously — get some sleep. Your brain needs time to process all this. The quiz will be here tomorrow.",
   "generic-01": "And that's this chapter! If you want to see how any of this plays out in real life — check out the examples. Or if you're feeling good about it, go take the quiz.",
   "generic-02": "We made it through — nice work. Check out some real-world scenarios, or go straight to the quiz whenever you're ready.",

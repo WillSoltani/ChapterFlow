@@ -290,7 +290,8 @@ function selectTransition(ctx: NarrationContext): string {
 function selectClosing(ctx: NarrationContext): string {
   if (ctx.isLastChapterOfBook) return "ctx-last-chapter";
   if (ctx.isHalfwayThroughBook) return "ctx-halfway";
-  if (ctx.currentStreak >= 3) return "ctx-on-streak";
+  // Nothing here may speak of the streak: this clip plays before the quiz, and
+  // only a passed quiz counts the day.
   if (ctx.isLateNight) return "ctx-late-night";
 
   const index = Math.floor(Math.random() * 10) + 1;
@@ -322,7 +323,7 @@ export function buildSegmentPlan(ctx: NarrationContext): SegmentPlan {
 //   8. TRANSITION          "Got the gist? Good. Let's pull out the ideas..."
 //   9. TAKEAWAYS body      [keyTakeaways with connectors]
 //  10. RECAP body          [oneMinuteRecap audio]
-//  11. CLOSING CTA         "Another chapter down, another day on your streak..."
+//  11. CLOSING CTA         "Another chapter down! Check out the examples..."
 
 /** Body clip key per body segment, present only for segments that have text. */
 export type BodyClipKeys = Partial<Record<BodySegmentType, string>>;
@@ -584,8 +585,6 @@ export const CLOSING_SCRIPTS: Record<string, string> = {
     "That's the final chapter. You just finished an entire book — and honestly, most people never make it this far. Go take the quiz, close it out, and grab your badge. You earned it.",
   "ctx-halfway":
     "You're halfway through the book! The second half is where everything starts clicking. Check out the examples or go take the quiz — your call.",
-  "ctx-on-streak":
-    "Another chapter down, another day on your streak. You keep this up? You'll be done with the book before you know it.",
   "ctx-late-night":
     "That's a wrap for tonight. Seriously — get some sleep. Your brain needs time to process all this. The quiz will be here tomorrow.",
   "generic-01": "And that's this chapter! If you want to see how any of this plays out in real life — check out the examples. Or if you're feeling good about it, go take the quiz.",

@@ -354,6 +354,13 @@ test("buildSegmentPlan: context-driven branches are deterministic", () => {
   const last = buildSegmentPlan(makeCtx({ isLastChapterOfBook: true }));
   assert.equal(last.closingId, "ctx-last-chapter");
 
+  // The clip plays before the quiz, and only a passed quiz moves the streak, so
+  // no closing may tell the listener that today is already counted.
+  const onStreak = buildSegmentPlan(makeCtx({ currentStreak: 12 }));
+  assert.match(onStreak.closingId, /^generic-\d{2}$/);
+  const lateOnStreak = buildSegmentPlan(makeCtx({ currentStreak: 12, isLateNight: true }));
+  assert.equal(lateOnStreak.closingId, "ctx-late-night");
+
   // timeOfDay is passed straight through onto the plan.
   assert.equal(buildSegmentPlan(makeCtx({ timeOfDay: "morning" })).timeOfDay, "morning");
 });
