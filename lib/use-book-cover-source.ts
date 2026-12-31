@@ -95,6 +95,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-happiness-trap",
   "the-making-of-a-manager",
   "the-mountain-is-you",
+  "the-next-conversation",
   "the-now-habit",
   "the-power-of-now",
   "the-practice",

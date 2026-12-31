@@ -1461,6 +1461,21 @@
         "book-packages/bargaining-for-advantage.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for bargaining-for-advantage"
       ]
+    },
+    {
+      "recordId": "8fa349673494c29aeeb0db5bd311caa7c0018a81835fde16a4077eddc6cc5960",
+      "changeId": "v26-site-the-next-conversation-2026-12-31",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "908f9729d79802b74a9a0462fbf3d245d3629c6041495e76f04a55f0988820f5",
+      "repairedBlobSha256": "264801b7def7c79d610200b9d6e9eae14ffac7a302209326e4e45ac32f2c2b56",
+      "evidenceRefs": [
+        "book-packages/the-next-conversation.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-next-conversation"
+      ]
     }
   ]
 }

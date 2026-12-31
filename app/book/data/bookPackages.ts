@@ -246,6 +246,7 @@ import auto_verbal_judo_Json from "@/book-packages/verbal-judo.v21.json";
 import auto_good_inside_Json from "@/book-packages/good-inside.v21.json";
 import auto_the_whole_brain_child_Json from "@/book-packages/the-whole-brain-child.v21.json";
 import auto_bargaining_for_advantage_Json from "@/book-packages/bargaining-for-advantage.v21.json";
+import auto_the_next_conversation_Json from "@/book-packages/the-next-conversation.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2454,6 +2455,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of G. Richard Shell's guide to negotiating as yourself: learn your own style, set a high goal, find what the other side needs, and prepare with care so you never have to bluff or bully.",
     pages: 160,
   },
+  "the-next-conversation": {
+    icon: "💬",
+    coverImage: getBookCoverPath("the-next-conversation"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Jefferson Fisher's advice from the courtroom for talks at home and work: stop trying to win, slow your breath, say what you mean in few words, and aim to understand.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3875,4 +3884,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_bargaining_for_advantage_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["bargaining-for-advantage"] = (tone) => normalizeAnyPackage(auto_bargaining_for_advantage_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-next-conversation" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_next_conversation_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-next-conversation"] = (tone) => normalizeAnyPackage(auto_the_next_conversation_Json, tone);
 }
