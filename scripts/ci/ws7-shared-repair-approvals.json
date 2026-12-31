@@ -1506,6 +1506,21 @@
         "book-packages/presence.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for presence"
       ]
+    },
+    {
+      "recordId": "c63e49cfab5f45cd344a72a3fdb390f3d1551cca629228c5a9a6d4389b79ef5e",
+      "changeId": "v26-site-getting-past-no-2026-12-31",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "01a0c5247936f9d8ca078959e72e93d2d7c0129d83e6b044b6af744a94a648ac",
+      "repairedBlobSha256": "f510b7070f9168427b24ae87173393b6b8cff6d64d8434c3e3919d364888822c",
+      "evidenceRefs": [
+        "book-packages/getting-past-no.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for getting-past-no"
+      ]
     }
   ]
 }

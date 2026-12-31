@@ -249,6 +249,7 @@ import auto_bargaining_for_advantage_Json from "@/book-packages/bargaining-for-a
 import auto_the_next_conversation_Json from "@/book-packages/the-next-conversation.v21.json";
 import auto_how_minds_change_Json from "@/book-packages/how-minds-change.v21.json";
 import auto_presence_Json from "@/book-packages/presence.v21.json";
+import auto_getting_past_no_Json from "@/book-packages/getting-past-no.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2481,6 +2482,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Amy Cuddy's guide to facing big moments as yourself: remember what you value, let your body help you feel steady, take small steps, and walk out without regret however it went.",
     pages: 160,
   },
+  "getting-past-no": {
+    icon: "📣",
+    coverImage: getBookCoverPath("getting-past-no"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of William Ury's method for people who won't cooperate: stay calm, step to their side, turn the attack into a shared problem, and make it easy for them to say yes.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3923,4 +3932,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_presence_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["presence"] = (tone) => normalizeAnyPackage(auto_presence_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "getting-past-no" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_getting_past_no_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["getting-past-no"] = (tone) => normalizeAnyPackage(auto_getting_past_no_Json, tone);
 }

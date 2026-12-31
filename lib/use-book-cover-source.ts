@@ -46,6 +46,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "feeling-good",
   "first-things-first",
   "four-thousand-weeks",
+  "getting-past-no",
   "getting-to-yes",
   "good-habits-bad-habits",
   "good-inside",
