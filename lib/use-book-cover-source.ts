@@ -87,6 +87,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "tao-te-ching",
   "thanks-for-the-feedback",
   "the-5-love-languages",
+  "the-art-of-loving",
   "the-art-of-strategy",
   "the-art-of-thinking-clearly",
   "the-body-keeps-the-score",

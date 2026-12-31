@@ -1536,6 +1536,21 @@
         "book-packages/platonic.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for platonic"
       ]
+    },
+    {
+      "recordId": "a6c0afdc5f8adb9acfd077a132800550fcfd5f1d9560787a37d9452d7641e82f",
+      "changeId": "v26-site-the-art-of-loving-2026-12-31",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "b4e2669a3d595f2886108b58fe147072615eba99b54f8911f8b40cecea36928d",
+      "repairedBlobSha256": "a8679eb8da93de8cda6eecf50eba25818df8324a59da741d78fb69a72b913a5e",
+      "evidenceRefs": [
+        "book-packages/the-art-of-loving.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-art-of-loving"
+      ]
     }
   ]
 }

@@ -251,6 +251,7 @@ import auto_how_minds_change_Json from "@/book-packages/how-minds-change.v21.jso
 import auto_presence_Json from "@/book-packages/presence.v21.json";
 import auto_getting_past_no_Json from "@/book-packages/getting-past-no.v21.json";
 import auto_platonic_Json from "@/book-packages/platonic.v21.json";
+import auto_the_art_of_loving_Json from "@/book-packages/the-art-of-loving.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2499,6 +2500,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Marisa Franco's guide to making and keeping friends: reach out first, assume people like you, show affection, share what's real, and work through anger instead of drifting apart.",
     pages: 160,
   },
+  "the-art-of-loving": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("the-art-of-loving"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Erich Fromm's classic argument that love is a skill: it takes care, respect, patience and practice, and it grows from being able to stand on your own and give freely.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3955,4 +3964,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_platonic_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["platonic"] = (tone) => normalizeAnyPackage(auto_platonic_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-art-of-loving" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_art_of_loving_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-art-of-loving"] = (tone) => normalizeAnyPackage(auto_the_art_of_loving_Json, tone);
 }
