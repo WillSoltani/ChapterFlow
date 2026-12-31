@@ -69,6 +69,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "outlive",
   "poor-charlies-almanack",
   "positioning",
+  "presence",
   "principles",
   "quit",
   "range",

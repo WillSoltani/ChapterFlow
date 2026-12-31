@@ -1491,6 +1491,21 @@
         "book-packages/how-minds-change.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for how-minds-change"
       ]
+    },
+    {
+      "recordId": "01a0c5247936f9d8ca078959e72e93d2d7c0129d83e6b044b6af744a94a648ac",
+      "changeId": "v26-site-presence-2026-12-31",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "6932299c6905ec60e17fdcee728817530bf1577d3fb14c0cf4fc49126ab01e28",
+      "repairedBlobSha256": "656008a478629c02e443f00924c7ae01070f480d6bc396ea9b1a23ba5f4982d2",
+      "evidenceRefs": [
+        "book-packages/presence.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for presence"
+      ]
     }
   ]
 }

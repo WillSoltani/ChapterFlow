@@ -248,6 +248,7 @@ import auto_the_whole_brain_child_Json from "@/book-packages/the-whole-brain-chi
 import auto_bargaining_for_advantage_Json from "@/book-packages/bargaining-for-advantage.v21.json";
 import auto_the_next_conversation_Json from "@/book-packages/the-next-conversation.v21.json";
 import auto_how_minds_change_Json from "@/book-packages/how-minds-change.v21.json";
+import auto_presence_Json from "@/book-packages/presence.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2472,6 +2473,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of David McRaney's look at why facts so often fail: people rethink when they feel safe and heard, so ask how they came to a belief and give them room to look at it again.",
     pages: 160,
   },
+  presence: {
+    icon: "📣",
+    coverImage: getBookCoverPath("presence"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Amy Cuddy's guide to facing big moments as yourself: remember what you value, let your body help you feel steady, take small steps, and walk out without regret however it went.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3907,4 +3916,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_how_minds_change_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["how-minds-change"] = (tone) => normalizeAnyPackage(auto_how_minds_change_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "presence" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_presence_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["presence"] = (tone) => normalizeAnyPackage(auto_presence_Json, tone);
 }
