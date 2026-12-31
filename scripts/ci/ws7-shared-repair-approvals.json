@@ -1521,6 +1521,21 @@
         "book-packages/getting-past-no.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for getting-past-no"
       ]
+    },
+    {
+      "recordId": "b4e2669a3d595f2886108b58fe147072615eba99b54f8911f8b40cecea36928d",
+      "changeId": "v26-site-platonic-2026-12-31",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "c63e49cfab5f45cd344a72a3fdb390f3d1551cca629228c5a9a6d4389b79ef5e",
+      "repairedBlobSha256": "42aa5a1db7e45484b78da7f481f3e37a9990bcd8717680bff85956ff3c7e86fb",
+      "evidenceRefs": [
+        "book-packages/platonic.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for platonic"
+      ]
     }
   ]
 }

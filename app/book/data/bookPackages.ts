@@ -250,6 +250,7 @@ import auto_the_next_conversation_Json from "@/book-packages/the-next-conversati
 import auto_how_minds_change_Json from "@/book-packages/how-minds-change.v21.json";
 import auto_presence_Json from "@/book-packages/presence.v21.json";
 import auto_getting_past_no_Json from "@/book-packages/getting-past-no.v21.json";
+import auto_platonic_Json from "@/book-packages/platonic.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2490,6 +2491,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of William Ury's method for people who won't cooperate: stay calm, step to their side, turn the attack into a shared problem, and make it easy for them to say yes.",
     pages: 160,
   },
+  platonic: {
+    icon: "🧩",
+    coverImage: getBookCoverPath("platonic"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Marisa Franco's guide to making and keeping friends: reach out first, assume people like you, show affection, share what's real, and work through anger instead of drifting apart.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3939,4 +3948,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_getting_past_no_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["getting-past-no"] = (tone) => normalizeAnyPackage(auto_getting_past_no_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "platonic" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_platonic_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["platonic"] = (tone) => normalizeAnyPackage(auto_platonic_Json, tone);
 }
