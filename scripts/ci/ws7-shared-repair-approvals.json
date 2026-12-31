@@ -1416,6 +1416,21 @@
         "book-packages/verbal-judo.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for verbal-judo"
       ]
+    },
+    {
+      "recordId": "d62bb745f6ddfa50f8b3ee6e8476cfdbe50ade6be874b3fd93c56689f60b4b7d",
+      "changeId": "v26-site-good-inside-2026-12-31",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "82b97531ca0e033796cb0133fc9930e193eeeefada5f956dd1fc025e8e75c669",
+      "repairedBlobSha256": "036b6caee7c9a59a92cf9318b04835ed57ed599eba6ae1e07fe20c85d9f6e140",
+      "evidenceRefs": [
+        "book-packages/good-inside.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for good-inside"
+      ]
     }
   ]
 }

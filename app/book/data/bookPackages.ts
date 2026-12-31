@@ -243,6 +243,7 @@ import auto_breath_Json from "@/book-packages/breath.v21.json";
 import auto_the_comfort_crisis_Json from "@/book-packages/the-comfort-crisis.v21.json";
 import auto_misbehaving_Json from "@/book-packages/misbehaving.v21.json";
 import auto_verbal_judo_Json from "@/book-packages/verbal-judo.v21.json";
+import auto_good_inside_Json from "@/book-packages/good-inside.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2427,6 +2428,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of George Thompson's calm way through conflict, learned as a police officer: let insults pass, listen for what a person really means, and choose words that lead them toward a good outcome.",
     pages: 198,
   },
+  "good-inside": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("good-inside"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Becky Kennedy's guide to steady parenting: see the good child under the hard behavior, hold firm limits with warmth, and come back to repair things after you lose your temper.",
+    pages: 224,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3827,4 +3836,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_verbal_judo_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["verbal-judo"] = (tone) => normalizeAnyPackage(auto_verbal_judo_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "good-inside" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_good_inside_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["good-inside"] = (tone) => normalizeAnyPackage(auto_good_inside_Json, tone);
 }
