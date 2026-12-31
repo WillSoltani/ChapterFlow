@@ -50,6 +50,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "good-habits-bad-habits",
   "good-inside",
   "hold-me-tight",
+  "how-minds-change",
   "how-to-change",
   "how-to-know-a-person",
   "how-to-lie-with-statistics",

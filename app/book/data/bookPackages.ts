@@ -247,6 +247,7 @@ import auto_good_inside_Json from "@/book-packages/good-inside.v21.json";
 import auto_the_whole_brain_child_Json from "@/book-packages/the-whole-brain-child.v21.json";
 import auto_bargaining_for_advantage_Json from "@/book-packages/bargaining-for-advantage.v21.json";
 import auto_the_next_conversation_Json from "@/book-packages/the-next-conversation.v21.json";
+import auto_how_minds_change_Json from "@/book-packages/how-minds-change.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2463,6 +2464,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Jefferson Fisher's advice from the courtroom for talks at home and work: stop trying to win, slow your breath, say what you mean in few words, and aim to understand.",
     pages: 160,
   },
+  "how-minds-change": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("how-minds-change"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of David McRaney's look at why facts so often fail: people rethink when they feel safe and heard, so ask how they came to a belief and give them room to look at it again.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3891,4 +3900,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_next_conversation_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-next-conversation"] = (tone) => normalizeAnyPackage(auto_the_next_conversation_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-minds-change" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_minds_change_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-minds-change"] = (tone) => normalizeAnyPackage(auto_how_minds_change_Json, tone);
 }
