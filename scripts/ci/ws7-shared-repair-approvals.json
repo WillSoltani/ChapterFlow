@@ -1401,6 +1401,21 @@
         "fix(catalog): put every registered book in the live book list",
         "The owner's merge of the pull request that adds this record is the approval"
       ]
+    },
+    {
+      "recordId": "82b97531ca0e033796cb0133fc9930e193eeeefada5f956dd1fc025e8e75c669",
+      "changeId": "v26-site-verbal-judo-2026-12-31",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "e272290b47dc44fd3ed2168a0f2e6d9675f385991a1db816a12439e07d0c9ae4",
+      "repairedBlobSha256": "d2653b163791ef96fb5c72a273ed3cee624b3bc3e5eea3bd62cb000acd52b787",
+      "evidenceRefs": [
+        "book-packages/verbal-judo.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for verbal-judo"
+      ]
     }
   ]
 }

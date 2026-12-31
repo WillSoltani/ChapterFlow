@@ -242,6 +242,7 @@ import auto_the_five_dysfunctions_of_a_team_Json from "@/book-packages/the-five-
 import auto_breath_Json from "@/book-packages/breath.v21.json";
 import auto_the_comfort_crisis_Json from "@/book-packages/the-comfort-crisis.v21.json";
 import auto_misbehaving_Json from "@/book-packages/misbehaving.v21.json";
+import auto_verbal_judo_Json from "@/book-packages/verbal-judo.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2418,6 +2419,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Richard Thaler's story of behavioral economics: why real people hold on to sunk costs, hate losses and care about fairness, and how plans that expect this work better.",
     pages: 272,
   },
+  "verbal-judo": {
+    icon: "📣",
+    coverImage: getBookCoverPath("verbal-judo"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of George Thompson's calm way through conflict, learned as a police officer: let insults pass, listen for what a person really means, and choose words that lead them toward a good outcome.",
+    pages: 198,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3811,4 +3820,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_misbehaving_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["misbehaving"] = (tone) => normalizeAnyPackage(auto_misbehaving_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "verbal-judo" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_verbal_judo_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["verbal-judo"] = (tone) => normalizeAnyPackage(auto_verbal_judo_Json, tone);
 }

@@ -107,6 +107,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "think-again",
   "thinking-in-systems",
   "turn-the-ship-around",
+  "verbal-judo",
   "when",
   "why-has-nobody-told-me-this-before",
   "why-we-sleep",
