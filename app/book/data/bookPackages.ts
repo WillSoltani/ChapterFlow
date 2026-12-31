@@ -245,6 +245,7 @@ import auto_misbehaving_Json from "@/book-packages/misbehaving.v21.json";
 import auto_verbal_judo_Json from "@/book-packages/verbal-judo.v21.json";
 import auto_good_inside_Json from "@/book-packages/good-inside.v21.json";
 import auto_the_whole_brain_child_Json from "@/book-packages/the-whole-brain-child.v21.json";
+import auto_bargaining_for_advantage_Json from "@/book-packages/bargaining-for-advantage.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2445,6 +2446,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Daniel Siegel and Tina Payne Bryson's guide for parents: connect before you correct, help a child name big feelings, and use hard everyday moments to help a young brain grow.",
     pages: 160,
   },
+  "bargaining-for-advantage": {
+    icon: "⚖️",
+    coverImage: getBookCoverPath("bargaining-for-advantage"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of G. Richard Shell's guide to negotiating as yourself: learn your own style, set a high goal, find what the other side needs, and prepare with care so you never have to bluff or bully.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3859,4 +3868,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_the_whole_brain_child_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["the-whole-brain-child"] = (tone) => normalizeAnyPackage(auto_the_whole_brain_child_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "bargaining-for-advantage" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_bargaining_for_advantage_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["bargaining-for-advantage"] = (tone) => normalizeAnyPackage(auto_bargaining_for_advantage_Json, tone);
 }

@@ -1446,6 +1446,21 @@
         "book-packages/the-whole-brain-child.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-whole-brain-child"
       ]
+    },
+    {
+      "recordId": "908f9729d79802b74a9a0462fbf3d245d3629c6041495e76f04a55f0988820f5",
+      "changeId": "v26-site-bargaining-for-advantage-2026-12-31",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "600ec0d1e32a2a5604b95b033600848324b1758c7be0b2a5c00ea0d0faadc3a4",
+      "repairedBlobSha256": "677a53ef3d085f74f32a10175c1fa70704b46ddb9d8acd114f016fcfd2e8f0bc",
+      "evidenceRefs": [
+        "book-packages/bargaining-for-advantage.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for bargaining-for-advantage"
+      ]
     }
   ]
 }

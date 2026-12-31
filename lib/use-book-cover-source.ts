@@ -23,6 +23,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "a-random-walk-down-wall-street",
   "adult-children-of-emotionally-immature-parents",
   "algorithms-to-live-by",
+  "bargaining-for-advantage",
   "behave",
   "breath",
   "building-a-second-brain",
