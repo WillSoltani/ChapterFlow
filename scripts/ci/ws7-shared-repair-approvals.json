@@ -1431,6 +1431,21 @@
         "book-packages/good-inside.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for good-inside"
       ]
+    },
+    {
+      "recordId": "600ec0d1e32a2a5604b95b033600848324b1758c7be0b2a5c00ea0d0faadc3a4",
+      "changeId": "v26-site-the-whole-brain-child-2026-12-31",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "d62bb745f6ddfa50f8b3ee6e8476cfdbe50ade6be874b3fd93c56689f60b4b7d",
+      "repairedBlobSha256": "e4a69c3d43c02717036e00235d8135af01ce70d55d7b90401dc4ce02d4b91ebf",
+      "evidenceRefs": [
+        "book-packages/the-whole-brain-child.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-whole-brain-child"
+      ]
     }
   ]
 }

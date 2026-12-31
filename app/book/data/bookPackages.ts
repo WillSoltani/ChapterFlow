@@ -244,6 +244,7 @@ import auto_the_comfort_crisis_Json from "@/book-packages/the-comfort-crisis.v21
 import auto_misbehaving_Json from "@/book-packages/misbehaving.v21.json";
 import auto_verbal_judo_Json from "@/book-packages/verbal-judo.v21.json";
 import auto_good_inside_Json from "@/book-packages/good-inside.v21.json";
+import auto_the_whole_brain_child_Json from "@/book-packages/the-whole-brain-child.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2436,6 +2437,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Becky Kennedy's guide to steady parenting: see the good child under the hard behavior, hold firm limits with warmth, and come back to repair things after you lose your temper.",
     pages: 224,
   },
+  "the-whole-brain-child": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("the-whole-brain-child"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Daniel Siegel and Tina Payne Bryson's guide for parents: connect before you correct, help a child name big feelings, and use hard everyday moments to help a young brain grow.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3843,4 +3852,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_good_inside_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["good-inside"] = (tone) => normalizeAnyPackage(auto_good_inside_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-whole-brain-child" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_whole_brain_child_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-whole-brain-child"] = (tone) => normalizeAnyPackage(auto_the_whole_brain_child_Json, tone);
 }

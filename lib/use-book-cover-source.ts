@@ -105,6 +105,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "the-simple-path-to-wealth",
   "the-subtle-art-of-not-giving-a-fck",
   "the-upside-of-stress",
+  "the-whole-brain-child",
   "think-again",
   "thinking-in-systems",
   "turn-the-ship-around",
