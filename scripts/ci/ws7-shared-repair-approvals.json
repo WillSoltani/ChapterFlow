@@ -1566,6 +1566,21 @@
         "book-packages/ted-talks.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for ted-talks"
       ]
+    },
+    {
+      "recordId": "78bf5d224ff4a8e40ffbb6aa565f877d7c054560bee78742daf16604f2eb4d5a",
+      "changeId": "v26-site-on-writing-well-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "abe9e95259532e258b9ea4691321a76aa4b98af4984f55a79dc523191b1f8d8d",
+      "repairedBlobSha256": "0d2e9533b141bac7227b469ab4c700a94c6d0cb7acf58b0a8907588832277008",
+      "evidenceRefs": [
+        "book-packages/on-writing-well.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for on-writing-well"
+      ]
     }
   ]
 }

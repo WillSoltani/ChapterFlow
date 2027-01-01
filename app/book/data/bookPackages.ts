@@ -253,6 +253,7 @@ import auto_getting_past_no_Json from "@/book-packages/getting-past-no.v21.json"
 import auto_platonic_Json from "@/book-packages/platonic.v21.json";
 import auto_the_art_of_loving_Json from "@/book-packages/the-art-of-loving.v21.json";
 import auto_ted_talks_Json from "@/book-packages/ted-talks.v21.json";
+import auto_on_writing_well_Json from "@/book-packages/on-writing-well.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2517,6 +2518,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Chris Anderson's guide to speaking in public: find one idea worth sharing, build a clear line through it, talk to people as friends, and practise until nerves become energy.",
     pages: 160,
   },
+  "on-writing-well": {
+    icon: "🛠️",
+    coverImage: getBookCoverPath("on-writing-well"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of William Zinsser's classic on clear nonfiction: cut every word that does no work, sound like yourself, care about your subject, and rewrite until a reader can follow without effort.",
+    pages: 173,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3987,4 +3996,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_ted_talks_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["ted-talks"] = (tone) => normalizeAnyPackage(auto_ted_talks_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "on-writing-well" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_on_writing_well_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["on-writing-well"] = (tone) => normalizeAnyPackage(auto_on_writing_well_Json, tone);
 }

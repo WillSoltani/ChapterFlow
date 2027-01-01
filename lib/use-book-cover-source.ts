@@ -65,6 +65,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "misbehaving",
   "multipliers",
   "nicomachean-ethics",
+  "on-writing-well",
   "one-up-on-wall-street",
   "option-b",
   "outlive",
