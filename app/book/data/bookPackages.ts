@@ -259,6 +259,7 @@ import auto_how_to_talk_so_kids_will_listen_Json from "@/book-packages/how-to-ta
 import auto_give_and_take_Json from "@/book-packages/give-and-take.v21.json";
 import auto_smart_brevity_Json from "@/book-packages/smart-brevity.v21.json";
 import auto_cues_Json from "@/book-packages/cues.v21.json";
+import auto_fight_right_Json from "@/book-packages/fight-right.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2571,6 +2572,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Vanessa Van Edwards's guide to the signals you send: use your posture, face, voice and words to show that you're both warm and capable, and notice what other people's cues are telling you.",
     pages: 160,
   },
+  "fight-right": {
+    icon: "💬",
+    coverImage: getBookCoverPath("fight-right"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Julie and John Gottman's research on couples in conflict: start gently, find the dream beneath the fight, calm down before you go on, and repair what was hurt afterward.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -4083,4 +4092,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_cues_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["cues"] = (tone) => normalizeAnyPackage(auto_cues_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "fight-right" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_fight_right_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["fight-right"] = (tone) => normalizeAnyPackage(auto_fight_right_Json, tone);
 }

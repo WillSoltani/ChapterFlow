@@ -1656,6 +1656,21 @@
         "book-packages/cues.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for cues"
       ]
+    },
+    {
+      "recordId": "1b25988443e3e51fad14482bbfc6ef6ff5a6a2867f8aa7c1006a65ea76ee461f",
+      "changeId": "v26-site-fight-right-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "2a3dc5c6cea89111e7194f79d3daff7894ef673660a328bbb744ac3ae5eab3b4",
+      "repairedBlobSha256": "a4b9bb87a0f1b6b6c7304e7eeecec96aeec1b45c61e415437a68352ddc09fb50",
+      "evidenceRefs": [
+        "book-packages/fight-right.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for fight-right"
+      ]
     }
   ]
 }
