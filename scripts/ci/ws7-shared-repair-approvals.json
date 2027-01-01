@@ -1611,6 +1611,21 @@
         "book-packages/how-to-talk-so-kids-will-listen.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for how-to-talk-so-kids-will-listen"
       ]
+    },
+    {
+      "recordId": "486937425f9c2af63add7406df8dd92fc14c392f21a69c3ed9f4b7a869bfcf6e",
+      "changeId": "v26-site-give-and-take-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "b61f87070dddbccd2963586455b5b8e159b1878e881be003a45be2209e37fdb4",
+      "repairedBlobSha256": "c8ae852f6276109dfbbed1ebce1b00da403f3f7378f1a463eee9381c674db5df",
+      "evidenceRefs": [
+        "book-packages/give-and-take.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for give-and-take"
+      ]
     }
   ]
 }
