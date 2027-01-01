@@ -1686,6 +1686,21 @@
         "book-packages/getting-the-love-you-want.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for getting-the-love-you-want"
       ]
+    },
+    {
+      "recordId": "764c38ff0b67c72aabcb1b03d6219b9c069a4b796c648ae81ba256a3e0428bd9",
+      "changeId": "v26-site-boundaries-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "804721f22ef6cdcf8f8386d56ec7ee8150698fc4d91de426c8f75aa32011905b",
+      "repairedBlobSha256": "c2abe1c50b2dd99469674a32a8be431a08cb8c32f2d0c888ad5b5b7905afce14",
+      "evidenceRefs": [
+        "book-packages/boundaries.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for boundaries"
+      ]
     }
   ]
 }

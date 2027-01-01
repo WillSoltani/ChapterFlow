@@ -25,6 +25,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "algorithms-to-live-by",
   "bargaining-for-advantage",
   "behave",
+  "boundaries",
   "breath",
   "building-a-second-brain",
   "burnout",

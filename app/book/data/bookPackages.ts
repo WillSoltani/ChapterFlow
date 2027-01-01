@@ -261,6 +261,7 @@ import auto_smart_brevity_Json from "@/book-packages/smart-brevity.v21.json";
 import auto_cues_Json from "@/book-packages/cues.v21.json";
 import auto_fight_right_Json from "@/book-packages/fight-right.v21.json";
 import auto_getting_the_love_you_want_Json from "@/book-packages/getting-the-love-you-want.v21.json";
+import auto_boundaries_Json from "@/book-packages/boundaries.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2589,6 +2590,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Harville Hendrix and Helen LaKelly Hunt's guide for couples: see how childhood shapes the partner you choose, talk so that each of you feels heard, and turn old fights into healing.",
     pages: 160,
   },
+  boundaries: {
+    icon: "🫀",
+    coverImage: getBookCoverPath("boundaries"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Henry Cloud and John Townsend's guide to knowing what is yours to carry: say no without guilt, let others meet the results of their choices, and give because you want to.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -4115,4 +4124,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_getting_the_love_you_want_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["getting-the-love-you-want"] = (tone) => normalizeAnyPackage(auto_getting_the_love_you_want_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "boundaries" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_boundaries_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["boundaries"] = (tone) => normalizeAnyPackage(auto_boundaries_Json, tone);
 }
