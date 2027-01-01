@@ -262,6 +262,7 @@ import auto_cues_Json from "@/book-packages/cues.v21.json";
 import auto_fight_right_Json from "@/book-packages/fight-right.v21.json";
 import auto_getting_the_love_you_want_Json from "@/book-packages/getting-the-love-you-want.v21.json";
 import auto_boundaries_Json from "@/book-packages/boundaries.v21.json";
+import auto_magic_words_Json from "@/book-packages/magic-words.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2598,6 +2599,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Henry Cloud and John Townsend's guide to knowing what is yours to carry: say no without guilt, let others meet the results of their choices, and give because you want to.",
     pages: 160,
   },
+  "magic-words": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("magic-words"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Jonah Berger's tour of the language that moves people: small shifts in wording that invite action, show confidence, ask better questions and make someone feel understood.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -4131,4 +4140,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_boundaries_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["boundaries"] = (tone) => normalizeAnyPackage(auto_boundaries_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "magic-words" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_magic_words_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["magic-words"] = (tone) => normalizeAnyPackage(auto_magic_words_Json, tone);
 }

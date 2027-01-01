@@ -1701,6 +1701,21 @@
         "book-packages/boundaries.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for boundaries"
       ]
+    },
+    {
+      "recordId": "8f9153b95ed0c2dde819da582af676e14610736f44f9f2aee293570c0c98eb6e",
+      "changeId": "v26-site-magic-words-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "764c38ff0b67c72aabcb1b03d6219b9c069a4b796c648ae81ba256a3e0428bd9",
+      "repairedBlobSha256": "19daacc5cbcd3454e249d365b65407986ec8fd6daa06ce8095aefe2b539f60d9",
+      "evidenceRefs": [
+        "book-packages/magic-words.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for magic-words"
+      ]
     }
   ]
 }
