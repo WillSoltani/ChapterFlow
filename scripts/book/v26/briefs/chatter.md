@@ -1,0 +1,5 @@
+THE BOOK: Chatter: The Voice in Our Head, Why It Matters, and How to Harness It by Ethan Kross (2021), a how-to book from a psychologist who runs a lab on self-control. The inner voice helps us plan and remember, but it can turn into looping worry, and there are small tools that make it useful again.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one worry that keeps looping, with Kross's reason for it.
+- The evidence is the people and experiments he describes. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the tool on one everyday looping worry.
+- There is no source text here, so no quotations: put the book's terms (chatter, zooming in and zooming out, distanced self-talk, the fly on the wall, co-rumination, emotional and practical support, awe, rituals, the placebo effect, the toolbox) in your own words and explain each in the sentence where it first appears.
+- Tell Kross's advice as he gives it. Add no limit of your own.

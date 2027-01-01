@@ -1,0 +1,5 @@
+THE BOOK: Effortless: Make It Easier to Do What Matters Most by Greg McKeown (2021), a how-to book. When what matters is too hard, pushing harder leads to burnout; look for the easier path, first in your own state, then in the action, then in results that keep flowing.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one important thing that has become too hard, with McKeown's reason for it.
+- The evidence is the people and cases he describes, his own family among them. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the method in one everyday task.
+- There is no source text here, so no quotations: put the book's terms (the effortless state, effortless action and effortless results, inverting the question, defining what done looks like, the obvious first step, a steady pace, residual results) in your own words and explain each in the sentence where it first appears.
+- Tell McKeown's advice as he gives it. Add no limit of your own.

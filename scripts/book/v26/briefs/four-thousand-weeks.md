@@ -1,0 +1,5 @@
+THE BOOK: Four Thousand Weeks: Time Management for Mortals by Oliver Burkeman (2021), an argument book. A life is about four thousand weeks long, so you will never get everything done; peace and good work come from facing that limit and choosing what to neglect.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on how they spend or give up some of their time, with Burkeman's reason for it.
+- The evidence is his own years of chasing productivity and the thinkers, history and people he describes. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from his claim in one everyday choice about time.
+- There is no source text here, so no quotations: put the book's terms (the efficiency trap, finitude, paying yourself first, settling, the limit on open projects, cosmic insignificance therapy, patience as a skill) in your own words and explain each in the sentence where it first appears.
+- Tell Burkeman's argument as he gives it. Add no limit of your own.

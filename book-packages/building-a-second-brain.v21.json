@@ -1,0 +1,1906 @@
+{
+  "schemaVersion": "chapterflow-v21-authored",
+  "packageId": "building-a-second-brain-v26-1798403097317",
+  "createdAt": "2026-12-27T20:24:57.317Z",
+  "contentOwner": "chapterflow",
+  "book": {
+    "bookId": "building-a-second-brain",
+    "title": "Building a Second Brain",
+    "author": "Tiago Forte",
+    "categories": [
+      "Productivity",
+      "Learning"
+    ],
+    "tags": [
+      "notes",
+      "organization",
+      "creativity",
+      "knowledge",
+      "projects",
+      "memory"
+    ]
+  },
+  "chapters": [
+    {
+      "chapterId": "building-a-second-brain-ch01",
+      "number": 1,
+      "readingTimeMinutes": 2,
+      "title": "One Note for the Problem Your Head Can't Hold",
+      "hook": "Everything you know about your hardest problem sits in a kitchen drawer, three apps and your head. None of those places can see the others.",
+      "counterintuition": "The usual advice is to trust your memory with the facts that matter, since the important ones will stick. Writing every new fact into one note works better, because a messy problem holds more pieces than a head can keep straight.",
+      "keyTakeaway": "When you face a hard problem, start one note and put every new fact about it there.",
+      "tryThisNow": "Gather every paper about one problem you face onto your table tonight, then type each fact into one new note.",
+      "memorableLines": [
+        {
+          "text": "Give every messy problem one home, and feed it each new fact."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "What do you do with a problem too messy to keep straight in your head? The facts arrive in pieces, from different people, weeks apart. Most people trust that the important ones will stick. Then someone asks a simple question, and the answer is gone.\n\nTiago Forte, a teacher of digital note-taking, says to stop making your head carry it all. Your mind is for having ideas, not storing them. He learned this in college, when doctors could neither explain nor cure his throat pain. He started one digital file for the illness: symptoms, doctor visits, test results and the medicines he tried. That record let him stop waiting on others and take charge of his own care. He later used the habit in his consulting job and calls the method a Second Brain, a private store of notes outside your head.\n\nMemory fails because a messy problem has more pieces than a head can hold. Some slip away, and you worry about what slipped. Getting every fact into one place ends that worry and turns loose facts into something you can act on. Start one note for the problem you face now, and add each new fact as it arrives. A messy problem becomes something a person can handle once every fact about it lands in one note.",
+        "deepRead": "What do you do with a problem too messy to keep straight in your head? Think of a health scare, a fight over a bill, or a child struggling at school. The facts arrive in pieces, from different people, days or weeks apart. Most people trust that the important ones will stick. Then someone asks a simple question, like when it started or what was already tried, and the answer is gone.\n\nTiago Forte, a teacher of digital note-taking, says to stop making your head carry it all. Your mind is for having ideas, not storing them. The facts belong in a trusted place outside your head. Getting them out and into a record does two things. It frees you from the worry of forgetting, and it turns loose facts into something you can act on.\n\nHe learned this as a college student. He developed a throat pain that doctors could neither explain nor cure, and visit after visit went by without an answer. So he started one digital file and put everything about the illness in it. His symptoms went there, along with each doctor visit, his test results and the medicines he tried. That single record let him stop waiting on others and take charge of his own care. He later used the same habit in his consulting job and turned it into a course. He calls the method a Second Brain, a private, trusted store of digital notes you can draw on whenever you need it.\n\nMemory fails because a messy problem has more pieces than a head can keep in order. Some slip away, and the worry about what slipped stays. A fact you cannot find is a fact you cannot use. So start one note for the problem you face now, and give it a plain name. Add each new fact as it arrives, such as a date, a name, a result or a promise. A messy problem becomes something a person can handle once every fact about it lands in one note.",
+        "fullRead": "What do you do with a problem too messy to keep straight in your head? Think of a health scare, a fight over a bill, or a child struggling at school. The facts arrive in pieces, from different people, days or weeks apart. Most people trust that the important ones will stick. If it really matters, the thinking goes, it will stay put.\n\nLook at where those facts actually end up. A letter sits in a kitchen drawer. A reference number lives in an email you can no longer find. Something a nurse said on the phone is a half-memory from last Tuesday. Then someone asks a simple question, like when it started or what was already tried, and the answer is gone. You start over, or you guess.\n\nTiago Forte, a teacher of digital note-taking, says to stop making your head carry it all. Your mind is for having ideas, not storing them. The facts belong in a trusted place outside your head. Getting them out and into a record does two things. It frees you from the worry of forgetting. It also turns loose facts into something you can act on.\n\nHe learned this as a college student. He developed a throat pain that doctors could neither explain nor cure. Visit after visit went by without an answer. So he started one digital file and put everything about the illness in it. His symptoms went there, along with each doctor visit, his test results and the medicines he tried. That single record let him stop waiting on others and take charge of his own care.\n\nHe later brought the same note-taking habit into his consulting job, and he turned it into a course that led to his book. He calls the method a Second Brain, a private, trusted store of digital notes outside your head. You can draw on it whenever you need it. The whole method began with one file about one problem.\n\nMemory fails for a plain reason. A messy problem has more pieces than a head can keep in order. Some slip away, and the worry about what slipped stays behind. A fact you cannot find is a fact you cannot use, however much it mattered when you heard it.\n\nSay your dog has started limping. The vet suggests rest, a friend swears by a soft paw pad, and the limp looks worse on cold mornings. Open one note on your phone and call it Dog's limp. Put in the vet's advice with the date, the friend's tip and the cold mornings. Each time something new comes in, add it there and nowhere else. At the next vet visit, you start from the whole story instead of a guess.\n\nSo the answer to the opening question is small. Start one note for the problem in front of you, and add each new fact as it arrives. A messy problem becomes something a person can handle once every fact about it lands in one note."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Five crashes before a Friday deadline",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Pooja edits wedding photos from her spare room. Her laptop has frozen four times this week, always mid-export. A support chat gave her a ticket number, and a friend's fix did nothing. Each crash costs her an hour, with a couple's album due Friday. Now it freezes again. She grabs a pen and looks around for a scrap of paper.",
+          "whatToDo": "Skip the scrap. Open one note called Laptop crashes and put in the ticket number, the failed fix and all five crashes.",
+          "whyItMatters": "With every crash in one place, she stops fretting about what she forgot, and the repair shop gets something it can act on."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "The refund call that started over",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Sergei's gym kept charging his card after he cancelled in the spring. He has called his bank three times, sure he would remember what each agent said. On the fourth call, the agent asks for the earlier case number and the date a refund was approved. He can't recall either. The agent sighs and says the claim must start from scratch.",
+          "whatToDo": "Before calling back, open one note with what's left: bank statements, the cancellation email, rough call dates. Add each new fact during the call itself.",
+          "whyItMatters": "His memory dropped the two details that counted. A note kept from here on means the next call builds on the last one."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Chasing a flicker in a customer's kitchen",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Chinedu, an apprentice electrician, is tracking a kitchen light that flickers in a customer's house. He started one note, as his supervisor suggested, but he fills it in on Friday nights from memory. It reads: flickers sometimes, worse in the evening? His supervisor scrolls through it and says, \"This doesn't tell me when, or what was switched on.\"",
+          "whatToDo": "Keep the same note, but type each fact on site as it happens: the time, the room and what was running.",
+          "whyItMatters": "Written up days later, the details had faded. Added as they arrive, the facts stay whole, and his supervisor can act on them."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Your friend Elisa is moving her mother into a care home. She started one note with what was said at the first meeting. Since then she has had two calls with the home. She says, \"I've got the note, so the calls can live in my head.\" What is your best reply?",
+            "choices": [
+              "\"Make a separate note for each call, so the facts stay neatly sorted.\"",
+              "\"Read the note before each call to keep the meeting fresh.\"",
+              "\"Add what was said on both calls, so the note stays complete.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Elisa's note stops at the first meeting, while both calls live only in her head. Adding them makes the note hold every fact. Reading it before calls refreshes the meeting but still leaves the calls out.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Over six weeks, Radhika took her grinding car to two garages and trusted herself to remember what each found. When the third garage asked what had been tried, she couldn't say, and paid for a brake check already done twice. Why did her plan go wrong?",
+            "choices": [
+              "The third garage ran its usual checks without asking about past work.",
+              "Waiting weeks between visits gave the grinding noise time to get much worse.",
+              "Six weeks of findings from two garages had blurred together in her head."
+            ],
+            "correctIndex": 2,
+            "explanation": "She paid twice because she couldn't say what had been tried, though the garage asked. Six weeks of findings from two garages had blurred together in her head. A worsening noise doesn't explain repeating a check already done.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Your landlord has ignored a leak under your sink for three weeks. Today a plumber visits, says the pipe is cracked, and says the landlord must approve the repair. Your texts with the landlord, a photo and the plumber's card are all in different places. What do you do now?",
+            "choices": [
+              "Wait for the landlord's answer, then write the whole story into one note.",
+              "Open one note on the leak with today's visit, the texts and photo.",
+              "Make a set of notes for every repair the apartment might need."
+            ],
+            "correctIndex": 1,
+            "explanation": "The plumber's news is fresh and the other pieces are scattered, so one note on the leak, opened now, gathers them. Waiting for the landlord means writing from memory later. Notes for every repair go past this one problem.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Sanjay's daughter has had stomach aches for a month. Before seeing a new doctor, he plans to describe how the aches began and to ask the school nurse what she noticed. The nurse's dates later prove right, but in the exam room he mixes up which week the aches started. Which of his three thoughts was the trap?",
+            "choices": [
+              "\"I've fretted about this daily, so I'll have the dates straight.\"",
+              "\"The doctor will need to hear how the aches began and changed.\"",
+              "\"The nurse's account will help me pin down which week the aches began.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Telling the doctor the story and asking the nurse were both sound, and her dates proved right. The trap was trusting a worried memory with a month of facts, which is why he mixed up the weeks. One note would have held the start date.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Your friend Maren is starting her visa renewal, which means three offices and a dozen forms. She says, \"I'll keep it straight in my head. The big stuff always sticks.\" What is your best reply?",
+            "choices": [
+              "\"Write the whole thing up in a note once the renewal is all done.\"",
+              "\"Ask one office to keep notes on the renewal for you.\"",
+              "\"Keep one running note, and log what each office says that day.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "The renewal is just starting, with facts coming from three offices. One note, added to the same day, keeps them all. Writing it up at the end comes too late to help with this renewal.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Wei is helping her elderly neighbor fight a wrong water bill. She started one note, and after each call she added the date, the agent's name and what was agreed. On the fifth call she read out what an earlier agent had agreed to, and the bill was fixed that day. Why did this work?",
+            "choices": [
+              "Each call logged in the note showed she wasn't backing down.",
+              "The note held what an earlier agent agreed, ready to read out.",
+              "Reading aloud from a note made her sound more official on the phone."
+            ],
+            "correctIndex": 1,
+            "explanation": "The bill was fixed once she read out what the earlier agent agreed. The note held it because she added it right after that call. Sounding official would have given the agent nothing to check.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Svetlana keeps one note on her phone about her son's hearing tests. Today the specialist talks fast through new results while her son squirms on her lap, and she can't type. Her mother came along and is listening too. What should Svetlana do?",
+            "choices": [
+              "Type the results into the note in the waiting room after.",
+              "Let her mother remember the results, and skip the note this time.",
+              "Make a fresh note tonight for everything from this visit."
+            ],
+            "correctIndex": 0,
+            "explanation": "Her hands are full during the talk, so the waiting room is the soonest moment, while the results are fresh. They go into the same note. Her mother's memory is still a head, not a record.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "When a hard problem keeps sending you new facts from different places, each one goes ...",
+          "back": "... into the one note you started for that problem, the moment it arrives, not into your memory or a stray scrap of paper.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Over a month, two repair workers looked at your broken washer and a part was ordered. When the store asks which part, you can't say. What went wrong?",
+          "back": "You trusted memory with facts that came from different people over weeks. One note for the washer, added to as each fact came in, would hold the part's name.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "In your own words: what do you do the day a hard problem lands on you?",
+          "back": "Open one note just for it, and feed it every new fact as it shows up, so your head doesn't have to carry it.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc4",
+          "front": "A letter from school says your son's reading test came back low, and the teacher wants a meeting next month.",
+          "back": "Open one note for his reading today. Put the letter's details in, then add what the teacher, the test and any tutor say as each comes in.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Why does putting every fact about a problem into one note make it easier to act on?",
+          "back": "Out of your head, the facts stop costing you worry about forgetting, and side by side they become something you can work from.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Keeping a running record of a messy problem outside your head, so every piece stays in reach.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I sit down to deal with a bill, letter or form, I open that problem's note, or start one, and add what the paper says first."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking I'll remember that, it's important, I stop and type that detail into the problem's note right away."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, find three facts about your chosen problem still sitting in texts, emails or your head, and add them to its note.",
+        "weeklyPractice": "Each time something new happens with that problem this week, such as a call, a letter or a reply, add it to the note the same day. On the weekend, read the note through once."
+      }
+    },
+    {
+      "chapterId": "building-a-second-brain-ch02",
+      "number": 2,
+      "readingTimeMinutes": 3,
+      "title": "Save One Idea in Your Own Words",
+      "hook": "You saved the whole article so you wouldn't lose the idea. So why, the day you need it, can't you find it?",
+      "counterintuition": "We tend to keep everything we read in full, copied word for word, so nothing gets lost. What works is saving one short note in your own words, since an idea you have already thought through is easy to find and ready to build with.",
+      "keyTakeaway": "When an idea strikes you, save it as one short note in your own words, ready to reuse.",
+      "tryThisNow": "Tonight, open your notes app and write one idea that struck you this week as a single sentence of your own.",
+      "memorableLines": [
+        {
+          "text": "Keep the idea, not the article, and keep it in your words."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "The surest way to lose a great idea is to save everything around it. On Sunday night, Sunita scrolls through dozens of saved articles on her phone. One of them had the perfect point for her talk at work in the morning, and she cannot find it.\n\nTiago Forte points to an older habit. For centuries, writers and thinkers kept a commonplace book. It was a private notebook where they copied a striking line or noted something they saw, to reuse in their own work. They kept the line, not the whole book. A Second Brain is the modern, digital form of that notebook, kept on your phone. Forte wants each note to be a small building block for future work, not part of a pile. Copying everything feels safer, since the bit you skip might be the bit you need. But a pile hides its best ideas.\n\nSo Sunita tries again with a podcast on her walk home. When one idea strikes her, she types it into her notes app as one sentence of her own. A month later, planning another talk, she searches and finds it in seconds. When an idea strikes you, write it as one short note in your own words, and it will be ready for your next project.",
+        "deepRead": "The surest way to lose a great idea is to save everything around it. On Sunday night, Sunita scrolls through dozens of saved articles on her phone. One of them had the perfect point about helping new staff settle in, and she wants it for her talk at work in the morning. Every title looks a little familiar. None tells her what she found useful, and after twenty minutes she gives up and writes the talk without it.\n\nTiago Forte points to a habit far older than phones. For centuries, writers, scholars and other thinkers kept a commonplace book. It was a private notebook where they copied a line that struck them or wrote down something they had noticed. They used it again later in their own work. They did not copy whole books. They kept the piece that mattered to them. Forte calls a Second Brain the modern, digital form of that notebook. It is a set of notes on your phone and computer that you can search and carry everywhere. He wants each note to be a piece you can build with later, not one more thing on a pile.\n\nSaving the whole thing feels like the careful choice. A tap on the share button takes a second, and it feels like getting something done. You also worry that the part you skip today is the part you will need later. But a full article keeps someone else's thinking, not yours. Months later you would have to read it all again to find what mattered, and most of the time you won't. A short note in your own words has already done that work, because you picked the idea and said it the way you see it.\n\nSo Sunita tries again with a podcast on her walk home. When one idea strikes her, she asks herself what it is in a sentence. She types that sentence into her notes app in her own words and adds the show's name, so she can go back. On a busy day, a few words of her own are enough for now, and she can finish the note at her next break. A month later, planning another talk, she searches her notes and finds it in seconds. When an idea strikes you, write it as one short note in your own words, and it will be ready for your next project.",
+        "fullRead": "The surest way to lose a great idea is to save everything around it. On Sunday night, Sunita scrolls through dozens of saved articles on her phone. One of them had the perfect point about helping new staff settle in, and she wants it for her talk at work in the morning. She remembers it was about a new worker's first day. Every title looks a little familiar, and none tells her what she found useful. After twenty minutes she gives up and writes the talk without it.\n\nTiago Forte points to a habit far older than phones. For centuries, writers, scholars and other thinkers kept a commonplace book. It was a private notebook where they copied a passage or a quote that struck them, or wrote down something they had noticed. The point was never just to keep it. They wanted to use it again later, in their own writing and their own thinking.\n\nLook at what they did. They did not copy out whole books. They kept the piece that mattered to them and let the rest go back on the shelf. Over the years, the notebook became a private record of what they had learned. When they sat down to write, they had a stock of their own ideas to draw on.\n\nForte calls a Second Brain the modern, digital form of that notebook. It is a set of notes kept on your phone and computer, so you can search it and carry it everywhere. The habit underneath is the same. He wants you to treat each note as a building block for future work, not as one more thing on a pile you keep. A good note holds one idea, put through your own way of seeing it. It lives outside your head, so you can pick it up later.\n\nSo why do most of us save the whole thing? It feels like the careful choice. A tap on the share button takes a second, and it feels like getting something done. You also worry that the part you skip today is the part you will need later. Copying everything seems like the only way to be safe.\n\nBut a full article keeps someone else's thinking, not yours. Months later you would have to read it all again to find what mattered, and most of the time you won't. The pile grows, and the best ideas sink to the bottom of it. A short note in your own words has already done the hard part. You picked the idea and said it the way you see it, so it makes sense at a glance.\n\nSo Sunita tries again with a podcast on her walk home. When one idea strikes her, she asks herself what it is in a single sentence. Her answer: a new worker should get one small win on their first day. She types that into her notes app in her own words and adds the show's name, so she can go back to it. On a busy day, a few words of her own are enough for now, and she can finish the note at her next break.\n\nA month later, she is planning another talk. She searches her notes for new staff, and the note is there in seconds. It is already in her words, so she can drop it straight into her plan. When an idea strikes you, write it as one short note in your own words, and it will be ready for your next project."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Tidying the hall cupboard",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Idris is halfway through clearing the hall cupboard on Saturday morning, a bin bag at his feet. A long tidying video plays on his phone, and one tip lands: keep things where you use them, not where they happen to fit. He wants it for the kitchen next weekend. His thumb hovers over the button to save the whole video.",
+          "whatToDo": "Pause the video and type the tip into your notes app in your own words, as one short line.",
+          "whyItMatters": "A saved video buries the tip in a long watch. A line in his own words is waiting when he starts the kitchen."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Nine hours of driving lessons on film",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Neha has filmed every driving lesson on her phone, so she won't miss a word her instructor says. Her test is on Friday morning. Tonight she wants his tip about joining a busy roundabout, but it is buried somewhere in nine hours of video. She has skipped through two lessons already, and her eyes ache.",
+          "whatToDo": "Close the videos and write the roundabout tip as you remember it, in one sentence of your own. After each lesson, add one note like it.",
+          "whyItMatters": "Nine hours of video keep every word and hide the one tip. A short note in her words is there the night she needs it."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "The van leaves in ninety seconds",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Kamal has ninety seconds before his van must pull out of the depot. At the morning meeting, his shift lead passed on a trick from the fastest driver. Load the last stop first, so it sits at the back. Kamal wants to keep it. The whiteboard is crammed with the whole talk, and a photo of it would take one second.",
+          "whatToDo": "Skip the photo. Type four words of your own now, then turn them into one full sentence at your first break.",
+          "whyItMatters": "A photo of the whole board buries the point among everything else. Four words of his own hold the one idea until he has time."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "One line about slow runs struck Farid, so he pasted the full running article into his notes app, link and all. Weeks later, the night before a race, he opened the note, scrolled for ten minutes and gave up. What made the note fail him?",
+            "choices": [
+              "He kept the whole article, so the part he wanted was still buried inside it.",
+              "He waited until the night before the race, when there was no time to read it all.",
+              "He saved it in an app, not a notebook he could flip through."
+            ],
+            "correctIndex": 0,
+            "explanation": "An earlier look would still mean wading through it all, and a notes app is the modern form of the notebook. The trouble was the full article, where the one idea about slow runs stayed buried.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "On your lunch break you skim a long article about cutting household bills. One idea stops you: cancel a free trial the same day you sign up for it. You have five minutes before work. What do you do?",
+            "choices": [
+              "Bookmark the article so you can read all of it this evening.",
+              "Copy the article's paragraph on free trials into your notes app, word for word.",
+              "Type the tip into your notes app the way you'd say it aloud."
+            ],
+            "correctIndex": 2,
+            "explanation": "With five minutes left, a sentence in your own words keeps the free-trial idea ready to use. A bookmark just adds the article to a pile, and a copied paragraph is still someone else's words.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "One tip about salting pasta water struck Yonatan, so he pasted the whole cookbook page into his notes app. At his dinner party a week later, he couldn't spot the tip in it. Which of his three reasons was the trap?",
+            "choices": [
+              "\"This tip could really help with the dinner party I'm planning.\"",
+              "\"Keeping the page means I can always go back and check where the tip came from.\"",
+              "\"Saving the whole page means I'll have every detail if I need it.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Wanting the tip for his party was sound, and so was keeping track of where it came from. The trap was thinking a full copy keeps an idea safe. The tip was there, buried in the page.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Your friend Abena has underlined half of a gardening book. She says, 'Tonight I'll photograph every underlined page, so I lose nothing.' What is your best reply?",
+            "choices": [
+              "\"Photograph only the page you underlined most, so the pile stays small.\"",
+              "\"Pick your favorite line and rewrite it as you'd explain it to me.\"",
+              "\"Sort the photos into a folder for each chapter, so they stay easy to find.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Abena wants to lose nothing, but photos of pages, even one page, keep only the book's words in a pile. Rewriting her favorite line her own way gives her one idea ready for the garden.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Natasha sat through a two-hour talk on coaching kids' soccer. Afterward she typed one line into her notes app, the way she'd say it: let the shy kid go first. A year later, planning her first practice, she searched, found it and used it that day. Why did that note serve her so well?",
+            "choices": [
+              "It came from a talk by an expert, so the advice was good.",
+              "She had already boiled the point down herself, so it was ready for use.",
+              "It sat in an app she could search, so any saved note would have turned up."
+            ],
+            "correctIndex": 1,
+            "explanation": "Natasha turned two hours of talk into one line she had already thought through, so it was quick to find and ready to use that day. Search alone doesn't help much when the point is buried in saved articles.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "You're running a team meeting with ten minutes left on a packed agenda. A new hire says something you want to keep: test a plan on one customer before the rest. Your printed agenda is in front of you. What is your move before the next item?",
+            "choices": [
+              "Jot four words in the margin, then turn them into one line after.",
+              "Stop the meeting for a minute so you can type out the whole point.",
+              "Ask for the meeting recording so you can find that point later."
+            ],
+            "correctIndex": 0,
+            "explanation": "With ten minutes left and a packed agenda, four words on paper keep the idea without stopping anyone. Later you turn them into one line of your own. A recording keeps the whole meeting and buries the one point in it.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "Your friend Akua says, 'I highlighted the best line in my e-book on public speaking, so it's saved for my talk next month.' What would you tell her?",
+            "choices": [
+              "\"Highlight the lines around it, so the point keeps its full setting.\"",
+              "\"Now rewrite that line the way you'd tell it, somewhere you can search.\"",
+              "\"Export all your e-book highlights into one file, so that line is easy to find.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Akua already picked the one line that matters. What's missing is saying it in her own words, in a note she can search before her talk. More highlights, or a file of them, keep only the book's wording.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Alejandro saved forty whole recipes while planning his sister's birthday cake. On the day, he scrolled through them all and still baked his usual sponge. What went wrong?",
+          "back": "He kept every recipe in full instead of the one idea he liked from each. None of it was in his own words, so nothing was ready when he needed it.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc2",
+          "front": "In your own words: what should you do the moment an idea grabs you, and why?",
+          "back": "Write it down as one short note, the way you'd say it. An idea you have already thought through is easy to find and ready to use, while a saved pile hides it.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc3",
+          "front": "A coworker shares a long report, and one finding catches your eye just before your next call.",
+          "back": "Write that finding as one line in your own words in your notes app, with the report's name, before the call starts.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Why does a one-line note in your words beat a saved copy of the whole article?",
+          "back": "You have already picked the idea and thought it through. A full copy keeps someone else's thinking, and the part you wanted stays buried in it.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "When something you read or hear makes you stop and think, the move is to ...",
+          "back": "... write that one idea as a short note in your own words and keep it in your notes, ready for your next project.",
+          "difficulty": "easy"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Turning a thought that grabs you into a small, findable note written your way.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I finish reading or listening to something on my commute or lunch break, I write the one idea that stayed with me as a single line of my own in my notes app."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself about to bookmark or screenshot a whole article, I stop, ask what made me want it, and type that one point in my own words first."
+          }
+        ],
+        "twentyFourHourChallenge": "Open your bookmarks or screenshots today, pick one, find the idea you saved it for, and rewrite that idea as one short note in your own words.",
+        "weeklyPractice": "Each weekend, right after your usual chores, scroll your notes app and pick one note you could use in something you are working on. Rewrite any copied note in your own words."
+      }
+    },
+    {
+      "chapterId": "building-a-second-brain-ch03",
+      "number": 3,
+      "readingTimeMinutes": 2,
+      "title": "Carry One Note All the Way to Finished Work",
+      "hook": "Your thumb hovers over Save on one more great article. It is about to join a pile you will never open again.",
+      "counterintuition": "Many people think saving enough good articles and tips will pay off someday on its own. Actually, a saved note only pays off once you carry it all the way into something you make, because the reward comes at the last step, not the first.",
+      "keyTakeaway": "This week, take one saved note all the way through, from keeping it to using it in real work.",
+      "tryThisNow": "Open one saved note, write its main point in one line of your own, and paste it into something you're working on today.",
+      "memorableLines": [
+        {
+          "text": "Saved ideas sit still until you put one of them to work."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "It is Sunday night, and Ingrid is on the sofa, phone in hand. Her manager wants a guide for new staff by Friday, so she saves another article about it to her Read Later folder. That folder holds hundreds of links she never opens. By Friday she will still face a blank page.\n\nSaving feels like progress, but Tiago Forte says it is only the start. He names his path CODE, from the first letters of four steps taken in order. Capture means keeping only what strikes you. Organize means filing it with the project it can help. Distill means boiling it down to its core. Express means making something with it to show others, even a rough piece. The payoff comes only at that last step.\n\nForte wants everything you take in to go through these steps, and one note this week is a fine start. Instead of saving the article, Ingrid keeps the tip that struck her: give new staff a task they can finish on day one. She puts it in a New Staff Guide folder, rewrites it as one plain sentence, and makes it the guide's opening. On Monday she sends her manager that rough first page. Take one saved note through all four steps this week, and your saving finally turns into work you can show.",
+        "deepRead": "It is Sunday night, and Ingrid is on the sofa, phone in hand. Her manager wants a guide for new staff by Friday, so she saves another article about it to her Read Later folder. That folder holds hundreds of links she never opens. Each tap feels like work done. By Friday she will still face a blank page, with her manager waiting for a guide she hasn't started.\n\nSaving feels like progress because it costs almost nothing and gives a small sense of being ready. But the pile only grows. When Friday comes, Ingrid will scroll past old links, forget why she kept most of them, and start from nothing after all. The one tip she needs is in there somewhere, buried under everything else she thought might help one day.\n\nTiago Forte says saving is only the start. He names his path CODE, from the first letters of four steps taken in order. Capture means keeping only what strikes you, not everything that might be useful. Organize means filing it with the project it can help, so it turns up when you sit down to work. Distill means boiling it down to its core, so you can grasp it in seconds later. Express means making something with it to show others, even a small, rough piece. The payoff comes only at that last step, and the first three just get a note ready. The path works in any app and in any line of work.\n\nForte wants every piece of information you meet to travel this path, and a single note this week is a fine place to begin. So instead of saving the article, Ingrid keeps the one tip that struck her: give new staff a task they can finish on day one. She puts it in a folder named New Staff Guide, not Read Later. She rewrites it as one plain sentence, then makes it the guide's opening section. On Monday she sends her manager that rough first page, four days early, and the rest of the guide now has somewhere to grow. Take one saved note through all four steps this week, and your saving finally turns into work you can show.",
+        "fullRead": "It is Sunday night, and Ingrid is on the sofa, phone in hand. Her manager wants a guide for new staff by Friday, so she saves another article about it to her Read Later folder. That folder holds hundreds of links she never opens. Each tap feels like work done, and she puts the phone down feeling ready. By Friday she will still face a blank page, with her manager waiting for a guide she hasn't started.\n\nSaving feels like progress because it costs almost nothing and gives a small sense of being prepared. But the pile only grows. When Friday comes, Ingrid will scroll past old links, forget why she kept most of them, and start from nothing after all. The one tip she needs is in there somewhere, buried under everything else she thought might help one day. More saving would only bury it deeper.\n\nTiago Forte says saving is only the start. A note that never comes back out does nothing, however clever it is. He names his path CODE, from the first letters of four steps, and the steps come in a set order. He asks you to send what you take in all the way along this path, instead of stopping the moment it is saved.\n\nThe first step is capture, which means keeping only what strikes you. Not everything that looks useful earns a place, only the ideas that make you sit up. The second is organize, which means filing a note with the project it can help. A folder named for something you are working on beats one named Read Later, because the note turns up when you sit down to do that work.\n\nThe third step is distill, which means boiling a note down to its core. A long article becomes one or two lines you can grasp in seconds when you are busy. The fourth is express, which means making something with the note and showing it to others. That can be small and rough, like a first page or a short draft. The payoff comes only at this last step. The first three just get a note ready, and the path works in any app and in any line of work.\n\nForte wants every piece of information you meet to travel this path, and a single note this week is a fine place to begin. Pick something you are making in the next few days, such as an email, a plan or a talk. Then pick one note that could help it. Ask four plain questions in order. Does it strike you? Which project is it for? What is its core, in a line? Where in the work will it go?\n\nSo instead of saving the article, Ingrid keeps the one tip that struck her: give new staff a task they can finish on day one. She puts it in a folder named New Staff Guide, not Read Later. She rewrites it as one plain sentence, then makes it the guide's opening section. On Monday she sends her manager that rough first page, four days early, and the rest of the guide now has somewhere to grow. Take one saved note through all four steps this week, and your saving finally turns into work you can show."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Two hundred screenshots and a loyalty card",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Ravi sells coffee from a van outside an office park, and his camera roll holds about two hundred screenshots of business tips. This Saturday he is designing a loyalty card. Between customers, a podcast gives him a tip that hits home: write each regular's usual order on their card. His thumb moves to save the episode with the rest.",
+          "whatToDo": "Write the tip as one line on Saturday's card design, then print a few test cards and hand them out on Monday.",
+          "whyItMatters": "Saved, the tip would join the other two hundred. On a card in his regulars' hands, it finally pays off."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "A poster due Thursday, still blank",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Nnamdi's daughter has a poster on the water cycle due Thursday. On Sunday he saved every good video and website he could find, then spent the evening sorting them into color-coded folders. Now it is Wednesday at eight, the poster board is still white, and his daughter says, \"We have loads of stuff and nothing to glue on.\"",
+          "whatToDo": "Stop adding links. Let her pick the one video she liked most, sum it up in one sentence, and write that across the poster first.",
+          "whyItMatters": "Sorting felt like progress, but folders only get ideas ready. The payoff comes when one idea lands on the actual poster."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Too embarrassed to show the garden plan",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Sabrina has spent months saving photos and notes for a vegetable bed in the bare patch behind their flat, and she has boiled them down to a one-page plan. Last spring her partner, Jorge, laughed at her idea for a pond. The page has stayed in a drawer since. Tonight he mentions buying paving stones for the patch, and her face goes hot.",
+          "whatToDo": "Show Jorge one small piece tonight, like the sketch of a single bed, before any stones are bought, and ask what he'd change.",
+          "whyItMatters": "Her notes pay off only at the last step. A small, rough sketch still counts, and it is easier to show than the whole plan."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "You run the social media for a small bakery. Last week you saved a tip about posting photos of the ovens at dawn. A post is due this afternoon, and you have no idea for it yet. What do you do with the tip?",
+            "choices": [
+              "File the tip in your post-ideas folder to try in another week.",
+              "Write the tip's point in your words and build the post around it.",
+              "Mark the tip's best sentences so that every future post can draw on them."
+            ],
+            "correctIndex": 1,
+            "explanation": "A post is due this afternoon and you have no idea yet, so the tip pays off by going straight into it. Filing it for another week just adds it to the pile you never open.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A nurse agreed to give a talk on sleep to her night-shift team. Over the month before it, she saved dozens of articles. Which of her three reasons for saving them was the trap?",
+            "choices": [
+              "\"With plenty of strong reading on hand, the talk is mostly done.\"",
+              "\"Articles by other night workers will speak best to my team.\"",
+              "\"Skipping articles that look useful but don't grab me will keep things clear.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Keeping only what grabs her and picking pieces that fit her team were both sound. The trap was trusting a pile of saved articles to become a talk by itself. Nothing pays off until a note goes into the slides.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "A friend is writing a cover letter for a job that closes Friday. She says, \"Tonight I'll bookmark a few more guides first, then write.\" She already has twenty saved. What is your best reply?",
+            "choices": [
+              "\"Pick the guide you liked best and start writing tonight from its main idea.\"",
+              "\"Read all twenty guides closely tonight so you know the subject before writing.\"",
+              "\"Sort the twenty guides into clear folders tonight so your writing goes faster this week.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "She already has twenty guides and the job closes Friday. One guide's idea in tonight's letter is the step that pays off. Reading all twenty first only puts that step off again.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A man only saves tips that strike him, and he always copies each one into his notes app as one tidy sentence. None has ever changed his work. Last week he did the same with a tip on keeping updates to three lines. Then he rewrote his Friday update that way before it went out, and his boss called it the clearest yet. Why did this tip pay off?",
+            "choices": [
+              "This tip was simpler and more practical than the ones he had saved before.",
+              "His boss already liked short updates, so this tip suited his office.",
+              "The tip finally shaped something he sent instead of sitting in his notes."
+            ],
+            "correctIndex": 2,
+            "explanation": "His other tips had struck him too, and any boss likes a clear update. What changed was that this tip went into his Friday update, the last step, where a note pays off.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "You sell handmade soap online. You saved a long podcast episode about pricing, and you recall a single idea from it. You have fifteen minutes before school pickup. What is your move?",
+            "choices": [
+              "Jot that idea down plainly and try it on one of your prices today.",
+              "Return to the episode at the weekend, when you can act on all of it.",
+              "Listen to the whole episode again tonight and save every idea in it."
+            ],
+            "correctIndex": 0,
+            "explanation": "You have fifteen minutes and one idea in mind, and a small piece is enough to finish the path. Trying that idea on one price today makes it pay off, while waiting for the weekend keeps it sitting.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A friend says, \"I took my best note on public speaking, filed it with my wedding toast, and boiled it down to one line. Done!\" The wedding is in two weeks, and the toast isn't written. What do you say back?",
+            "choices": [
+              "\"Nice. Now do the same with every other note for the toast.\"",
+              "\"Nice. Now write the toast's opening around it and read it aloud to someone.\"",
+              "\"Nice. Now go back and save a few more good notes on giving wedding toasts.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Your friend kept, filed and boiled down the note, but the toast still isn't written. The payoff comes at the last step, so the note has to go into the toast and be heard. More notes skip that step.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A teacher was tired of losing good lesson ideas, so she spent a weekend moving three years of notes into a new app with tags. A month later she still plans each lesson from scratch. Why didn't the move help?",
+            "choices": [
+              "Three years of lesson notes was too much to move at once.",
+              "A simpler app with fewer tags would have been much easier to keep up.",
+              "Moving the notes didn't put a single one of them into a lesson."
+            ],
+            "correctIndex": 2,
+            "explanation": "She moved and tagged three years of notes, yet she still plans each lesson from scratch. The payoff comes only when a note goes into an actual lesson, and a simpler app would not have changed that.",
+            "bloomsLevel": "analyze"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "In your own words, what's the one thing to do this week with a note you've saved?",
+          "back": "Pick one note and carry it the whole way: keep what strikes you, file it with a project, boil it down, then use it in something you show.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "You screenshotted a great tip on running shorter meetings, and you lead your team's meeting on Thursday. What do you do with it?",
+          "back": "Write the tip's point in one line, add it to Thursday's agenda, and try it in the meeting. That is where it finally pays off.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Why doesn't a note help you just because it's saved, filed and summed up?",
+          "back": "Those steps only get it ready. The payoff comes at the last step, when the note goes into something you make and show.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "A pile of saved tips won't pay off by itself, because ...",
+          "back": "... a note only helps once you carry it all the way into a piece of work you make and share.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Someone saved a recipe tip, filed it in a Dinners folder and wrote its point in one line. Months later they've never cooked it. What went wrong?",
+          "back": "They stopped one step short. The tip only pays off when it goes into an actual meal on the table.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Turning a saved idea into a piece of finished work you can show someone.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking, \"I'll just save this for later\", I name one thing I'm making this week that it could go into, and put it there."
+          },
+          {
+            "context": "personal",
+            "plan": "When I sit down to start a work email, plan or report, I open my saved notes, pick one that fits, and put its main point into what I'm writing."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, show the piece of work that now holds your note to one person, rough as it is, and ask what they would change.",
+        "weeklyPractice": "Each week, choose one saved note that fits something you're working on, and take it through all four steps until it is part of a piece you share."
+      }
+    },
+    {
+      "chapterId": "building-a-second-brain-ch04",
+      "number": 4,
+      "readingTimeMinutes": 3,
+      "title": "Let Your Favorite Questions Decide What You Save",
+      "hook": "Every article you bookmark feels like a small gain. Save them all, and the one you need disappears under the rest.",
+      "counterintuition": "It feels natural to save anything that looks interesting, since you never know what you'll need. But a short list of questions you care about should decide what you keep, because new facts only become useful when they meet a question already waiting for them.",
+      "keyTakeaway": "Write down a dozen open questions you care about, and save only what helps answer one of them.",
+      "tryThisNow": "Write three open questions you care about in a phone note now. Then keep your last saved post only if it helps answer one.",
+      "memorableLines": [
+        {
+          "text": "Know your questions first. Then you'll know what is worth keeping."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "How did one physicist find answers so often that people called him a genius? The trick has more to do with your pile of saved posts than with brilliance. Tiago Forte says most people save too much, keeping anything that looks interesting until nothing in the pile gets used. His fix is to write down your favorite problems, about twelve open questions you care about. Then you save only what helps with one of them, because the list tells you what to notice.\n\nThe physicist Richard Feynman worked this way. He always kept about a dozen favorite problems in mind. Whenever he heard of a new method or result, he tried it against each one. Now and then it fit, and people took him for a genius.\n\nSaving everything feels safe, but a post with no question behind it has nowhere to go. Soon you forget why you kept it. Say one of your questions is how to cook cheap, tasty dinners. An article on the history of spices is fun but answers nothing on your list, so you skip it. A tip on freezing cooked rice answers that question, so you keep it. Once you write down a dozen questions you care about and keep only what helps answer one, what you save starts turning into answers.",
+        "deepRead": "How did one physicist find answers so often that people called him a genius? The trick has more to do with your pile of saved posts than with brilliance. Tiago Forte says most people save too much. They screenshot, bookmark and forward anything that looks interesting, and the pile grows until nothing in it gets used. Capture, the first step of his method, means saving useful things outside your head. He wants it done with care. His fix is to write down a list of favorite problems, about twelve open questions you care about and keep turning over. Then you save only what helps with one of them.\n\nThe list works because it tells you what to pay attention to. A new fact lands next to a question you already have, so it has somewhere to go. The physicist Richard Feynman worked this way. He always kept about a dozen favorite problems in mind. Whenever he heard of a new method or result, he tried it against each one. Most of the time nothing fit. Now and then one did, and people took him for a genius. What looked like a flash of brilliance was a question that had been waiting for the right piece.\n\nSaving everything feels safe, since you never know what you might need later. But a post with no question behind it has nowhere to go. Weeks later you scroll past it and cannot remember why you kept it. Meanwhile the few things that matter sink under the rest, and the pile that felt like learning becomes one more thing to dig through.\n\nSay one of your questions is how to cook cheap, tasty dinners. Another is how to sleep better on work nights. An article on the history of spices is fun, but it answers neither, so you skip it. A tip on freezing cooked rice answers the first, so you keep it. What you keep stays small, and every piece has a job. Once you write down a dozen questions you care about and keep only what helps answer one, what you save starts turning into answers.",
+        "fullRead": "How did one physicist find answers so often that people called him a genius? The trick has more to do with your pile of saved posts than with brilliance. Tiago Forte says most people save too much. They screenshot recipes, bookmark articles and forward videos to themselves, and the pile grows until nothing in it gets used. Capture, the first step of his method, means saving useful things outside your head, in a place you trust. He wants it done with care, not by grabbing everything in sight. His fix is to write down a list of favorite problems, about twelve open questions you care about and keep turning over. Then you save only what helps with one of them.\n\nThe list works because it tells you what to pay attention to. Every day, far more interesting things pass in front of you than you could ever use. Without a list, you have no good way to choose between them. With a list, a new fact lands next to a question you already have. It has somewhere to go, and it joins what you were already thinking about.\n\nThe physicist Richard Feynman worked this way. He always kept about a dozen favorite problems in mind. They were open questions he cared about and kept coming back to. Whenever he heard of a new method or a new result, he tried it against each of his problems. Most of the time nothing fit. Now and then one did, and the answer seemed to come out of nowhere. People took him for a genius.\n\nFrom the outside, it looked like a rare kind of mind. From the inside, his questions were simply always ready. When a new idea came along, it had a dozen chances to be useful instead of none. Someone who heard the same idea with no questions waiting would find it clever and move on. Feynman would test it against each problem until one fit or none did.\n\nSaving everything feels safe, since you never know what you might need later. But a saved post with no question behind it has nowhere to go. Weeks later you scroll past it and cannot remember why you kept it. Meanwhile the few things that matter sink under the rest. The pile that felt like learning turns into one more thing to dig through on the day you need something.\n\nSit down and write the list. Think of the questions you keep coming back to, at work, at home and in your own head. Write each one as an open question, one with no quick answer. How could your mornings feel less rushed? What kind of work would suit you in five years? Aim for about twelve. They do not need answers yet, and that is the point.\n\nThen the list does the sorting. When something catches your eye, ask whether it helps with one of your questions. If it does, keep it. If it helps none, let it go without guilt. Forte also asks you to trust the small jolt you feel when something strikes you, which he calls keeping what resonates. He offers four quick checks for that jolt. Is it inspiring, useful, personal or surprising? Your questions give that feeling something to aim at.\n\nSay one of your questions is how to cook cheap, tasty dinners. Another is how to sleep better on work nights. A long article on the history of spices is fun, but it answers neither, so you let it go. A tip on freezing cooked rice answers the first, so you keep it. A short talk on why bright screens keep people up answers the second, so you save the two lines that matter. What you keep stays small, and every piece has a job. Once you write down a dozen questions you care about and keep only what helps answer one, what you save starts turning into answers."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Sore knees and a running forum at lunch",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Kamau is training for his first half marathon, and his knees ache after every long run. At lunch he scrolls a running forum. One post lists a pro runner's breakfast. Another shows a five-minute hip routine for sore knees. His phone already holds over two hundred workout posts he has never opened. His thumb hovers over save on both.",
+          "whatToDo": "Write \"How do I stop my knees aching on long runs?\" at the top of a phone note, then save only the hip routine.",
+          "whyItMatters": "The hip routine lands next to a question he already has, so it has somewhere to go instead of joining the unopened pile."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Four hundred saved ideas in the toddler room",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Isabel runs the toddler room at a nursery. All term she saved every activity idea she saw, from craft pins to songs to sensory bins, over four hundred posts. On Monday a parent asked how she helps shy children settle in. Isabel knew she had saved something great about it. She spent her whole break scrolling and never found it.",
+          "whatToDo": "Write down her dozen questions first, starting with how to settle shy children. Then keep only the saved posts that help answer one.",
+          "whyItMatters": "With no questions behind them, her four hundred posts had nowhere to go, so the one she needed sank under the rest."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "A study partner who saves every link",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Dario is taking an evening online course on starting a small business. His final project is a plan for his own bike repair stall. Each week his study partner, Yuki, drops thirty links into their shared folder. When he skips one, she messages, \"Save all of it. You never know what the project will need.\" He feels guilty, and the folder keeps growing.",
+          "whatToDo": "Turn the project into a few open questions first, such as how to price repairs. Then keep only the shared links that help answer one.",
+          "whyItMatters": "Yuki's worry is fair, but questions tell him what to notice, so the links that matter for his stall have somewhere to go."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Akosua took up beekeeping this spring and saved sixty bee videos in her first month. When one of her hives fell sick, she couldn't find the video about sick hives among them. Which of her three reasons for saving them was the trap?",
+            "choices": [
+              "\"I need to learn to spot a sick hive.\"",
+              "\"I want to learn how a hive changes through the whole year.\"",
+              "\"Anything I come across might turn out handy one day.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Spotting a sick hive and how a hive changes over the year are real questions worth saving for. Thinking anything might be handy one day is what grew the pile to sixty, and it buried the one video she needed.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Your friend Hamza just started cooking in a hotel kitchen. Tonight he plans to bookmark every cooking channel he can find, so nothing slips past him. What is your best reply?",
+            "choices": [
+              "\"Bookmark them all tonight, then sort them into folders by dish over the weekend.\"",
+              "\"First pin down what you get stuck on at work, then bookmark videos on those.\"",
+              "\"Bookmark just one channel tonight, so the pile stays small enough to go through every week.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Bookmarking every channel leaves Hamza with nothing to tell him what to notice. Naming what he gets stuck on gives each video a question to land on. One channel keeps the pile small but still unaimed.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Fiona started a vegetable patch and taped a list of eleven open questions to her fridge, one being why her tomatoes keep splitting. Months later a neighbor mentions a watering tip, and Fiona sees at once it might fix the tomatoes. Why did the tip click so fast?",
+            "choices": [
+              "She was already wondering why they split, so the tip had a job to do.",
+              "She had read about gardening for months, so the tip made sense to her right away.",
+              "Putting the list on the fridge had fixed every gardening tip in her memory."
+            ],
+            "correctIndex": 0,
+            "explanation": "Fiona had already written down why her tomatoes split, so the watering tip met a question waiting for it. Months of reading, or the fridge as a memory aid, would not make one tip click like that.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "One of the questions on your list is how to teach your teenager about money. A friend sends a ninety-minute podcast episode. Its page shows that one ten-minute part covers money and teens. Your app already holds forty saved episodes you never played. Your bus stop is next. What do you do?",
+            "choices": [
+              "Save only the stretch about money and teens, and skip the other parts.",
+              "Save the whole episode now, and find the money and teens part some evening.",
+              "Skip the episode, since most of it misses your question."
+            ],
+            "correctIndex": 0,
+            "explanation": "The page already shows which ten minutes help answer your question, so you keep just that piece. Saving all ninety minutes adds it to the forty you never played, and skipping the episode throws away the one part that helps.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Your friend Daniela says, \"I wrote down my twelve questions on Sunday. That's the hard part done. Now I'll keep saving whatever catches my eye, like always.\" What do you tell her?",
+            "choices": [
+              "\"Great, now add more questions, so whatever you save has more places to fit.\"",
+              "\"Great, now hold up each new thing you save against those questions first.\"",
+              "\"Great, now sort everything you've saved into a folder for each question.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Daniela has the list but still saves whatever catches her eye, so the pile keeps growing. Holding each new thing up to her questions is the missing half. More questions or folders leave that habit untouched.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Arvid wanted better photos of his kids, so for a year he saved every photo tip he liked, over three hundred of them. He scrolls through them often. Yet his pictures look the same as before. He picked each one simply because it looked clever. Why didn't the tips help?",
+            "choices": [
+              "He kept the tips on his phone instead of learning them by heart.",
+              "His phone camera was too basic for most of the tips.",
+              "With no clear problem in mind, no tip had anything to fix."
+            ],
+            "correctIndex": 2,
+            "explanation": "Arvid saved tips just because they looked clever, so no tip met a question waiting for it. Knowing the tips by heart would not help, since he still wouldn't know which problem to fix.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "One of your twelve questions is how to keep your balcony plants alive through hot summers. Over breakfast you pass a viral clip about a giant greenhouse farm, then a short post on watering pots in the heat. You have a minute before leaving. What's your move?",
+            "choices": [
+              "Save the watering post, and let the greenhouse clip scroll past.",
+              "Save the greenhouse clip, since that one excited you more.",
+              "Call greenhouses a new interest of yours, and save both of them."
+            ],
+            "correctIndex": 0,
+            "explanation": "The watering post helps answer your balcony question, so it earns a place. The greenhouse clip is fun but touches nothing on your list, and calling it a new interest just grows the pile.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "One of your questions is how to get your toddler to sleep. A friend sends ten parenting articles, and one is about bedtime routines.",
+          "back": "Save the bedtime one and let the other nine go. It helps answer a question you already have, so it has a place to land.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Why does a written list of open questions make it easier to choose what to save?",
+          "back": "Because it tells you what to notice. A new find either meets a question already waiting for it or has nowhere to go.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Before you save a link, a clip or a quote, the one thing to check is ...",
+          "back": "... whether it helps answer one of the dozen questions you care about. If it helps none, you let it go.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "For a year Zoran screenshotted every money tip he saw. When his rent went up, he couldn't find one that helped.",
+          "back": "He saved anything that looked interesting, with no questions behind it. The tips had nowhere to go, and the useful ones sank under the rest.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "In your own words, how should you decide what is worth saving?",
+          "back": "Write down about a dozen open questions you care about, and keep only what helps answer one of them.",
+          "difficulty": "easy"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Filtering what you keep through a short written list of questions that matter to you.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself saving something just because it looks interesting, I check it against my written questions and keep it only if it helps answer one."
+          },
+          {
+            "context": "personal",
+            "plan": "When I finish my usual end-of-day scroll through my phone, I look at what I saved today and keep only what helps answer one of my questions."
+          }
+        ],
+        "twentyFourHourChallenge": "By tonight, grow your note to about twelve open questions you care about. Then go through your last ten saved posts and keep only those that help answer one.",
+        "weeklyPractice": "At the end of each week, read your list of questions. Then look over what you saved that week and let go of anything that helps answer none of them."
+      }
+    },
+    {
+      "chapterId": "building-a-second-brain-ch05",
+      "number": 5,
+      "readingTimeMinutes": 2,
+      "title": "Save Notes Where You Will Use Them, Not by Topic",
+      "hook": "You tell yourself that folders named Psychology, Cooking and History keep your notes tidy. They hide those notes from the work that needs them.",
+      "counterintuition": "You have probably been told to sort notes by subject, like library books. The trouble is you need a note in the middle of a task, not while browsing a subject, so save each note with the project it will help.",
+      "keyTakeaway": "Save each note to the project it will help most, not under the subject it is about.",
+      "tryThisNow": "Open one note you saved this month, name the project it will help most, and move it into a folder named for that project today.",
+      "memorableLines": [
+        {
+          "text": "A note belongs with the work it will help, not with its topic."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Neat subject folders are where good notes go to be forgotten. Tiago Forte sorts notes by where they will be used. He points to the choreographer Twyla Tharp, who makes up new dances. She starts each new piece with a box labeled for it. Notes, clippings and videos go inside, whatever their subject, so the dance's raw material sits in one place.\n\nSchools and libraries sort by subject, so that way feels right. But you reach for a note in the middle of a task, and only that task's folder puts it in front of you. Forte's system, PARA, has four folders checked in order. Projects have a goal and a deadline. Areas are parts of life you keep up, like health. Resources are topics that interest you, and archives hold anything no longer active.\n\nForte's advice is plain: take the note you just saved, ask which project it will help most, and put it there. Greta has just saved a tip on cheap train tickets. She would usually bury it under Travel and pay full fare. Instead she asks which project it will help most: next month's visit to her grandmother. The tip goes in that folder and is waiting when she books. Stop filing notes by subject, and put each one with the project it will help.",
+        "deepRead": "Neat subject folders are where good notes go to be forgotten. Tiago Forte sorts notes by where they will be used, not by what they are about. He points to the choreographer Twyla Tharp, who makes up new dances. She starts each new piece with a box labeled for that piece. Anything related to it goes inside, from notes to clippings to videos, whatever subject each one touches. When she sits down to work on the dance, its raw material is all in one place.\n\nSchools and libraries sort by subject, so that way feels right. But you rarely need a note while thinking about a subject. You need it in the middle of a task, and nothing in the task sends you to a folder called Psychology. A good note filed there waits for a day you spend just browsing psychology, and that day hardly ever comes. Forte calls his fix sorting for actionability, which means sorting by where a note will be put to work. It puts the notes you need in front of you while you work.\n\nHis system is called PARA, after its four folders, and you check them in order. Projects come first, short efforts with a goal and a deadline, like repainting a bedroom by spring. Areas are parts of life you keep up over time, like your health or your money. Resources are topics that simply interest you. Archives hold anything from the other three that is no longer active. For each new note, Forte asks one question: which project will this help most? If none, try an area, then a resource, and if nothing fits, archive it.\n\nForte's advice is plain: take the note you just saved, ask which project it will help most, and put it there. Greta has just saved a tip on cheap train tickets. She would usually bury it under Travel and pay full fare. Instead she asks which project it will help most: next month's visit to her grandmother. The tip goes in that folder and is waiting when she books. Her note on stretching for a sore back fits no project, so it goes in her health area. Stop filing notes by subject, and put each one with the project it will help.",
+        "fullRead": "Neat subject folders are where good notes go to be forgotten. That sounds backward, since sorting by topic is what tidy people do. Tiago Forte says it is the very habit that hides your notes. He sorts notes by where they will be used, not by what they are about.\n\nHe points to the choreographer Twyla Tharp, who makes up new dances. She starts each new piece with a box labeled for that piece. Anything related to the dance goes inside, from notes to clippings to videos. If something might help this piece, it goes in the box, whatever subject it touches. When she sits down to work on the dance, its raw material is all in one place.\n\nSorting by subject feels right because most people grew up with it. Schools split the day into subjects, and libraries shelve books by topic. So when notes pile up, the natural move is to make folders called Cooking, Money and Psychology. The folders look tidy. The trouble shows up later, in the middle of real work.\n\nYou rarely need a note while thinking about a subject in general. You need it while you are writing a plan, fixing something or making a choice. At that moment, nothing reminds you to dig through a folder called Psychology. A good note filed there waits for a day you spend just browsing psychology, and that day hardly ever comes. The note you saved for exactly this moment stays out of sight.\n\nForte calls his fix sorting for actionability, which means sorting by where a note will be put to work. It puts the notes you need in front of you while you work, instead of burying them under headings. Tharp's box works the same way. It is named for the work, so opening it for the work brings everything with it.\n\nHis system is called PARA, after its four folders, and you check them in order. Projects come first, short efforts with a goal and a deadline, like repainting a bedroom by spring. Areas are parts of life you keep up over time, like your health or your money. Resources are topics that simply interest you. Archives hold anything from the other three that is no longer active. For each new note, Forte asks one question: which project will this help most? If none, try an area, then a resource, and if nothing fits, archive it.\n\nForte's advice is plain: take the note you just saved, ask which project it will help most, and put it there. Greta has just saved a tip on cheap train tickets. She would usually bury it under Travel and pay full fare. Instead she asks which project it will help most: next month's visit to her grandmother. The tip goes in that folder. When she sits down to book, it is waiting beside her other plans for the trip.\n\nNot every note has a project. Her note on stretching for a sore back fits none, so she tries her areas, and it goes in her health folder. An article on old maps fits no area, but maps interest her, so it goes in resources. Her notes on the bookshelf she finished building last spring go to archives, since that project is done. Stop filing notes by subject, and put each one with the project it will help."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Thursday's price-rise call",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Emeka sells office printers for a small firm. Over lunch he reads a short article on how to tell a client about a price rise, and saves it. On Thursday he has to tell his biggest client exactly that. His laptop already has a folder called Selling Tips, holding ninety notes. His cursor drags the new one toward it.",
+          "whatToDo": "Stop the drag. Make a folder for Thursday's call with that client, and drop the article in there instead.",
+          "whyItMatters": "On Thursday morning he opens that one folder and the article is waiting, not lost among ninety tips he will never scroll through."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Pottery notes sorted by subject",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Camila's pottery notes kept going missing, so she spent a whole Saturday sorting them into folders: Clay, Glazes, Tools and Firing, each with smaller folders inside. Now she is making four mugs as a gift for her brother. With the mugs fired and a brush in her hand, she needs her note on a pale blue glaze. Twenty minutes later she is still clicking through Glazes.",
+          "whatToDo": "Leave the subject folders as they are for now. Make one folder for the mug set first, and move in only the notes those mugs need.",
+          "whyItMatters": "Her Saturday of sorting added headings between her and the glaze. Once she moves the glaze note into a mug folder, it stays in front of her for the rest of the set."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "A student's whole year in one folder",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Nuno, a second-year biology student, decided to sort his notes by where he would use them. He made one folder called This Year and moved all two hundred notes into it. On Tuesday evening, in his dorm room, he starts his lab report on pond water, due Friday. The notes he needs are somewhere in the heap. \"This is no better than before,\" he mutters.",
+          "whatToDo": "Split This Year into folders for real projects with a goal and a deadline, starting with Friday's lab report, and move its notes in first.",
+          "whyItMatters": "A whole-year folder is as broad as a subject heading. A lab report folder puts its notes in front of him tonight."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Your friend is asking her manager for a raise next Tuesday. She has just saved an article on how to ask, and says, \"This goes in my Career folder with the rest.\" What is your best reply?",
+            "choices": [
+              "\"Put it in a folder for that conversation, so it's waiting on the day.\"",
+              "\"Put it in the Career folder, split into sections like Pay and Skills.\"",
+              "\"Put it in your money area, since pay is something you look after for years.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "She asks for the raise next Tuesday, so that is a project with a goal and a deadline. A folder for it puts the article in front of her that day. Smaller Career sections still bury it under a subject.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A neighbor is moving out of her rented house by the 30th. She saved a video on patching nail holes into her move-out folder, not her DIY folder. On moving day she pulls up the move-out folder for her checklist, finds the video and patches every hole in an hour. What made that choice pay off?",
+            "choices": [
+              "The video sat in the folder she already had open for that job.",
+              "Her DIY folder was a resource, which comes third in the order.",
+              "The deadline on that folder pushed her to watch the video and finish early."
+            ],
+            "correctIndex": 0,
+            "explanation": "She pulled up the move-out folder for her checklist, so the video was in front of her during the job itself. Where it sat mattered, not a deadline or the order the folders come in.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "You save a short guide to drawing clear charts. Two of your projects could use it: a sales report due Friday that is mostly charts, and a staff handbook whose one chart is already finished. What do you do with the guide?",
+            "choices": [
+              "Put a copy in both the report and the handbook folders.",
+              "Put it in the report's folder, since its charts are still to draw.",
+              "Put it in your resources, since it fits both the report and the handbook."
+            ],
+            "correctIndex": 1,
+            "explanation": "The handbook's one chart is already done, so only the report still needs the guide. In that folder it sits in front of you while you build the charts. Resources come after projects in the order.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A friend is putting money aside for a used car by June. She says, \"I made a folder for each of my projects last weekend, Car Fund included, so my notes are sorted now.\" This morning she saved a tip on cutting grocery costs, to speed up her car savings, into her old Money folder. What do you tell her?",
+            "choices": [
+              "\"Nice, now move the grocery tip out of Money and into your Car Fund folder.\"",
+              "\"Nice, now send the grocery tip and the rest of Money to archives.\"",
+              "\"Nice, now add folders for your areas and resources, and then sort the grocery tip.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Making the folders was only half of it. The tip is meant to grow her car fund, and projects are checked first, but it still sits under Money. Moving it into Car Fund finishes the job, while archives would only hide it further.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A coworker's notes kept getting lost, so he gave each one a color tag by topic: Marketing, Design, Budget. A month later he is building a pitch for a new client. He can't find a note he saved on that client's main rival. Why didn't the tags fix it?",
+            "choices": [
+              "He picked too few topics, so the note sat under too broad a tag.",
+              "A month is too short for a new tagging habit to settle.",
+              "His tags grouped notes by topic, so none sat with the pitch."
+            ],
+            "correctIndex": 2,
+            "explanation": "He is building a pitch for a client, but his tags still sort by topic, so the note on the rival waits under a heading. Filed with the pitch, it would be in front of him. More topics just add headings.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "You're running a clean-up day at your local park on the 12th. Tonight you find a great article on getting volunteers to turn up. Where does the article go?",
+            "choices": [
+              "Put it in your downloads folder, then sort it next month.",
+              "Put it in an email to yourself, set to arrive before clean-up day.",
+              "Put it in a new folder that you name for the park clean-up."
+            ],
+            "correctIndex": 2,
+            "explanation": "The clean-up day has a goal and a date, and you will open its folder while planning, so the article waits right there. An email or the downloads folder leaves it where you won't be looking.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A café manager is redesigning her menu this month. She reads an article on the psychology of how people choose food, and saves it. When she drafts the new menu, she forgets it exists. Which of her three thoughts as she saved it was the trap?",
+            "choices": [
+              "\"It's a long read, so I'll save just the link to keep things light.\"",
+              "\"It's about how the mind works, so it goes with my psychology reading.\"",
+              "\"What psychology says about choices could change how I lay out my menu.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Her menu was a project this month, so the article belonged in its folder. Filing it with her psychology reading put it under a subject she never opened while drafting. Saving only the link, and seeing its use, were both harmless.",
+            "bloomsLevel": "analyze"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Why does a note kept in a project's folder get used, when the same note under its topic often doesn't?",
+          "back": "You open the project's folder while you work on that project, so the note is right in front of you. Nothing in the work sends you to the topic folder.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Before you put a new note away, the first thing to ask is ...",
+          "back": "... which project will this help most? Put it there. If no project fits, try an area, then a resource, and if nothing fits, archive it.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc3",
+          "front": "You saved a tip on fixing a squeaky hinge under Home Repair. That same week you hung a new back door, and found the tip only after the door was up. What went wrong?",
+          "back": "The tip went under its topic, not the job it was meant for. In a folder for the door job, it would have been in front of you while you worked.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc4",
+          "front": "In your own words, how do you decide where a new note goes?",
+          "back": "Ask which piece of work it would help most and put it there, not with its subject, so it is waiting when you do that work.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc5",
+          "front": "You're hosting your family's New Year lunch in two weeks. You've just saved a list of easy games for the kids. Where does it go?",
+          "back": "Into a folder for the lunch, since that is the project it will help, not under a topic like Games or Kids.",
+          "difficulty": "medium"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Choosing a note's home by the work it will serve rather than by its topic.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I sit down to start work on one of my projects, I search my other folders for notes that would help it and move them into its folder."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself about to save a note under its topic, I ask which project it will help most and put it in that project's folder."
+          }
+        ],
+        "twentyFourHourChallenge": "Before you go to bed tonight, give each project you're working on this month its own folder, then move three saved notes out of subject folders and into them.",
+        "weeklyPractice": "Once a week, when you sit down to plan the days ahead, open one subject folder. Move each note that helps a current project into that project's folder. If a note fits no project, try an area, then a resource, and if nothing fits, archive it."
+      }
+    },
+    {
+      "chapterId": "building-a-second-brain-ch06",
+      "number": 6,
+      "readingTimeMinutes": 3,
+      "title": "Save It Plain, Bold It When You Need It",
+      "hook": "Forty saved articles, every line bolded, none opened again. Marking a note the day you save it mostly makes work nobody reads.",
+      "counterintuition": "Mark up a note when you save it, or the good parts get lost. It sounds right, and it fails for one reason: you can't yet tell which notes, or which parts, you'll need. Bold the main points when a project calls for the note.",
+      "keyTakeaway": "Bold the main points of a note only when you are about to use it, not when you save it.",
+      "tryThisNow": "Today, bold the main points of one note you need this week.",
+      "memorableLines": [
+        {
+          "text": "Save it plain today, and bold it on the day you need it."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Chinwe sits on a park bench at lunch, bolding line after line of an interview with a beekeeper she saved five minutes ago. Forty other saved pieces got the same treatment and were never opened again. Her sandwich waits in its wrapper.\n\nShe can't yet tell what she'll need from it, or if she'll need it at all. Tiago Forte calls his method progressive summarization, which means boiling a note down in layers, starting from the passage you saved and then bolding its main points. The bold lets a busy future self grasp the note at a glance. You add a layer only when a project calls for the note, since most notes may never be needed. Francis Ford Coppola, the film director, worked this way when he got ready to film the novel The Godfather. He pasted the novel's pages into a big binder he called a prompt book, writing in the margins what each scene had to achieve. He made the film from that binder.\n\nSo Chinwe saves the interview plain and eats her lunch. In spring she orders her first hive and bolds the three lines about where to set it. Now she knows what to look for, so it takes five minutes. People find the parts of a note worth bolding only when a task is waiting for that note.",
+        "deepRead": "Chinwe sits on a park bench at lunch, bolding line after line of an interview with a beekeeper she saved five minutes ago. Forty other saved pieces got the same treatment and were never opened again. Her sandwich waits in its wrapper. She wants a hive someday, and she fears the good parts will slip away unless she marks them now. So another lunch break is going, and the marks she makes may point at the wrong lines once she needs them.\n\nShe can't yet tell what she'll need from it, or if she'll need it at all. It might be where to set a hive, what gear to buy, or nothing. Tiago Forte calls his method for this progressive summarization, which means boiling a note down in layers. Layer one is the passage you saved. Layer two is bold on its main points, and layer three is a highlight on the best of the bold. Layer four is a short summary in your own words. Each layer lets a busy future self, in a hurry, grasp the note at a glance and use it fast. But you add a layer only when you have a real reason to use the note. Most saved notes may never be needed, so marking them all on the day you save them is time you never get back.\n\nFrancis Ford Coppola, the film director, worked this way when he got ready to film the novel The Godfather. He cut up the book and pasted its pages into a big binder he called a prompt book. In the margins he wrote notes on each scene, boiling it down to what that scene had to achieve. Then he made the film from that binder. His marks came once a film was waiting, so each one had a job in making it.\n\nSo Chinwe saves the interview plain and eats her lunch. In spring she orders her first hive. That evening she opens the note and bolds the three lines about where to set it. Now she knows what to look for, so it takes five minutes. When the hive arrives, a glance at her phone shows her just those lines. People find the parts of a note worth bolding only when a task is waiting for that note.",
+        "fullRead": "Chinwe sits on a park bench at lunch, bolding line after line of an interview with a beekeeper she saved five minutes ago. Forty other saved pieces got the same treatment and were never opened again. Her sandwich waits in its wrapper. She wants a hive someday, and she fears the good parts will slip away unless she marks them now. So another lunch break is going, and the marks she makes may point at the wrong lines once she needs them.\n\nThe habit makes sense. Marking as you read feels like keeping the good parts safe. But on the day you save something, you are guessing. You don't know which project it will serve, so you mark what seems interesting, not what you will need. Often the guess runs wide, and whole paragraphs turn bold. A page that is mostly bold is almost as slow to read as a page with none. And Chinwe can't yet tell what she'll need from this interview, or if she'll need it at all. It might be where to set a hive, what gear to buy, or nothing.\n\nTiago Forte asks you to write every note for your future self. That person will be busy and in a hurry, with a task in front of them and no time to read a long page again. Bold is how you help them. Forte calls his method for this progressive summarization, which means boiling a note down in layers, so the best of it rises to the top.\n\nLayer one is the passage you saved, just as it was. Layer two is bold on its main points, the lines that carry the idea. Layer three is a highlight on the best of the bold, the few lines that matter most. Layer four is a short summary in your own words. Each layer lets your future self grasp the note at a glance, find what they need and use it fast.\n\nBut you add a layer only when you have a real reason to use the note. Forte does not want every note you save marked up. Most saved notes may never be needed, so working on all of them is time thrown away. When a project calls for a note, you open it with that project in mind, and the right lines are easier to see. A note that nothing calls for stays plain, and it costs you nothing.\n\nFrancis Ford Coppola, the film director, worked this way when he got ready to film the novel The Godfather. He cut up the book and pasted its pages into a big binder he called a prompt book. In the margins he wrote notes on each scene, boiling it down to what that scene had to achieve. Then he made the film from that binder, working from it as he went. His marks came once a film was waiting, so each one had a job in making it.\n\nThe move this week is small. Pick one note that a task needs soon, such as a trip, a talk or a meal you are cooking. Read it once with that task in mind. Bold the main points, and leave the background around them plain. Every other note stays just as you saved it, waiting for a reason of its own.\n\nSo Chinwe saves the interview plain and eats her lunch. In spring she orders her first hive. That evening she opens the note and bolds the three lines about where to set it. Now she knows what to look for, so it takes five minutes. When the hive arrives, a glance at her phone shows her just those lines. People find the parts of a note worth bolding only when a task is waiting for that note."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Rain in the forecast for a first camping trip",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Amina is taking her two sons camping on Saturday, their first night in a tent. Last spring she saved a long article on camping with kids and left it plain. Tonight the bags sit half packed on the living room floor, and the forecast says rain. She opens the article on her phone. It runs to twenty screens.",
+          "whatToDo": "Read it once with Saturday's rain in mind, and bold only the main points she'll need, like keeping the tent and the boys dry.",
+          "whyItMatters": "Now that the trip is real, she knows what to look for, and the bold lets her find it at a glance in a wet tent."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "A term of chemistry notes, nearly all in bold",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Every night this term, Felipe, who is sixteen, typed up his chemistry notes and bolded whatever looked important. It ate an hour most evenings. Now the exam is ten days off. He opens his first note, and nearly every line is bold. \"I can't tell what matters,\" he mutters, scrolling past forty more just like it.",
+          "whatToDo": "Clear the old bold from his note on the first exam topic, then bold only what that topic needs. Stop bolding each night's new notes.",
+          "whyItMatters": "With the exam waiting, he can see which lines matter, and his evenings go to notes the test will really use."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Ten minutes before the new barista's first shift",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Ilse runs a small café and must train a new barista, Haruto, before opening at seven. At 6:45 she remembers the cleaning guide for the espresso machine, saved months ago: thirty pages, never marked. She meant to go through it last week. Then the door rattles. \"Morning! Ready when you are,\" Haruto calls, ten minutes early.",
+          "whatToDo": "Skip the full guide for now. Open only the page on daily cleaning, bold its few main steps, and teach Haruto from that page.",
+          "whyItMatters": "Only that page has a job this morning, and bold steps let her and Haruto grasp them at a glance."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Sana saved a long herb-growing article in November and left it unmarked. In March she plans a herb bed, opens the article, and marks five lines. At the garden shop, those five lines are just what she needs. Why did they fit so well?",
+            "choices": [
+              "Leaving it unmarked in November kept the page free of old marks that could mislead her.",
+              "She marked it with the herb bed planned, so she knew what to look for.",
+              "Marking only five lines, not whole paragraphs, made each one easy to spot."
+            ],
+            "correctIndex": 1,
+            "explanation": "She marked the article once the herb bed was planned, so she knew which lines the job called for. Marking just five lines makes them easy to spot, but it can't tell her which five to choose.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "You're leading your book club's talk on a novel tomorrow night. Your saved note on it is twelve pages of copied passages, and you have one evening. How should you spend it?",
+            "choices": [
+              "Bold every passage you liked, so nothing from the novel goes missing at tomorrow's talk.",
+              "Bold only the passages tomorrow's talk needs, and leave the others alone for now.",
+              "Write a summary of all twelve pages, then bold it for the talk."
+            ],
+            "correctIndex": 1,
+            "explanation": "The talk is tomorrow, so it shows you which passages count. Bolding only those lets you grasp them at a glance. Bolding every passage you liked leaves twelve pages of bold with the key lines buried.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "A friend saved a long guide to painting walls and left it unmarked, as you suggested. He paints his bedroom this Saturday. He says, \"I kept it unmarked, so I'm all set.\" What do you tell him?",
+            "choices": [
+              "\"Nice, and on Friday night read the whole guide through again, so it's all fresh in mind.\"",
+              "\"Nice, and before Saturday, bold the rest of your home guides, just in case.\"",
+              "\"Nice, but the painting starts Saturday, so tonight bold the parts you'll need from it.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Leaving the guide unmarked when he saved it was the first half. With painting on Saturday, a task is now waiting, so this is when to bold what he'll use. Rereading all of it leaves the steps he needs buried in the page. Bolding his other guides is guessing again.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "Karim bolded a few lines in each article about learning guitar the day he saved it. Months later he signs up for lessons in playing by ear, opens the articles, and finds the bold lines are all about reading music. Why did his bold lines miss?",
+            "choices": [
+              "He bolded each one long before he knew what his lessons would need.",
+              "He bolded each one in a hurry, without first reading it all the way through.",
+              "He stopped at bold and never added a short summary of each one."
+            ],
+            "correctIndex": 0,
+            "explanation": "He picked his bold lines on the day he saved each article, before he knew he'd learn by ear. So they point at reading music. Reading more slowly, or adding a summary on top, would point the same wrong way.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "On your lunch break you save a long article about fixing up old bikes. You have no bike project planned. What do you do with it today?",
+            "choices": [
+              "Leave it as it is, and bold it when a bike project comes up.",
+              "Bold the best lines now, in case a bike project comes along.",
+              "Bold a few lines and sum it up in one sentence, ready for any project."
+            ],
+            "correctIndex": 0,
+            "explanation": "No bike project is planned, so you can't yet tell what you'll need from the article, or if you'll need it. Leave it plain. Bolding the best lines now is a guess that may miss.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Hafsa spends every Sunday evening bolding the articles she saved that week. By spring her Sundays are gone, she is weeks behind, and her bold lines rarely help with anything she makes. Which of her three reasons was the trap?",
+            "choices": [
+              "\"Bold lines will help me grasp an article fast when I'm busy later.\"",
+              "\"Bolding a few lines is quicker than rewriting a whole article.\"",
+              "\"If I skip bolding an article this week, its good parts are lost.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "Bold does help a busy reader, and it is quicker than rewriting. The trap was believing each article had to be bolded the week she saved it, so her Sundays went to notes nothing ever called for.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A friend has just saved thirty articles about starting a podcast he hasn't planned yet. He says, \"Tonight I'll bold all thirty, so the good bits don't get lost.\" What is the most useful reply?",
+            "choices": [
+              "\"Leave them for now, and bold the ones you need once you plan an episode.\"",
+              "\"Bold just your five favorite ones tonight, and leave the other twenty-five for another night.\"",
+              "\"Delete most of them first, so there are only a few to bold tonight.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "He hasn't planned the podcast, so he can't tell which articles or lines he'll need. Bolding five tonight is still a guess. Once an episode is planned, it shows him what to bold.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "You saved a long article plain months ago, and a task tomorrow needs it. So tonight you ...",
+          "back": "... open it and bold its main points with tomorrow's task in mind, so you can grasp them at a glance while you work.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Femi bolded each history article the day he saved it, before his essay topic was set. When the topic came, his bold lines were about other parts of the story. What went wrong?",
+          "back": "He bolded before he knew what the essay needed, so his marks were guesses. Bolding once the topic came would have caught the right lines.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "In your own words: when should you mark up a note you saved, and why wait until then?",
+          "back": "When a real task is about to use it. Then you know what to look for, and you spend no time on notes you may never need.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Your band plays its first gig next week. Last year you saved a long guide on setting up a small sound system and never marked it.",
+          "back": "Open it this week and bold the main points you'll need on the night of the gig. Leave your other saved guides alone.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Why is it a waste to bold every article on the day you save it?",
+          "back": "Most saved notes may never be needed, and on the day you save one you can't yet tell which parts will matter.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Saving notes plain and marking up only the ones a real task is about to need.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I write my to-do list at the start of the week, I pick one saved note a task on it needs and bold its main points."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself bolding a note I saved minutes ago, I stop, leave it plain, and wait until a task needs it."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, save one new article or note and leave it plain, with no bold, even if a line grabs you.",
+        "weeklyPractice": "Each week, when you plan the days ahead, check which tasks need something you saved. Bold the main points of just those notes, and leave the rest plain."
+      }
+    },
+    {
+      "chapterId": "building-a-second-brain-ch07",
+      "number": 7,
+      "readingTimeMinutes": 2,
+      "title": "Show a Small Finished Piece Before the Whole Is Done",
+      "hook": "Hide your project until it is perfect, and the flaw shows up months later. Show one finished page now, and it shows up this week.",
+      "counterintuition": "The usual advice is to keep your work private until it is polished. Sharing one small finished part early works better, because you hear what works while there is still time to change it, and a cool response to one part costs little.",
+      "keyTakeaway": "Show one small finished piece of your work to someone before the whole project is done.",
+      "tryThisNow": "Send one finished piece of something you're making to one person today, with one line asking what they would change.",
+      "memorableLines": [
+        {
+          "text": "A small piece shown now beats a perfect whole shown too late."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "How can you learn that a big project is going wrong while there is still time to fix it? Most people find out at the end. Tiago Forte says to build in small pieces and show them early. He calls them intermediate packets, small finished parts of a bigger job, like a cleaned-up note or a draft. Feedback on a single packet comes much sooner, and a bad reaction to it costs little.\n\nKavya is making a twenty-page picture book about a shy rabbit for her nephew's fifth birthday. She meant to show no one until the end, risking months of evenings. Instead she finishes one page, the rabbit under a red umbrella, and shows her sister, the boy's mother. Her sister says the boy only cares about trucks now. Kavya changes the story with nineteen pages still to draw.\n\nHiding work feels safe, since nobody sees it half-done. But it saves every flaw for the end, when fixing costs most. Forte would have you build all your work in small pieces shared as you go, starting with one piece this week. A cool reply to one page costs an evening, not a season. If you are midway through something big, show one small finished piece to someone, and you will hear what works in time to change it.",
+        "deepRead": "How can you learn that a big project is going wrong while there is still time to fix it? Most people find out at the end. They work alone for weeks, polish every part and then show the whole thing at once. If it misses, all that time is already spent.\n\nTiago Forte says to build in small pieces and show them early. He calls these pieces intermediate packets, small finished parts of a bigger job. A packet might be a cleaned-up note, a draft, a single slide or a passage cut from an earlier project. Each one is small enough to finish in a short stretch of time, and many can be reused in more than one project. And each can be shown to someone long before the whole job is done. Feedback on a single packet comes much sooner, and a bad reaction to it costs little.\n\nKavya is making a twenty-page picture book about a shy rabbit for her nephew's fifth birthday. She meant to show no one until the last page was colored, risking months of evenings on a story nobody had tried. Instead she finishes one page, the rabbit hiding under a red umbrella, and shows it to her sister, the boy's mother. Her sister laughs and says the boy only cares about trucks now. That news costs Kavya one evening's page. She turns the rabbit into a shy little truck and carries on, with nineteen pages still to draw.\n\nHiding work feels safe, since nobody sees it half-done. But hiding saves every flaw for the end, when fixing it costs the most. One big reveal is also far scarier than one page, because so much rides on it. The smaller the piece you show, the less a cool reply can hurt. Forte would have you build all your work in small pieces shared as you go, starting with one piece this week. Redoing one page costs an evening, not a season. If you are midway through something big, show one small finished piece to someone, and you will hear what works in time to change it.",
+        "fullRead": "How can you learn that a big project is going wrong while there is still time to fix it? Most people find out at the end. They work alone for weeks, polish every part and then show the whole thing at once. If it misses, all that time is already spent. Nobody warned them, because nobody had seen it.\n\nTiago Forte's answer comes in the last of his four steps for handling what you save. He calls them capture, organize, distill and express. Capture means keeping what strikes you, organize means filing it by the project it helps, and distill means boiling it down to its core. Express means using it in real work and letting other people see that work. His advice for this step is to build in small pieces and show them early.\n\nHe calls these pieces intermediate packets, small finished parts of a bigger job. He names several kinds. There are notes you have already boiled down, and outtakes, the bits you cut from earlier work but kept. There is work in progress, like a draft or a sketch. There are finished pieces you handed over before, like a report or a set of slides. And there are documents other people made that you can build on, like a form or a plan.\n\nSmall pieces help in three ways. First, each can be made in a short stretch of time, like a lunch break or a quiet half hour, so you never wait for a free week. Second, a packet made once can be reused in more than one project. Third, each can be shown to someone long before the whole job is done. Feedback comes much sooner. A bad reaction to one packet costs little, so showing it feels far less risky than one big reveal.\n\nKavya is making a twenty-page picture book about a shy rabbit for her nephew's fifth birthday. She works on it in the evenings at her kitchen table, after her day job. She meant to show no one until the last page was colored. That meant risking months of evenings on a story nobody had tried.\n\nInstead she finishes one page, the rabbit hiding under a red umbrella, and shows it to her sister, the boy's mother. Her sister laughs and says the boy only cares about trucks now. That news costs Kavya one evening's page. She turns the rabbit into a shy little truck and carries on, with nineteen pages still to draw. A few weeks later she shows the next finished page, and her sister points out two words the boy can't read yet. Each time the fix is small, because only one page has to change.\n\nHiding work feels safe, since nobody sees it half-done. But hiding saves every flaw for the end, when fixing it costs the most. One big reveal is also far scarier than one page, because so much rides on it. The smaller the piece you show, the less a cool reply can hurt, and the easier it is to show the next one.\n\nForte would have you build all your work in small pieces shared as you go, starting with one piece this week. Redoing one page costs an evening, not a season. If you are midway through something big, show one small finished piece to someone, and you will hear what works in time to change it."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Oak shelves for a front room",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Ahmed is a carpenter building a wall of oak shelves for a couple's front room, a two-week job. So far they have only seen his pencil sketch. In his workshop, the first shelf is finished, sanded and stained a dark walnut. He planned to fit all twelve at once as a surprise. This afternoon he drives past their house on the way to another job.",
+          "whatToDo": "Load the one finished shelf, stop at the house this afternoon, and ask the couple if the wood and color are right.",
+          "whyItMatters": "If the dark stain is wrong, he hears it with one shelf made instead of twelve, while changing it is still cheap."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "The jacket nobody saw",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Beatriz is an apprentice tailor making a three-piece suit for her final assessment. She spent six weeks on the jacket alone, hiding it under a sheet so her tutor wouldn't see it half-done. Yesterday she finally showed it. Her tutor said the lapels were too wide for the task, so she must recut them. The waistcoat and trousers are still uncut, and three weeks remain.",
+          "whatToDo": "Finish one waistcoat panel this week and show it to her tutor before cutting the rest.",
+          "whyItMatters": "Hiding the jacket kept the lapel problem out of sight for six weeks. A panel shown now costs a day if it is wrong, with time left to fix it."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Songs for a living-room gig",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Samira has written six songs on her guitar and promised to play them for her friends at a house party next month. Last spring she played one whole song for a friend, who said only, \"It's nice.\" Since then her face goes hot at the thought of anyone hearing them. The party is getting closer, and nobody has heard a note.",
+          "whatToDo": "Record just the chorus of one song, thirty seconds on her phone, and send it to one close friend, asking which line sticks.",
+          "whyItMatters": "The smaller the piece, the less a cool reply can hurt, and she still hears what lands with a month left to change."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "You're writing a guide for new volunteers at an animal shelter, due in six weeks. The first section is done. Your manager, who usually reviews your work, is away for the next three weeks. What do you do?",
+            "choices": [
+              "Hold the first section until your manager is back, then show her all of it.",
+              "Keep writing so you can show your manager a nearly complete guide.",
+              "Show the first section now to someone who began helping out last month."
+            ],
+            "correctIndex": 2,
+            "explanation": "Your manager is gone for half of your six weeks. Someone who just started helping is who the guide is for, and their reaction now leaves time to fix the rest. Waiting for your manager wastes that time.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A friend is making a small magazine about the bus routes in your town. She says, \"I've split it into eight short articles and finished the first one. That's the hard part done.\" What is your best reply?",
+            "choices": [
+              "\"Good, now let one regular rider read that article and tell you what's missing.\"",
+              "\"Good, now write the second article too, so a reader can see more of it.\"",
+              "\"Good, now write down why each article matters, so you keep going.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "She has a finished article, but nobody has read it, so she has heard nothing yet. A rider's reaction now can shape the other seven. Writing down why it matters still leaves her with no reaction.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "A café owner spent four months redoing her café behind papered windows, then reopened with a party. Regulars said the tall new stools hurt their backs. She had bought forty. Why did keeping the work hidden cost her so much?",
+            "choices": [
+              "Nobody could try one seat before the whole room was already done.",
+              "Hiding the café made regulars feel shut out, so they went looking for faults.",
+              "Four months behind paper let regulars drift off to other cafés."
+            ],
+            "correctIndex": 0,
+            "explanation": "What went wrong was forty stools that really hurt. A few regulars sitting on one stool early would have caught it. Nothing suggests regulars drifted away, and their complaint was a real fault, not spite.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "You're redesigning the order form customers fill in at your print shop. The first of its three pages is finished. A long-time customer comes in this afternoon to collect a job. What is your move before they leave?",
+            "choices": [
+              "Ask the customer what bothers them about the old form, and jot it down for later.",
+              "Hand the customer the new page today and ask them to fill it in.",
+              "Walk the customer through a sketch of all three pages for their view."
+            ],
+            "correctIndex": 1,
+            "explanation": "The first page is done and a regular is in the shop today. Watching them fill it in shows what confuses them while pages two and three can still change. A sketch gives them nothing real to try.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A teacher spent her summer writing a whole new reading course and showed it to no one until the first day of term. The head of department said it didn't match the exam, and she rewrote most of it. Which of her three reasons for working alone was the trap?",
+            "choices": [
+              "She wanted the whole course to hang together from week one to the end.",
+              "She thought a half-built course would only draw comments she didn't need.",
+              "She wanted every lesson written before term began so she wouldn't fall behind."
+            ],
+            "correctIndex": 1,
+            "explanation": "Planning the whole course and writing it before term were both sound. The trap was thinking an unfinished course should stay hidden, because that kept the exam mismatch out of sight until term had started.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A friend is writing a guide to the walking trails near her town. She says, \"Nobody sees a page until all thirty trails are written up and the photos are perfect.\" What do you say back?",
+            "choices": [
+              "\"Pick one trail page that's ready and show it to a walker this week.\"",
+              "\"Show a walker your full list of thirty trails, so they can see the plan.\"",
+              "\"Set a date to show the whole guide, so the work won't drag.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Thirty trails is a long wait before anyone reads a page. One ready page in a walker's hands shows what's unclear while the rest can change. A date for the whole guide still waits for the end.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A student making ten costumes for a school play finished one and had an actor wear it at rehearsal. The actor couldn't lift her arms, so the student changed the pattern. Why did testing one costume pay off?",
+            "choices": [
+              "Wearing a costume at rehearsal made the actor feel part of the design.",
+              "Sewing one first gave the student practice on the pattern.",
+              "The problem turned up while just one costume would need redoing."
+            ],
+            "correctIndex": 2,
+            "explanation": "The actor found a real fault: she couldn't lift her arms. With only one costume made, changing the pattern cost little. Practice on that one costume wasn't the gain; catching the fault before nine more was.",
+            "bloomsLevel": "understand"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "A man spent a year building a model railway for a town fair and let no one see it. At the fair, visitors said the trains were too small to watch from behind the rope. What went wrong?",
+          "back": "He kept it hidden until it was done, so the one problem visitors cared about turned up too late to change. One finished section shown early would have caught it.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc2",
+          "front": "In your own words: what should you do with a big project long before it is finished?",
+          "back": "Finish one small part and let someone see it now. Their reaction tells you what works while you can still change course, and a cool reply to one part costs little.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc3",
+          "front": "You're planning a ten-clue treasure hunt for a child's party, and the first clue is written. What do you do next?",
+          "back": "Give that clue to someone this week and watch them try to solve it, before you write the other nine.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Why does a bad reaction to one small piece hurt less than a bad reaction to the whole project?",
+          "back": "You have only put a little time into one piece, so changing it is cheap, and the rest can still be shaped by what you learned.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "The longer you keep a project hidden, the later you ...",
+          "back": "... find out what is wrong with it, often when fixing it costs the most.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Letting others see part of your work early, so their reactions can shape the rest.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking it's not ready for anyone to see yet, I pick the one part that is finished and send it to one person today."
+          },
+          {
+            "context": "personal",
+            "plan": "When I sit down to work on a project I've kept to myself, I finish one small part before anything else and show it to one person."
+          }
+        ],
+        "twentyFourHourChallenge": "Within the next day, pick the project you have kept most private, finish one small part of it, and put it in front of one person you trust.",
+        "weeklyPractice": "Once a week, choose one small finished part of a current project and show it to one person. Write down what they said, and let it change the next part you make."
+      }
+    },
+    {
+      "chapterId": "building-a-second-brain-ch08",
+      "number": 8,
+      "readingTimeMinutes": 2,
+      "title": "End Every Work Session With Tomorrow's First Step",
+      "hook": "You're closing your laptop on a project that went well tonight. Tomorrow you'll open it and stare, unsure where you were.",
+      "counterintuition": "We tend to trust that we'll remember where we stopped and can pick it up again later. What works is writing down the next step before stopping, since by the next day the details have faded and the note gives a running start.",
+      "keyTakeaway": "Before you stop working on a project, write a short note saying exactly what comes next.",
+      "tryThisNow": "Write one line at the top of whatever you're working on today, saying exactly what you'll do first next time, before you stop.",
+      "memorableLines": [
+        {
+          "text": "Stop with tomorrow's first step already written down."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Your next work session is won or lost in the last two minutes of this one. The writer Ernest Hemingway ended each writing day at a spot where he already knew what would happen next. The next morning, he could start without getting stuck. Tiago Forte turns this into a habit he calls the Hemingway bridge. As you end each session, you leave a short note on where things stand and your next step. He says it gives you a running start, not a blank page.\n\nThe note feels pointless, because the moment you stop, everything is clear in your head. Of course you'll remember. But by the next day the details have slipped away, and your mind is better at having ideas than storing them. So you open the file and spend your fresh energy working out where you were.\n\nAjay is making a slideshow for his sister's birthday party on Saturday, with two free evenings left. At eleven at night he wants to shut the laptop. First he types two lines at the top of his notes: he is done up to slide twelve, and next he will pick three beach photos for slide thirteen. The next evening he reads them and starts choosing photos at once. Write down exactly what comes next before you stop, and your next session starts already moving.",
+        "deepRead": "Your next work session is won or lost in the last two minutes of this one. The writer Ernest Hemingway ended each writing day at a spot where he already knew what would happen next. The next morning, he could start without getting stuck. Tiago Forte turns this into a habit for any kind of project, and calls it the Hemingway bridge. As you end each session, you leave a short note on where things stand and your next step. He says it gives you a running start, not a blank page. The note carries you across the gap between today and the next time you sit down.\n\nThe note feels pointless, because the moment you stop, everything is clear in your head. You know which part is done, which part is shaky and what you meant to try. Of course you'll remember. But that clear feeling lasts only while you are still inside the work. By the next day, or the next week, the details have slipped away. Your mind is better at having ideas than at storing them. Leaving the file open doesn't help much, since an open screen shows where you were, not what you meant to do next. So you scroll around and spend your fresh energy finding your place.\n\nThe habit takes only a moment. Stop while you still know what comes next. Write one line on where things stand, what is done and what is half done. Then write the very next step, small and exact enough to start on without thinking. A note to work on the report is too vague. A note to add last month's sales figures to table two is a step. Put the note at the top of the project's notes, where you will see it first.\n\nAjay is making a slideshow for his sister's birthday party on Saturday, with two free evenings left. At eleven at night he wants to shut the laptop. First he types two lines at the top of his notes: he is done up to slide twelve, and next he will pick three beach photos for slide thirteen. The next evening he gets home tired from work. He reads the two lines and starts choosing photos at once, with nothing to work out again. Write down exactly what comes next before you stop, and your next session starts already moving.",
+        "fullRead": "Your next work session is won or lost in the last two minutes of this one. That sounds backwards, since the hard part seems to be getting started. Think of a project that went well yesterday. You knew what you were doing, and the work moved. Today you open it, and it feels like someone else's. The trouble started when you stopped, not when you came back.\n\nThe writer Ernest Hemingway had a way around this. He ended each writing day at a spot where he already knew what would happen next. The next morning, he could sit down and start without getting stuck. Each day handed the next one a way in.\n\nTiago Forte turns this into a habit for any kind of project, and calls it the Hemingway bridge. As you end each work session, you leave a short note on where things stand and your next step. He says it gives you a running start, not a blank page. A bridge is a fitting picture. It carries you across the gap between today and the next time you sit down, whether that gap is a night or a week. Forte offers it as a tool for convergence, the stage where you stop gathering ideas and close in on something finished.\n\nThe note feels pointless, because the moment you stop, everything is clear in your head. You know which part is done, which part is shaky and what you meant to try. Of course you'll remember. But that clear feeling lasts only while you are still inside the work. Step away for a night, a meeting or a busy weekend, and the details slip away. Your mind is better at having ideas than at storing them, and a half-done project is full of small details. Leaving the file open does not save you either. An open screen shows where you were, not what you meant to do next.\n\nSo the next session begins with a hunt. You open the file, scroll up and down and try to rebuild yesterday's thinking. The fresh energy you brought gets spent on finding your place. Most projects are not finished in one long sitting. They get done in pieces, squeezed between work, chores and sleep, so you pay this cost at every restart.\n\nThe habit itself takes only a moment. Stop while you still know what comes next. Write one line on where things stand, what is done and what is half done. Then write the very next step, small and exact enough to start on without thinking. A note to work on the report is too vague to help. A note to add last month's sales figures to table two is a step you can take the moment you sit down. Put the note at the top of the project's notes, where you will see it first.\n\nAjay is making a slideshow for his sister's birthday party on Saturday, with two free evenings left. At eleven at night he wants to shut the laptop. First he types two lines at the top of his notes: he is done up to slide twelve, and next he will pick three beach photos for slide thirteen. The next evening he gets home tired from work. He reads the two lines and starts choosing photos at once, with nothing to work out again. Write down exactly what comes next before you stop, and your next session starts already moving."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "A swap day flyer and a bus to catch",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "Sadia is making the flyer for her street's swap day, where neighbours trade books and toys. At the kitchen table she has drawn the title and the map of tables. The list of what to bring is still blank, and her ideas for it live only in her head. Her bus to evening class leaves in ten minutes. She picks up the cap of the black pen.",
+          "whatToDo": "Before capping the pen, write in the corner, \"Map done. Next, list what to bring in the bottom box.\"",
+          "whyItMatters": "Her ideas for the list will fade by tomorrow, but the note lets her pick up the pen and start at once."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Tabs left open on a ward computer",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Eitan, a hospital physiotherapist, is writing an exercise sheet for patients going home after hip surgery. His shift ends in five minutes, and the sheet is half done. He plans to leave it and three web pages open on the ward computer, sure he'll see where he was in the morning. The ward computers log everyone out overnight.",
+          "whatToDo": "Before logging off, write two lines on where the sheet stands and the very next step, and leave them at the top of the sheet.",
+          "whyItMatters": "Open pages only show where he was, and the overnight logout wipes them. A written next step keeps his place and gives him a running start."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "A cello teacher who wants every minute",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Lior has cello lessons with Olga on Thursday evenings. Lately he ends each one by typing where he's up to and what to practise first. Tonight Olga frowns at his phone. \"That's two minutes of playing gone every week. I'll remember where we are.\" The next student is already at the door, and Lior feels rude for holding things up.",
+          "whatToDo": "Play to the end, then type three words while packing the cello, like \"bar twenty, slower bow\", before leaving the room.",
+          "whyItMatters": "Olga may remember the lesson, but Lior practises alone at home, and three exact words give him a running start there."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "A friend shuts down her computer at work and says, \"I typed finish the budget into my phone before leaving, so tomorrow's sorted.\" What is your best reply?",
+            "choices": [
+              "Add the one budget line you'll fill in first, not just the job.",
+              "Copy it onto paper and tape it to the edge of your screen.",
+              "Add the details first thing tomorrow, when your head is clearer."
+            ],
+            "correctIndex": 0,
+            "explanation": "A note to finish the budget names the whole job, not what comes next, so tomorrow still starts from scratch. Naming the first line fixes that. Adding details tomorrow comes too late, after they have faded overnight.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "Chiamaka was halfway through planning a family trip on Friday night. She stopped, sure she'd remember which hotels she had already ruled out. On Monday she spent an hour checking them all again. Why did her way of stopping let her down?",
+            "choices": [
+              "She kept the ruled-out hotels in her head, and they slipped away.",
+              "She was tired on Friday, so her choices then were muddled.",
+              "She left the plan alone for two whole days, too long a gap."
+            ],
+            "correctIndex": 0,
+            "explanation": "She was sure she'd remember, so nothing was written down, and by Monday the list of ruled-out hotels had faded. A two-day gap is normal. One line on where things stood would have carried her across it.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "It's half past ten at night and you're writing questions for your office quiz night. Eight of twenty are done, and you're too tired to think of more. What do you do before bed?",
+            "choices": [
+              "Shut the laptop and keep your idea for question nine in your head.",
+              "Jot rough ideas for all twelve missing questions before bed.",
+              "Jot down that question nine will be on old films, then sleep."
+            ],
+            "correctIndex": 2,
+            "explanation": "You're too tired to dream up twelve more questions, and an idea kept in your head may be gone by morning. One written line on question nine gives you a running start next time.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A man spends an evening on a speech for a friend's retirement party, then stops without leaving himself any note. The next evening he can't get going. Which of his three reasons for stopping that way was the trap?",
+            "choices": [
+              "\"It's late, and the words will flow better after some sleep.\"",
+              "\"The next lines are clear to me now, so I'll just carry on.\"",
+              "\"The speech is half done, and the party is still a whole week off.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Stopping late with a week to go was sensible. The trap was trusting that tonight's clear picture would still be there. By the next evening the details had slipped away, and with no note he faced a blank page.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "A friend is halfway through a long online form for a training grant. She yawns and says, \"I'll finish tomorrow. I know where I stopped, it's all in my head.\" What do you say to her?",
+            "choices": [
+              "\"Set yourself a firm time to finish tomorrow, so it's done.\"",
+              "\"Leave the form open in your browser, so you'll see where you stopped.\"",
+              "\"Jot down which box you'll fill in first, and what it needs.\""
+            ],
+            "correctIndex": 2,
+            "explanation": "She is trusting her head to hold her place overnight, and that is what fades. A line on the first box gives her a running start. An open form shows where she stopped, not what comes next, and a firm time still leaves her hunting for her place.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A woman writing her family's history stops each evening by typing her next step at the top of her notes. Most nights she is writing again within a minute of sitting down. Why does this habit work?",
+            "choices": [
+              "Writing it down feels like a promise she must keep.",
+              "Her first move is already decided, so she starts instead of searching.",
+              "Writing the step each night slowly trains her memory to hold her place."
+            ],
+            "correctIndex": 1,
+            "explanation": "The note does the remembering, so she sits down to a first move already decided, a running start instead of a blank page. It isn't training her memory, which is better at having ideas than storing them.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "You're halfway through sorting the fixtures list for your local cricket club when the school calls. Your child is sick, and you must leave in two minutes. How do you use those two minutes?",
+            "choices": [
+              "Leave the file open on the screen, so you'll see where you were.",
+              "Type a few words at the top on which fixture you'll fix first.",
+              "Head off, and jot down where it stands once you're home."
+            ],
+            "correctIndex": 1,
+            "explanation": "Two minutes is enough for a few words on the first fix, and they hold your place through a hectic evening. An open screen shows where you were, not what comes next, and by tonight the details may be gone.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "In your own words, what should you do in the last two minutes of any work session, and why?",
+          "back": "Write a short note on where things stand and the exact next step, so next time you start moving instead of facing a blank page.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "You've spent Saturday morning sanding an old chest of drawers. Lunch is ready and you're about to put the tools down. What's your move?",
+          "back": "Before putting the sandpaper down, write one line on which drawers are done and which one you'll sand first next time.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Why does a written next step beat trusting yourself to remember where you stopped?",
+          "back": "The clear picture in your head fades once you step away, and your mind is better at having ideas than storing them. The note keeps your place for you.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Before you shut the laptop on a half-done task, the last thing to do is ...",
+          "back": "... write the exact first step for next time, so you start moving instead of hunting for your place.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc5",
+          "front": "Valentina stopped halfway through the seating plan for her choir's concert and left herself a note saying \"Keep going.\" A week later she couldn't tell where to start. What went wrong?",
+          "back": "Her note named the job, not the next step. A note to move the altos to row two would have told her exactly where to begin.",
+          "difficulty": "hard"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Leaving yourself a clear way back into unfinished work at the end of every session.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking I'll just remember where I was, I stop and write one line on my exact next step before I leave."
+          },
+          {
+            "context": "personal",
+            "plan": "When I hit save on a file for the last time that day, I type where things stand and my next step at the top."
+          }
+        ],
+        "twentyFourHourChallenge": "Within 24 hours, as you stop work on one half-done project, write two lines on where it stands and its next step, then start with that step next time.",
+        "weeklyPractice": "At the end of every work session this week, big or small, leave a two-line note on where things stand and the next step. Each time you come back, start by reading that note."
+      }
+    },
+    {
+      "chapterId": "building-a-second-brain-ch09",
+      "number": 9,
+      "readingTimeMinutes": 3,
+      "title": "Sort Your Notes Inbox Every Week, Even Roughly",
+      "hook": "Saving every idea the moment it strikes feels organized. Leave them all in the inbox, and soon you stop opening the app at all.",
+      "counterintuition": "Many people think notes saved in the moment can wait for one big cleanup on a free weekend. Actually, a rough sort once a week keeps them useful, because a pile left to grow is one you soon stop trusting.",
+      "keyTakeaway": "Once a week, empty your inboxes and file each new note into a folder, even if roughly.",
+      "tryThisNow": "Open the inbox of your notes app tonight and move every note in it into a folder, choosing the closest fit.",
+      "memorableLines": [
+        {
+          "text": "Sort the inbox every week, roughly, and your notes stay worth opening."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Oona is on the bus home on Friday, saving one more tile photo to her notes app. Tomorrow she buys tiles for her kitchen wall, and its size is buried under weeks of notes. She will sort it all some free weekend, she tells herself. Guess wrong, and she pays for tiles she cannot use.\n\nNotes do not sort themselves, and a growing pile is one you stop trusting. Tiago Forte treats the inbox, where new notes land, as a holding spot. Once a week, in his weekly review, he empties it. He also clears his email inbox, checks his calendar, clears his desktop and picks his week's tasks. Each note goes to one of four folders. Projects are jobs with a finish line, and areas are parts of life you keep up. Resources are topics you like, and archives hold what you are done with. It need not be perfect, only kept up often enough to trust.\n\nThat evening Oona sorts her inbox over tea. The wall size goes into a project folder for the kitchen. Two notes she cannot place go into the closest folder anyway. On Saturday the size is one tap away. Once you clear your notes inbox into folders each week, even roughly, the note you need is there when you look.",
+        "deepRead": "Oona is on the bus home on Friday, saving one more tile photo to her notes app. Tomorrow she buys tiles for her kitchen wall, and its size is buried under weeks of other notes. She saved it with care the day she measured. Now she tells herself she will sort everything on a free weekend. If she guesses the size at the shop, she pays for tiles she cannot use.\n\nSaving in the moment feels like the hard part is done. Yet notes do not sort themselves, and the free weekend keeps sliding away. The pile grows every day. The bigger it gets, the less you trust it, and the less you open the app. A note you cannot find is little better than one you never saved.\n\nTiago Forte treats the inbox of a notes app as a holding spot, where new notes wait only a short time. Once a week he does what he calls a weekly review. He clears his email inbox and looks over his calendar. He clears the files off his computer desktop, empties the inbox in his notes app and picks his tasks for the week. Each note leaves the inbox for one of four folders. Projects are jobs with a finish line, and areas are parts of life you keep up, like money. Resources are topics you like, and archives hold what you are done with. He does not ask for a perfect system. It only needs to be kept up often enough that you still trust it and use it, so a rough choice of folder is fine.\n\nThat evening Oona sorts her inbox over a cup of tea. The wall size and the tile photos go into a project folder for the kitchen. A soup recipe goes into resources, and a reminder about her car insurance goes into an area for money. Two notes she cannot place go into the closest folder anyway. She puts Sunday evening in her calendar for next week's sort. On Saturday at the shop, the wall size is one tap away. Once you clear your notes inbox into folders each week, even roughly, the note you need is there when you look.",
+        "fullRead": "Oona is on the bus home on Friday, saving one more tile photo to her notes app. Tomorrow she buys tiles for her kitchen wall, and its size is buried under weeks of other notes. She measured the wall with care and saved the numbers that same day, feeling organized. Now she scrolls past screenshots, shopping lists and half-written ideas without finding it. She tells herself she will sort everything on a free weekend. If she guesses the size at the shop, she pays for tiles she cannot use or makes the trip twice.\n\nSaving in the moment feels like the hard part is done. It is only the first half. Notes do not sort themselves, and each day adds a few more to the pile. The bigger the pile gets, the less you trust it. You stop opening the app, because you know what is waiting there. A note you cannot find is little better than one you never saved, so you give up and save it again.\n\nThe free weekend does not fix this. It keeps sliding away, because nobody looks forward to a whole day of sorting. When it finally comes, the pile is months deep and the job looks huge. It is easy to start bravely, stall on the first odd note and quit halfway. The app then holds a few tidy folders and a mountain beside them.\n\nTiago Forte calls his own system a Second Brain, a trusted place outside your head for the things you save. He wants you to save ideas the moment they strike, and he counts that among a few small habits that keep the system alive. But he treats the inbox of a notes app as a holding spot, where new notes wait only a short time. Someone has to move them on, and once a week that someone is you.\n\nHe walks through his own weekly review, his name for this sweep. First he clears his email inbox. Then he looks over his calendar. He clears the files that have piled up on his computer desktop. He empties the inbox in his notes app. Last, he picks his tasks for the week. By the end, each place where new things land is empty again.\n\nEmptying the notes inbox means giving each note a folder. He uses four. Projects are jobs with a finish line, like a kitchen wall to tile. Areas are parts of life you keep up with no end date, like money or health. Resources are topics you like, and archives hold what you are done with. He does not ask you to sort perfectly. The system only needs to be kept up often enough that you still trust it and use it. A note in a nearly right folder is easy to find and easy to move later. A note left in the inbox sinks into the pile.\n\nThat evening Oona sorts her inbox over a cup of tea. The wall size and the tile photos go into a project folder for the kitchen. A soup recipe goes into resources, and a reminder about her car insurance goes into an area for money. Two notes she cannot place go into the closest folder anyway, and she does not stop to fret over them. She puts Sunday evening in her calendar for next week's sort. On Saturday at the shop, the wall size is one tap away, and she buys the right number of boxes. Once you clear your notes inbox into folders each week, even roughly, the note you need is there when you look."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "Friday's notes on a translator's laptop",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Kofi translates manuals for clients from a desk by his living-room window. It is five on Friday. His notes inbox holds a client's rule about units, a list of tricky words, a rate reminder and an article on chairs. A free weekend is coming next month, and he could sort it all then. His hand rests on the laptop lid.",
+          "whatToDo": "Before closing the laptop, clear the inbox: units rule and word list to the client's project, rate reminder to an area, chair article to resources.",
+          "whyItMatters": "One week's notes are few enough to sort now. Left for next month, they sink under more, and he stops trusting the app."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "A whole Saturday lost to receipts",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "All year, Hadiya dropped receipts, warranty cards and saving tips into her notes inbox. Last Saturday she gave the whole day to one big cleanup and built twenty neat sub-folders. By dinner she had sorted a small corner of the pile and quit. Now she avoids the app, and the receipt for a refund on her broken blender is lost inside.",
+          "whatToDo": "Drop the twenty sub-folders and find the blender receipt first. Then, each week, move just that week's new notes into the four folders.",
+          "whyItMatters": "One giant cleanup left her avoiding the app. A sort each week keeps the pile small enough that she trusts it again."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Stuck on the spelling list",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Babak keeps his daughter's schoolwork notes on his phone: spelling lists, the teacher's emails, a photo of the class trip form. Last Sunday he tried his first weekly sort. He spent twenty minutes deciding whether the spelling list was a project or an area, filed six notes and gave up. The inbox is still full, and the trip form is due Friday.",
+          "whatToDo": "Sort again tonight, giving each note the closest folder after a moment's thought, and keep going until the inbox is empty.",
+          "whyItMatters": "The sort only has to be regular enough to trust, not perfect. His stalled sort left the trip form lost in the pile."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "Cyrus saved every idea to his notes app from January on, planning one big cleanup later. In June he gave a whole Saturday to it, sorted a few dozen notes, quit, and stopped opening the app. Why did the cleanup fail?",
+            "choices": [
+              "He sorted roughly, so the folders felt too messy to use.",
+              "Months of notes had grown into a pile too big to trust.",
+              "One Saturday was too short; he needed a full weekend for the job."
+            ],
+            "correctIndex": 1,
+            "explanation": "Cyrus let notes pile up from January to June, and a pile that big is one you stop trusting. Rough sorting is fine, and a full weekend would still face the same huge pile.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "It's Sunday evening. Your notes inbox holds nine notes from this week, among them a pool timetable, a car repair quote and a book tip. You can't tell where the book tip belongs. What do you do?",
+            "choices": [
+              "Move eight notes to folders, but keep the book tip back.",
+              "Move all nine to folders, guessing a home for the book tip.",
+              "Move the car quote to a folder and leave the rest for later."
+            ],
+            "correctIndex": 1,
+            "explanation": "All nine notes from this week can be moved tonight, and the unsure book tip only needs the closest folder, not a perfect one. Leaving the rest for later just lets the pile grow.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "Tanvi saves recipes, bills and work ideas to her notes inbox every day. By spring she can't find anything and has stopped opening the app. Which of her three reasons was the trap?",
+            "choices": [
+              "\"Sorting can wait for a quiet weekend, since saving is what counts.\"",
+              "\"Saving each idea the moment it strikes is a good habit to keep up daily.\"",
+              "\"My notes don't need flawless folders for me to find them.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Saving at once and settling for imperfect folders are both sound. The trap was letting sorting wait for a quiet weekend, and by spring the pile was so big she stopped trusting it.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A friend says, \"My notes inbox has three weeks of stuff in it. I'll leave it until my August holiday and sort it all properly then.\" What is your best reply?",
+            "choices": [
+              "\"Sort it this weekend, while the pile is still small enough to finish.\"",
+              "\"Before August, build a full set of folders so the holiday sort goes fast.\"",
+              "\"Stop saving so much until August, so the pile stays small.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "Three weeks of notes is still small enough to sort in one go, and August is far off, so the pile only grows. Building folders first still leaves every note waiting for the holiday.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Every Friday at lunch, Adaeze moves each new note from her notes inbox into one of four folders, sometimes just guessing. A year on, she still opens the app daily. Why has it kept working?",
+            "choices": [
+              "Her guesses are mostly right, so her four folders stay neat.",
+              "She saves each idea the moment it comes, so nothing ever gets lost.",
+              "Clearing it often keeps the pile small enough for her to trust."
+            ],
+            "correctIndex": 2,
+            "explanation": "Moving each new note every Friday keeps the inbox small, so she still trusts the app. Her picks are sometimes guesses, and that is fine. Saving in the moment alone would only build a pile.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "Work has you traveling most of next month, away on the Sunday evenings when you usually sort your notes inbox. New notes pile up fastest while you travel. What is your move this month?",
+            "choices": [
+              "Pause the weekly sort and catch up in one go later.",
+              "Save fewer notes each week you're away, so there's less to sort later.",
+              "Keep the weekly sort going, at whatever time each trip leaves free."
+            ],
+            "correctIndex": 2,
+            "explanation": "Travel takes away your Sunday slot, not the week itself, and notes pile up fastest while you're away. A sort each week at another time keeps the pile small; one catch-up later faces a month of it.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A friend says, \"Last Sunday I moved every note out of my inbox into folders. My notes are sorted for good now.\" What do you say back?",
+            "choices": [
+              "\"Good. This week's new notes can stay put; search finds them.\"",
+              "\"Good. Now do it again every week, or it fills back up.\"",
+              "\"Good. This week, split those big folders into smaller ones to keep tidy.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "One sort cleared the old pile, but new notes keep arriving, so the inbox fills again unless the sort happens each week. Smaller folders add work and do nothing about the new notes.",
+            "bloomsLevel": "apply"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "It's Thursday evening, and your notes inbox holds a week of saved links, photos and reminders. You have a free weekend coming next month. What do you do?",
+          "back": "Move each one into the closest of your four folders tonight, instead of saving the job for next month's free weekend.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "Why does a rough sort every week keep a notes app useful, when one careful sort a few times a year does not?",
+          "back": "A pile left for months grows too big to trust, so you stop opening the app. A weekly sort keeps it small enough to use.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "When you can't decide which folder a note belongs in during your weekly sort, you ...",
+          "back": "... put it in the closest one and keep going, since the sort only has to be regular, not perfect.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc4",
+          "front": "Irina saved every idea the moment it came all autumn, sure she could sort them some free weekend. By winter she had stopped opening her notes app. What went wrong?",
+          "back": "She saved but never sorted. With no weekly clear-out, the inbox grew into a pile she no longer trusted, and the free weekend kept slipping away.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc5",
+          "front": "In your own words, what is a weekly inbox sweep, and why does it work?",
+          "back": "Once a week, move every new note out of the inbox into a folder, even roughly, so the pile stays small enough to trust and use.",
+          "difficulty": "easy"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Keeping saved notes easy to find with a regular clear-out of the notes app's holding spot.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I sit down at my desk for the last time this week, I open my notes inbox and move every note into a folder, picking the closest one when unsure."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking I'll sort my notes some free weekend, I open the inbox right away and move this week's notes into folders, even roughly."
+          }
+        ],
+        " twentyFourHourChallenge": "",
+        "twentyFourHourChallenge": "Within the next day, choose one fixed time each week for sorting your notes inbox and add it to your phone's calendar as a repeating event.",
+        "weeklyPractice": "At your chosen time each week, move every new note in your notes inbox into one of the four folders, guessing when unsure, until the inbox is empty."
+      }
+    },
+    {
+      "chapterId": "building-a-second-brain-ch10",
+      "number": 10,
+      "readingTimeMinutes": 3,
+      "title": "Pass a Saved Note to the Person Who Needs It",
+      "hook": "Three hundred notes sit on your phone. Meanwhile a friend begs the group chat for help with the exact problem one of them solves.",
+      "counterintuition": "It feels natural to think what you save is for you alone. But one note could help someone this week, because keeping notes is meant for making things and helping others, not for collecting.",
+      "keyTakeaway": "This week, send one note you saved to one person who could use it right now.",
+      "tryThisNow": "Pick one saved note now and send it to the one friend or coworker who could use it, with a line saying why.",
+      "memorableLines": [
+        {
+          "text": "A note does its best work in someone else's hands."
+        }
+      ],
+      "breakdown": {
+        "fastRead": "Emine has over three hundred notes saved on her phone. Who have they helped? Her friend Malia flies alone with a two-year-old on Friday and keeps asking the group chat for tips. Emine has a note from her own long flight with her son: snacks in small bags, a new toy every hour. It is half shorthand, so she stays quiet, and Malia goes on guessing.\n\nTiago Forte calls a Second Brain the trusted place outside your head for useful ideas. Its point, he says, is making things and helping others, not collecting. He asks you to give what you know away, since some people can be reached only by you. He tells of two discoveries that he says changed and saved his life. Meditation showed him his thoughts were background chatter he need not believe. The other was writing in public.\n\nThe voice calling your notes too messy is that same chatter. A friend stuck on a problem needs the tip, not neat writing. Forte wants you to make things from all you collect and give them away, and one note sent to one person is a start. So Emine pastes it into the chat. Stop keeping your saved notes to yourself, and send one this week to someone who can use it now.",
+        "deepRead": "Emine has over three hundred notes saved on her phone. Who have they helped? Her friend Malia flies alone with a two-year-old on Friday, and she keeps asking the parents' group chat for tips. Emine wrote a note after her own long flight with her son: snacks in small bags, a new toy every hour, a seat by the aisle. It is exactly what Malia needs. But the note is half shorthand, and Emine tells herself nobody wants to read her mess. So she stays quiet, and Malia goes on guessing.\n\nTiago Forte calls a Second Brain the trusted place outside your head where you keep useful ideas. Its real point, he says, is not collecting. Saving, sorting and boiling down your notes all lead to one place: using what you know to make things and help others. He calls this the path of self-expression. Along it, he describes two shifts. The first is from scarcity, guarding what you know as if it might run out, to abundance, giving it freely. The second is from obligation to service. You stop sharing because you feel you ought to and start sharing to help, since some people can be reached only by you.\n\nForte tells of two discoveries that he says changed and saved his life. One was meditation and mindfulness, the practice of quietly watching your own mind. It showed him that his thoughts were background chatter he did not have to believe. The other was writing in public, putting what he learned where anyone could read it. The voice telling Emine her notes are too messy, or that sharing is extra work, is that same chatter. A friend stuck on a problem needs the tip, not neat writing. And pasting a note into a chat takes about a minute.\n\nForte wants you to make things from all you collect and give them away, and you can begin with one note for one person. So Emine pastes her flight note into the chat, shorthand and all. Above it she types one line saying this got them through the whole flight. Malia now has a plan for Friday. Stop keeping your saved notes to yourself, and send one this week to someone who can use it now.",
+        "fullRead": "Emine has over three hundred notes saved on her phone. Who have they helped? Her friend Malia flies alone with a two-year-old on Friday, and she keeps asking the parents' group chat for tips. Emine wrote a note after her own long flight with her son: snacks in small bags, a new toy every hour, a seat by the aisle. It is exactly what Malia needs. But the note is half shorthand, and Emine tells herself nobody wants to read her mess. So she stays quiet, and Malia goes on guessing.\n\nHer reasons sound sensible. Her notes are for her. Malia surely has no use for a messy pile of half-sentences. And sharing feels like one more job at the end of a busy day. It is an easy way to think, and under it a phone can fill up for years while friends work out the same problems from scratch.\n\nTiago Forte says this misses why notes are worth keeping. He calls a Second Brain the trusted place outside your head where you keep useful ideas. Its real point, he says, is not collecting. It is self-expression and helping others. His method has four steps: save what strikes you, sort it, boil it down, and use it in something you make or share. That last step is the one the first three exist for. He calls the road that leads there the path of self-expression, meaning putting what you know out into the world. Along it, he asks you to take what you have gathered and give it away.\n\nHe describes two shifts on that path. The first is from scarcity to abundance. In a scarcity mindset, information feels rare, so you hoard it in case you need it later. In a mindset of abundance, there is plenty to go round, so you give what you know freely. The second shift is from obligation to service. You stop sharing because you feel you ought to and start sharing to help, since some people can be reached only by you.\n\nForte tells of two discoveries that he says changed and saved his life. The first was meditation and mindfulness, the practice of quietly watching your own mind. It showed him that his thoughts were background chatter running on their own, and that he did not have to believe them. The second was writing in public, putting what he was learning where anyone could read it. One taught him to doubt the voice in his head. The other was sharing itself.\n\nPut Emine's reasons next to those discoveries. The thought that her notes are too messy for anyone is chatter of exactly that kind, and she does not have to believe it. Her note is not only for her, either. Malia did not ask the internet; she asked her friends, and Emine is one of them. What Malia needs before Friday is the small bags of snacks, not neat writing. A friend stuck on a problem needs the tip, whatever it looks like. And sharing is no big extra job. Pasting a note into a chat takes about a minute.\n\nForte wants you to make things from all you collect and give them away, and you can begin with one note for one person. So Emine opens the chat and pastes her flight note in, shorthand and all. Above it she types one line saying this got them through the whole flight. Within minutes Malia replies with a row of hearts and a question about the toys. One of the three hundred notes has finally helped someone. Stop keeping your saved notes to yourself, and send one this week to someone who can use it now."
+      },
+      "examples": [
+        {
+          "exampleId": "ex01",
+          "title": "The Kettle Photo From a Sister",
+          "tags": [
+            "personal"
+          ],
+          "scenario": "On Saturday morning Goran is wiping down his stove when his sister texts a photo of her kettle, crusted white inside. She writes that she will buy a new one tonight. Goran has a note saved from a cleaning video last month: soak it in vinegar and water for an hour, then rinse twice. He tells himself she could just look it up.",
+          "whatToDo": "Paste the kettle note into her chat now, before she heads out tonight to buy a new kettle.",
+          "whyItMatters": "She asked her brother, not the internet, and she needs the steps tonight, not neat writing."
+        },
+        {
+          "exampleId": "ex02",
+          "title": "Two Evenings Spent Polishing a Guide",
+          "tags": [
+            "school"
+          ],
+          "scenario": "Shreya takes an online bookkeeping course on weeknights. On Monday a classmate, Xavier, posted in the forum that his bank figures would not match. Shreya had a note of the three checks the tutor showed, but it looked rough. She spent two evenings turning it into a tidy guide with screenshots. On Thursday Xavier handed in his assignment wrong and wrote that he feels lost.",
+          "whatToDo": "Send Xavier the rough note tonight, say sorry for sitting on it, and stop polishing the guide.",
+          "whyItMatters": "He needed the three checks on Monday, not screenshots. Polishing turned a quick, useful reply into help that missed his deadline."
+        },
+        {
+          "exampleId": "ex03",
+          "title": "Five Minutes Before the Truck",
+          "tags": [
+            "work"
+          ],
+          "scenario": "Yosef has worked in a parts warehouse for six years. His phone holds a long note of tips from his first month, from scanning to stacking. Minh, new this week, has mixed up pallet labels twice, and the supervisor has warned her. The next truck backs up to the dock in five minutes, and Minh is already pulling on her gloves.",
+          "whatToDo": "Text Minh just the two lines about pallet labels right now, and send her the rest of the note after the shift.",
+          "whyItMatters": "She needs the label tip before the truck arrives, not a whole page of tips she has no time to read."
+        }
+      ],
+      "quiz": {
+        "passingScorePercent": 70,
+        "questions": [
+          {
+            "questionId": "q1",
+            "prompt": "You saved a note last month on how to appeal a parking fine. At the coffee machine, a coworker grumbles that she just got one, and appeals close Friday. What do you do?",
+            "choices": [
+              "Tidy the steps into a clear guide over your lunch, and then pass it on.",
+              "Add her parking story to your steps, so they cover more cases.",
+              "Forward her the steps this morning, as they stand, with a line on top."
+            ],
+            "correctIndex": 2,
+            "explanation": "Appeals close Friday, so she needs the steps while there is still time. Shorthand still tells her what to do. Tidying them first only holds back help she could use right now.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q2",
+            "prompt": "A man saved a note, in his own shorthand, on what soothed his kids when they were teething. A colleague with a teething baby looks wrecked every morning. The man keeps quiet for a month, then texts him the note as it is, and the colleague says it helped that very night. Which of his three worries did that prove wrong?",
+            "choices": [
+              "\"My tips are only quick jottings, so they would be of no help to him.\"",
+              "\"He is so tired that a talk through my notes would wear him out.\"",
+              "\"Every baby is different, so not all the tips in my notes will work for his.\""
+            ],
+            "correctIndex": 0,
+            "explanation": "The rough note helped that very night, so the worry that his jottings were no help was wrong. A text needed no tiring talk, and one good night does not show that every tip works.",
+            "bloomsLevel": "analyze"
+          },
+          {
+            "questionId": "q3",
+            "prompt": "A friend says, \"My sister told me last night that her heating bill shocked her. My tips for cutting it are buried in my messy notes. I'll tidy the whole lot first.\" What is your best reply?",
+            "choices": [
+              "\"Wait for a calm chat with her at the weekend, then go through your tips.\"",
+              "\"Pass her the tips today, rough as they are, and tidy up later on.\"",
+              "\"Put the tidied tips online, so anyone with high bills could find them.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "The sister raised the bill only last night, so the tips help most now, while it is on her mind. Rough tips still show what to cut. A weekend chat leaves her stuck until then.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q4",
+            "prompt": "A nurse watches a coworker fight the scheduling app to swap his shift. She sends him her rough note on the trick, and he swaps it within a minute. Why did the note help?",
+            "choices": [
+              "It came while the coworker was stuck, and the plain steps were enough.",
+              "Its rough look told the coworker it was a quick favor, not a lecture.",
+              "The coworker trusted it because the nurse had used it for months."
+            ],
+            "correctIndex": 0,
+            "explanation": "He was fighting the app right then, so the trick arrived exactly when he needed it, and plain words showed him how. How the note looked had nothing to do with his swap working.",
+            "bloomsLevel": "understand"
+          },
+          {
+            "questionId": "q5",
+            "prompt": "Your saved note on getting an airline refund also holds your bank card number. A cousin is fighting the same airline, and the claim closes Sunday. What is your move?",
+            "choices": [
+              "Copy the refund steps into a fresh message today, leaving your own details out.",
+              "Tell your cousin you have a note on this and will send it if asked.",
+              "Walk your cousin through each refund step in person at next month's family dinner."
+            ],
+            "correctIndex": 0,
+            "explanation": "The claim closes Sunday, so your cousin needs the steps now. A fresh message carries the help without your card number. Waiting to be asked leaves your cousin with nothing to follow.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q6",
+            "prompt": "A friend says, \"My new flatmate is lost with our building's recycling rules, and bin night is tomorrow. I told him I've got it all written down, so he can just ask.\" What do you say back?",
+            "choices": [
+              "\"Offer to show him the bins at the weekend, so he sees it in person.\"",
+              "\"He can't follow what he hasn't seen, so forward him your write-up tonight.\"",
+              "\"Remind him first thing tomorrow that he can come and ask you about any of it.\""
+            ],
+            "correctIndex": 1,
+            "explanation": "Bin night is tomorrow, and knowing the rules exist gives him nothing to follow. Sending the write-up tonight finishes the job. A reminder that he can ask still leaves him nothing to follow, and showing him the bins at the weekend comes after bin night has passed.",
+            "bloomsLevel": "apply"
+          },
+          {
+            "questionId": "q7",
+            "prompt": "A man spends a month turning his saved notes into a neat shared folder of singing tips, then posts the link to his whole choir. No one had asked him about any of it, and the choir was between concerts with no new songs to learn. Nobody opens it. Why did that fall flat?",
+            "choices": [
+              "Tidying for a month meant the tips reached the choir too late.",
+              "The folder looked so finished that the choir felt too shy adding their own tips.",
+              "The tips reached every singer at once, and none of them needed one yet."
+            ],
+            "correctIndex": 2,
+            "explanation": "Between concerts, with nothing new to learn, no singer was facing the problems his tips solved. A tip helps when it reaches the person stuck on it. Lateness cannot matter when nobody was waiting, and shyness about adding tips would not stop anyone opening the folder.",
+            "bloomsLevel": "analyze"
+          }
+        ]
+      },
+      "reviewCards": [
+        {
+          "cardId": "rc1",
+          "front": "Why is a rough, half-shorthand note still worth passing to a friend who is stuck today?",
+          "back": "Because a friend stuck on a problem needs the tip, not neat writing. Waiting to tidy it only keeps the help away.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc2",
+          "front": "When someone you know is facing a problem one of your saved notes covers, the time to pass it on is ...",
+          "back": "... now, while they are facing it, even if the note is still rough.",
+          "difficulty": "medium"
+        },
+        {
+          "cardId": "rc3",
+          "front": "Someone spent two weekends cleaning up all their notes before sharing any. By then, the friend who needed one had sorted the problem out alone. What went wrong?",
+          "back": "They treated neatness as the price of sharing. The friend needed one rough note at the time, not a tidy collection later.",
+          "difficulty": "hard"
+        },
+        {
+          "cardId": "rc4",
+          "front": "In your own words, what is one thing to do this week with the notes you have saved?",
+          "back": "Pick one note and send it, as it is, to one person who could use it right now.",
+          "difficulty": "easy"
+        },
+        {
+          "cardId": "rc5",
+          "front": "A coworker groans that they can never remember the shortcut for the new booking system. You saved the steps last month.",
+          "back": "Forward them the steps right away, as they are, with one line saying where the tip came from.",
+          "difficulty": "medium"
+        }
+      ],
+      "implementationPlan": {
+        "coreSkill": "Spotting who could use something you have kept, and passing it to them while it still helps.",
+        "ifThenPlans": [
+          {
+            "context": "personal",
+            "plan": "When I save a new note to my phone, I ask who I know is facing that problem now, and send it to them."
+          },
+          {
+            "context": "personal",
+            "plan": "When I catch myself thinking my notes are too messy to share, I send the note as it is, with one line on top saying why."
+          }
+        ],
+        "twentyFourHourChallenge": "Before this time tomorrow, scroll back through a week of messages, find one problem a friend mentioned, and send them the saved note that helps with it.",
+        "weeklyPractice": "Each weekend, look over the notes you saved that week and pass at least one to a person facing that very problem."
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "bookId": "superforecasting",
+  "title": "Superforecasting",
+  "author": "Philip E. Tetlock",
+  "bookType": "argument",
+  "categories": [
+    "Decision Making",
+    "Psychology"
+  ],
+  "tags": [
+    "forecasting",
+    "prediction",
+    "probability",
+    "judgment",
+    "Good Judgment Project",
+    "teams"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "An Optimistic Skeptic",
+      "keys": "Be an optimistic skeptic: accept that the future is only partly predictable, but don't give up on forecasting, because foresight is real and can be measured and improved. This week, take one prediction you lean on, whether your own or a pundit's, and ask whether it has ever been checked against what actually happened. The authors contrast famous commentators, whose forecasts are vague and never scored, with ordinary volunteers whose forecasts were scored and turned out excellent. Tetlock's earlier research found the average expert did about as well as a dart-throwing chimpanzee, meaning no better than random guessing. Yet in the Good Judgment Project, their team in a government-funded forecasting tournament that began in 2011, some volunteers beat the field by wide margins, and brief training in basic reasoning raised accuracy. The reason they give is that good forecasting comes from a way of thinking, not from credentials. Reversal: The authors say predictability has hard limits: small events like a single Tunisian street vendor's self-immolation can set off huge, unforeseeable changes, and accuracy fades the further ahead you look. Story the author tells: Bill Flack, a US Department of Agriculture employee in Nebraska, volunteered for the Good Judgment Project and became one of its best forecasters; the authors set him against famous commentators such as Tom Friedman, whose forecasts are never scored."
+    },
+    {
+      "number": 2,
+      "title": "Illusions of Knowledge",
+      "keys": "Treat your beliefs as hypotheses to test, not truths to defend, and slow down your first quick judgment before you trust it. The authors use Daniel Kahneman's two systems: System 1 is fast, automatic intuition, and System 2 is slow, deliberate reasoning that should check it. They warn of the tendency to act as if what you see is all there is, building a confident story from whatever thin information is at hand. They also warn of bait and switch, where the mind quietly swaps a hard question for an easier one and answers that instead. Medicine, they say, was stuck for centuries because doctors trusted their impressions and never tested them, until randomized trials arrived. Reversal: Intuition can be trusted where there are valid cues and lots of practice with clear feedback, as with experienced firefighters and chess masters, and not elsewhere. Story the author tells: Archie Cochrane, a champion of medical testing, had surgery on a lump; the surgeon, judging it cancer that had spread, cut away more tissue while he was under anesthetic and told him afterward, and Cochrane accepted the verdict until a pathologist's report showed there had been no cancer."
+    },
+    {
+      "number": 3,
+      "title": "Keeping Score",
+      "keys": "Make forecasts precise enough to be scored: a clear question, a fixed deadline, and a number for the probability, not words like serious possibility. Then keep score over many forecasts. The Brier score is their measure: it tracks the distance between what you forecast and what happened, so zero is perfect and lower is better. A good score needs calibration, meaning your 70 percent calls come true about 70 percent of the time, and resolution, meaning you dare to say confident numbers when they are warranted. From Tetlock's earlier research they split experts into hedgehogs, who know one big idea and force everything through it, and foxes, who draw on many ideas and doubt themselves; the foxes forecast better. Foxes work like a dragonfly eye, meaning they combine many different views into one picture, which the authors tie to the power of averaging many judgments. Reversal: none. Story the author tells: Sherman Kent at the CIA found that colleagues read the phrase serious possibility in an estimate as anything from about a 20 percent to an 80 percent chance, so Kent proposed tying words to numbers, an idea that was largely brushed aside."
+    },
+    {
+      "number": 4,
+      "title": "Superforecasters",
+      "keys": "Judge forecasters, including yourself, by a long track record of scored forecasts, not by one dramatic hit or miss. The authors say the question to ask about a failed forecast is not whether it was wrong but whether it was overconfident. The US intelligence community's mistake on Iraqi weapons of mass destruction, they argue, was less the conclusion than the certainty; a lower probability would have been the honest call. That failure helped lead the intelligence research agency IARPA to run the forecasting tournament. The Good Judgment Project took its top 2 percent of forecasters, called them superforecasters, and put them on teams together; instead of sliding back to average, as pure luck would predict, they got better. Reversal: Luck still plays a part: each year a share of superforecasters, roughly 30 percent, fell out of the top group. Story the author tells: Doug Lorch, a retired computer programmer, answered over a hundred questions in the first year and finished among the very best of thousands of forecasters."
+    },
+    {
+      "number": 5,
+      "title": "Supersmart?",
+      "keys": "You need to be fairly bright and well informed, but not a genius; what matters is how you use your mind. Break a hard question into smaller parts, separating what you can know from what you can't, which they call Fermi-izing, after the physicist Enrico Fermi's rough estimates of hard quantities. Start from the outside view, meaning the base rate of how often things like this happen in general, before turning to the inside view, meaning the specifics of this case. Then gather other perspectives, including ones opposed to yours, and blend them, the dragonfly eye again. The authors say starting with the base rate guards against being anchored by vivid details. Reversal: none. Story the author tells: Fermi's classic exercise of estimating how many piano tuners work in Chicago by breaking it into guessable pieces, and a made-up family, the Renzettis, used to show starting with the share of American households that own a pet before weighing the family's details."
+    },
+    {
+      "number": 6,
+      "title": "Superquants?",
+      "keys": "Think in fine-grained probabilities, not in a three-setting dial of yes, no, and maybe. Superforecasters are good with numbers but rarely use fancy math; their edge is granularity, meaning they distinguish finely, for example between 60 and 65 percent. The authors found that rounding superforecasters' numbers even to the nearest five percentage points made them less accurate, while ordinary forecasters lost little even with much coarser rounding, so the fine distinctions were real. They also found superforecasters reject the idea that things were meant to be, and treat events as one way among many things could have turned out. Reversal: none. Story the author tells: as the bin Laden raid was weighed, President Obama heard analysts' estimates spread over a wide range of probabilities and called it fifty-fifty."
+    },
+    {
+      "number": 7,
+      "title": "Supernewsjunkies?",
+      "keys": "Update your forecasts as new evidence arrives, usually in many small steps, and watch for both errors: underreaction, where you hold too tightly to your old view, and overreaction, where you jump at every headline. Underreaction often comes from being committed to a belief, especially one tied to your identity. Overreaction often comes from irrelevant information that dilutes a sound judgment. Superforecasters update in a way close to Bayes' theorem, the rule for adjusting a belief in light of new evidence, without actually doing the math. Being a news junkie is not the point; using the news carefully is. Reversal: none. Story the author tells: superforecaster Tim Minto updated forecasts frequently, in small increments, and got excellent results; and Bill Flack forecast that Japan's prime minister, Shinzo Abe, would not visit the Yasukuni Shrine, Abe went, and Flack later saw that he had been answering whether he would visit if he were prime minister instead of whether Abe would."
+    },
+    {
+      "number": 8,
+      "title": "Perpetual Beta",
+      "keys": "Treat your judgment as never finished, like software in permanent testing, which is what the authors mean by perpetual beta. Hold a growth mindset, the belief that your abilities can improve with effort, and stick with it, which is grit. Practice by forecasting, then look back clearly at why you were right or wrong; you cannot learn this from reading, any more than you can learn to ride a bicycle from a book. The authors say feedback must be clear and timely; weather forecasters are well calibrated because they get it, while police grow more confident at spotting lies without getting more accurate because they don't. The chapter ends with a composite portrait of the superforecaster's traits, and they rank the commitment to self-improvement as the strongest predictor of success, roughly three times as powerful as intelligence. Reversal: none. Story the author tells: John Maynard Keynes, who kept changing his mind as evidence came in and learned from his own investment losses, offered as a model of growth mindset."
+    },
+    {
+      "number": 9,
+      "title": "Superteams",
+      "keys": "Forecast in teams that challenge each other directly but respectfully, and guard against groupthink, where members agree too easily to keep the peace. In the tournament, teams were more accurate than individuals, and superteams, meaning teams of superforecasters, beat prediction markets and other teams. Good teams share information freely, ask precise questions, and argue over evidence without attacking people. The authors say teams also help because members cover each other's blind spots and pool more perspectives. Reversal: Teams can make judgment worse when they slide into groupthink or into bickering, so the gain only comes with the right culture. Story the author tells: President Kennedy's advisers rubber-stamped the failed Bay of Pigs invasion, then, after changing how they argued and tested ideas, handled the Cuban Missile Crisis far better."
+    },
+    {
+      "number": 10,
+      "title": "The Leader's Dilemma",
+      "keys": "If you lead, combine intellectual humility about the world with decisive confidence in action. The authors see a dilemma: leaders must be decisive, yet good forecasting demands doubt and readiness to change one's mind. Their answer is mission command, the Prussian and later German army method of telling subordinates the goal and letting them decide how to reach it as circumstances change. It works, they say, because the people closest to events can adapt faster than orders from the top. Reversal: none. Story the author tells: Helmuth von Moltke built mission command into the Prussian army, and it later shaped the German army, which the authors note shows a sound method can be learned even from people whose cause was evil."
+    },
+    {
+      "number": 11,
+      "title": "Are They Really So Super?",
+      "keys": "Take the strongest objections seriously. Daniel Kahneman doubts that anyone escapes the mental biases, and Nassim Taleb argues that black swans, meaning rare, unforeseeable events, shape history. The authors answer Kahneman with tests showing superforecasters are less prone to scope insensitivity, the failure to adjust an estimate when the size of the question changes. They answer Taleb by saying many big events come from chains of smaller, forecastable ones, and that preparing for shocks still needs judgment about what is likely. Reversal: The authors concede accuracy drops as the time horizon grows, falling toward chance some years out, and that truly unforeseeable events can't be forecast at all. Story the author tells: asked whether Syria's Assad regime would fall within three months or within six months, ordinary forecasters gave nearly the same probability for both windows, while superforecasters gave a clearly higher probability for the six-month window."
+    },
+    {
+      "number": 12,
+      "title": "What's Next?",
+      "keys": "Demand that forecasts in public life be scored, the way medicine came to demand evidence. The authors hope organizations and commentators will keep track records and judge people on them. They want opposing sides to agree in advance on testable questions and score each other, which they call adversarial collaboration. They also value superquestions, meaning sharp questions that break a vague issue into ones that can actually be forecast and scored, and note that famous pundits may be better at asking good questions than at answering them. Reversal: none. Story the author tells: the columnist Tom Friedman's forecasts have never been scored, but the authors credit him with asking sharp, provocative questions, and suggest that Friedman's strength is asking questions while forecasters are the ones to answer them."
+    }
+  ],
+  "briefPath": "../briefs/superforecasting.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/superforecasting",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

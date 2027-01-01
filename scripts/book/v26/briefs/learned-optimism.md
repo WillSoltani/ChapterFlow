@@ -1,0 +1,5 @@
+THE BOOK: Learned Optimism: How to Change Your Mind and Your Life by Martin E. P. Seligman (1990), a how-to book from a psychologist. How you explain bad events to yourself, as lasting or passing, everywhere or here, my fault or not, shapes whether you give up, and that habit can be measured and changed.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on how they explain one setback to themselves, with Seligman's reason for it.
+- The evidence is the experiments, sales agents, athletes, children and elections he describes. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the point in one everyday setback.
+- There is no source text here, so no quotations: put the book's terms (learned helplessness, explanatory style, permanence, pervasiveness and personalization, rumination, the ABCDE method, disputation, flexible optimism) in your own words and explain each in the sentence where it first appears.
+- Tell Seligman's advice as he gives it. Add no limit of your own.

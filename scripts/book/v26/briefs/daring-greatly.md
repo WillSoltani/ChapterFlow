@@ -1,0 +1,5 @@
+THE BOOK: Daring Greatly by Brené Brown (2012), an argument book from a researcher of shame and vulnerability. Vulnerability is not weakness but the source of courage, connection and creativity, and people can learn to show up without armor at work, in love and as parents.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on a place where they hold back or hide, with Brown's reason for it.
+- The evidence is her interview research and her own family and work stories. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from her claim in one everyday case.
+- There is no source text here, so no quotations: put the book's terms (vulnerability, scarcity, shame and shame resilience, the vulnerability armory, wholehearted living, minding the gap, disengagement) in your own words and explain each in the sentence where it first appears.
+- Tell Brown's argument as she gives it. Add no limit of your own.

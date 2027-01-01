@@ -1,0 +1,5 @@
+THE BOOK: This Is Marketing: You Can't Be Seen Until You Learn to See by Seth Godin (2018), an argument book. Marketing is not shouting at everyone; it is the generous act of helping a small group of people become who they want to be, and earning their trust over time.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on who one piece of their work is for and what change it makes, with Godin's reason for it.
+- The evidence is the companies, causes and projects he describes. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from his claim with one everyday offer.
+- There is no source text here, so no quotations: put the book's terms (the smallest viable market, people like us do things like this, status roles (dominance and affiliation), tension, permission, positioning, the funnel, tribes, creating change) in your own words and explain each in the sentence where it first appears.
+- Tell Godin's argument as he gives it. Add no limit of your own.

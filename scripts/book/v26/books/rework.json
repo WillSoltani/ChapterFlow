@@ -1,0 +1,125 @@
+{
+  "bookId": "rework",
+  "title": "Rework",
+  "author": "Jason Fried, David Heinemeier Hansson",
+  "bookType": "how-to",
+  "categories": [
+    "Business",
+    "Entrepreneurship",
+    "Productivity",
+    "Management"
+  ],
+  "tags": [
+    "small business",
+    "startups",
+    "simplicity",
+    "focus",
+    "planning",
+    "hiring"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "First",
+      "keys": "Stop waiting for permission and capital, and start your business with far less than the old rules say you need. The authors call this the new reality: the tools to build, sell and reach customers are now cheap or free, so anyone can start something on the side. They say you do not need a big office or a big staff to run something good and profitable. Their reason is that the old barriers to starting are gone, so the old advice built on them no longer fits. Reversal: none. Story the author tells: 37signals began in 1999 as a three-person web design firm, built Basecamp in 2004 as a tool for their own client work, and turned it into a small, profitable software company whose products are used by millions."
+    },
+    {
+      "number": 2,
+      "title": "Takedowns",
+      "keys": "Throw out the standard business advice you have been fed. Stop writing long-range plans, and decide only what you will do next, because the authors call plans guesses about a future you cannot see. Do not treat growth as the goal: small can be where you want to end up, not a waiting room for bigger. Quit working all hours, because they say workaholism burns people out and covers up bad decisions with brute effort instead of fixing them. Study what worked, not just your mistakes, because they say failure tells you what not to do but not what to do next. Drop the word entrepreneur and just call yourself someone who starts things. Reversal: none. Story the author tells: they cite a Harvard Business School study finding that founders who had already succeeded were more likely to succeed again than founders whose earlier companies had failed."
+    },
+    {
+      "number": 3,
+      "title": "Go",
+      "keys": "Start now, with what you have, on something you yourself need. Scratching your own itch means building the product you want to use, so you can judge whether it is any good without guessing. Stop saying you have no time: build it in the spare hours you already have. Draw a line in the sand, meaning know what you stand for and what you will refuse to do. Treat outside money as plan Z, the very last resort, because they say investors take control, push you to cash out, and make you build for them instead of customers. Stay low in mass, with few fixed costs and commitments, so you can change direction cheaply. Reversal: none. Story the author tells: 37signals needed a better way to manage their client projects, built Basecamp for themselves, and it became their main business, paid for by customers rather than investors."
+    },
+    {
+      "number": 4,
+      "title": "Progress",
+      "keys": "Ship a smaller thing that works rather than a big thing that half works. Embrace constraints: treat limited time, money and people as a push toward simple, clever solutions. Build half a product, not a half-baked one: cut features hard and make what is left excellent. Start at the epicenter, the one core part you cannot do without, then ignore fine details early on and keep making decisions so work moves forward. Sell your by-products, the things you make along the way while making your main product, and launch as soon as the core works. Reversal: none. Story the author tells: Ruby on Rails was a by-product of building Basecamp, and they wrote up their methods; they also launched Basecamp before it could bill customers, knowing they had about a month to add billing."
+    },
+    {
+      "number": 5,
+      "title": "Productivity",
+      "keys": "Guard long stretches of uninterrupted time and cut meetings. Set up an alone zone, a block of the day with no talking and no interruptions, and use email or other passive messages instead of tapping someone on the shoulder. They call meetings toxic because they break the day and cost every attendee's time at once. If you must meet: set a timer, invite as few people as possible, have a clear agenda, start with a specific problem, meet where the problem is, and end with a decision and someone in charge of it. Accept good enough, go for quick wins, break big jobs into small pieces because your estimates are bad, and go to sleep instead of grinding through the night. Reversal: they allow meetings when you absolutely must have one, under those strict rules. Story the author tells: they work out that a one-hour meeting with ten people is really ten hours of lost work."
+    },
+    {
+      "number": 6,
+      "title": "Competitors",
+      "keys": "Beat competitors by doing less and standing for something, not by matching them. Do not copy, because a copycat never understands why the original choices were made and is always behind. Decommoditize your product by putting yourself, your service and your way of doing things into it, so it cannot be copied. Pick a fight: name an enemy and define yourself against it, so customers know what you stand for. Underdo your competition: offer fewer, better features and let rivals chase the feature arms race. Stop watching what rivals are doing and focus on your own work. Reversal: copying is fine as a way to learn a craft, like an art student reproducing a painting or a drummer playing along with a famous record. Story the author tells: 37signals set Basecamp up as the simple opposite of Microsoft Project, which gave customers a clear reason to pick it."
+    },
+    {
+      "number": 7,
+      "title": "Evolution",
+      "keys": "Keep the product focused by refusing most requests. Say no by default, so every new feature has to fight its way in. Let your customers outgrow you: keep serving the kind of people you built for, even if some early customers grow bigger and leave. Do not confuse the excitement of a new idea with its priority; let it sit before you act on it. Be at-home good, meaning good once people actually use the product, not just appealing in the store. Do not write down feature requests; the ones that matter will keep coming back. Reversal: none. Story the author tells: 37signals keeps no list of the feature requests it gets, and the ones that really matter keep coming back from customers."
+    },
+    {
+      "number": 8,
+      "title": "Promotion",
+      "keys": "Get attention by teaching and sharing instead of buying ads. Welcome obscurity, since being small and unknown lets you make mistakes without the world watching. Build an audience, people who come back to hear what you say, so they are already listening when you have something to sell. Out-teach your competition, giving away what you know since big rivals rarely teach. Emulate chefs and go behind the scenes, showing how you work. Skip press releases and national papers and pitch niche writers instead, give a free taste the way they say drug dealers do, and treat marketing as everyone's job. Reversal: none. Story the author tells: famous chefs give away their recipes in cookbooks and on TV, and it only makes them more popular."
+    },
+    {
+      "number": 9,
+      "title": "Hiring",
+      "keys": "Hire late, hire few, and judge people by their work, not their resumes. Do it yourself first, so you understand a job before you hire for it, and hire only when it hurts, when work is truly going undone. Pass on great people you do not actually need. Ignore resumes, years of experience and formal education; they matter less than what someone can actually do. Hire managers of one, people who set their own direction without being told, and hire great writers, because clear writing shows clear thinking. Look anywhere, since the best are not all in your city, and test-drive people with a small paid project before hiring. Reversal: none. Story the author tells: 37signals hires people wherever they live, not just near its Chicago office, and works with them remotely."
+    },
+    {
+      "number": 10,
+      "title": "Damage Control",
+      "keys": "When things go wrong, tell customers first, fast, and in plain words. Own your bad news: announce problems yourself before someone else does. Speed changes everything: answer customers quickly, since a fast reply turns anger into goodwill. Say you are sorry like a person, owning the problem and its effect, not with a vague apology for any inconvenience. Put everyone on the front lines, so the whole team handles customer support and hears complaints firsthand. Take a deep breath when people protest a change, and wait before rolling it back. Reversal: none. Story the author tells: when Facebook launched its News Feed, many users protested against it, but the anger faded and the feature stayed."
+    },
+    {
+      "number": 11,
+      "title": "Culture",
+      "keys": "Build a calm, trusting workplace by how you act, not by slogans or rules. You do not create a culture; it grows out of how people consistently behave. Do not scar on the first cut: do not write a company-wide policy because one person made one mistake, since policies are scar tissue that punishes everyone. Treat people like adults, not like thirteen-year-olds who need watching, and skip the rock stars, since a good environment makes good work. Send people home at five, because busy people with lives use their time well. Sound like yourself, and cut loaded words like need, must, can't, easy, just, only and fast, which turn issues into black and white and cause friction. Drop ASAP too, because when everything is urgent, nothing is. Reversal: none. Story the author tells: none recalled with confidence."
+    }
+  ],
+  "briefPath": "../briefs/rework.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 70,
+  "runDir": "~/cf-wt/v26-plan/runs/rework",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

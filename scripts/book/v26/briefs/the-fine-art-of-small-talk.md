@@ -1,0 +1,5 @@
+THE BOOK: The Fine Art of Small Talk by Debra Fine (revised edition 2023), a how-to book from a former engineer who taught herself to talk to people. Small talk is a skill anyone can learn: take the risk of starting, carry your share of the talk, listen, keep it going and leave gracefully.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on the next event, meeting or chance encounter where they will meet people, with Fine's reason for it.
+- The evidence is her own experience and the everyday social scenes she describes. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the advice in one everyday social scene.
+- There is no source text here, so no quotations: put the book's terms (icebreakers, open-ended questions, free information, the burden of conversation, conversation killers, the graceful exit) in your own words and explain each in the sentence where it first appears.
+- Tell Fine's advice as she gives it. Add no limit of your own.

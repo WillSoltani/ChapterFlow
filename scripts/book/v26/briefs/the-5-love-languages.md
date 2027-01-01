@@ -1,0 +1,5 @@
+THE BOOK: The 5 Love Languages: The Secret to Love That Lasts by Gary Chapman (first published 1992), a how-to book from a marriage counselor. People feel loved in different ways, so love that is real can still go unfelt until you learn to show it in the way your partner takes in best.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on how they show love to one person, with Chapman's reason for it.
+- The evidence is the couples he counseled. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the point in one everyday moment between two partners.
+- There is no source text here, so no quotations: put the book's terms (the five love languages (words of affirmation, quality time, receiving gifts, acts of service, physical touch), the love tank, the in-love experience, love as a choice) in your own words and explain each in the sentence where it first appears.
+- Tell Chapman's advice as he gives it. Add no limit of your own.

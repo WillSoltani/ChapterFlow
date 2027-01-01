@@ -1,0 +1,104 @@
+{
+  "bookId": "supercommunicators",
+  "title": "Supercommunicators",
+  "author": "Charles Duhigg",
+  "bookType": "how-to",
+  "categories": [
+    "Communication",
+    "Psychology",
+    "Relationships"
+  ],
+  "tags": [
+    "conversation",
+    "connection",
+    "listening",
+    "emotion",
+    "identity",
+    "persuasion"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Matching Principle",
+      "keys": "Duhigg's advice is to figure out what kind of talk is going on and then join that one, not the one you came to have. His name for this is the matching principle: you connect when you take part in the same kind of conversation as the other person. He divides talk into three kinds. The practical conversation is about what to decide or do. The emotional conversation is about how we feel. The social conversation is about who we are and the groups we belong to. He backs this with neural entrainment, the finding that when people truly connect their brains and bodies fall into step with each other. Reversal: none. Story the author tells: CIA officer Jim Lawler tried to recruit Yasmin, a woman in her country's foreign ministry who was afraid of the risks, and pushing his own goal failed. When he stopped pushing and told her about his own fears, matching her feelings with his own, she agreed to work with the CIA."
+    },
+    {
+      "number": 2,
+      "title": "Every Conversation Is a Negotiation",
+      "keys": "Duhigg tells you to treat every conversation as a quiet negotiation over what kind of talk this will be and what each person wants from it. Ask questions to find out what the other person is after. Say plainly what you are after yourself. Before you push toward a decision, work out whether the other person is having a practical, emotional or social conversation. He says people move toward agreement once they feel the talk is the one they need to have. Reversal: none. Story the author tells: in the recorded jury deliberation at the trial of Leroy Reed, a man charged for buying a gun, juror John Boly, a professor, kept asking the other jurors what they cared about and wanted, and the jury acquitted Reed."
+    },
+    {
+      "number": 3,
+      "title": "The Listening Cure",
+      "keys": "Duhigg's advice is to listen closely and ask questions that open people up, not just questions that collect facts. His tool is the deep question: one that asks about someone's values, beliefs, experiences or feelings, not just the facts of their life. A deep question can be as simple as asking why someone chose their work or what a moment meant to them. Then listen to the answer, and offer something real about yourself in return. He says these questions work because they invite people to show who they are, and showing that is what builds closeness. Reversal: none. Story the author tells: University of Chicago psychologist Nicholas Epley ran a training for hedge-fund employees built on deep, emotional questions, and the talks went better than the staff had expected."
+    },
+    {
+      "number": 4,
+      "title": "How Do You Hear Emotions No One Says Aloud?",
+      "keys": "Duhigg says much of the emotional conversation goes unspoken, so you have to read it. Watch tone of voice, energy, laughter and body language for feelings no one names. Then match those feelings, and do not argue past them. When someone shows you something vulnerable, answer with some vulnerability of your own rather than a quick fix. He says this is how people feel heard, and feeling heard is what lets them trust you. Reversal: none. Story the author tells: NASA, choosing astronauts for long missions in close quarters, realized it needed people who could sense crewmates' unspoken emotions and worked to screen candidates for that skill."
+    },
+    {
+      "number": 5,
+      "title": "Connecting Amid Conflict",
+      "keys": "Duhigg says that in a fight, your first job is to prove you understand the other side, not to win. His tool is looping for understanding, done in this order. First, ask a question. Second, repeat back in your own words what you heard. Third, ask whether you got it right, and keep going until the other person says yes. He says people become willing to listen only after they are convinced they have been heard, and that showing you are open to their view lowers the heat. Reversal: none. Story the author tells: Melanie Jeffcoat, a gun-control advocate who lived through a school shooting as a teenager, joined an organized gathering in Washington, D.C., where people on both sides of the gun debate practiced listening to each other. The talk stayed civil in person, but when it moved to a private Facebook group it went much worse."
+    },
+    {
+      "number": 6,
+      "title": "Our Social Identities Shape Our Worlds",
+      "keys": "Duhigg says the social conversation, the one about who we are, often decides how a talk goes. His term is social identity: the groups we belong to, such as faith, politics, job or hometown, which shape how we think and what we believe. Pay attention to which of the other person's identities is active in the moment. Speak to that identity, and bring up identities you share or other sides of who they are. He says people take in a message more easily from someone they see as part of their own group. Reversal: none. Story the author tells: pediatrician Jay Rosenbloom found that giving vaccine-hesitant parents data did not move them, and he began looking for identities he shared with them. Later, working with the group Boost Oregon, which helped parents think through their own beliefs, he had some success."
+    },
+    {
+      "number": 7,
+      "title": "How Do We Make the Hardest Conversations Safer?",
+      "keys": "Duhigg says the hardest talks, about things like race or deep identity, need to be made safe on purpose before they start. Set the rules of the conversation out loud at the beginning. Say what you hope will come out of it. Admit openly that the two of you come from different places and groups. Keep using the same tools from before: asking what kind of conversation this is, deep questions and looping. He says setting these terms up front lets people take risks without fear of being judged or punished. Reversal: none. Story the author tells: In 2018, Netflix's head of communications, Jonathan Friedland, used a racial slur at work and was fired, and the episode split the company."
+    }
+  ],
+  "briefPath": "../briefs/supercommunicators.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/supercommunicators",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

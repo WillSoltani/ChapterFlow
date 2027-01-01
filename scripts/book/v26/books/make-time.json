@@ -1,0 +1,102 @@
+{
+  "bookId": "make-time",
+  "title": "Make Time",
+  "author": "Jake Knapp and John Zeratsky",
+  "bookType": "how-to",
+  "categories": [
+    "Productivity",
+    "Self Improvement"
+  ],
+  "tags": [
+    "attention",
+    "focus",
+    "distraction",
+    "energy",
+    "time management"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction",
+      "keys": "Stop blaming yourself for a lost day and change the defaults that take it. The busy bandwagon is the culture of constant busyness that rewards full calendars, packed inboxes and doing more. Infinity pools are apps and feeds with endless new content, such as email, social media, news and video, that are always there to pull you in. Both are defaults, the settings your day runs on unless you change them. The authors say willpower is not the fix, because these products are built to be impossible to resist; Jake worked on Gmail and John on YouTube, so they know how they were made. The fix is to redesign your surroundings and make time on purpose for what matters, testing small changes. Reversal: none. Story the author tells: Jake removed Gmail and the other infinity-pool apps from his iPhone, expecting to feel cut off, and instead felt relief and kept his phone that way. Story the author tells: their five-day design sprints at Google Ventures showed them that a team with one clear goal and long uninterrupted time gets important work done, and they set out to bring that to daily life."
+    },
+    {
+      "number": 2,
+      "title": "How Make Time Works",
+      "keys": "Run the same four-step loop every day. Highlight means choosing one thing to put first in your day. Laser means beating distraction so you can focus on that Highlight. Energize means using your body, through movement, food, sleep, quiet and time with people, to recharge your brain. Reflect means taking a few notes each night to adjust the method. The book offers many tactics for each step, and you pick a few to try as small experiments, not run all of them. Reversal: the authors say not every tactic will suit you, and you should drop the ones that do not work for you. Story the author tells: they built the loop from what they learned running design sprints, where a clear goal and focused time made the difference."
+    },
+    {
+      "number": 3,
+      "title": "Highlight",
+      "keys": "Each day, pick one Highlight, a single activity you want to look back on as the best of your day, and make time for it. A Highlight should take about 60 to 90 minutes, long enough to matter but short enough to fit. Choose it by one of three tests: Urgency, the thing that must happen today; Satisfaction, the thing that will make you proud when done; or Joy, the thing you will enjoy most. Write the Highlight down. Then make room for it with tactics such as the Burner List, a page with one main project on the front burner, a second on the back burner, and the small stuff in a kitchen sink; scheduling the Highlight and blocking your calendar for it; saying no; and choosing whether mornings or nights are your Highlight time. Reversal: none. Story the author tells: in early 2008 John realized that two months had gone by that he could not remember anything from, and the authors use this to introduce the Highlight."
+    },
+    {
+      "number": 4,
+      "title": "Laser",
+      "keys": "Get into Laser mode, real focus on your Highlight, by putting barriers between you and distraction instead of relying on willpower. Make your phone distraction-free, a phone with the infinity-pool apps, email included, deleted, and turn off notifications. Stay out of infinity pools: skip the morning check-in, block the sites that hook you, log out, and ignore the breaking news. Slow your inbox: handle email at set times, such as late in the day, and be slow to reply. Make TV a sometimes treat instead of the nightly default. To find flow, close the door, set a visible timer, and break the Highlight into small steps. Reversal: none. Story the author tells: Jake loved email, went on to work on Gmail, and for a time tried to keep his inbox clear of every message."
+    },
+    {
+      "number": 5,
+      "title": "Energize",
+      "keys": "Recharge your brain by taking care of your body, since the authors treat the two as one system. Their guide is to live a little more like early humans did, closer to how people lived before modern defaults took over. Keep moving every day, without trying to be a hero. Eat real food. Time your caffeine instead of drinking it on autopilot, for example waiting until you are fully awake before the first cup. Go off the grid with time outside, short spells of quiet and real breaks away from screens. Spend face-to-face time with your people, eat without screens, and protect your sleep with a dark, phone-free bedroom. Reversal: none. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 6,
+      "title": "Reflect",
+      "keys": "At the end of each day, take a few minutes to write notes on how it went. Note whether you did your Highlight, which tactics you tried, how focused and how energized you felt, and what to try tomorrow. The authors frame this as working like a scientist: run a small experiment, check the result, adjust. Over time the notes show you which tactics fit your life and which to drop. Reversal: none. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 7,
+      "title": "Start \"Someday\" Today",
+      "keys": "Stop waiting for someday to do the thing that matters to you, and start it now with your Highlight. Reversal: none. Story the author tells: none recalled with confidence."
+    }
+  ],
+  "briefPath": "../briefs/make-time.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 40,
+  "runDir": "~/cf-wt/v26-plan/runs/make-time",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

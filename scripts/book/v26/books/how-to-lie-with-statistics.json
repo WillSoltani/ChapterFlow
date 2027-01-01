@@ -1,0 +1,119 @@
+{
+  "bookId": "how-to-lie-with-statistics",
+  "title": "How to Lie with Statistics",
+  "author": "Darrell Huff",
+  "bookType": "how-to",
+  "categories": [
+    "Decision Making",
+    "Learning",
+    "Classics"
+  ],
+  "tags": [
+    "statistics",
+    "graphs",
+    "averages",
+    "skepticism",
+    "news",
+    "numbers"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Sample with the Built-in Bias",
+      "keys": "Do not believe a figure built on a sample until you know who was in the sample and who was left out. This week, when you meet a survey or poll result, ask who answered, who could not be reached, and who refused. Huff's tools, in his order, are these: the sample with the built-in bias, meaning a group that leans one way before a single question is asked; the random sample, where every member of the whole group has an equal chance of being picked; and the stratified random sample, where you split the population into groups and draw from each in proportion. He warns that people tell interviewers what flatters them or what they think the interviewer wants to hear. He says this works because a result can be no better than the sample behind it, and a bias in who answers passes straight into the answer, often without anyone intending it. Reversal: none. Story the author tells: a report in a 1950s newsmagazine said the Yale class of 1924 earned an average of $25,111 a year. Huff shows the figure rests only on the classmates who could be found and chose to reply, who were likely the successful ones, and on incomes they reported themselves, which people tend to inflate. He also tells of the Literary Digest poll in 1936, which forecast that Landon would beat Roosevelt from lists of telephone owners, and Roosevelt won."
+    },
+    {
+      "number": 2,
+      "title": "The Well-Chosen Average",
+      "keys": "When you see the word average, find out which average it is before you trust it. This week, take one average pay or price you are quoted and ask whether it is the mean, the median or the mode. Huff names the three averages: the mean, which is the total divided by the count; the median, which is the middle value with half above and half below; and the mode, which is the value that turns up most often. He says that when a few very large figures sit at the top of a set, they drag the mean far above what most people actually get, so the person presenting the number can choose whichever average suits the case. Reversal: Huff says that when figures fall in a neat bell shape, as people's heights do, the three averages land close together and the choice hardly matters. Story the author tells: a real-estate seller describes a neighborhood's average income as $15,000 to make it sound prosperous and later, arguing against a tax rise, calls its average income $3,500. Both figures are honest averages of the same incomes, one a mean and one a median. Huff also describes a small firm whose owner's large income pushes the mean pay well above what typical workers earn."
+    },
+    {
+      "number": 3,
+      "title": "The Little Figures That Are Not There",
+      "keys": "Ask for the numbers a claim leaves out before you accept it. This week, when an ad or report gives a striking result, ask how many cases it rests on, how widely the results spread, and how large the margin of chance is. Huff's missing figures include the size of the sample and the range or spread around the average. He says a small group gives results that swing widely by chance, so a test can be rerun until a favorable result turns up and only that one reported. He also says an average with no range makes ordinary differences look like problems. Reversal: none. Story the author tells: Doakes' toothpaste advertises that users report 23 percent fewer cavities. The test used only a small group, and with so few people a lucky result can appear by chance, so the claim proves little even though no figure in it is false. Huff also notes that published norms for the age at which children reach each stage of growth were printed without their range, which leaves parents worried over normal variation."
+    },
+    {
+      "number": 4,
+      "title": "Much Ado about Practically Nothing",
+      "keys": "Do not act on a difference smaller than the measurement's own margin of error. This week, when two scores, ratings or poll figures are compared, ask how large the plus-or-minus is and check whether the gap falls inside it. Huff's tool is the probable error. If two results overlap within that range, the difference between them is practically nothing, however it is presented. He says this works because every measurement carries some error, and a tiny gap within that error tells you nothing about which result is really higher. Reversal: none. Story the author tells: two children, Peter and Linda, score 98 and 101 on an intelligence test whose probable error is about three points, so the test cannot tell which child is brighter. In a 1950s case, a laboratory test reported in Reader's Digest found only trivial differences between cigarette brands, yet Old Gold advertised itself as lowest in harmful content, as if the tiny lead meant something."
+    },
+    {
+      "number": 5,
+      "title": "The Gee-Whiz Graph",
+      "keys": "Before you react to a chart, look at the numbers on its axes. This week, check where the vertical scale of one line chart starts, and redraw it from zero in your head. Huff's gee-whiz graph is a chart that turns a modest change into a dramatic one without a single false figure. He gives the steps in his order: first, an honest chart with its scale starting at zero; then cut off the bottom so the line climbs across most of the frame; then stretch the vertical scale against the horizontal one until the rise looks steep. He says this works because the eye reads the steepness and height of the line, not the labels on the scale. Reversal: none. Story the author tells: national income rises about 10 percent in a year, from $20 billion to $22 billion. Drawn honestly from zero, the line shows a gentle climb. With the bottom cut away and the vertical scale stretched, the same figures look like a huge leap."
+    },
+    {
+      "number": 6,
+      "title": "The One-Dimensional Picture",
+      "keys": "When a picture stands for a number, compare the numbers, not the size of the pictures. This week, when you see a pictograph of coins, bags, barrels or animals, ask whether the bigger image is wider and deeper as well as taller. Huff's one-dimensional picture is a chart in which a figure is drawn twice as tall to show twice the amount, while it also grows twice as wide. He says this works on the eye because we read the area, and sometimes the implied volume, of the image, so a doubling drawn this way looks four or even eight times bigger. Reversal: none. Story the author tells: to show that a carpenter in the United States earns $60 a week while one in Rotundia earns $30, a chart draws one moneybag twice the height of the other. The bigger bag looks far more than twice as large, so the picture exaggerates a gap the figures state correctly."
+    },
+    {
+      "number": 7,
+      "title": "The Semiattached Figure",
+      "keys": "Check whether a figure actually proves the claim it is attached to, or proves something nearby. This week, take one ad or headline number and ask what exactly was measured, and whether that is the thing being claimed. Huff's semiattached figure is a number that proves one thing and is presented as if it proved another. His method, put plainly: if you cannot prove your point, prove something else and act as if it were the same. He also warns about comparisons with an unstated or unfair standard, and about changes in how things are counted or reported being passed off as changes in the thing itself. Reversal: none. Story the author tells: a navy recruiting appeal noted that the death rate in the Navy was 9 per thousand, while among civilians in New York City it was 16 per thousand. Huff points out that the Navy was made up of young, healthy men, while the city's figure included infants, the old and the sick, so the comparison proves nothing about whether the Navy was safe. He also mentions a juicer advertised as extracting 26 percent more juice, which was measured against an old-fashioned hand reamer."
+    },
+    {
+      "number": 8,
+      "title": "Post Hoc Rides Again",
+      "keys": "When two things move together, do not assume one causes the other. This week, take one claim that A leads to B and ask whether B could cause A, whether some third thing could cause both, or whether the link is chance. Huff's post hoc reasoning is the mistake of assuming that because one thing comes with or after another, it was caused by it. He sorts correlations into kinds: those produced by chance; those where the two things are linked but you cannot tell which way the cause runs; and those where both come from a third factor. Reversal: none. Story the author tells: a study found that college students who smoke get lower grades, and Huff asks whether poor grades might drive the smoking or some third trait drive both. He also tells of islanders of the New Hebrides who believed lice made a person healthy, because healthy people had lice and sick ones did not; in fact, when someone ran a fever, the heat drove the lice away, so the sickness explained the missing lice, not the other way around."
+    },
+    {
+      "number": 9,
+      "title": "How to Statisticulate",
+      "keys": "When a figure is presented, ask whether it was chosen and framed to push you one way. This week, take one percentage and find out what base it was calculated from. Huff's statisticulation means misleading people with statistical material, whether through a percentage figured on whichever base looks best, through percentages added or compared when they do not belong together, or through a map or chart chosen for effect. He notes that the distortions tend to favor whoever is presenting the figures, which is why he treats them as tricks rather than innocent slips. Reversal: none. Story the author tells: a map meant to show the size of federal spending shades in the states west of the Mississippi whose combined income equals what the government spends, which covers a huge area of thinly populated land. Huff shows that the same sum could be matched by the income of a few crowded eastern states and would look small, so the choice of states creates the effect."
+    },
+    {
+      "number": 10,
+      "title": "How to Talk Back to a Statistic",
+      "keys": "Ask five plain questions of any statistic before you accept it. This week, run them on one number you meet in the news or an ad. Huff's five questions, in his order, are these: Who says so, meaning look for bias in the source and for an impressive name lent to a claim it does not actually support; How does he know, meaning check the sample and how the figure was gathered; What's missing, meaning look for the left-out sample size, base, range or comparison; Did somebody change the subject, meaning check whether the figure proves one thing while the claim is about another; and Does it make sense, meaning test the claim against common sense and distrust oddly precise figures or trends projected far into the future. He says you cannot check every figure yourself. Reversal: none. Story the author tells: a report said that one-third of the women students at Johns Hopkins had married faculty members; there were only three women students, and one of them had married a faculty member."
+    }
+  ],
+  "briefPath": "../briefs/how-to-lie-with-statistics.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 60,
+  "runDir": "~/cf-wt/v26-plan/runs/how-to-lie-with-statistics",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

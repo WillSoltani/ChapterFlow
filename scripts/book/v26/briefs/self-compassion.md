@@ -1,0 +1,5 @@
+THE BOOK: Self-Compassion: The Proven Power of Being Kind to Yourself by Kristin Neff (2011), a how-to book from a psychologist who studies the subject. Treating yourself as you would treat a good friend in trouble gives you steadier ground than chasing high self-esteem or whipping yourself with criticism.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on how they speak to themselves after one mistake or hard moment, with Neff's reason for it.
+- The evidence is her own life, including raising her son, and the studies she describes. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the point in one everyday moment of self-criticism.
+- There is no source text here, so no quotations: put the book's terms (self-kindness, common humanity, mindfulness, the self-esteem trap, the self-critic, emotional resilience, self-appreciation) in your own words and explain each in the sentence where it first appears.
+- Tell Neff's advice as she gives it. Add no limit of your own.

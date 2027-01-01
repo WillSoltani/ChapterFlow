@@ -1,0 +1,5 @@
+THE BOOK: The Art of Thinking Clearly by Rolf Dobelli (2011; English edition 2013), an argument book from a Swiss novelist and entrepreneur: short chapters, each naming one error of thinking (a bias, a fallacy or a trap of judgment), showing it in a brief case and saying how to avoid it.
+- The lesson is the chapter's error and Dobelli's counter-move, put as one concrete move a reader can make this week on a decision about money, work or people, with his reason for it.
+- The evidence is the brief cases and studies he gives for each error. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the error in one everyday case.
+- There is no source text here, so no quotations: put his terms (each chapter's named error, such as survivorship bias, the sunk cost fallacy, confirmation bias, social proof, the availability bias) in your own words and explain each in the sentence where it first appears.
+- Tell Dobelli's advice as he gives it. Add no limit of your own.

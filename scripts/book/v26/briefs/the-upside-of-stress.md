@@ -1,0 +1,5 @@
+THE BOOK: The Upside of Stress: Why Stress Is Good for You, and How to Get Good at It by Kelly McGonigal (2015), a how-to book from a health psychologist. What you believe about stress changes what it does to you, and stress can give energy, bring you closer to people and help you grow.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on how they meet one stressful event, with McGonigal's reason for it.
+- The evidence is the studies she describes and the students and people she has worked with. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the point in one everyday stressful event.
+- There is no source text here, so no quotations: put the book's terms (mindset effects, mindset interventions, the challenge response, tend-and-befriend, the biology of courage, bigger-than-self goals, stress and meaning, growing through adversity) in your own words and explain each in the sentence where it first appears.
+- Tell McGonigal's advice as she gives it. Add no limit of your own.

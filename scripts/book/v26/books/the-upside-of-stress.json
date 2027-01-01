@@ -1,0 +1,99 @@
+{
+  "bookId": "the-upside-of-stress",
+  "title": "The Upside of Stress",
+  "author": "Kelly McGonigal",
+  "bookType": "how-to",
+  "categories": [
+    "Psychology",
+    "Self Improvement",
+    "Mental Toughness"
+  ],
+  "tags": [
+    "stress",
+    "mindset",
+    "courage",
+    "meaning",
+    "connection",
+    "growth"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "How to Change Your Mind About Stress",
+      "keys": "Pick one stressful event this week and deliberately tell yourself that your stress response is helping you, not hurting you, because your belief about stress shapes what it does to you. McGonigal calls this the mindset effect: a belief that changes your body and your choices, not just your mood. A stress-is-harmful mindset leads you to avoid and numb the problem; a stress-is-enhancing mindset leads you to face it and use the energy. A mindset intervention is a short, deliberate push to adopt a new belief, and she gives it in her order: learn the new view, do an exercise that applies it to your own life, then share or teach the idea to someone else. For a stressful moment she gives three steps in order: acknowledge the stress when you feel it, welcome it as a sign you care about something, and use the energy it gives you instead of wasting it trying to get rid of it. Brief interventions like this work, she says, because they set off a chain of choices that keep reinforcing the new belief. Reversal: none. Story the author tells: Alia Crum told hotel housekeepers that their daily work already counted as exercise, and weeks later they had lost weight and body fat and had lower blood pressure, though their work had not changed."
+    },
+    {
+      "number": 2,
+      "title": "Beyond Fight-or-Flight",
+      "keys": "Stop treating fight-or-flight as the only stress response, and expect your body to offer you other ways to respond. McGonigal names the challenge response, a state in which you feel focused and energized rather than afraid, your heart pumps more blood, and you are ready to perform. She names tend-and-befriend, a state driven partly by oxytocin that pushes you to protect and connect with the people you care about. She adds that the stress response has a recovery phase, in which the body and brain learn from the experience, so stress leaves a mark that makes you better prepared next time. Her advice is to notice which response you are having and lean toward the challenge and connection versions. Reversal: none. Story the author tells: Hans Selye found that rats injected with plain salt water got as sick as rats given his test extract, concluded that the experience itself made them ill, and built the idea of stress as harmful by putting rats through harsh conditions; the tobacco industry later funded him."
+    },
+    {
+      "number": 3,
+      "title": "A Meaningful Life Is a Stressful Life",
+      "keys": "When a stressful event comes this week, ask what it says you care about and connect the stress to that value. McGonigal teaches that stress and meaning go together: the parts of life that carry the most stress are usually the ones that matter most to you. She calls the matching finding the stress paradox, where lives and countries reporting more stress also report more meaning and well-being. Her tool is writing about your values, a short exercise in which you name what matters most to you and how it connects to a current stress. She says it works because seeing stress as part of a meaningful life changes how you cope with it, making you more likely to face it than to run. Reversal: none. Story the author tells: Stanford students who wrote about their personal values over winter break came back reporting fewer illnesses and more confidence in handling stress than students who wrote about good things that happened to them."
+    },
+    {
+      "number": 4,
+      "title": "Engage: How Anxiety Helps You Rise to the Challenge",
+      "keys": "Before your next stressful performance, do not try to calm down; tell yourself the racing heart and the nerves are energy meant to help you do well. McGonigal teaches that anxiety and the challenge response can coexist, so you can be nervous and still rise to the moment. Her steps are to notice the physical signs of stress, read them as your body getting ready, and then focus on your resources and strengths rather than only on what could go wrong. She says rethinking anxiety this way moves your body from a threat response to a challenge response, which improves focus and performance. Another tool she gives is saying you are excited rather than saying you are calm. Reversal: none. Story the author tells: Jeremy Jamieson told some students before a practice graduate-school entrance exam that feeling anxious could help them, and they scored higher, an advantage that held on the real test months later."
+    },
+    {
+      "number": 5,
+      "title": "Connect: How Caring Creates Resilience",
+      "keys": "In a stressful week, help someone else, because caring for others makes you more resilient to your own stress. McGonigal teaches tend-and-befriend as a source of strength: stress pushes you to connect, and acting on that push protects you. She describes the biology of courage, meaning that the same chemistry that pulls you toward others also quiets fear and gives you the nerve to act. Her tool is the bigger-than-self goal: a goal that serves something beyond your own gain, which she says shifts you out of threat and toward hope and engagement. She says caring works because it changes your own brain chemistry and turns your attention away from fear and toward action. Reversal: none. Story the author tells: among adults followed in Detroit, stressful life events raised the risk of dying, except among people who had spent time helping friends, neighbors or family, whose risk did not rise."
+    },
+    {
+      "number": 6,
+      "title": "Grow: How Adversity Makes You Stronger",
+      "keys": "After a hard event, look for how it has changed you for the better, and say it out loud or write it down. McGonigal teaches growing through adversity: struggle can leave people stronger, wiser and more connected, and she treats this as common rather than rare. Her tools include finding benefits in a difficulty, meaning you name what the experience taught you or gave you, and telling the story of your struggle as one of growth. Reversal: none. Story the author tells: Mark Seery found that people who had lived through some adversity had better well-being than people who had faced none at all, as well as those who had faced the most."
+    }
+  ],
+  "briefPath": "../briefs/the-upside-of-stress.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 40,
+  "runDir": "~/cf-wt/v26-plan/runs/the-upside-of-stress",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

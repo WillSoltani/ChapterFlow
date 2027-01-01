@@ -1,0 +1,5 @@
+THE BOOK: Mating in Captivity by Esther Perel (2006), an argument book from a couples therapist. Love wants closeness and safety while desire wants distance and mystery, so long couples keep desire alive by making room for separateness, play and imagination.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on the balance of closeness and space with a partner, with Perel's reason for it.
+- The evidence is the couples she saw in her practice; write about desire plainly and tastefully, with nothing explicit. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from her claim in one everyday moment between two partners.
+- There is no source text here, so no quotations: put the book's terms (eroticism, the tension between security and adventure, intimacy and separateness, the erotic blueprint, the shadow of the third, planned intimacy) in your own words and explain each in the sentence where it first appears.
+- Tell Perel's argument as she gives it. Add no limit of your own.

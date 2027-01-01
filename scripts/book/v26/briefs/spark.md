@@ -1,0 +1,5 @@
+THE BOOK: Spark: The Revolutionary New Science of Exercise and the Brain by John J. Ratey with Eric Hagerman (2008), an argument book from a psychiatrist. Exercise does its most important work in the brain, where it readies us to learn and steadies mood, worry, attention and aging.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on how they use movement to help their mind that day, with Ratey's reason for it.
+- The evidence is the schools, patients and studies he describes. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, reason from his claim in one everyday day of moving or sitting.
+- There is no source text here, so no quotations: put the book's terms (BDNF, neurotransmitters (serotonin, norepinephrine, dopamine), neurogenesis, the stress threshold, zero hour PE, aerobic and complex exercise, intervals) in your own words and explain each in the sentence where it first appears.
+- Tell Ratey's argument as he gives it. Add no limit of your own.

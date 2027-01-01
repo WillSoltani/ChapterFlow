@@ -1,0 +1,5 @@
+THE BOOK: Dare to Lead by Brené Brown (2018), a how-to book that takes her research on courage to work. Courage is a set of skills anyone can learn: rumbling with vulnerability, living into values, braving trust and learning to rise after a fall.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on a hard conversation, a team or a value at work, with Brown's reason for it.
+- The evidence is her leadership research, her own company's stories and the leaders she describes (Colonel DeDe Halfhill and others). Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the skill in one everyday work moment.
+- There is no source text here, so no quotations: put the book's terms (rumbling, armored and daring leadership, clear is kind, painted done, square squad, the BRAVING inventory, the story I am telling myself) in your own words and explain each in the sentence where it first appears.
+- Tell Brown's advice as she gives it. Add no limit of your own.

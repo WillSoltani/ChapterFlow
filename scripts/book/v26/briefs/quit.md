@@ -1,0 +1,5 @@
+THE BOOK: Quit: The Power of Knowing When to Walk Away by Annie Duke (2022), a how-to book from a former poker champion who studies decisions. We praise sticking it out, but most people quit too late, and knowing when to stop frees you for something better.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one project, job or plan they may be keeping too long, with Duke's reason for it.
+- The evidence is the climbers, founders, athletes and studies she describes. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the point in one everyday project that is not working.
+- There is no source text here, so no quotations: put the book's terms (expected value, kill criteria, states and dates, monkeys and pedestals, sunk cost, escalation of commitment, the endowment effect, the quitting coach, goals with an unless) in your own words and explain each in the sentence where it first appears.
+- Tell Duke's advice as she gives it. Add no limit of your own.

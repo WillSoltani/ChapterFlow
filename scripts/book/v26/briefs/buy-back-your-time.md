@@ -1,0 +1,5 @@
+THE BOOK: Buy Back Your Time: Get Unstuck, Reclaim Your Freedom, and Build Your Empire by Dan Martell (2023), a how-to book for people who run a business. Do not hire to grow the business, hire to buy back your own time, then spend that time on the work that gives you energy and earns the most.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one task they can hand over or a part of the week they can win back, with Martell's reason for it.
+- The evidence is his own companies and the founders he coached. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the method with one everyday business owner's week.
+- There is no source text here, so no quotations: put the book's terms (the buyback principle, the pain line, the buyback rate, the DRIP matrix, time assassins, the replacement ladder, playbooks, the perfect week) in your own words and explain each in the sentence where it first appears.
+- Tell Martell's advice as he gives it. Add no limit of your own.

@@ -1,0 +1,99 @@
+{
+  "bookId": "mastery",
+  "title": "Mastery",
+  "author": "Robert Greene",
+  "bookType": "how-to",
+  "categories": [
+    "Learning",
+    "Self Improvement",
+    "Career"
+  ],
+  "tags": [
+    "mastery",
+    "apprenticeship",
+    "skill",
+    "mentors",
+    "creativity",
+    "calling"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Discover Your Calling: The Life's Task",
+      "keys": "Greene says to find your Life's Task, the work your own nature pulls you toward. Look for it in what gripped you as a child, before parents, teachers and money told you what to want. This week, write down what fascinated you before age ten and check whether the skill you practise now still feeds that pull. His strategies are: go back to your origins and your primal inclination, the early raw attraction to an activity; find the perfect niche, a narrow field you can own; avoid the false path, work chosen for money, status or other people's wishes; let go of the past, which means changing the form your calling takes when the old form dies; and find your way back when you have strayed. He says the pull of real inclination gives you the energy and patience to survive the long training ahead. Work you do not love leaves you distracted and easy to replace. Reversal: none recalled with confidence. Story the author tells: Leonardo da Vinci was born illegitimate and barred from the respectable professions. As a boy he roamed the countryside around Vinci drawing what he saw on paper from his father, and he was later placed with the painter Verrocchio in Florence."
+    },
+    {
+      "number": 2,
+      "title": "Submit to Reality: The Ideal Apprenticeship",
+      "keys": "Greene says to submit to reality. After school you enter an apprenticeship, and its goal is to change your mind, not to earn money or status. Value learning over pay. His steps come in order. First is deep observation, the passive mode: you keep quiet and study the rules, the power relations and the standards of your field. Second is skills acquisition, the practice mode: you take one skill and repeat it until it becomes automatic. Third is experimentation, the active mode: you try your own ideas and expose your work to criticism. This week, pick one basic skill, practise it daily with no shortcuts, and at work watch more than you talk. He says long repetition rewires the brain so that the skill runs on its own, which frees the mind for higher work, and boredom is the price of getting there. Reversal: none recalled with confidence. Story the author tells: Charles Darwin was an indifferent student who disappointed his father. He sailed on the Beagle as its naturalist and spent years collecting and observing, and that immersion made him a serious scientist and grounded his later theory of evolution."
+    },
+    {
+      "number": 3,
+      "title": "Absorb the Master's Power: The Mentor Dynamic",
+      "keys": "Greene says to find a mentor who has already walked the road. Absorb how that person thinks, then break away and surpass them. In the mentor dynamic, the apprentice takes in the master's knowledge quickly in exchange for loyalty and service. His strategies are: choose a mentor who fits your needs and inclinations, not just a famous name; gaze into the mentor's mirror, which means letting them show you your weaknesses plainly; transfigure their ideas by adapting them rather than copying; and build a back-and-forth so that you get steady feedback. This week, name one person ahead of you in your craft and offer them something useful in return for watching how they work. He says a mentor compresses years of trial and error into a short time. You must eventually leave, or you stay in their shadow. Reversal: Thomas Edison had no mentor, so he used books and his own experiments as his teachers. Story the author tells: Michael Faraday was a poor bookbinder's apprentice who read the science books he bound and attended Humphry Davy's lectures. He sent Davy a bound volume of his notes and became Davy's assistant. He later outshone Davy, who grew jealous, and Faraday had to break free."
+    },
+    {
+      "number": 4,
+      "title": "See People as They Are: Social Intelligence",
+      "keys": "Greene says to see people as they are, not as you wish they were. Social intelligence is the skill of reading people and handling workplace politics so they do not wreck your work. He gives two kinds of knowledge. Specific knowledge is reading each person by what they do rather than what they say. General knowledge is the seven deadly realities, traits that show up in any group: envy, conformism, rigidity, self-obsession, laziness, flightiness and passive aggression. His strategies are: speak through your work and not through argument; craft a fitting persona; see yourself as others see you; and suffer fools gladly. This week, judge one colleague only by their actions, and look at how your own behaviour lands with others. He says naive people get blindsided, while clear sight lets you keep your attention on the work. Reversal: none recalled with confidence. Story the author tells: As a young printer in Philadelphia, Benjamin Franklin trusted Governor William Keith's promise of letters of credit to buy equipment in London. He sailed there, found no letters, and was stranded. He saw that he had been naive about people."
+    },
+    {
+      "number": 5,
+      "title": "Awaken the Dimensional Mind: The Creative-Active",
+      "keys": "Greene says that once your apprenticeship is done, you must use your knowledge actively and boldly. He calls this the dimensional mind: a mind that stays open, keeps questioning, and refuses to settle into convention. His steps come in order. First is the Creative Task: choose a problem that obsesses you and sits a little beyond your reach. Second is the Creative Strategies. These include negative capability, which means bearing doubt without rushing to an answer; leaving room for chance discoveries; changing your angle on the problem; and going back to older forms of thinking such as images. Third is the Creative Breakthrough: insight that comes after long tension and struggle. Along the way, guard against emotional traps such as complacency, impatience and grandiosity. This week, write down one assumption in your field you have never questioned and test the opposite view. He says deep knowledge joined to a child's openness lets you see what experts miss. Reversal: none recalled with confidence. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 6,
+      "title": "Fuse the Intuitive with the Rational: Mastery",
+      "keys": "Greene says to keep immersing yourself in your field until the knowledge sinks so deep that you grasp the whole. He calls this high-level intuition: a fast, felt sense of how all the parts of your field connect. It rests on years of rational study, not on guessing. His strategies are: connect to your environment; play to your strengths; transform yourself through practice until you get a fingertip feel for the work; take in the details; widen your vision to see the whole; submit to the other, which means seeing from inside the thing or the people you study; and synthesise all forms of knowledge. This week, practise one skill until you stop thinking about its steps, then write down your hunches and check them against results. He says long immersion wires the brain to see patterns instantly, and this level is open to anyone who keeps going. Reversal: none recalled with confidence. Story the author tells: none recalled with confidence."
+    }
+  ],
+  "briefPath": "../briefs/mastery.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 40,
+  "runDir": "~/cf-wt/v26-plan/runs/mastery",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

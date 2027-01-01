@@ -1,0 +1,109 @@
+{
+  "bookId": "the-practice",
+  "title": "The Practice",
+  "author": "Seth Godin",
+  "bookType": "argument",
+  "categories": [
+    "Self Improvement",
+    "Innovation",
+    "Career"
+  ],
+  "tags": [
+    "creativity",
+    "craft",
+    "shipping",
+    "courage",
+    "consistency",
+    "generosity"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Trust Your Self",
+      "keys": "Godin writes the word as two words, your self, to point at the part of you that you can rely on. His advice: stop waiting for permission, reassurance or a guarantee from others before you ship your work. Decide for yourself that this piece is ready, then put it out. He separates trusting your self from confidence. Self-trust means relying on your own judgment to keep showing up and doing the work. Self-trust is built by doing the work over and over, not handed to you by praise. No one else can give it to you. Reversal: none. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 2,
+      "title": "Generous",
+      "keys": "Godin treats creative work as generosity: making something to help a specific person and handing it to them as a contribution. His advice: make this week's piece for someone, and ship it instead of hiding it until it feels perfect. He says holding your work back is not modesty. It is selfish, because the people it could help never get it. The question is not whether the work makes you look good. The question is whether it helps the person it is for. Reversal: none. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 3,
+      "title": "The Professional",
+      "keys": "Godin's professional shows up and does the work whether or not they are in the mood, and keeps their commitments. Being professional is an attitude toward the work. His advice: set a time for this week's piece and do it on that schedule, inspired or not. He says the work comes from showing up again and again, not from waiting for a good mood. Reversal: none. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 4,
+      "title": "Intent",
+      "keys": "Godin asks you to work with intent, meaning you decide on purpose what the work is meant to do. His advice: before you make this week's piece, name who it is for and what it is for, the change you want it to make in that person. Then make it to cause that change. He says working with intent is what lets you look at the result and learn whether it worked. Reversal: none. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 5,
+      "title": "No Such Thing as Writer's Block",
+      "keys": "Godin says writer's block is not real. It is fear. He points out that nobody gets talker's block. People talk all day without freezing, because they accept that much of what they say will not be great. His advice: write badly and write a lot until good work starts to show up, and ship regularly instead of waiting for the right words. The way through the block is to lower the bar on each draft, not to wait for the fear to leave. Reversal: none. Story the author tells: Isaac Asimov wrote hundreds of books by sitting down to type every day. Godin uses him to show that steady output, not waiting, is what gets past the block."
+    },
+    {
+      "number": 6,
+      "title": "Make Assertions",
+      "keys": "Godin says creative work is an assertion: a clear claim that this might work, offered so others can engage with it and test it. His advice: stop hedging and state plainly what your piece claims or proposes. Ship it knowing it might be wrong. An assertion can be tested, so making one lets you learn. Hiding behind vagueness means nothing can be learned and nobody is helped. Reversal: none. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 7,
+      "title": "Earn Your Skills",
+      "keys": "Skill is what you earn through practice. His advice: name the specific skills this week's piece needs and work at them deliberately, instead of saying you lack the talent. Reversal: none. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 8,
+      "title": "Seek Out Constraints",
+      "keys": "Godin says constraints are something to seek out, not avoid. Constraints are limits on time, length, materials or form. His advice: pick a constraint for this week's piece, such as a deadline or a length, and work inside it. He says constraints are what make art possible: without limits there is nothing to push against. Reversal: none. Story the author tells: The band R.E.M. set itself limits, playing fewer shows and having members switch instruments, with the guitarist taking up the mandolin, and the result was a commercial success."
+    }
+  ],
+  "briefPath": "../briefs/the-practice.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/the-practice",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

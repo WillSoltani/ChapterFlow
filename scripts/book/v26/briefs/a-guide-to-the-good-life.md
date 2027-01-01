@@ -1,0 +1,5 @@
+THE BOOK: A Guide to the Good Life: The Ancient Art of Stoic Joy by William B. Irvine (2009), a how-to book from a philosophy professor. The Roman Stoics had a plan for a calm and joyful life, and their mental exercises still work for ordinary people today.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one worry, wish or annoyance in their day, with Irvine's reason for it.
+- The evidence is the lives and advice of the Stoics he describes (Seneca, Musonius Rufus, Epictetus, Marcus Aurelius) and his own trial of their methods. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the technique in one everyday moment.
+- There is no source text here, so no quotations: put the book's terms (tranquility, negative visualization, the trichotomy of control, fatalism about the past and present, self-denial, watching yourself at the end of the day) in your own words and explain each in the sentence where it first appears.
+- Tell Irvine's advice as he gives it. Add no limit of your own.

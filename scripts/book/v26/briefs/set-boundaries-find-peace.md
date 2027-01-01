@@ -1,0 +1,5 @@
+THE BOOK: Set Boundaries, Find Peace: A Guide to Reclaiming Yourself by Nedra Glover Tawwab (2021), a how-to book from a therapist. Much stress, resentment and burnout comes from limits we never set or never said out loud, and a boundary works when it is said plainly and then kept.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one limit they need to set or keep, with Tawwab's reason for it.
+- The evidence is the clients she describes and her own experience. Tell the ones she tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the boundary in one everyday relationship.
+- There is no source text here, so no quotations: put the book's terms (porous, rigid and healthy boundaries, the six types of boundary, boundary violations, codependency, enmeshment, pushback, assertive statements) in your own words and explain each in the sentence where it first appears.
+- Tell Tawwab's advice as she gives it. Add no limit of your own.

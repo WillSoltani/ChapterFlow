@@ -1,0 +1,110 @@
+{
+  "bookId": "hooked",
+  "title": "Hooked",
+  "author": "Nir Eyal",
+  "bookType": "how-to",
+  "categories": [
+    "Psychology",
+    "Business",
+    "Entrepreneurship",
+    "Innovation"
+  ],
+  "tags": [
+    "habits",
+    "product design",
+    "behavior design",
+    "engagement",
+    "triggers",
+    "rewards"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Habit Zone",
+      "keys": "Build for the habit zone: a habit is something people do with little or no conscious thought, and a product gets there when its use comes often enough and pays off enough in the user's mind. Eyal's habit zone is the area on a chart of how often a behavior occurs against how useful it seems, and a product inside it becomes the automatic choice. He says habits make a business more valuable: customers stay longer, prices can rise, growth comes faster because frequent users spread the product more often, and the habit itself becomes a wall against competitors. He frames this with vitamins and painkillers: a habit-forming product starts as a nice-to-have vitamin and, once it is a habit, works like a painkiller that relieves an itch. He says people overvalue what they already use, so a new product has to be far better, around nine times better in a figure he takes from Harvard research, to pull people off an old habit. Reversal: none. Story the author tells: Bing gives results comparable to Google's, yet Google searchers stay with Google out of habit; he also points to the QWERTY keyboard, which outlasted layouts said to be better because people were already used to it."
+    },
+    {
+      "number": 2,
+      "title": "Trigger",
+      "keys": "Find the trigger that will start the habit, and know which feeling sends your user to your product. External triggers are cues in the user's surroundings that say what to do next, and he names four kinds: paid (ads), earned (press and buzz), relationship (people telling others about the product), and owned (an app icon, a newsletter or notifications the user agreed to receive). Internal triggers are cues inside the user's head, mostly negative feelings such as boredom, loneliness, frustration, confusion or indecision. His order is that external triggers bring new users in, and repeated use ties the product to an internal trigger until the feeling alone sends the user back. He tells designers to keep asking why a user does something, the five whys method taken from Toyota, until they reach the emotion underneath. Reversal: none. Story the author tells: Yin, a young Instagram user, takes up the app through outside prompts and comes to open it out of fear of losing a special moment; he also cites a Missouri University of Science and Technology study in which students showing signs of depression used the internet more heavily."
+    },
+    {
+      "number": 3,
+      "title": "Action",
+      "keys": "Make the action dead simple, because the action is the smallest step a user takes in expectation of a reward. He uses the Fogg Behavior Model: a behavior happens when motivation, ability and a trigger are all present at the same moment. Motivation has three core drives, seeking pleasure and avoiding pain, seeking hope and avoiding fear, and seeking acceptance and avoiding rejection. Ability rests on six elements of simplicity: time, money, physical effort, brain cycles, social deviance (how far the act strays from what others do) and non-routine (how unfamiliar it is). He says to raise ability before motivation, because making an action easier is usually cheaper and faster than making people want it more, and points to Facebook login on other sites and Pinterest's endless scroll as examples. He adds mental shortcuts designers can use: scarcity, framing, anchoring and the endowed progress effect, where people who feel they have a head start are more likely to finish. Reversal: none. Story the author tells: in a car wash study, customers handed a loyalty card with two stamps already filled in finished it far more often than customers with a blank card needing the same number of washes, 34 percent against 19 percent; he also tells of violinist Joshua Bell playing in a Washington, D.C. subway station, where almost no one stopped because nothing framed the playing as special."
+    },
+    {
+      "number": 4,
+      "title": "Variable Reward",
+      "keys": "Give rewards that vary, because the urge comes from wanting and anticipating, not from receiving. He cites research showing the brain's reward system fires most in anticipation of a reward, and B. F. Skinner's pigeons, which pecked more when food came at unpredictable intervals than when it came every time. He sorts variable rewards into three kinds: rewards of the tribe, social payoffs such as approval and likes; rewards of the hunt, the search for things and information, as with slot machines or scrolling a feed; and rewards of the self, the drive for mastery, competence and completion, as with clearing an inbox or finishing a level. He warns the reward must answer the reason the user came, and the user must feel free to choose, since people go along more readily when told they are free to refuse. He also warns that variability that runs out, as in a game with a set ending, loses its pull, while variability that never runs out keeps people coming back. Reversal: none. Story the author tells: Jason Calacanis's question-and-answer site Mahalo paid users for answers and did not take off, while Quora, which rewarded answers with social recognition through votes, won the users."
+    },
+    {
+      "number": 5,
+      "title": "Investment",
+      "keys": "Ask users to put something into the product after they get a reward, not before. Investment means users put in time, data, effort, social capital or money, and that stored value, such as content, data, followers, reputation or skill, makes the product better the more it is used and harder to leave. He says people value what they have worked on, which he ties to the IKEA effect, the way people prize things they built themselves, and that people want to stay consistent with what they have already done. He says investment loads the next trigger: what the user puts in sets up the next external trigger and brings them around the loop again. He tells designers to ask for small bits of work that build up over time. Reversal: none. Story the author tells: in a study he describes, residents who first agreed to a small request about safe driving were far more willing later to accept a large, ugly sign on their lawn; he also points to Twitter, where each person a user follows makes the feed more worth checking."
+    },
+    {
+      "number": 6,
+      "title": "What Are You Going to Do with This?",
+      "keys": "Decide whether your habit-forming product is right to build, and be a facilitator. His manipulation matrix is a test built on two questions: would you use the product yourself, and does it materially improve users' lives? A facilitator answers yes to both, a peddler believes the product helps people but does not use it, an entertainer uses it but it does not improve lives, and a dealer answers no to both and is in it to exploit people. He says facilitators have the best odds of success because they understand their users from their own experience, and that peddlers often fail because they do not know the people they build for. He tells designers to take responsibility for what they build and its effect on users. Reversal: none. Story the author tells: none recalled with confidence."
+    },
+    {
+      "number": 7,
+      "title": "Case Studies",
+      "keys": "Map a real product onto the four steps of the loop to see why people use it daily. He walks through the Bible app, showing the trigger, action, variable reward and investment at work in one product. External triggers are daily notifications and the verse of the day, and the action is made easy by short readings and audio. Rewards come from varied passages and from the reading itself, and investment comes from highlights, bookmarks, notes and the reading plans users commit to, which bring them back. He says the team found people did not stick with reading the Bible straight through, so they split it into plans with small daily portions. Reversal: none. Story the author tells: Bobby Gruenewald started YouVersion as a desktop Bible website that few people used, then in 2008 he rebuilt it as an app for Apple's new App Store, and it went on to more than 100 million installs."
+    },
+    {
+      "number": 8,
+      "title": "Habit Testing and Where to Look for Habit-Forming Opportunities",
+      "keys": "Test whether your product forms habits, then hunt for new chances to build one. Habit testing runs in three steps in this order: identify, by deciding how often a user should use the product and finding who actually does; codify, by tracing the habit path, the series of actions your habitual users took; and modify, by changing the product so new users follow that same path. He gives a rough bar that at least 5 percent of users should be habitual users. To find opportunities, he says to look at your own behavior and needs first, then at nascent behaviors, new habits only a few people have now, at enabling technologies that make the loop easier, and at interface changes, new ways of using technology that open room for new habits. Reversal: none. Story the author tells: Joel Gascoigne found the existing tools for scheduling tweets clumsy, so he built his own tool, Buffer, in 2010, and it went on to serve over a million users."
+    }
+  ],
+  "briefPath": "../briefs/hooked.md",
+  "shape": {
+    "examples": 3,
+    "quizQuestions": 7,
+    "choices": 3,
+    "reviewCards": 5,
+    "memorableLines": 3,
+    "ifThenPlans": 2,
+    "fastRead": [
+      150,
+      220
+    ],
+    "deepRead": [
+      350,
+      500
+    ],
+    "fullRead": [
+      800,
+      1100
+    ]
+  },
+  "writer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "checker": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "solver": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "concurrency": 3,
+  "budgetUsd": 50,
+  "runDir": "~/cf-wt/v26-plan/runs/hooked",
+  "fixer": {
+    "bin": "~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "exemplarFrom": {
+    "runDir": "../house",
+    "chapter": 1
+  }
+}

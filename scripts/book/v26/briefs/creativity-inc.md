@@ -1,0 +1,5 @@
+THE BOOK: Creativity, Inc.: Overcoming the Unseen Forces That Stand in the Way of True Inspiration by Ed Catmull with Amy Wallace (2014), a how-to book from a co-founder of Pixar. Creative work is protected by a manager who looks for hidden problems, makes candor safe and lets early ideas be ugly.
+- The lesson is the chapter's point, put as one concrete move a reader can make this week on one way they give notes, handle a mistake or look after an unfinished idea, with Catmull's reason for it.
+- The evidence is what happened at Pixar and Disney Animation. Tell the ones he tells, in plain words, naming only who the lesson needs, and never add a person, study, number or outcome the chapter does not give; if no case is recalled with confidence, show the practice in one everyday team.
+- There is no source text here, so no quotations: put the book's terms (the Braintrust, candor, ugly babies, the hungry beast, fear and failure, Notes Day, the hidden, protecting the new, change and randomness, postmortems) in your own words and explain each in the sentence where it first appears.
+- Tell Catmull's advice as he gives it. Add no limit of your own.
