@@ -57,12 +57,15 @@ register.
 | `a-random-walk-down-wall-street` | A Random Walk Down Wall Street (Burton G. Malkiel) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `adult-children-of-emotionally-immature-parents` | Adult Children of Emotionally Immature Parents (Lindsay C. Gibson) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `algorithms-to-live-by` | Algorithms to Live By (Brian Christian and Tom Griffiths) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `all-about-love` | All About Love (bell hooks) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `antifragile` | Antifragile: Things That Gain from Disorder (Nassim Nicholas Taleb) | `UNRESOLVED` | none | `public/book-covers/antifragile.avif`, `public/book-covers/antifragile.webp` |
 | `atomic-habits` | Atomic Habits (James Clear) | `UNRESOLVED` | none | `public/book-covers/atomic-habits.avif`, `public/book-covers/atomic-habits.webp` |
 | `attached` | Attached (Amir Levine and Rachel Heller) | `UNRESOLVED` | none | `public/book-covers/attached.avif`, `public/book-covers/attached.webp` |
+| `bargaining-for-advantage` | Bargaining for Advantage (G. Richard Shell) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `behave` | Behave: The Biology of Humans at Our Best and Worst (Robert M. Sapolsky) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `blink` | Blink (Malcolm Gladwell) | `UNRESOLVED` | none | `public/book-covers/blink.avif`, `public/book-covers/blink.webp` |
 | `blue-ocean-strategy` | Blue Ocean Strategy (W. Chan Kim; Renée Mauborgne) | `UNRESOLVED` | none | `public/book-covers/blue-ocean-strategy.avif`, `public/book-covers/blue-ocean-strategy.webp` |
+| `boundaries` | Boundaries (Henry Cloud and John Townsend) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `breath` | Breath (James Nestor) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `building-a-second-brain` | Building a Second Brain (Tiago Forte) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `building-a-storybrand` | Building a StoryBrand (Donald Miller) | `UNRESOLVED` | none | `public/book-covers/building-a-storybrand.avif`, `public/book-covers/building-a-storybrand.webp` |
@@ -78,6 +81,7 @@ register.
 | `creativity-inc` | Creativity, Inc. (Ed Catmull and Amy Wallace) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `crossing-the-chasm` | Crossing the Chasm (Geoffrey A. Moore) | `UNRESOLVED` | none | `public/book-covers/crossing-the-chasm.avif`, `public/book-covers/crossing-the-chasm.webp` |
 | `crucial-conversations` | Crucial Conversations: Tools for Talking When Stakes Are High (Joseph Grenny, Kerry Patterson, Ron McMillan, Al Switzler, Emily Gregory) | `UNRESOLVED` | none | `public/book-covers/crucial-conversations.avif`, `public/book-covers/crucial-conversations.webp` |
+| `cues` | Cues (Vanessa Van Edwards) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `dare-to-lead` | Dare to Lead (Brené Brown) | `UNRESOLVED` | none | `public/book-covers/dare-to-lead.avif`, `public/book-covers/dare-to-lead.webp` |
 | `daring-greatly` | Daring Greatly (Brené Brown) | `UNRESOLVED` | none | `public/book-covers/daring-greatly.avif`, `public/book-covers/daring-greatly.webp` |
 | `decisive` | Decisive: How to Make Better Choices in Life and Work (Chip Heath & Dan Heath) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
@@ -103,24 +107,31 @@ register.
 | `factfulness` | Factfulness (Hans Rosling, Ola Rosling, Anna Rosling Rönnlund) | `UNRESOLVED` | none | `public/book-covers/factfulness.avif`, `public/book-covers/factfulness.webp` |
 | `feel-good-productivity` | Feel-Good Productivity (Ali Abdaal) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `feeling-good` | Feeling Good (David D. Burns) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `fight-right` | Fight Right (Julie Schwartz Gottman and John Gottman) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `first-things-first` | First Things First (Stephen R. Covey, A. Roger Merrill and Rebecca R. Merrill) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `flow` | Flow: The Psychology of Optimal Experience (Mihaly Csikszentmihalyi) | `UNRESOLVED` | none | `public/book-covers/flow.avif`, `public/book-covers/flow.webp` |
 | `fooled-by-randomness` | Fooled by Randomness: The Hidden Role of Chance in Life and in the Markets (Nassim Nicholas Taleb) | `UNRESOLVED` | none | `public/book-covers/fooled-by-randomness.avif`, `public/book-covers/fooled-by-randomness.webp` |
 | `four-thousand-weeks` | Four Thousand Weeks (Oliver Burkeman) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `games-people-play` | Games People Play (Eric Berne) | `UNRESOLVED` | none | `public/book-covers/games-people-play.avif`, `public/book-covers/games-people-play.webp` |
+| `getting-past-no` | Getting Past No (William Ury) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `getting-the-love-you-want` | Getting the Love You Want (Harville Hendrix and Helen LaKelly Hunt) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `getting-things-done` | Getting Things Done (David Allen) | `UNRESOLVED` | none | `public/book-covers/getting-things-done.avif`, `public/book-covers/getting-things-done.webp` |
 | `getting-to-yes` | Getting to Yes (Roger Fisher, William Ury and Bruce Patton) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `give-and-take` | Give and Take (Adam Grant) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `good-habits-bad-habits` | Good Habits, Bad Habits (Wendy Wood) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `good-inside` | Good Inside (Becky Kennedy) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `good-strategy-bad-strategy` | Good Strategy / Bad Strategy (Richard Rumelt) | `UNRESOLVED` | none | `public/book-covers/good-strategy-bad-strategy.avif`, `public/book-covers/good-strategy-bad-strategy.webp` |
 | `good-to-great` | Good to Great (Jim Collins) | `UNRESOLVED` | none | `public/book-covers/good-to-great.avif`, `public/book-covers/good-to-great.webp` |
 | `grit` | Grit: The Power of Passion and Perseverance (Angela Duckworth) | `UNRESOLVED` | none | `public/book-covers/grit.avif`, `public/book-covers/grit.webp` |
 | `high-output-management` | High Output Management (Andrew S. Grove) | `UNRESOLVED` | none | `public/book-covers/high-output-management.avif`, `public/book-covers/high-output-management.webp` |
 | `hold-me-tight` | Hold Me Tight (Sue Johnson) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `hooked` | Hooked (Nir Eyal) | `UNRESOLVED` | none | `public/book-covers/hooked.avif`, `public/book-covers/hooked.webp` |
+| `how-minds-change` | How Minds Change (David McRaney) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `how-to-change` | How to Change (Katy Milkman) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `how-to-know-a-person` | How to Know a Person (David Brooks) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `how-to-lie-with-statistics` | How to Lie with Statistics (Darrell Huff) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `how-to-read-a-book` | How to Read a Book (Mortimer J. Adler and Charles Van Doren) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `how-to-talk-so-kids-will-listen` | How to Talk So Kids Will Listen & Listen So Kids Will Talk (Adele Faber and Elaine Mazlish) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `how-to-talk-to-anyone` | How to Talk to Anyone: 92 Little Tricks for Big Success in Relationships (Leil Lowndes) | `UNRESOLVED` | none | `public/book-covers/how-to-talk-to-anyone.avif`, `public/book-covers/how-to-talk-to-anyone.webp` |
 | `how-to-think-like-a-roman-emperor` | How to Think Like a Roman Emperor (Donald Robertson) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `how-to-win-friends-and-influence-people` | How to Win Friends and Influence People (Dale Carnegie) | `UNRESOLVED` | none | `public/book-covers/how-to-win-friends-and-influence-people.avif`, `public/book-covers/how-to-win-friends-and-influence-people.webp` |
@@ -134,6 +145,7 @@ register.
 | `letters-from-a-stoic` | Letters from a Stoic (Seneca) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `limitless` | Limitless (Jim Kwik) | `UNRESOLVED` | none | `public/book-covers/limitless.avif`, `public/book-covers/limitless.webp` |
 | `made-to-stick` | Made to Stick: Why Some Ideas Survive and Others Die (Chip Heath, Dan Heath) | `UNRESOLVED` | none | `public/book-covers/made-to-stick.avif`, `public/book-covers/made-to-stick.webp` |
+| `magic-words` | Magic Words (Jonah Berger) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `make-it-stick` | Make It Stick (Peter C. Brown; Henry L. Roediger III; Mark A. McDaniel) | `UNRESOLVED` | none | `public/book-covers/make-it-stick.avif`, `public/book-covers/make-it-stick.webp` |
 | `make-time` | Make Time (Jake Knapp and John Zeratsky) | `UNRESOLVED` | none | `public/book-covers/make-time.avif`, `public/book-covers/make-time.webp` |
 | `mans-search-for-meaning` | Man's Search for Meaning (Viktor E. Frankl) | `UNRESOLVED` | none | `public/book-covers/mans-search-for-meaning.avif`, `public/book-covers/mans-search-for-meaning.webp` |
@@ -153,17 +165,20 @@ register.
 | `nonviolent-communication` | Nonviolent Communication (Marshall B. Rosenberg) | `UNRESOLVED` | none | `public/book-covers/nonviolent-communication.avif`, `public/book-covers/nonviolent-communication.webp` |
 | `nudge` | Nudge: Improving Decisions about Health, Wealth, and Happiness (Richard H. Thaler and Cass R. Sunstein) | `UNRESOLVED` | none | `public/book-covers/nudge.avif`, `public/book-covers/nudge.webp` |
 | `on-becoming-a-person` | On Becoming a Person (Carl Rogers) | `UNRESOLVED` | none | `public/book-covers/on-becoming-a-person.avif`, `public/book-covers/on-becoming-a-person.webp` |
+| `on-writing-well` | On Writing Well (William Zinsser) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `one-up-on-wall-street` | One Up on Wall Street (Peter Lynch and John Rothchild) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `option-b` | Option B (Sheryl Sandberg and Adam Grant) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `outliers` | Outliers (Malcolm Gladwell) | `UNRESOLVED` | none | `public/book-covers/outliers.avif`, `public/book-covers/outliers.webp` |
 | `outlive` | Outlive (Peter Attia and Bill Gifford) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `peak` | Peak (Anders Ericsson, Robert Pool) | `UNRESOLVED` | none | `public/book-covers/peak.avif`, `public/book-covers/peak.webp` |
 | `pitch-anything` | Pitch-Anything (Oren Klaff) | `UNRESOLVED` | none | `public/book-covers/pitch-anything.avif`, `public/book-covers/pitch-anything.webp` |
+| `platonic` | Platonic (Marisa G. Franco) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `playing-to-win` | Playing to Win (A.G. Lafley and Roger L. Martin) | `UNRESOLVED` | none | `public/book-covers/playing-to-win.avif`, `public/book-covers/playing-to-win.webp` |
 | `poor-charlies-almanack` | Poor Charlie's Almanack (Charles T. Munger and Peter D. Kaufman) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `positioning` | Positioning (Al Ries and Jack Trout) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `pre-suasion` | Pre-Suasion (Robert Cialdini) | `UNRESOLVED` | none | `public/book-covers/pre-suasion.avif`, `public/book-covers/pre-suasion.webp` |
 | `predictably-irrational` | Predictably Irrational (Dan Ariely) | `UNRESOLVED` | none | `public/book-covers/predictably-irrational.avif`, `public/book-covers/predictably-irrational.webp` |
+| `presence` | Presence (Amy Cuddy) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `principles` | Principles (Ray Dalio) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `quiet` | Quiet: The Power of Introverts in a World That Can't Stop Talking (Susan Cain) | `UNRESOLVED` | none | `public/book-covers/quiet.avif`, `public/book-covers/quiet.webp` |
 | `quit` | Quit (Annie Duke) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
@@ -178,6 +193,7 @@ register.
 | `seven-powers` | 7 Powers: The Foundations of Business Strategy (Hamilton Helmer) | `UNRESOLVED` | none | `public/book-covers/seven-powers.avif`, `public/book-covers/seven-powers.webp` |
 | `skin-in-the-game` | Skin in the Game: Hidden Asymmetries in Daily Life (Nassim Nicholas Taleb) | `UNRESOLVED` | none | `public/book-covers/skin-in-the-game.avif`, `public/book-covers/skin-in-the-game.webp` |
 | `slow-productivity` | Slow Productivity (Cal Newport) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `smart-brevity` | Smart Brevity (Jim VandeHei, Mike Allen and Roy Schwartz) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `smarter-faster-better` | Smarter Faster Better (Charles Duhigg) | `UNRESOLVED` | none | `public/book-covers/smarter-faster-better.avif`, `public/book-covers/smarter-faster-better.webp` |
 | `so-good-they-cant-ignore-you` | So Good They Can't Ignore You: Why Skills Trump Passion in the Quest for Work You Love (Cal Newport) | `UNRESOLVED` | none | `public/book-covers/so-good-they-cant-ignore-you.avif`, `public/book-covers/so-good-they-cant-ignore-you.webp` |
 | `sources-of-power` | Sources of Power (Gary Klein) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
@@ -194,6 +210,7 @@ register.
 | `talk-like-ted` | Talk Like TED: The 9 Public-Speaking Secrets of the World's Top Minds (Carmine Gallo) | `UNRESOLVED` | none | `public/book-covers/talk-like-ted.avif`, `public/book-covers/talk-like-ted.webp` |
 | `talking-to-strangers` | Talking to Strangers (Malcolm Gladwell) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `tao-te-ching` | Tao Te Ching (Lao Tzu) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `ted-talks` | TED Talks (Chris Anderson) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `thanks-for-the-feedback` | Thanks for the Feedback (Douglas Stone and Sheila Heen) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `the-12-week-year` | The 12 Week Year (Brian Moran and Michael Lennington) | `UNRESOLVED` | none | `public/book-covers/the-12-week-year.avif`, `public/book-covers/the-12-week-year.webp` |
 | `the-33-strategies-of-war` | The 33 Strategies of War (Robert Greene) | `UNRESOLVED` | none | `public/book-covers/the-33-strategies-of-war.avif`, `public/book-covers/the-33-strategies-of-war.webp` |
@@ -204,6 +221,7 @@ register.
 | `the-7-habits-of-highly-effective-people` | The 7 Habits of Highly Effective People (Stephen R. Covey) | `UNRESOLVED` | none | `public/book-covers/the-7-habits-of-highly-effective-people.avif`, `public/book-covers/the-7-habits-of-highly-effective-people.webp` |
 | `the-almanack-of-naval-ravikant` | The Almanack of Naval Ravikant (Eric Jorgenson) | `UNRESOLVED` | none | `public/book-covers/the-almanack-of-naval-ravikant.avif`, `public/book-covers/the-almanack-of-naval-ravikant.webp` |
 | `the-art-of-gathering` | The Art of Gathering (Priya Parker) | `UNRESOLVED` | none | `public/book-covers/the-art-of-gathering.avif`, `public/book-covers/the-art-of-gathering.webp` |
+| `the-art-of-loving` | The Art of Loving (Erich Fromm) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `the-art-of-strategy` | The Art of Strategy (Avinash K. Dixit and Barry J. Nalebuff) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `the-art-of-thinking-clearly` | The Art of Thinking Clearly (Rolf Dobelli) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `the-art-of-war` | The Art of War (Sunzi) | `UNRESOLVED` | none | `public/book-covers/the-art-of-war.avif`, `public/book-covers/the-art-of-war.webp` |
@@ -244,6 +262,7 @@ register.
 | `the-molecule-of-more` | The Molecule of More: How a Single Chemical in Your Brain Drives Love, Sex, and Creativity-and Will Determine the Fate of the Human Race (Daniel Z. Lieberman and Michael E. Long) | `UNRESOLVED` | none | `public/book-covers/the-molecule-of-more.avif`, `public/book-covers/the-molecule-of-more.webp` |
 | `the-mom-test` | The Mom Test (Rob Fitzpatrick) | `UNRESOLVED` | none | `public/book-covers/the-mom-test.avif`, `public/book-covers/the-mom-test.webp` |
 | `the-mountain-is-you` | The Mountain Is You (Brianna Wiest) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
+| `the-next-conversation` | The Next Conversation (Jefferson Fisher) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `the-now-habit` | The Now Habit: A Strategic Program for Overcoming Procrastination and Enjoying Guilt-Free Play (Neil A. Fiore) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `the-obstacle-is-the-way` | The Obstacle Is the Way (Ryan Holiday) | `UNRESOLVED` | none | `public/book-covers/the-obstacle-is-the-way.avif`, `public/book-covers/the-obstacle-is-the-way.webp` |
 | `the-one-thing` | The One Thing (Gary Keller, Jay Papasan) | `UNRESOLVED` | none | `public/book-covers/the-one-thing.avif`, `public/book-covers/the-one-thing.webp` |
@@ -272,6 +291,7 @@ register.
 | `the-undoing-project` | The Undoing Project (Michael Lewis) | `UNRESOLVED` | none | `public/book-covers/the-undoing-project.avif`, `public/book-covers/the-undoing-project.webp` |
 | `the-upside-of-stress` | The Upside of Stress (Kelly McGonigal) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `the-war-of-art` | The War of Art (Steven Pressfield) | `UNRESOLVED` | none | `public/book-covers/the-war-of-art.avif`, `public/book-covers/the-war-of-art.webp` |
+| `the-whole-brain-child` | The Whole-Brain Child (Daniel J. Siegel and Tina Payne Bryson) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `the-willpower-instinct` | The Willpower Instinct (Kelly McGonigal) | `UNRESOLVED` | none | `public/book-covers/the-willpower-instinct.avif`, `public/book-covers/the-willpower-instinct.webp` |
 | `the-year-of-less` | The Year of Less (Cait Flanders) | `UNRESOLVED` | none | `public/book-covers/the-year-of-less.avif`, `public/book-covers/the-year-of-less.webp` |
 | `think-again` | Think Again (Adam Grant) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
@@ -284,12 +304,14 @@ register.
 | `turn-the-ship-around` | Turn the Ship Around! (L. David Marquet) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `ultralearning` | Ultralearning: Master Hard Skills, Outsmart the Competition, and Accelerate Your Career (Scott H. Young) | `UNRESOLVED` | none | `public/book-covers/ultralearning.avif`, `public/book-covers/ultralearning.webp` |
 | `unreasonable-hospitality` | Unreasonable Hospitality (Will Guidara) | `UNRESOLVED` | none | `public/book-covers/unreasonable-hospitality.avif`, `public/book-covers/unreasonable-hospitality.webp` |
+| `verbal-judo` | Verbal Judo (George J. Thompson and Jerry B. Jenkins) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `what-every-body-is-saying` | What Every BODY is Saying (Joe Navarro) | `UNRESOLVED` | none | `public/book-covers/what-every-body-is-saying.avif`, `public/book-covers/what-every-body-is-saying.webp` |
 | `when` | When (Daniel H. Pink) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `why-has-nobody-told-me-this-before` | Why Has Nobody Told Me This Before? (Julie Smith) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `why-we-sleep` | Why We Sleep (Matthew Walker) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `why-zebras-dont-get-ulcers` | Why Zebras Don't Get Ulcers (Robert M. Sapolsky) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `willpower` | Willpower: Rediscovering the Greatest Human Strength (Roy F. Baumeister and John Tierney) | `UNRESOLVED` | none | `public/book-covers/willpower.avif`, `public/book-covers/willpower.webp` |
+| `wired-for-love` | Wired for Love (Stan Tatkin) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |
 | `you-cant-hurt-me` | Can't Hurt Me: Master Your Mind and Defy the Odds (David Goggins) | `UNRESOLVED` | none | `public/book-covers/you-can't-hurt-me.avif`, `public/book-covers/you-can't-hurt-me.webp` |
 | `your-money-or-your-life` | Your Money or Your Life (Vicki Robin and Joe Dominguez) | `UNRESOLVED` | none | `public/book-covers/your-money-or-your-life.avif`, `public/book-covers/your-money-or-your-life.webp` |
 | `youre-not-listening` | You're Not Listening (Kate Murphy) | `UNRESOLVED` | none | no repo cover file (none of the cover candidates exists) |

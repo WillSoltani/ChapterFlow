@@ -1403,331 +1403,58 @@
       ]
     },
     {
-      "recordId": "82b97531ca0e033796cb0133fc9930e193eeeefada5f956dd1fc025e8e75c669",
-      "changeId": "v26-site-verbal-judo-2026-12-31",
+      "recordId": "e748bea0691f3cbc43419163e9a0e532f67501b9f757810a53707e8c1eabe020",
+      "changeId": "v26-site-batch-2026-12-31",
       "purpose": "shared-maintenance",
       "flag": null,
       "path": "app/book/data/bookPackages.ts",
       "appOwner": "WillSoltani",
       "bookOwner": "WillSoltani",
       "supersedesRecordId": "e272290b47dc44fd3ed2168a0f2e6d9675f385991a1db816a12439e07d0c9ae4",
-      "repairedBlobSha256": "d2653b163791ef96fb5c72a273ed3cee624b3bc3e5eea3bd62cb000acd52b787",
-      "evidenceRefs": [
-        "book-packages/verbal-judo.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for verbal-judo"
-      ]
-    },
-    {
-      "recordId": "d62bb745f6ddfa50f8b3ee6e8476cfdbe50ade6be874b3fd93c56689f60b4b7d",
-      "changeId": "v26-site-good-inside-2026-12-31",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "82b97531ca0e033796cb0133fc9930e193eeeefada5f956dd1fc025e8e75c669",
-      "repairedBlobSha256": "036b6caee7c9a59a92cf9318b04835ed57ed599eba6ae1e07fe20c85d9f6e140",
-      "evidenceRefs": [
-        "book-packages/good-inside.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for good-inside"
-      ]
-    },
-    {
-      "recordId": "600ec0d1e32a2a5604b95b033600848324b1758c7be0b2a5c00ea0d0faadc3a4",
-      "changeId": "v26-site-the-whole-brain-child-2026-12-31",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "d62bb745f6ddfa50f8b3ee6e8476cfdbe50ade6be874b3fd93c56689f60b4b7d",
-      "repairedBlobSha256": "e4a69c3d43c02717036e00235d8135af01ce70d55d7b90401dc4ce02d4b91ebf",
-      "evidenceRefs": [
-        "book-packages/the-whole-brain-child.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-whole-brain-child"
-      ]
-    },
-    {
-      "recordId": "908f9729d79802b74a9a0462fbf3d245d3629c6041495e76f04a55f0988820f5",
-      "changeId": "v26-site-bargaining-for-advantage-2026-12-31",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "600ec0d1e32a2a5604b95b033600848324b1758c7be0b2a5c00ea0d0faadc3a4",
-      "repairedBlobSha256": "677a53ef3d085f74f32a10175c1fa70704b46ddb9d8acd114f016fcfd2e8f0bc",
-      "evidenceRefs": [
-        "book-packages/bargaining-for-advantage.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for bargaining-for-advantage"
-      ]
-    },
-    {
-      "recordId": "8fa349673494c29aeeb0db5bd311caa7c0018a81835fde16a4077eddc6cc5960",
-      "changeId": "v26-site-the-next-conversation-2026-12-31",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "908f9729d79802b74a9a0462fbf3d245d3629c6041495e76f04a55f0988820f5",
-      "repairedBlobSha256": "264801b7def7c79d610200b9d6e9eae14ffac7a302209326e4e45ac32f2c2b56",
-      "evidenceRefs": [
-        "book-packages/the-next-conversation.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-next-conversation"
-      ]
-    },
-    {
-      "recordId": "6932299c6905ec60e17fdcee728817530bf1577d3fb14c0cf4fc49126ab01e28",
-      "changeId": "v26-site-how-minds-change-2026-12-31",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "8fa349673494c29aeeb0db5bd311caa7c0018a81835fde16a4077eddc6cc5960",
-      "repairedBlobSha256": "fec939718bef4e09193e8e578ca738a20dba1e8ec098a05479e0a1518bd56ad2",
-      "evidenceRefs": [
-        "book-packages/how-minds-change.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for how-minds-change"
-      ]
-    },
-    {
-      "recordId": "01a0c5247936f9d8ca078959e72e93d2d7c0129d83e6b044b6af744a94a648ac",
-      "changeId": "v26-site-presence-2026-12-31",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "6932299c6905ec60e17fdcee728817530bf1577d3fb14c0cf4fc49126ab01e28",
-      "repairedBlobSha256": "656008a478629c02e443f00924c7ae01070f480d6bc396ea9b1a23ba5f4982d2",
-      "evidenceRefs": [
-        "book-packages/presence.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for presence"
-      ]
-    },
-    {
-      "recordId": "c63e49cfab5f45cd344a72a3fdb390f3d1551cca629228c5a9a6d4389b79ef5e",
-      "changeId": "v26-site-getting-past-no-2026-12-31",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "01a0c5247936f9d8ca078959e72e93d2d7c0129d83e6b044b6af744a94a648ac",
-      "repairedBlobSha256": "f510b7070f9168427b24ae87173393b6b8cff6d64d8434c3e3919d364888822c",
-      "evidenceRefs": [
-        "book-packages/getting-past-no.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for getting-past-no"
-      ]
-    },
-    {
-      "recordId": "b4e2669a3d595f2886108b58fe147072615eba99b54f8911f8b40cecea36928d",
-      "changeId": "v26-site-platonic-2026-12-31",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "c63e49cfab5f45cd344a72a3fdb390f3d1551cca629228c5a9a6d4389b79ef5e",
-      "repairedBlobSha256": "42aa5a1db7e45484b78da7f481f3e37a9990bcd8717680bff85956ff3c7e86fb",
-      "evidenceRefs": [
-        "book-packages/platonic.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for platonic"
-      ]
-    },
-    {
-      "recordId": "a6c0afdc5f8adb9acfd077a132800550fcfd5f1d9560787a37d9452d7641e82f",
-      "changeId": "v26-site-the-art-of-loving-2026-12-31",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "b4e2669a3d595f2886108b58fe147072615eba99b54f8911f8b40cecea36928d",
-      "repairedBlobSha256": "a8679eb8da93de8cda6eecf50eba25818df8324a59da741d78fb69a72b913a5e",
-      "evidenceRefs": [
-        "book-packages/the-art-of-loving.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for the-art-of-loving"
-      ]
-    },
-    {
-      "recordId": "abe9e95259532e258b9ea4691321a76aa4b98af4984f55a79dc523191b1f8d8d",
-      "changeId": "v26-site-ted-talks-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "a6c0afdc5f8adb9acfd077a132800550fcfd5f1d9560787a37d9452d7641e82f",
-      "repairedBlobSha256": "4ec1c9c188af402caf0451e3691d08cfe0764848456e4abb48c939d9e191beba",
-      "evidenceRefs": [
-        "book-packages/ted-talks.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for ted-talks"
-      ]
-    },
-    {
-      "recordId": "78bf5d224ff4a8e40ffbb6aa565f877d7c054560bee78742daf16604f2eb4d5a",
-      "changeId": "v26-site-on-writing-well-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "abe9e95259532e258b9ea4691321a76aa4b98af4984f55a79dc523191b1f8d8d",
-      "repairedBlobSha256": "0d2e9533b141bac7227b469ab4c700a94c6d0cb7acf58b0a8907588832277008",
-      "evidenceRefs": [
-        "book-packages/on-writing-well.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for on-writing-well"
-      ]
-    },
-    {
-      "recordId": "81e3f24e238e3460bfd93280a43046cc48745b8bed0506acb0c8542c6b782a48",
-      "changeId": "v26-site-wired-for-love-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "78bf5d224ff4a8e40ffbb6aa565f877d7c054560bee78742daf16604f2eb4d5a",
-      "repairedBlobSha256": "2912ca95fa2a80aa38ec7d31d3967dc8ef0bfcb460902065ff655c402a1070ec",
-      "evidenceRefs": [
-        "book-packages/wired-for-love.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for wired-for-love"
-      ]
-    },
-    {
-      "recordId": "b61f87070dddbccd2963586455b5b8e159b1878e881be003a45be2209e37fdb4",
-      "changeId": "v26-site-how-to-talk-so-kids-will-listen-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "81e3f24e238e3460bfd93280a43046cc48745b8bed0506acb0c8542c6b782a48",
-      "repairedBlobSha256": "4cac11bff8912a64ebc680c0072f13d0cb6ca31ce42191bf30c3969db0a5d54b",
-      "evidenceRefs": [
-        "book-packages/how-to-talk-so-kids-will-listen.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for how-to-talk-so-kids-will-listen"
-      ]
-    },
-    {
-      "recordId": "486937425f9c2af63add7406df8dd92fc14c392f21a69c3ed9f4b7a869bfcf6e",
-      "changeId": "v26-site-give-and-take-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "b61f87070dddbccd2963586455b5b8e159b1878e881be003a45be2209e37fdb4",
-      "repairedBlobSha256": "c8ae852f6276109dfbbed1ebce1b00da403f3f7378f1a463eee9381c674db5df",
-      "evidenceRefs": [
-        "book-packages/give-and-take.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for give-and-take"
-      ]
-    },
-    {
-      "recordId": "4d2c0fc82ac0b8371025600401f161565a019e5db904af7c1710c65c8686d063",
-      "changeId": "v26-site-smart-brevity-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "486937425f9c2af63add7406df8dd92fc14c392f21a69c3ed9f4b7a869bfcf6e",
-      "repairedBlobSha256": "977358eec00198228a8f52d43adc9e5e07165a4f6ecc95cef79a2de29c47f7e4",
-      "evidenceRefs": [
-        "book-packages/smart-brevity.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for smart-brevity"
-      ]
-    },
-    {
-      "recordId": "2a3dc5c6cea89111e7194f79d3daff7894ef673660a328bbb744ac3ae5eab3b4",
-      "changeId": "v26-site-cues-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "4d2c0fc82ac0b8371025600401f161565a019e5db904af7c1710c65c8686d063",
-      "repairedBlobSha256": "24d7f0cf965f757ebcc85008c2563162f38d10e5f24f55228d8ef856c1ed6319",
-      "evidenceRefs": [
-        "book-packages/cues.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for cues"
-      ]
-    },
-    {
-      "recordId": "1b25988443e3e51fad14482bbfc6ef6ff5a6a2867f8aa7c1006a65ea76ee461f",
-      "changeId": "v26-site-fight-right-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "2a3dc5c6cea89111e7194f79d3daff7894ef673660a328bbb744ac3ae5eab3b4",
-      "repairedBlobSha256": "a4b9bb87a0f1b6b6c7304e7eeecec96aeec1b45c61e415437a68352ddc09fb50",
-      "evidenceRefs": [
-        "book-packages/fight-right.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for fight-right"
-      ]
-    },
-    {
-      "recordId": "804721f22ef6cdcf8f8386d56ec7ee8150698fc4d91de426c8f75aa32011905b",
-      "changeId": "v26-site-getting-the-love-you-want-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "1b25988443e3e51fad14482bbfc6ef6ff5a6a2867f8aa7c1006a65ea76ee461f",
-      "repairedBlobSha256": "fc864133d8472722b1d8b6d5948e47e514ddc2e5c49f0429478f9a6d8594bd74",
-      "evidenceRefs": [
-        "book-packages/getting-the-love-you-want.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for getting-the-love-you-want"
-      ]
-    },
-    {
-      "recordId": "764c38ff0b67c72aabcb1b03d6219b9c069a4b796c648ae81ba256a3e0428bd9",
-      "changeId": "v26-site-boundaries-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "804721f22ef6cdcf8f8386d56ec7ee8150698fc4d91de426c8f75aa32011905b",
-      "repairedBlobSha256": "c2abe1c50b2dd99469674a32a8be431a08cb8c32f2d0c888ad5b5b7905afce14",
-      "evidenceRefs": [
-        "book-packages/boundaries.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for boundaries"
-      ]
-    },
-    {
-      "recordId": "8f9153b95ed0c2dde819da582af676e14610736f44f9f2aee293570c0c98eb6e",
-      "changeId": "v26-site-magic-words-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "764c38ff0b67c72aabcb1b03d6219b9c069a4b796c648ae81ba256a3e0428bd9",
-      "repairedBlobSha256": "19daacc5cbcd3454e249d365b65407986ec8fd6daa06ce8095aefe2b539f60d9",
-      "evidenceRefs": [
-        "book-packages/magic-words.v21.json",
-        "scripts/book/v26 site verb: public catalog wiring for magic-words"
-      ]
-    },
-    {
-      "recordId": "414e30e35af53408bf0bdc6c0fff1d9e38f2457d661c9f17fb6d57b1b84dfbb1",
-      "changeId": "v26-site-all-about-love-2027-01-01",
-      "purpose": "shared-maintenance",
-      "flag": null,
-      "path": "app/book/data/bookPackages.ts",
-      "appOwner": "WillSoltani",
-      "bookOwner": "WillSoltani",
-      "supersedesRecordId": "8f9153b95ed0c2dde819da582af676e14610736f44f9f2aee293570c0c98eb6e",
       "repairedBlobSha256": "fbe5d768c777f0df22110d2672e75aa53d428d19fb89759467e9f75f597d13e4",
       "evidenceRefs": [
+        "book-packages/verbal-judo.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for verbal-judo",
+        "book-packages/good-inside.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for good-inside",
+        "book-packages/the-whole-brain-child.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-whole-brain-child",
+        "book-packages/bargaining-for-advantage.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for bargaining-for-advantage",
+        "book-packages/the-next-conversation.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-next-conversation",
+        "book-packages/how-minds-change.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-minds-change",
+        "book-packages/presence.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for presence",
+        "book-packages/getting-past-no.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for getting-past-no",
+        "book-packages/platonic.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for platonic",
+        "book-packages/the-art-of-loving.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for the-art-of-loving",
+        "book-packages/ted-talks.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for ted-talks",
+        "book-packages/on-writing-well.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for on-writing-well",
+        "book-packages/wired-for-love.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for wired-for-love",
+        "book-packages/how-to-talk-so-kids-will-listen.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-talk-so-kids-will-listen",
+        "book-packages/give-and-take.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for give-and-take",
+        "book-packages/smart-brevity.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for smart-brevity",
+        "book-packages/cues.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for cues",
+        "book-packages/fight-right.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for fight-right",
+        "book-packages/getting-the-love-you-want.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for getting-the-love-you-want",
+        "book-packages/boundaries.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for boundaries",
+        "book-packages/magic-words.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for magic-words",
         "book-packages/all-about-love.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for all-about-love"
       ]
