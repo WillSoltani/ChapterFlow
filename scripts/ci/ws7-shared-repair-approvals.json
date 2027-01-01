@@ -1671,6 +1671,21 @@
         "book-packages/fight-right.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for fight-right"
       ]
+    },
+    {
+      "recordId": "804721f22ef6cdcf8f8386d56ec7ee8150698fc4d91de426c8f75aa32011905b",
+      "changeId": "v26-site-getting-the-love-you-want-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "1b25988443e3e51fad14482bbfc6ef6ff5a6a2867f8aa7c1006a65ea76ee461f",
+      "repairedBlobSha256": "fc864133d8472722b1d8b6d5948e47e514ddc2e5c49f0429478f9a6d8594bd74",
+      "evidenceRefs": [
+        "book-packages/getting-the-love-you-want.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for getting-the-love-you-want"
+      ]
     }
   ]
 }

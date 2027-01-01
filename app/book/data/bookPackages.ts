@@ -260,6 +260,7 @@ import auto_give_and_take_Json from "@/book-packages/give-and-take.v21.json";
 import auto_smart_brevity_Json from "@/book-packages/smart-brevity.v21.json";
 import auto_cues_Json from "@/book-packages/cues.v21.json";
 import auto_fight_right_Json from "@/book-packages/fight-right.v21.json";
+import auto_getting_the_love_you_want_Json from "@/book-packages/getting-the-love-you-want.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2580,6 +2581,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Julie and John Gottman's research on couples in conflict: start gently, find the dream beneath the fight, calm down before you go on, and repair what was hurt afterward.",
     pages: 160,
   },
+  "getting-the-love-you-want": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("getting-the-love-you-want"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Harville Hendrix and Helen LaKelly Hunt's guide for couples: see how childhood shapes the partner you choose, talk so that each of you feels heard, and turn old fights into healing.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -4099,4 +4108,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_fight_right_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["fight-right"] = (tone) => normalizeAnyPackage(auto_fight_right_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "getting-the-love-you-want" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_getting_the_love_you_want_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["getting-the-love-you-want"] = (tone) => normalizeAnyPackage(auto_getting_the_love_you_want_Json, tone);
 }
