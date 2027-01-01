@@ -263,6 +263,7 @@ import auto_fight_right_Json from "@/book-packages/fight-right.v21.json";
 import auto_getting_the_love_you_want_Json from "@/book-packages/getting-the-love-you-want.v21.json";
 import auto_boundaries_Json from "@/book-packages/boundaries.v21.json";
 import auto_magic_words_Json from "@/book-packages/magic-words.v21.json";
+import auto_all_about_love_Json from "@/book-packages/all-about-love.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2607,6 +2608,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Jonah Berger's tour of the language that moves people: small shifts in wording that invite action, show confidence, ask better questions and make someone feel understood.",
     pages: 160,
   },
+  "all-about-love": {
+    icon: "📜",
+    coverImage: getBookCoverPath("all-about-love"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of bell hooks's case that love is something we do: care, honesty, respect and commitment, practised at home, with friends and in public life, and never found beside lies or harm.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -4147,4 +4156,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_magic_words_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["magic-words"] = (tone) => normalizeAnyPackage(auto_magic_words_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "all-about-love" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_all_about_love_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["all-about-love"] = (tone) => normalizeAnyPackage(auto_all_about_love_Json, tone);
 }

@@ -1716,6 +1716,21 @@
         "book-packages/magic-words.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for magic-words"
       ]
+    },
+    {
+      "recordId": "414e30e35af53408bf0bdc6c0fff1d9e38f2457d661c9f17fb6d57b1b84dfbb1",
+      "changeId": "v26-site-all-about-love-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "8f9153b95ed0c2dde819da582af676e14610736f44f9f2aee293570c0c98eb6e",
+      "repairedBlobSha256": "fbe5d768c777f0df22110d2672e75aa53d428d19fb89759467e9f75f597d13e4",
+      "evidenceRefs": [
+        "book-packages/all-about-love.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for all-about-love"
+      ]
     }
   ]
 }
