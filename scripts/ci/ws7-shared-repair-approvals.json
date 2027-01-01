@@ -1641,6 +1641,21 @@
         "book-packages/smart-brevity.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for smart-brevity"
       ]
+    },
+    {
+      "recordId": "2a3dc5c6cea89111e7194f79d3daff7894ef673660a328bbb744ac3ae5eab3b4",
+      "changeId": "v26-site-cues-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "4d2c0fc82ac0b8371025600401f161565a019e5db904af7c1710c65c8686d063",
+      "repairedBlobSha256": "24d7f0cf965f757ebcc85008c2563162f38d10e5f24f55228d8ef856c1ed6319",
+      "evidenceRefs": [
+        "book-packages/cues.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for cues"
+      ]
     }
   ]
 }
