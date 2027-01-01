@@ -1581,6 +1581,21 @@
         "book-packages/on-writing-well.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for on-writing-well"
       ]
+    },
+    {
+      "recordId": "81e3f24e238e3460bfd93280a43046cc48745b8bed0506acb0c8542c6b782a48",
+      "changeId": "v26-site-wired-for-love-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "78bf5d224ff4a8e40ffbb6aa565f877d7c054560bee78742daf16604f2eb4d5a",
+      "repairedBlobSha256": "2912ca95fa2a80aa38ec7d31d3967dc8ef0bfcb460902065ff655c402a1070ec",
+      "evidenceRefs": [
+        "book-packages/wired-for-love.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for wired-for-love"
+      ]
     }
   ]
 }

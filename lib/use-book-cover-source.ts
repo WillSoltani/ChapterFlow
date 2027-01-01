@@ -123,6 +123,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "why-has-nobody-told-me-this-before",
   "why-we-sleep",
   "why-zebras-dont-get-ulcers",
+  "wired-for-love",
   "youre-not-listening",
 ]);
 

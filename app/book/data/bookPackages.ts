@@ -254,6 +254,7 @@ import auto_platonic_Json from "@/book-packages/platonic.v21.json";
 import auto_the_art_of_loving_Json from "@/book-packages/the-art-of-loving.v21.json";
 import auto_ted_talks_Json from "@/book-packages/ted-talks.v21.json";
 import auto_on_writing_well_Json from "@/book-packages/on-writing-well.v21.json";
+import auto_wired_for_love_Json from "@/book-packages/wired-for-love.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2526,6 +2527,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of William Zinsser's classic on clear nonfiction: cut every word that does no work, sound like yourself, care about your subject, and rewrite until a reader can follow without effort.",
     pages: 173,
   },
+  "wired-for-love": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("wired-for-love"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Stan Tatkin's guide for couples: learn how each of you reacts to threat, make the relationship a safe place for both, greet and part with care, and fight without fear of losing each other.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -4003,4 +4012,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_on_writing_well_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["on-writing-well"] = (tone) => normalizeAnyPackage(auto_on_writing_well_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "wired-for-love" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_wired_for_love_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["wired-for-love"] = (tone) => normalizeAnyPackage(auto_wired_for_love_Json, tone);
 }
