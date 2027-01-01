@@ -85,6 +85,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "spin-selling",
   "talking-to-strangers",
   "tao-te-ching",
+  "ted-talks",
   "thanks-for-the-feedback",
   "the-5-love-languages",
   "the-art-of-loving",

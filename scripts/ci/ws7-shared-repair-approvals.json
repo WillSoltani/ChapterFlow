@@ -1551,6 +1551,21 @@
         "book-packages/the-art-of-loving.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for the-art-of-loving"
       ]
+    },
+    {
+      "recordId": "abe9e95259532e258b9ea4691321a76aa4b98af4984f55a79dc523191b1f8d8d",
+      "changeId": "v26-site-ted-talks-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "a6c0afdc5f8adb9acfd077a132800550fcfd5f1d9560787a37d9452d7641e82f",
+      "repairedBlobSha256": "4ec1c9c188af402caf0451e3691d08cfe0764848456e4abb48c939d9e191beba",
+      "evidenceRefs": [
+        "book-packages/ted-talks.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for ted-talks"
+      ]
     }
   ]
 }
