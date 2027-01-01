@@ -1596,6 +1596,21 @@
         "book-packages/wired-for-love.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for wired-for-love"
       ]
+    },
+    {
+      "recordId": "b61f87070dddbccd2963586455b5b8e159b1878e881be003a45be2209e37fdb4",
+      "changeId": "v26-site-how-to-talk-so-kids-will-listen-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "81e3f24e238e3460bfd93280a43046cc48745b8bed0506acb0c8542c6b782a48",
+      "repairedBlobSha256": "4cac11bff8912a64ebc680c0072f13d0cb6ca31ce42191bf30c3969db0a5d54b",
+      "evidenceRefs": [
+        "book-packages/how-to-talk-so-kids-will-listen.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for how-to-talk-so-kids-will-listen"
+      ]
     }
   ]
 }

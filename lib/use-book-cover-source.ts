@@ -56,6 +56,7 @@ const FALLBACK_ONLY_BOOK_COVERS = new Set([
   "how-to-know-a-person",
   "how-to-lie-with-statistics",
   "how-to-read-a-book",
+  "how-to-talk-so-kids-will-listen",
   "how-to-think-like-a-roman-emperor",
   "just-listen",
   "learned-optimism",
