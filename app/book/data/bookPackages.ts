@@ -257,6 +257,7 @@ import auto_on_writing_well_Json from "@/book-packages/on-writing-well.v21.json"
 import auto_wired_for_love_Json from "@/book-packages/wired-for-love.v21.json";
 import auto_how_to_talk_so_kids_will_listen_Json from "@/book-packages/how-to-talk-so-kids-will-listen.v21.json";
 import auto_give_and_take_Json from "@/book-packages/give-and-take.v21.json";
+import auto_smart_brevity_Json from "@/book-packages/smart-brevity.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2553,6 +2554,14 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Adam Grant's study of generosity at work: why givers end up at both the bottom and the top, and how to help other people without wearing yourself out or being used.",
     pages: 160,
   },
+  "smart-brevity": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("smart-brevity"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of the Axios founders' way of writing for busy readers: say the one thing that matters first, explain why it matters, cut the rest, and let people choose to go deeper.",
+    pages: 166,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -4051,4 +4060,11 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_give_and_take_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["give-and-take"] = (tone) => normalizeAnyPackage(auto_give_and_take_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "smart-brevity" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_smart_brevity_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["smart-brevity"] = (tone) => normalizeAnyPackage(auto_smart_brevity_Json, tone);
 }

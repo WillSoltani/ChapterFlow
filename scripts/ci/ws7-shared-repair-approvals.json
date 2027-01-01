@@ -1626,6 +1626,21 @@
         "book-packages/give-and-take.v21.json",
         "scripts/book/v26 site verb: public catalog wiring for give-and-take"
       ]
+    },
+    {
+      "recordId": "4d2c0fc82ac0b8371025600401f161565a019e5db904af7c1710c65c8686d063",
+      "changeId": "v26-site-smart-brevity-2027-01-01",
+      "purpose": "shared-maintenance",
+      "flag": null,
+      "path": "app/book/data/bookPackages.ts",
+      "appOwner": "WillSoltani",
+      "bookOwner": "WillSoltani",
+      "supersedesRecordId": "486937425f9c2af63add7406df8dd92fc14c392f21a69c3ed9f4b7a869bfcf6e",
+      "repairedBlobSha256": "977358eec00198228a8f52d43adc9e5e07165a4f6ecc95cef79a2de29c47f7e4",
+      "evidenceRefs": [
+        "book-packages/smart-brevity.v21.json",
+        "scripts/book/v26 site verb: public catalog wiring for smart-brevity"
+      ]
     }
   ]
 }
