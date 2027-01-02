@@ -174,6 +174,31 @@
     "synopsis": "A modern reading of Brian Christian and Tom Griffiths's tour of computer science for daily life: when to stop looking, when to try something new, how to order your tasks, and when a rough answer is best."
   },
   {
+    "id": "all-about-love",
+    "title": "All About Love",
+    "author": "bell hooks",
+    "categories": [
+      "Relationships",
+      "Philosophy",
+      "Classics"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "love",
+      "honesty",
+      "justice",
+      "community",
+      "self-love",
+      "care"
+    ],
+    "chapterCount": 13,
+    "estimatedMinutes": 33,
+    "icon": "📜",
+    "coverImage": "/book-covers/all-about-love.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of bell hooks's case that love is something we do: care, honesty, respect and commitment, practised at home, with friends and in public life, and never found beside lies or harm."
+  },
+  {
     "id": "antifragile",
     "title": "Antifragile: Things That Gain from Disorder",
     "author": "Nassim Nicholas Taleb",
@@ -245,6 +270,31 @@
     "coverImage": "/book-covers/attached.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Amir Levine and Rachel Heller's guide to adult attachment: learn whether you lean anxious, avoidant or secure, read a partner's signals early and ask plainly for the closeness you need."
+  },
+  {
+    "id": "bargaining-for-advantage",
+    "title": "Bargaining for Advantage",
+    "author": "G. Richard Shell",
+    "categories": [
+      "Negotiation",
+      "Business",
+      "Strategy"
+    ],
+    "category": "Negotiation",
+    "tags": [
+      "negotiation",
+      "leverage",
+      "preparation",
+      "bargaining style",
+      "goals",
+      "ethics"
+    ],
+    "chapterCount": 12,
+    "estimatedMinutes": 30,
+    "icon": "⚖️",
+    "coverImage": "/book-covers/bargaining-for-advantage.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of G. Richard Shell's guide to negotiating as yourself: learn your own style, set a high goal, find what the other side needs, and prepare with care so you never have to bluff or bully."
   },
   {
     "id": "behave",
@@ -321,6 +371,31 @@
     "coverImage": "/book-covers/blue-ocean-strategy.webp",
     "difficulty": "Hard",
     "synopsis": "A modern reading of value innovation, strategy canvases, noncustomers, fair process, renewal, and the traps that pull market creation back into rivalry."
+  },
+  {
+    "id": "boundaries",
+    "title": "Boundaries",
+    "author": "Henry Cloud, John Townsend",
+    "categories": [
+      "Relationships",
+      "Self Improvement",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "boundaries",
+      "saying no",
+      "guilt",
+      "family",
+      "responsibility",
+      "faith"
+    ],
+    "chapterCount": 17,
+    "estimatedMinutes": 41,
+    "icon": "🫀",
+    "coverImage": "/book-covers/boundaries.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Henry Cloud and John Townsend's guide to knowing what is yours to carry: say no without guilt, let others meet the results of their choices, and give because you want to."
   },
   {
     "id": "breath",
@@ -720,6 +795,30 @@
     "coverImage": "/book-covers/crucial-conversations.webp",
     "difficulty": "Medium",
     "synopsis": "A practical guide to high-stakes dialogue: spotting crucial conversations early, avoiding silence and force, restoring safety, and turning hard talks into real action."
+  },
+  {
+    "id": "cues",
+    "title": "Cues",
+    "author": "Vanessa Van Edwards",
+    "categories": [
+      "Communication",
+      "Psychology"
+    ],
+    "category": "Communication",
+    "tags": [
+      "body language",
+      "charisma",
+      "voice",
+      "first impressions",
+      "confidence",
+      "warmth"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 25,
+    "icon": "🤝",
+    "coverImage": "/book-covers/cues.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Vanessa Van Edwards's guide to the signals you send: use your posture, face, voice and words to show that you're both warm and capable, and notice what other people's cues are telling you."
   },
   {
     "id": "dare-to-lead",
@@ -1348,6 +1447,31 @@
     "synopsis": "A modern reading of David Burns's guide to lifting low mood: catch the thoughts that drag you down, name the twist in each one, write a fairer answer, and take one small step before you feel ready."
   },
   {
+    "id": "fight-right",
+    "title": "Fight Right",
+    "author": "Julie Schwartz Gottman, John Gottman",
+    "categories": [
+      "Relationships",
+      "Communication",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "couples",
+      "conflict",
+      "marriage",
+      "listening",
+      "repair",
+      "compromise"
+    ],
+    "chapterCount": 9,
+    "estimatedMinutes": 23,
+    "icon": "💬",
+    "coverImage": "/book-covers/fight-right.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Julie and John Gottman's research on couples in conflict: start gently, find the dream beneath the fight, calm down before you go on, and repair what was hurt afterward."
+  },
+  {
     "id": "first-things-first",
     "title": "First Things First",
     "author": "Stephen R. Covey, A. Roger Merrill, Rebecca R. Merrill",
@@ -1474,6 +1598,54 @@
     "synopsis": "A modern reading of Eric Berne's ten chapters on transactional analysis, ego states, hidden social scripts, repeated payoffs, and contact beyond familiar games."
   },
   {
+    "id": "getting-past-no",
+    "title": "Getting Past No",
+    "author": "William Ury",
+    "categories": [
+      "Negotiation",
+      "Communication"
+    ],
+    "category": "Negotiation",
+    "tags": [
+      "negotiation",
+      "difficult people",
+      "conflict",
+      "listening",
+      "persuasion",
+      "calm"
+    ],
+    "chapterCount": 6,
+    "estimatedMinutes": 17,
+    "icon": "📣",
+    "coverImage": "/book-covers/getting-past-no.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of William Ury's method for people who won't cooperate: stay calm, step to their side, turn the attack into a shared problem, and make it easy for them to say yes."
+  },
+  {
+    "id": "getting-the-love-you-want",
+    "title": "Getting the Love You Want",
+    "author": "Harville Hendrix, Helen LaKelly Hunt",
+    "categories": [
+      "Relationships",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "couples",
+      "marriage",
+      "childhood",
+      "dialogue",
+      "healing",
+      "conflict"
+    ],
+    "chapterCount": 12,
+    "estimatedMinutes": 31,
+    "icon": "🧠",
+    "coverImage": "/book-covers/getting-the-love-you-want.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Harville Hendrix and Helen LaKelly Hunt's guide for couples: see how childhood shapes the partner you choose, talk so that each of you feels heard, and turn old fights into healing."
+  },
+  {
     "id": "getting-things-done",
     "title": "Getting Things Done",
     "author": "David Allen",
@@ -1525,6 +1697,31 @@
     "synopsis": "A modern reading of Fisher, Ury and Patton's guide to fair agreements: separate the people from the problem, look for the interests under each demand, invent options together and lean on outside standards."
   },
   {
+    "id": "give-and-take",
+    "title": "Give and Take",
+    "author": "Adam Grant",
+    "categories": [
+      "Psychology",
+      "Business",
+      "Relationships"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "generosity",
+      "networks",
+      "success",
+      "collaboration",
+      "influence",
+      "work"
+    ],
+    "chapterCount": 9,
+    "estimatedMinutes": 20,
+    "icon": "📊",
+    "coverImage": "/book-covers/give-and-take.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Adam Grant's study of generosity at work: why givers end up at both the bottom and the top, and how to help other people without wearing yourself out or being used."
+  },
+  {
     "id": "good-habits-bad-habits",
     "title": "Good Habits, Bad Habits",
     "author": "Wendy Wood",
@@ -1548,6 +1745,30 @@
     "coverImage": "/book-covers/good-habits-bad-habits.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Wendy Wood's research on habit: much of daily life runs on repetition and setting, not willpower, so change what's around you, add or remove friction, and repeat until it sticks."
+  },
+  {
+    "id": "good-inside",
+    "title": "Good Inside",
+    "author": "Becky Kennedy",
+    "categories": [
+      "Relationships",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "parenting",
+      "children",
+      "boundaries",
+      "repair",
+      "connection",
+      "resilience"
+    ],
+    "chapterCount": 29,
+    "estimatedMinutes": 70,
+    "icon": "🧠",
+    "coverImage": "/book-covers/good-inside.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Becky Kennedy's guide to steady parenting: see the good child under the hard behavior, hold firm limits with warmth, and come back to repair things after you lose your temper."
   },
   {
     "id": "good-strategy-bad-strategy",
@@ -1703,6 +1924,30 @@
     "synopsis": "A modern reading of habits, product design, behavior design, engagement, and triggers with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "how-minds-change",
+    "title": "How Minds Change",
+    "author": "David McRaney",
+    "categories": [
+      "Psychology",
+      "Communication"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "persuasion",
+      "belief",
+      "disagreement",
+      "listening",
+      "identity",
+      "evidence"
+    ],
+    "chapterCount": 10,
+    "estimatedMinutes": 25,
+    "icon": "🎤",
+    "coverImage": "/book-covers/how-minds-change.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of David McRaney's look at why facts so often fail: people rethink when they feel safe and heard, so ask how they came to a belief and give them room to look at it again."
+  },
+  {
     "id": "how-to-change",
     "title": "How to Change",
     "author": "Katy Milkman",
@@ -1800,6 +2045,30 @@
     "coverImage": "/book-covers/how-to-read-a-book.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Mortimer Adler and Charles Van Doren's classic on active reading: look a book over first, find its main point, talk back only once you understand it, and compare it with others."
+  },
+  {
+    "id": "how-to-talk-so-kids-will-listen",
+    "title": "How to Talk So Kids Will Listen & Listen So Kids Will Talk",
+    "author": "Adele Faber, Elaine Mazlish",
+    "categories": [
+      "Relationships",
+      "Communication"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "parenting",
+      "children",
+      "listening",
+      "cooperation",
+      "praise",
+      "feelings"
+    ],
+    "chapterCount": 7,
+    "estimatedMinutes": 15,
+    "icon": "📣",
+    "coverImage": "/book-covers/how-to-talk-so-kids-will-listen.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Adele Faber and Elaine Mazlish's classic for parents: accept a child's feelings, describe the problem instead of blaming, offer choices, and solve things together without punishment."
   },
   {
     "id": "how-to-talk-to-anyone",
@@ -2121,6 +2390,31 @@
     "coverImage": "/book-covers/made-to-stick.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of SUCCESs: simplicity, surprise, concreteness, credibility, emotion, and stories as practical design choices that help ideas survive and spread."
+  },
+  {
+    "id": "magic-words",
+    "title": "Magic Words",
+    "author": "Jonah Berger",
+    "categories": [
+      "Communication",
+      "Psychology",
+      "Business"
+    ],
+    "category": "Communication",
+    "tags": [
+      "language",
+      "persuasion",
+      "questions",
+      "confidence",
+      "storytelling",
+      "writing"
+    ],
+    "chapterCount": 7,
+    "estimatedMinutes": 17,
+    "icon": "🎤",
+    "coverImage": "/book-covers/magic-words.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Jonah Berger's tour of the language that moves people: small shifts in wording that invite action, show confidence, ask better questions and make someone feel understood."
   },
   {
     "id": "make-it-stick",
@@ -2599,6 +2893,31 @@
     "synopsis": "A modern reading of psychotherapy, personal growth, empathy, acceptance, and listening with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "on-writing-well",
+    "title": "On Writing Well",
+    "author": "William Zinsser",
+    "categories": [
+      "Communication",
+      "Learning",
+      "Classics"
+    ],
+    "category": "Communication",
+    "tags": [
+      "writing",
+      "clarity",
+      "simplicity",
+      "editing",
+      "nonfiction",
+      "style"
+    ],
+    "chapterCount": 25,
+    "estimatedMinutes": 54,
+    "icon": "🛠️",
+    "coverImage": "/book-covers/on-writing-well.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of William Zinsser's classic on clear nonfiction: cut every word that does no work, sound like yourself, care about your subject, and rewrite until a reader can follow without effort."
+  },
+  {
     "id": "one-up-on-wall-street",
     "title": "One Up on Wall Street",
     "author": "Peter Lynch, John Rothchild",
@@ -2748,6 +3067,30 @@
     "synopsis": "A modern reading of Oren Klaff's eleven chapters on frame control, attention, story, intrigue, prizing, hookpoints, and turning high-stakes pitches into repeatable room command."
   },
   {
+    "id": "platonic",
+    "title": "Platonic",
+    "author": "Marisa G. Franco",
+    "categories": [
+      "Relationships",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "friendship",
+      "attachment",
+      "loneliness",
+      "vulnerability",
+      "affection",
+      "connection"
+    ],
+    "chapterCount": 8,
+    "estimatedMinutes": 19,
+    "icon": "🧩",
+    "coverImage": "/book-covers/platonic.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Marisa Franco's guide to making and keeping friends: reach out first, assume people like you, show affection, share what's real, and work through anger instead of drifting apart."
+  },
+  {
     "id": "playing-to-win",
     "title": "Playing to Win",
     "author": "A.G. Lafley and Roger L. Martin",
@@ -2873,6 +3216,31 @@
     "coverImage": "/book-covers/predictably-irrational.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Dan Ariely's thirteen chapters on relativity, anchoring, zero price, norms, expectations, dishonesty, and practical design fixes for predictable decision errors."
+  },
+  {
+    "id": "presence",
+    "title": "Presence",
+    "author": "Amy Cuddy",
+    "categories": [
+      "Psychology",
+      "Self Improvement",
+      "Communication"
+    ],
+    "category": "Psychology",
+    "tags": [
+      "confidence",
+      "body language",
+      "power",
+      "authenticity",
+      "interviews",
+      "anxiety"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 22,
+    "icon": "📣",
+    "coverImage": "/book-covers/presence.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Amy Cuddy's guide to facing big moments as yourself: remember what you value, let your body help you feel steady, take small steps, and walk out without regret however it went."
   },
   {
     "id": "principles",
@@ -3204,6 +3572,30 @@
     "coverImage": "/book-covers/slow-productivity.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Cal Newport's plan for good work without burnout: take on fewer things at once, work at a natural pace with seasons of rest, and care about the quality of the few things you make."
+  },
+  {
+    "id": "smart-brevity",
+    "title": "Smart Brevity",
+    "author": "Jim VandeHei, Mike Allen, Roy Schwartz",
+    "categories": [
+      "Communication",
+      "Business"
+    ],
+    "category": "Communication",
+    "tags": [
+      "writing",
+      "brevity",
+      "email",
+      "meetings",
+      "clarity",
+      "attention"
+    ],
+    "chapterCount": 22,
+    "estimatedMinutes": 52,
+    "icon": "🎤",
+    "coverImage": "/book-covers/smart-brevity.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of the Axios founders' way of writing for busy readers: say the one thing that matters first, explain why it matters, cut the rest, and let people choose to go deeper."
   },
   {
     "id": "smarter-faster-better",
@@ -3608,6 +4000,30 @@
     "synopsis": "A modern reading of Lao Tzu's eighty-one short chapters on the Way: yield instead of forcing, lead without taking credit, want less, and let quiet, low and simple things do what pushing never could."
   },
   {
+    "id": "ted-talks",
+    "title": "TED Talks",
+    "author": "Chris Anderson",
+    "categories": [
+      "Communication",
+      "Learning"
+    ],
+    "category": "Communication",
+    "tags": [
+      "public speaking",
+      "presentations",
+      "ideas",
+      "storytelling",
+      "nerves",
+      "slides"
+    ],
+    "chapterCount": 21,
+    "estimatedMinutes": 47,
+    "icon": "📚",
+    "coverImage": "/book-covers/ted-talks.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Chris Anderson's guide to speaking in public: find one idea worth sharing, build a clear line through it, talk to people as friends, and practise until nerves become energy."
+  },
+  {
     "id": "thanks-for-the-feedback",
     "title": "Thanks for the Feedback",
     "author": "Douglas Stone, Sheila Heen",
@@ -3857,6 +4273,32 @@
     "coverImage": "/book-covers/the-art-of-gathering.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of Priya Parker's guide to meetings, dinners and events that matter: choose a real purpose, decide who should be there, host with care, open strongly, welcome honest talk and close well."
+  },
+  {
+    "id": "the-art-of-loving",
+    "title": "The Art of Loving",
+    "author": "Erich Fromm",
+    "categories": [
+      "Relationships",
+      "Philosophy",
+      "Psychology",
+      "Classics"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "love",
+      "maturity",
+      "self-love",
+      "discipline",
+      "solitude",
+      "giving"
+    ],
+    "chapterCount": 4,
+    "estimatedMinutes": 11,
+    "icon": "🧭",
+    "coverImage": "/book-covers/the-art-of-loving.webp",
+    "difficulty": "Hard",
+    "synopsis": "A modern reading of Erich Fromm's classic argument that love is a skill: it takes care, respect, patience and practice, and it grows from being able to stand on your own and give freely."
   },
   {
     "id": "the-art-of-strategy",
@@ -4864,6 +5306,30 @@
     "synopsis": "A modern reading of Brianna Wiest's book on self-sabotage: see what need your worst habits are quietly meeting, listen to the feelings you avoid, and build small daily changes into a different life."
   },
   {
+    "id": "the-next-conversation",
+    "title": "The Next Conversation",
+    "author": "Jefferson Fisher",
+    "categories": [
+      "Communication",
+      "Relationships"
+    ],
+    "category": "Communication",
+    "tags": [
+      "conflict",
+      "confidence",
+      "listening",
+      "assertiveness",
+      "boundaries",
+      "calm"
+    ],
+    "chapterCount": 12,
+    "estimatedMinutes": 27,
+    "icon": "💬",
+    "coverImage": "/book-covers/the-next-conversation.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Jefferson Fisher's advice from the courtroom for talks at home and work: stop trying to win, slow your breath, say what you mean in few words, and aim to understand."
+  },
+  {
     "id": "the-now-habit",
     "title": "The Now Habit: A Strategic Program for Overcoming Procrastination and Enjoying Guilt-Free Play",
     "author": "Neil A. Fiore",
@@ -5575,6 +6041,30 @@
     "synopsis": "A modern reading of Steven Pressfield's three-part argument about Resistance, turning pro, and serving the work as something larger than ego."
   },
   {
+    "id": "the-whole-brain-child",
+    "title": "The Whole-Brain Child",
+    "author": "Daniel J. Siegel, Tina Payne Bryson",
+    "categories": [
+      "Relationships",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "parenting",
+      "children",
+      "brain",
+      "emotions",
+      "tantrums",
+      "connection"
+    ],
+    "chapterCount": 6,
+    "estimatedMinutes": 16,
+    "icon": "🧩",
+    "coverImage": "/book-covers/the-whole-brain-child.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Daniel Siegel and Tina Payne Bryson's guide for parents: connect before you correct, help a child name big feelings, and use hard everyday moments to help a young brain grow."
+  },
+  {
     "id": "the-willpower-instinct",
     "title": "The Willpower Instinct",
     "author": "Kelly McGonigal",
@@ -5875,6 +6365,30 @@
     "synopsis": "A modern reading of hospitality, customer experience, team culture, service excellence, and restaurants with concise summaries, scenarios, quizzes, and gated chapter progression."
   },
   {
+    "id": "verbal-judo",
+    "title": "Verbal Judo",
+    "author": "George J. Thompson, Jerry B. Jenkins",
+    "categories": [
+      "Communication",
+      "Negotiation"
+    ],
+    "category": "Communication",
+    "tags": [
+      "conflict",
+      "persuasion",
+      "empathy",
+      "de-escalation",
+      "calm",
+      "listening"
+    ],
+    "chapterCount": 28,
+    "estimatedMinutes": 62,
+    "icon": "📣",
+    "coverImage": "/book-covers/verbal-judo.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of George Thompson's calm way through conflict, learned as a police officer: let insults pass, listen for what a person really means, and choose words that lead them toward a good outcome."
+  },
+  {
     "id": "what-every-body-is-saying",
     "title": "What Every BODY is Saying",
     "author": "Joe Navarro",
@@ -6023,6 +6537,30 @@
     "coverImage": "/book-covers/willpower.webp",
     "difficulty": "Medium",
     "synopsis": "A modern reading of ego-depletion, energy-linked-self-control, externalized-intention, decision-fatigue, and self-monitoring with concise summaries, scenarios, quizzes, and gated chapter progression."
+  },
+  {
+    "id": "wired-for-love",
+    "title": "Wired for Love",
+    "author": "Stan Tatkin",
+    "categories": [
+      "Relationships",
+      "Psychology"
+    ],
+    "category": "Relationships",
+    "tags": [
+      "couples",
+      "attachment",
+      "safety",
+      "conflict",
+      "brain",
+      "marriage"
+    ],
+    "chapterCount": 11,
+    "estimatedMinutes": 27,
+    "icon": "🧭",
+    "coverImage": "/book-covers/wired-for-love.webp",
+    "difficulty": "Medium",
+    "synopsis": "A modern reading of Stan Tatkin's guide for couples: learn how each of you reacts to threat, make the relationship a safe place for both, greet and part with care, and fight without fear of losing each other."
   },
   {
     "id": "youre-not-listening",

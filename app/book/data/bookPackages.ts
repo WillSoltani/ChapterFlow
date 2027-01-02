@@ -242,6 +242,28 @@ import auto_the_five_dysfunctions_of_a_team_Json from "@/book-packages/the-five-
 import auto_breath_Json from "@/book-packages/breath.v21.json";
 import auto_the_comfort_crisis_Json from "@/book-packages/the-comfort-crisis.v21.json";
 import auto_misbehaving_Json from "@/book-packages/misbehaving.v21.json";
+import auto_verbal_judo_Json from "@/book-packages/verbal-judo.v21.json";
+import auto_good_inside_Json from "@/book-packages/good-inside.v21.json";
+import auto_the_whole_brain_child_Json from "@/book-packages/the-whole-brain-child.v21.json";
+import auto_bargaining_for_advantage_Json from "@/book-packages/bargaining-for-advantage.v21.json";
+import auto_the_next_conversation_Json from "@/book-packages/the-next-conversation.v21.json";
+import auto_how_minds_change_Json from "@/book-packages/how-minds-change.v21.json";
+import auto_presence_Json from "@/book-packages/presence.v21.json";
+import auto_getting_past_no_Json from "@/book-packages/getting-past-no.v21.json";
+import auto_platonic_Json from "@/book-packages/platonic.v21.json";
+import auto_the_art_of_loving_Json from "@/book-packages/the-art-of-loving.v21.json";
+import auto_ted_talks_Json from "@/book-packages/ted-talks.v21.json";
+import auto_on_writing_well_Json from "@/book-packages/on-writing-well.v21.json";
+import auto_wired_for_love_Json from "@/book-packages/wired-for-love.v21.json";
+import auto_how_to_talk_so_kids_will_listen_Json from "@/book-packages/how-to-talk-so-kids-will-listen.v21.json";
+import auto_give_and_take_Json from "@/book-packages/give-and-take.v21.json";
+import auto_smart_brevity_Json from "@/book-packages/smart-brevity.v21.json";
+import auto_cues_Json from "@/book-packages/cues.v21.json";
+import auto_fight_right_Json from "@/book-packages/fight-right.v21.json";
+import auto_getting_the_love_you_want_Json from "@/book-packages/getting-the-love-you-want.v21.json";
+import auto_boundaries_Json from "@/book-packages/boundaries.v21.json";
+import auto_magic_words_Json from "@/book-packages/magic-words.v21.json";
+import auto_all_about_love_Json from "@/book-packages/all-about-love.v21.json";
 import { getBookCoverPath } from "@/lib/book-covers";
 import {
   normalizeAnyPackage,
@@ -2418,6 +2440,182 @@ export const BOOK_PACKAGE_PRESENTATION: Record<string, BookPackagePresentation> 
       "A modern reading of Richard Thaler's story of behavioral economics: why real people hold on to sunk costs, hate losses and care about fairness, and how plans that expect this work better.",
     pages: 272,
   },
+  "verbal-judo": {
+    icon: "📣",
+    coverImage: getBookCoverPath("verbal-judo"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of George Thompson's calm way through conflict, learned as a police officer: let insults pass, listen for what a person really means, and choose words that lead them toward a good outcome.",
+    pages: 198,
+  },
+  "good-inside": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("good-inside"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Becky Kennedy's guide to steady parenting: see the good child under the hard behavior, hold firm limits with warmth, and come back to repair things after you lose your temper.",
+    pages: 224,
+  },
+  "the-whole-brain-child": {
+    icon: "🧩",
+    coverImage: getBookCoverPath("the-whole-brain-child"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Daniel Siegel and Tina Payne Bryson's guide for parents: connect before you correct, help a child name big feelings, and use hard everyday moments to help a young brain grow.",
+    pages: 160,
+  },
+  "bargaining-for-advantage": {
+    icon: "⚖️",
+    coverImage: getBookCoverPath("bargaining-for-advantage"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of G. Richard Shell's guide to negotiating as yourself: learn your own style, set a high goal, find what the other side needs, and prepare with care so you never have to bluff or bully.",
+    pages: 160,
+  },
+  "the-next-conversation": {
+    icon: "💬",
+    coverImage: getBookCoverPath("the-next-conversation"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Jefferson Fisher's advice from the courtroom for talks at home and work: stop trying to win, slow your breath, say what you mean in few words, and aim to understand.",
+    pages: 160,
+  },
+  "how-minds-change": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("how-minds-change"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of David McRaney's look at why facts so often fail: people rethink when they feel safe and heard, so ask how they came to a belief and give them room to look at it again.",
+    pages: 160,
+  },
+  presence: {
+    icon: "📣",
+    coverImage: getBookCoverPath("presence"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Amy Cuddy's guide to facing big moments as yourself: remember what you value, let your body help you feel steady, take small steps, and walk out without regret however it went.",
+    pages: 160,
+  },
+  "getting-past-no": {
+    icon: "📣",
+    coverImage: getBookCoverPath("getting-past-no"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of William Ury's method for people who won't cooperate: stay calm, step to their side, turn the attack into a shared problem, and make it easy for them to say yes.",
+    pages: 160,
+  },
+  platonic: {
+    icon: "🧩",
+    coverImage: getBookCoverPath("platonic"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Marisa Franco's guide to making and keeping friends: reach out first, assume people like you, show affection, share what's real, and work through anger instead of drifting apart.",
+    pages: 160,
+  },
+  "the-art-of-loving": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("the-art-of-loving"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of Erich Fromm's classic argument that love is a skill: it takes care, respect, patience and practice, and it grows from being able to stand on your own and give freely.",
+    pages: 160,
+  },
+  "ted-talks": {
+    icon: "📚",
+    coverImage: getBookCoverPath("ted-talks"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Chris Anderson's guide to speaking in public: find one idea worth sharing, build a clear line through it, talk to people as friends, and practise until nerves become energy.",
+    pages: 160,
+  },
+  "on-writing-well": {
+    icon: "🛠️",
+    coverImage: getBookCoverPath("on-writing-well"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of William Zinsser's classic on clear nonfiction: cut every word that does no work, sound like yourself, care about your subject, and rewrite until a reader can follow without effort.",
+    pages: 173,
+  },
+  "wired-for-love": {
+    icon: "🧭",
+    coverImage: getBookCoverPath("wired-for-love"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Stan Tatkin's guide for couples: learn how each of you reacts to threat, make the relationship a safe place for both, greet and part with care, and fight without fear of losing each other.",
+    pages: 160,
+  },
+  "how-to-talk-so-kids-will-listen": {
+    icon: "📣",
+    coverImage: getBookCoverPath("how-to-talk-so-kids-will-listen"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Adele Faber and Elaine Mazlish's classic for parents: accept a child's feelings, describe the problem instead of blaming, offer choices, and solve things together without punishment.",
+    pages: 160,
+  },
+  "give-and-take": {
+    icon: "📊",
+    coverImage: getBookCoverPath("give-and-take"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Adam Grant's study of generosity at work: why givers end up at both the bottom and the top, and how to help other people without wearing yourself out or being used.",
+    pages: 160,
+  },
+  "smart-brevity": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("smart-brevity"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of the Axios founders' way of writing for busy readers: say the one thing that matters first, explain why it matters, cut the rest, and let people choose to go deeper.",
+    pages: 166,
+  },
+  cues: {
+    icon: "🤝",
+    coverImage: getBookCoverPath("cues"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Vanessa Van Edwards's guide to the signals you send: use your posture, face, voice and words to show that you're both warm and capable, and notice what other people's cues are telling you.",
+    pages: 160,
+  },
+  "fight-right": {
+    icon: "💬",
+    coverImage: getBookCoverPath("fight-right"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Julie and John Gottman's research on couples in conflict: start gently, find the dream beneath the fight, calm down before you go on, and repair what was hurt afterward.",
+    pages: 160,
+  },
+  "getting-the-love-you-want": {
+    icon: "🧠",
+    coverImage: getBookCoverPath("getting-the-love-you-want"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Harville Hendrix and Helen LaKelly Hunt's guide for couples: see how childhood shapes the partner you choose, talk so that each of you feels heard, and turn old fights into healing.",
+    pages: 160,
+  },
+  boundaries: {
+    icon: "🫀",
+    coverImage: getBookCoverPath("boundaries"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Henry Cloud and John Townsend's guide to knowing what is yours to carry: say no without guilt, let others meet the results of their choices, and give because you want to.",
+    pages: 160,
+  },
+  "magic-words": {
+    icon: "🎤",
+    coverImage: getBookCoverPath("magic-words"),
+    difficulty: "Medium",
+    synopsis:
+      "A modern reading of Jonah Berger's tour of the language that moves people: small shifts in wording that invite action, show confidence, ask better questions and make someone feel understood.",
+    pages: 160,
+  },
+  "all-about-love": {
+    icon: "📜",
+    coverImage: getBookCoverPath("all-about-love"),
+    difficulty: "Hard",
+    synopsis:
+      "A modern reading of bell hooks's case that love is something we do: care, honesty, respect and commitment, practised at home, with friends and in public life, and never found beside lies or harm.",
+    pages: 160,
+  },
 };
 
 export function getBookPackageById(bookId: string): BookPackage | undefined {
@@ -3811,4 +4009,158 @@ export function getBookPackagePresentation(bookId: string): BookPackagePresentat
   const __autoPkg = normalizeAnyPackage(auto_misbehaving_Json, "direct");
   BOOK_PACKAGES.push(__autoPkg);
   BOOK_PACKAGE_TONE_GETTERS["misbehaving"] = (tone) => normalizeAnyPackage(auto_misbehaving_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "verbal-judo" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_verbal_judo_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["verbal-judo"] = (tone) => normalizeAnyPackage(auto_verbal_judo_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "good-inside" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_good_inside_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["good-inside"] = (tone) => normalizeAnyPackage(auto_good_inside_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-whole-brain-child" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_whole_brain_child_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-whole-brain-child"] = (tone) => normalizeAnyPackage(auto_the_whole_brain_child_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "bargaining-for-advantage" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_bargaining_for_advantage_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["bargaining-for-advantage"] = (tone) => normalizeAnyPackage(auto_bargaining_for_advantage_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-next-conversation" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_next_conversation_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-next-conversation"] = (tone) => normalizeAnyPackage(auto_the_next_conversation_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-minds-change" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_minds_change_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-minds-change"] = (tone) => normalizeAnyPackage(auto_how_minds_change_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "presence" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_presence_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["presence"] = (tone) => normalizeAnyPackage(auto_presence_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "getting-past-no" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_getting_past_no_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["getting-past-no"] = (tone) => normalizeAnyPackage(auto_getting_past_no_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "platonic" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_platonic_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["platonic"] = (tone) => normalizeAnyPackage(auto_platonic_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "the-art-of-loving" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_the_art_of_loving_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["the-art-of-loving"] = (tone) => normalizeAnyPackage(auto_the_art_of_loving_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "ted-talks" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_ted_talks_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["ted-talks"] = (tone) => normalizeAnyPackage(auto_ted_talks_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "on-writing-well" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_on_writing_well_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["on-writing-well"] = (tone) => normalizeAnyPackage(auto_on_writing_well_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "wired-for-love" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_wired_for_love_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["wired-for-love"] = (tone) => normalizeAnyPackage(auto_wired_for_love_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "how-to-talk-so-kids-will-listen" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_how_to_talk_so_kids_will_listen_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["how-to-talk-so-kids-will-listen"] = (tone) => normalizeAnyPackage(auto_how_to_talk_so_kids_will_listen_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "give-and-take" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_give_and_take_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["give-and-take"] = (tone) => normalizeAnyPackage(auto_give_and_take_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "smart-brevity" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_smart_brevity_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["smart-brevity"] = (tone) => normalizeAnyPackage(auto_smart_brevity_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "cues" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_cues_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["cues"] = (tone) => normalizeAnyPackage(auto_cues_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "fight-right" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_fight_right_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["fight-right"] = (tone) => normalizeAnyPackage(auto_fight_right_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "getting-the-love-you-want" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_getting_the_love_you_want_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["getting-the-love-you-want"] = (tone) => normalizeAnyPackage(auto_getting_the_love_you_want_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "boundaries" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_boundaries_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["boundaries"] = (tone) => normalizeAnyPackage(auto_boundaries_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "magic-words" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_magic_words_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["magic-words"] = (tone) => normalizeAnyPackage(auto_magic_words_Json, tone);
+}
+
+// --- auto-registered by `v26 site` for "all-about-love" (do not edit by hand) ---
+{
+  const __autoPkg = normalizeAnyPackage(auto_all_about_love_Json, "direct");
+  BOOK_PACKAGES.push(__autoPkg);
+  BOOK_PACKAGE_TONE_GETTERS["all-about-love"] = (tone) => normalizeAnyPackage(auto_all_about_love_Json, tone);
 }
